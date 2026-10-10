@@ -1,0 +1,3065 @@
+{
+  "schema": 1,
+  "kind": "build",
+  "meta": {
+    "build": "2026.10.10-5",
+    "channel": "stable",
+    "publishedAt": "2026-10-10T21:43:10Z"
+  },
+  "files": {
+    "atvtools-experimental-v1.3.2-armeabi-v7a.apk": {
+      "name": "atvtools-experimental",
+      "version": "1.3.2",
+      "appKey": "atvtools",
+      "appName": "atvTools",
+      "arch": "armeabi-v7a",
+      "fileType": "APK",
+      "brandKey": "morphe",
+      "brandName": "Morphe",
+      "variant": null,
+      "subVariant": "Experimental",
+      "packageName": "dev.vodik7.atvtools",
+      "cli": "MorpheApp/morphe-desktop",
+      "patches": "hxreborn/patches-1.47.0.mpp",
+      "patchesSource": "hxreborn/morphe-patches",
+      "engineBrand": null,
+      "patchBrand": null,
+      "densities": [
+        "160",
+        "240",
+        "320",
+        "480",
+        "640",
+        "65534"
+      ],
+      "nativeLibraries": [
+        "armeabi-v7a"
+      ],
+      "minSdk": "26",
+      "versionCode": "49",
+      "patchSources": [
+        "hxreborn/patches-1.47.0.mpp"
+      ],
+      "changelogUrls": [
+        "https://github.com/hxreborn/morphe-patches/releases/tag/v1.47.0"
+      ],
+      "changelogs": [
+        "https://github.com/hxreborn/morphe-patches/releases/tag/v1.47.0"
+      ],
+      "appliedPatches": [
+        "Unlock premium"
+      ],
+      "skippedPatches": [
+        "Override certificate pinning (default)"
+      ],
+      "failedPatches": [],
+      "originBuild": "2026.10.10-5",
+      "publishedAt": "2026-10-10T21:36:31Z"
+    },
+    "atvtools-experimental-v1.3.2-arm64-v8a.apk": {
+      "name": "atvtools-experimental",
+      "version": "1.3.2",
+      "appKey": "atvtools",
+      "appName": "atvTools",
+      "arch": "arm64-v8a",
+      "fileType": "APK",
+      "brandKey": "morphe",
+      "brandName": "Morphe",
+      "variant": null,
+      "subVariant": "Experimental",
+      "packageName": "dev.vodik7.atvtools",
+      "cli": "MorpheApp/morphe-desktop",
+      "patches": "hxreborn/patches-1.47.0.mpp",
+      "patchesSource": "hxreborn/morphe-patches",
+      "engineBrand": null,
+      "patchBrand": null,
+      "densities": [
+        "160",
+        "240",
+        "320",
+        "480",
+        "640",
+        "65534"
+      ],
+      "nativeLibraries": [
+        "arm64-v8a"
+      ],
+      "minSdk": "26",
+      "versionCode": "49",
+      "patchSources": [
+        "hxreborn/patches-1.47.0.mpp"
+      ],
+      "changelogUrls": [
+        "https://github.com/hxreborn/morphe-patches/releases/tag/v1.47.0"
+      ],
+      "changelogs": [
+        "https://github.com/hxreborn/morphe-patches/releases/tag/v1.47.0"
+      ],
+      "appliedPatches": [
+        "Unlock premium"
+      ],
+      "skippedPatches": [
+        "Override certificate pinning (default)"
+      ],
+      "failedPatches": [],
+      "originBuild": "2026.10.10-5",
+      "publishedAt": "2026-10-10T21:36:31Z"
+    },
+    "atvtools-experimental-v1.3.2-all.apk": {
+      "name": "atvtools-experimental",
+      "version": "1.3.2",
+      "appKey": "atvtools",
+      "appName": "atvTools",
+      "arch": "all",
+      "fileType": "APK",
+      "brandKey": "morphe",
+      "brandName": "Morphe",
+      "variant": null,
+      "subVariant": "Experimental",
+      "packageName": "dev.vodik7.atvtools",
+      "cli": "MorpheApp/morphe-desktop",
+      "patches": "hxreborn/patches-1.47.0.mpp",
+      "patchesSource": "hxreborn/morphe-patches",
+      "engineBrand": null,
+      "patchBrand": null,
+      "densities": [
+        "160",
+        "240",
+        "320",
+        "480",
+        "640",
+        "65534"
+      ],
+      "nativeLibraries": [
+        "armeabi-v7a"
+      ],
+      "minSdk": "26",
+      "versionCode": "49",
+      "patchSources": [
+        "hxreborn/patches-1.47.0.mpp"
+      ],
+      "changelogUrls": [
+        "https://github.com/hxreborn/morphe-patches/releases/tag/v1.47.0"
+      ],
+      "changelogs": [
+        "https://github.com/hxreborn/morphe-patches/releases/tag/v1.47.0"
+      ],
+      "appliedPatches": [
+        "Unlock premium"
+      ],
+      "skippedPatches": [
+        "Override certificate pinning (default)"
+      ],
+      "failedPatches": [],
+      "originBuild": "2026.10.10-5",
+      "publishedAt": "2026-10-10T21:36:31Z"
+    },
+    "proton-mail-v7.11.6-all.apk": {
+      "name": "proton-mail",
+      "version": "7.11.6",
+      "appKey": "protonmail",
+      "appName": "Proton Mail",
+      "arch": "all",
+      "fileType": "APK",
+      "brandKey": "d",
+      "brandName": "D",
+      "variant": null,
+      "subVariant": null,
+      "packageName": "ch.protonmail.android",
+      "cli": "MorpheApp/morphe-desktop",
+      "patches": "SatanMerde/patches-1.48.14.mpp",
+      "patchesSource": "SatanMerde/D-moniakPatches",
+      "engineBrand": null,
+      "patchBrand": null,
+      "densities": [
+        "120",
+        "160",
+        "240",
+        "320",
+        "480",
+        "640",
+        "65534",
+        "65535"
+      ],
+      "nativeLibraries": [
+        "arm64-v8a",
+        "armeabi",
+        "armeabi-v7a",
+        "mips",
+        "mips64",
+        "x86",
+        "x86_64"
+      ],
+      "minSdk": "29",
+      "versionCode": "18320",
+      "patchSources": [
+        "SatanMerde/patches-1.48.14.mpp"
+      ],
+      "changelogUrls": [
+        "https://github.com/SatanMerde/D-moniakPatches/releases/tag/v1.48.14"
+      ],
+      "changelogs": [
+        "https://github.com/SatanMerde/D-moniakPatches/releases/tag/v1.48.14"
+      ],
+      "appliedPatches": [
+        "AMOLED Black Theme - Proton Mail (Experimental)",
+        "Declutter UI & Hide Upsells - Proton Mail (Experimental)",
+        "Enhanced Privacy & Tracker Blocker - Proton Mail (Experimental)"
+      ],
+      "skippedPatches": [
+        "Universal AMOLED Black Theme (Experimental) (default)",
+        "Universal Bypass Play Store Install Check (Experimental) (default)",
+        "Universal App Clone (Experimental) (default)",
+        "Universal Disable Haptics & Vibration (Experimental) (default)",
+        "GmsCore (MicroG) Support (Experimental) (default)",
+        "Universal High Refresh Rate 120Hz (Experimental) (default)",
+        "Universal Keep Screen On (Experimental) (default)",
+        "Universal Enable Screen Rotation (Experimental) (default)",
+        "Universal WebView Debugging (Experimental) (default)"
+      ],
+      "failedPatches": [],
+      "originBuild": "2026.10.10-5",
+      "publishedAt": "2026-10-10T21:36:31Z"
+    },
+    "proton-mail-v7.11.6-x86.apk": {
+      "name": "proton-mail",
+      "version": "7.11.6",
+      "appKey": "protonmail",
+      "appName": "Proton Mail",
+      "arch": "x86",
+      "fileType": "APK",
+      "brandKey": "d",
+      "brandName": "D",
+      "variant": null,
+      "subVariant": null,
+      "packageName": "ch.protonmail.android",
+      "cli": "MorpheApp/morphe-desktop",
+      "patches": "SatanMerde/patches-1.48.14.mpp",
+      "patchesSource": "SatanMerde/D-moniakPatches",
+      "engineBrand": null,
+      "patchBrand": null,
+      "densities": [
+        "120",
+        "160",
+        "240",
+        "320",
+        "480",
+        "640",
+        "65534",
+        "65535"
+      ],
+      "nativeLibraries": [
+        "arm64-v8a",
+        "armeabi",
+        "armeabi-v7a",
+        "mips",
+        "mips64",
+        "x86",
+        "x86_64"
+      ],
+      "minSdk": "29",
+      "versionCode": "18320",
+      "patchSources": [
+        "SatanMerde/patches-1.48.14.mpp"
+      ],
+      "changelogUrls": [
+        "https://github.com/SatanMerde/D-moniakPatches/releases/tag/v1.48.14"
+      ],
+      "changelogs": [
+        "https://github.com/SatanMerde/D-moniakPatches/releases/tag/v1.48.14"
+      ],
+      "appliedPatches": [
+        "AMOLED Black Theme - Proton Mail (Experimental)",
+        "Declutter UI & Hide Upsells - Proton Mail (Experimental)",
+        "Enhanced Privacy & Tracker Blocker - Proton Mail (Experimental)"
+      ],
+      "skippedPatches": [
+        "Universal AMOLED Black Theme (Experimental) (default)",
+        "Universal Bypass Play Store Install Check (Experimental) (default)",
+        "Universal App Clone (Experimental) (default)",
+        "Universal Disable Haptics & Vibration (Experimental) (default)",
+        "GmsCore (MicroG) Support (Experimental) (default)",
+        "Universal High Refresh Rate 120Hz (Experimental) (default)",
+        "Universal Keep Screen On (Experimental) (default)",
+        "Universal Enable Screen Rotation (Experimental) (default)",
+        "Universal WebView Debugging (Experimental) (default)"
+      ],
+      "failedPatches": [],
+      "originBuild": "2026.10.10-5",
+      "publishedAt": "2026-10-10T21:36:31Z"
+    },
+    "proton-mail-v7.11.6-arm64-v8a.apk": {
+      "name": "proton-mail",
+      "version": "7.11.6",
+      "appKey": "protonmail",
+      "appName": "Proton Mail",
+      "arch": "arm64-v8a",
+      "fileType": "APK",
+      "brandKey": "d",
+      "brandName": "D",
+      "variant": null,
+      "subVariant": null,
+      "packageName": "ch.protonmail.android",
+      "cli": "MorpheApp/morphe-desktop",
+      "patches": "SatanMerde/patches-1.48.14.mpp",
+      "patchesSource": "SatanMerde/D-moniakPatches",
+      "engineBrand": null,
+      "patchBrand": null,
+      "densities": [
+        "120",
+        "160",
+        "240",
+        "320",
+        "480",
+        "640",
+        "65534",
+        "65535"
+      ],
+      "nativeLibraries": [
+        "arm64-v8a",
+        "armeabi",
+        "armeabi-v7a",
+        "mips",
+        "mips64",
+        "x86",
+        "x86_64"
+      ],
+      "minSdk": "29",
+      "versionCode": "18320",
+      "patchSources": [
+        "SatanMerde/patches-1.48.14.mpp"
+      ],
+      "changelogUrls": [
+        "https://github.com/SatanMerde/D-moniakPatches/releases/tag/v1.48.14"
+      ],
+      "changelogs": [
+        "https://github.com/SatanMerde/D-moniakPatches/releases/tag/v1.48.14"
+      ],
+      "appliedPatches": [
+        "AMOLED Black Theme - Proton Mail (Experimental)",
+        "Declutter UI & Hide Upsells - Proton Mail (Experimental)",
+        "Enhanced Privacy & Tracker Blocker - Proton Mail (Experimental)"
+      ],
+      "skippedPatches": [
+        "Universal AMOLED Black Theme (Experimental) (default)",
+        "Universal Bypass Play Store Install Check (Experimental) (default)",
+        "Universal App Clone (Experimental) (default)",
+        "Universal Disable Haptics & Vibration (Experimental) (default)",
+        "GmsCore (MicroG) Support (Experimental) (default)",
+        "Universal High Refresh Rate 120Hz (Experimental) (default)",
+        "Universal Keep Screen On (Experimental) (default)",
+        "Universal Enable Screen Rotation (Experimental) (default)",
+        "Universal WebView Debugging (Experimental) (default)"
+      ],
+      "failedPatches": [],
+      "originBuild": "2026.10.10-5",
+      "publishedAt": "2026-10-10T21:36:31Z"
+    },
+    "proton-mail-v7.11.6-armeabi-v7a.apk": {
+      "name": "proton-mail",
+      "version": "7.11.6",
+      "appKey": "protonmail",
+      "appName": "Proton Mail",
+      "arch": "armeabi-v7a",
+      "fileType": "APK",
+      "brandKey": "d",
+      "brandName": "D",
+      "variant": null,
+      "subVariant": null,
+      "packageName": "ch.protonmail.android",
+      "cli": "MorpheApp/morphe-desktop",
+      "patches": "SatanMerde/patches-1.48.14.mpp",
+      "patchesSource": "SatanMerde/D-moniakPatches",
+      "engineBrand": null,
+      "patchBrand": null,
+      "densities": [
+        "120",
+        "160",
+        "240",
+        "320",
+        "480",
+        "640",
+        "65534",
+        "65535"
+      ],
+      "nativeLibraries": [
+        "arm64-v8a",
+        "armeabi",
+        "armeabi-v7a",
+        "mips",
+        "mips64",
+        "x86",
+        "x86_64"
+      ],
+      "minSdk": "29",
+      "versionCode": "18320",
+      "patchSources": [
+        "SatanMerde/patches-1.48.14.mpp"
+      ],
+      "changelogUrls": [
+        "https://github.com/SatanMerde/D-moniakPatches/releases/tag/v1.48.14"
+      ],
+      "changelogs": [
+        "https://github.com/SatanMerde/D-moniakPatches/releases/tag/v1.48.14"
+      ],
+      "appliedPatches": [
+        "AMOLED Black Theme - Proton Mail (Experimental)",
+        "Declutter UI & Hide Upsells - Proton Mail (Experimental)",
+        "Enhanced Privacy & Tracker Blocker - Proton Mail (Experimental)"
+      ],
+      "skippedPatches": [
+        "Universal AMOLED Black Theme (Experimental) (default)",
+        "Universal Bypass Play Store Install Check (Experimental) (default)",
+        "Universal App Clone (Experimental) (default)",
+        "Universal Disable Haptics & Vibration (Experimental) (default)",
+        "GmsCore (MicroG) Support (Experimental) (default)",
+        "Universal High Refresh Rate 120Hz (Experimental) (default)",
+        "Universal Keep Screen On (Experimental) (default)",
+        "Universal Enable Screen Rotation (Experimental) (default)",
+        "Universal WebView Debugging (Experimental) (default)"
+      ],
+      "failedPatches": [],
+      "originBuild": "2026.10.10-5",
+      "publishedAt": "2026-10-10T21:36:31Z"
+    },
+    "proton-mail-v7.11.6-x86_64.apk": {
+      "name": "proton-mail",
+      "version": "7.11.6",
+      "appKey": "protonmail",
+      "appName": "Proton Mail",
+      "arch": "x86_64",
+      "fileType": "APK",
+      "brandKey": "d",
+      "brandName": "D",
+      "variant": null,
+      "subVariant": null,
+      "packageName": "ch.protonmail.android",
+      "cli": "MorpheApp/morphe-desktop",
+      "patches": "SatanMerde/patches-1.48.14.mpp",
+      "patchesSource": "SatanMerde/D-moniakPatches",
+      "engineBrand": null,
+      "patchBrand": null,
+      "densities": [
+        "120",
+        "160",
+        "240",
+        "320",
+        "480",
+        "640",
+        "65534",
+        "65535"
+      ],
+      "nativeLibraries": [
+        "arm64-v8a",
+        "armeabi",
+        "armeabi-v7a",
+        "mips",
+        "mips64",
+        "x86",
+        "x86_64"
+      ],
+      "minSdk": "29",
+      "versionCode": "18320",
+      "patchSources": [
+        "SatanMerde/patches-1.48.14.mpp"
+      ],
+      "changelogUrls": [
+        "https://github.com/SatanMerde/D-moniakPatches/releases/tag/v1.48.14"
+      ],
+      "changelogs": [
+        "https://github.com/SatanMerde/D-moniakPatches/releases/tag/v1.48.14"
+      ],
+      "appliedPatches": [
+        "AMOLED Black Theme - Proton Mail (Experimental)",
+        "Declutter UI & Hide Upsells - Proton Mail (Experimental)",
+        "Enhanced Privacy & Tracker Blocker - Proton Mail (Experimental)"
+      ],
+      "skippedPatches": [
+        "Universal AMOLED Black Theme (Experimental) (default)",
+        "Universal Bypass Play Store Install Check (Experimental) (default)",
+        "Universal App Clone (Experimental) (default)",
+        "Universal Disable Haptics & Vibration (Experimental) (default)",
+        "GmsCore (MicroG) Support (Experimental) (default)",
+        "Universal High Refresh Rate 120Hz (Experimental) (default)",
+        "Universal Keep Screen On (Experimental) (default)",
+        "Universal Enable Screen Rotation (Experimental) (default)",
+        "Universal WebView Debugging (Experimental) (default)"
+      ],
+      "failedPatches": [],
+      "originBuild": "2026.10.10-5",
+      "publishedAt": "2026-10-10T21:36:31Z"
+    },
+    "proton-vpn-experimental-v5.20.57.0-all.apk": {
+      "name": "proton-vpn-experimental",
+      "version": "5.20.57.0",
+      "appKey": "protonvpn",
+      "appName": "Proton VPN",
+      "arch": "all",
+      "fileType": "APK",
+      "brandKey": "morphe",
+      "brandName": "Morphe",
+      "variant": null,
+      "subVariant": "Experimental",
+      "packageName": "ch.protonvpn.android",
+      "cli": "MorpheApp/morphe-desktop",
+      "patches": "hxreborn/patches-1.47.0.mpp",
+      "patchesSource": "hxreborn/morphe-patches",
+      "engineBrand": null,
+      "patchBrand": null,
+      "densities": [
+        "120",
+        "160",
+        "240",
+        "320",
+        "480",
+        "640",
+        "65534",
+        "65535"
+      ],
+      "nativeLibraries": [
+        "arm64-v8a",
+        "armeabi-v7a",
+        "x86",
+        "x86_64"
+      ],
+      "minSdk": "26",
+      "versionCode": "605205700",
+      "patchSources": [
+        "hxreborn/patches-1.47.0.mpp"
+      ],
+      "changelogUrls": [
+        "https://github.com/hxreborn/morphe-patches/releases/tag/v1.47.0"
+      ],
+      "changelogs": [
+        "https://github.com/hxreborn/morphe-patches/releases/tag/v1.47.0"
+      ],
+      "appliedPatches": [
+        "AMOLED dark theme",
+        "Custom accent color",
+        "Disable telemetry",
+        "Hide upgrade promotions",
+        "Material 3 switches",
+        "Remove server change delay",
+        "Show free server locations",
+        "Unlock LAN connections",
+        "Unlock NetShield",
+        "Unlock connection preferences",
+        "Unlock custom DNS",
+        "Unlock profiles",
+        "Unlock split tunneling"
+      ],
+      "skippedPatches": [
+        "Override certificate pinning (default)"
+      ],
+      "failedPatches": [],
+      "originBuild": "2026.10.10-5",
+      "publishedAt": "2026-10-10T21:36:31Z"
+    },
+    "proton-vpn-experimental-v5.20.57.0-arm64-v8a.apk": {
+      "name": "proton-vpn-experimental",
+      "version": "5.20.57.0",
+      "appKey": "protonvpn",
+      "appName": "Proton VPN",
+      "arch": "arm64-v8a",
+      "fileType": "APK",
+      "brandKey": "morphe",
+      "brandName": "Morphe",
+      "variant": null,
+      "subVariant": "Experimental",
+      "packageName": "ch.protonvpn.android",
+      "cli": "MorpheApp/morphe-desktop",
+      "patches": "hxreborn/patches-1.47.0.mpp",
+      "patchesSource": "hxreborn/morphe-patches",
+      "engineBrand": null,
+      "patchBrand": null,
+      "densities": [
+        "120",
+        "160",
+        "240",
+        "320",
+        "480",
+        "640",
+        "65534",
+        "65535"
+      ],
+      "nativeLibraries": [
+        "arm64-v8a",
+        "armeabi-v7a",
+        "x86",
+        "x86_64"
+      ],
+      "minSdk": "26",
+      "versionCode": "605205700",
+      "patchSources": [
+        "hxreborn/patches-1.47.0.mpp"
+      ],
+      "changelogUrls": [
+        "https://github.com/hxreborn/morphe-patches/releases/tag/v1.47.0"
+      ],
+      "changelogs": [
+        "https://github.com/hxreborn/morphe-patches/releases/tag/v1.47.0"
+      ],
+      "appliedPatches": [
+        "AMOLED dark theme",
+        "Custom accent color",
+        "Disable telemetry",
+        "Hide upgrade promotions",
+        "Material 3 switches",
+        "Remove server change delay",
+        "Show free server locations",
+        "Unlock LAN connections",
+        "Unlock NetShield",
+        "Unlock connection preferences",
+        "Unlock custom DNS",
+        "Unlock profiles",
+        "Unlock split tunneling"
+      ],
+      "skippedPatches": [
+        "Override certificate pinning (default)"
+      ],
+      "failedPatches": [],
+      "originBuild": "2026.10.10-5",
+      "publishedAt": "2026-10-10T21:36:31Z"
+    },
+    "proton-vpn-experimental-v5.20.57.0-x86.apk": {
+      "name": "proton-vpn-experimental",
+      "version": "5.20.57.0",
+      "appKey": "protonvpn",
+      "appName": "Proton VPN",
+      "arch": "x86",
+      "fileType": "APK",
+      "brandKey": "morphe",
+      "brandName": "Morphe",
+      "variant": null,
+      "subVariant": "Experimental",
+      "packageName": "ch.protonvpn.android",
+      "cli": "MorpheApp/morphe-desktop",
+      "patches": "hxreborn/patches-1.47.0.mpp",
+      "patchesSource": "hxreborn/morphe-patches",
+      "engineBrand": null,
+      "patchBrand": null,
+      "densities": [
+        "120",
+        "160",
+        "240",
+        "320",
+        "480",
+        "640",
+        "65534",
+        "65535"
+      ],
+      "nativeLibraries": [
+        "arm64-v8a",
+        "armeabi-v7a",
+        "x86",
+        "x86_64"
+      ],
+      "minSdk": "26",
+      "versionCode": "605205700",
+      "patchSources": [
+        "hxreborn/patches-1.47.0.mpp"
+      ],
+      "changelogUrls": [
+        "https://github.com/hxreborn/morphe-patches/releases/tag/v1.47.0"
+      ],
+      "changelogs": [
+        "https://github.com/hxreborn/morphe-patches/releases/tag/v1.47.0"
+      ],
+      "appliedPatches": [
+        "AMOLED dark theme",
+        "Custom accent color",
+        "Disable telemetry",
+        "Hide upgrade promotions",
+        "Material 3 switches",
+        "Remove server change delay",
+        "Show free server locations",
+        "Unlock LAN connections",
+        "Unlock NetShield",
+        "Unlock connection preferences",
+        "Unlock custom DNS",
+        "Unlock profiles",
+        "Unlock split tunneling"
+      ],
+      "skippedPatches": [
+        "Override certificate pinning (default)"
+      ],
+      "failedPatches": [],
+      "originBuild": "2026.10.10-5",
+      "publishedAt": "2026-10-10T21:36:31Z"
+    },
+    "proton-vpn-experimental-v5.20.57.0-x86_64.apk": {
+      "name": "proton-vpn-experimental",
+      "version": "5.20.57.0",
+      "appKey": "protonvpn",
+      "appName": "Proton VPN",
+      "arch": "x86_64",
+      "fileType": "APK",
+      "brandKey": "morphe",
+      "brandName": "Morphe",
+      "variant": null,
+      "subVariant": "Experimental",
+      "packageName": "ch.protonvpn.android",
+      "cli": "MorpheApp/morphe-desktop",
+      "patches": "hxreborn/patches-1.47.0.mpp",
+      "patchesSource": "hxreborn/morphe-patches",
+      "engineBrand": null,
+      "patchBrand": null,
+      "densities": [
+        "120",
+        "160",
+        "240",
+        "320",
+        "480",
+        "640",
+        "65534",
+        "65535"
+      ],
+      "nativeLibraries": [
+        "arm64-v8a",
+        "armeabi-v7a",
+        "x86",
+        "x86_64"
+      ],
+      "minSdk": "26",
+      "versionCode": "605205700",
+      "patchSources": [
+        "hxreborn/patches-1.47.0.mpp"
+      ],
+      "changelogUrls": [
+        "https://github.com/hxreborn/morphe-patches/releases/tag/v1.47.0"
+      ],
+      "changelogs": [
+        "https://github.com/hxreborn/morphe-patches/releases/tag/v1.47.0"
+      ],
+      "appliedPatches": [
+        "AMOLED dark theme",
+        "Custom accent color",
+        "Disable telemetry",
+        "Hide upgrade promotions",
+        "Material 3 switches",
+        "Remove server change delay",
+        "Show free server locations",
+        "Unlock LAN connections",
+        "Unlock NetShield",
+        "Unlock connection preferences",
+        "Unlock custom DNS",
+        "Unlock profiles",
+        "Unlock split tunneling"
+      ],
+      "skippedPatches": [
+        "Override certificate pinning (default)"
+      ],
+      "failedPatches": [],
+      "originBuild": "2026.10.10-5",
+      "publishedAt": "2026-10-10T21:36:31Z"
+    },
+    "proton-vpn-experimental-v5.20.57.0-armeabi-v7a.apk": {
+      "name": "proton-vpn-experimental",
+      "version": "5.20.57.0",
+      "appKey": "protonvpn",
+      "appName": "Proton VPN",
+      "arch": "armeabi-v7a",
+      "fileType": "APK",
+      "brandKey": "morphe",
+      "brandName": "Morphe",
+      "variant": null,
+      "subVariant": "Experimental",
+      "packageName": "ch.protonvpn.android",
+      "cli": "MorpheApp/morphe-desktop",
+      "patches": "hxreborn/patches-1.47.0.mpp",
+      "patchesSource": "hxreborn/morphe-patches",
+      "engineBrand": null,
+      "patchBrand": null,
+      "densities": [
+        "120",
+        "160",
+        "240",
+        "320",
+        "480",
+        "640",
+        "65534",
+        "65535"
+      ],
+      "nativeLibraries": [
+        "arm64-v8a",
+        "armeabi-v7a",
+        "x86",
+        "x86_64"
+      ],
+      "minSdk": "26",
+      "versionCode": "605205700",
+      "patchSources": [
+        "hxreborn/patches-1.47.0.mpp"
+      ],
+      "changelogUrls": [
+        "https://github.com/hxreborn/morphe-patches/releases/tag/v1.47.0"
+      ],
+      "changelogs": [
+        "https://github.com/hxreborn/morphe-patches/releases/tag/v1.47.0"
+      ],
+      "appliedPatches": [
+        "AMOLED dark theme",
+        "Custom accent color",
+        "Disable telemetry",
+        "Hide upgrade promotions",
+        "Material 3 switches",
+        "Remove server change delay",
+        "Show free server locations",
+        "Unlock LAN connections",
+        "Unlock NetShield",
+        "Unlock connection preferences",
+        "Unlock custom DNS",
+        "Unlock profiles",
+        "Unlock split tunneling"
+      ],
+      "skippedPatches": [
+        "Override certificate pinning (default)"
+      ],
+      "failedPatches": [],
+      "originBuild": "2026.10.10-5",
+      "publishedAt": "2026-10-10T21:36:31Z"
+    },
+    "showly-v3.72.0-arm64-v8a.apk": {
+      "name": "showly",
+      "version": "3.72.0",
+      "appKey": "showly",
+      "appName": "Showly",
+      "arch": "arm64-v8a",
+      "fileType": "APK",
+      "brandKey": "morphe",
+      "brandName": "Morphe",
+      "variant": null,
+      "subVariant": null,
+      "packageName": "com.michaldrabik.showly2",
+      "cli": "MorpheApp/morphe-desktop",
+      "patches": "hxreborn/patches-1.47.0.mpp",
+      "patchesSource": "hxreborn/morphe-patches",
+      "engineBrand": null,
+      "patchBrand": null,
+      "densities": [
+        "160",
+        "240",
+        "320",
+        "480",
+        "640",
+        "65534"
+      ],
+      "nativeLibraries": [
+        "arm64-v8a",
+        "armeabi-v7a",
+        "x86",
+        "x86_64"
+      ],
+      "minSdk": "28",
+      "versionCode": "843",
+      "patchSources": [
+        "hxreborn/patches-1.47.0.mpp"
+      ],
+      "changelogUrls": [
+        "https://github.com/hxreborn/morphe-patches/releases/tag/v1.47.0"
+      ],
+      "changelogs": [
+        "https://github.com/hxreborn/morphe-patches/releases/tag/v1.47.0"
+      ],
+      "appliedPatches": [
+        "AMOLED dark theme",
+        "Unlock premium"
+      ],
+      "skippedPatches": [
+        "Override certificate pinning (default)"
+      ],
+      "failedPatches": [],
+      "originBuild": "2026.10.10-5",
+      "publishedAt": "2026-10-10T21:36:31Z"
+    },
+    "showly-v3.72.0-armeabi-v7a.apk": {
+      "name": "showly",
+      "version": "3.72.0",
+      "appKey": "showly",
+      "appName": "Showly",
+      "arch": "armeabi-v7a",
+      "fileType": "APK",
+      "brandKey": "morphe",
+      "brandName": "Morphe",
+      "variant": null,
+      "subVariant": null,
+      "packageName": "com.michaldrabik.showly2",
+      "cli": "MorpheApp/morphe-desktop",
+      "patches": "hxreborn/patches-1.47.0.mpp",
+      "patchesSource": "hxreborn/morphe-patches",
+      "engineBrand": null,
+      "patchBrand": null,
+      "densities": [
+        "160",
+        "240",
+        "320",
+        "480",
+        "640",
+        "65534"
+      ],
+      "nativeLibraries": [
+        "arm64-v8a",
+        "armeabi-v7a",
+        "x86",
+        "x86_64"
+      ],
+      "minSdk": "28",
+      "versionCode": "843",
+      "patchSources": [
+        "hxreborn/patches-1.47.0.mpp"
+      ],
+      "changelogUrls": [
+        "https://github.com/hxreborn/morphe-patches/releases/tag/v1.47.0"
+      ],
+      "changelogs": [
+        "https://github.com/hxreborn/morphe-patches/releases/tag/v1.47.0"
+      ],
+      "appliedPatches": [
+        "AMOLED dark theme",
+        "Unlock premium"
+      ],
+      "skippedPatches": [
+        "Override certificate pinning (default)"
+      ],
+      "failedPatches": [],
+      "originBuild": "2026.10.10-5",
+      "publishedAt": "2026-10-10T21:36:31Z"
+    },
+    "showly-v3.72.0-x86_64.apk": {
+      "name": "showly",
+      "version": "3.72.0",
+      "appKey": "showly",
+      "appName": "Showly",
+      "arch": "x86_64",
+      "fileType": "APK",
+      "brandKey": "morphe",
+      "brandName": "Morphe",
+      "variant": null,
+      "subVariant": null,
+      "packageName": "com.michaldrabik.showly2",
+      "cli": "MorpheApp/morphe-desktop",
+      "patches": "hxreborn/patches-1.47.0.mpp",
+      "patchesSource": "hxreborn/morphe-patches",
+      "engineBrand": null,
+      "patchBrand": null,
+      "densities": [
+        "160",
+        "240",
+        "320",
+        "480",
+        "640",
+        "65534"
+      ],
+      "nativeLibraries": [
+        "arm64-v8a",
+        "armeabi-v7a",
+        "x86",
+        "x86_64"
+      ],
+      "minSdk": "28",
+      "versionCode": "843",
+      "patchSources": [
+        "hxreborn/patches-1.47.0.mpp"
+      ],
+      "changelogUrls": [
+        "https://github.com/hxreborn/morphe-patches/releases/tag/v1.47.0"
+      ],
+      "changelogs": [
+        "https://github.com/hxreborn/morphe-patches/releases/tag/v1.47.0"
+      ],
+      "appliedPatches": [
+        "AMOLED dark theme",
+        "Unlock premium"
+      ],
+      "skippedPatches": [
+        "Override certificate pinning (default)"
+      ],
+      "failedPatches": [],
+      "originBuild": "2026.10.10-5",
+      "publishedAt": "2026-10-10T21:36:31Z"
+    },
+    "showly-v3.72.0-all.apk": {
+      "name": "showly",
+      "version": "3.72.0",
+      "appKey": "showly",
+      "appName": "Showly",
+      "arch": "all",
+      "fileType": "APK",
+      "brandKey": "morphe",
+      "brandName": "Morphe",
+      "variant": null,
+      "subVariant": null,
+      "packageName": "com.michaldrabik.showly2",
+      "cli": "MorpheApp/morphe-desktop",
+      "patches": "hxreborn/patches-1.47.0.mpp",
+      "patchesSource": "hxreborn/morphe-patches",
+      "engineBrand": null,
+      "patchBrand": null,
+      "densities": [
+        "160",
+        "240",
+        "320",
+        "480",
+        "640",
+        "65534"
+      ],
+      "nativeLibraries": [
+        "arm64-v8a",
+        "armeabi-v7a",
+        "x86",
+        "x86_64"
+      ],
+      "minSdk": "28",
+      "versionCode": "843",
+      "patchSources": [
+        "hxreborn/patches-1.47.0.mpp"
+      ],
+      "changelogUrls": [
+        "https://github.com/hxreborn/morphe-patches/releases/tag/v1.47.0"
+      ],
+      "changelogs": [
+        "https://github.com/hxreborn/morphe-patches/releases/tag/v1.47.0"
+      ],
+      "appliedPatches": [
+        "AMOLED dark theme",
+        "Unlock premium"
+      ],
+      "skippedPatches": [
+        "Override certificate pinning (default)"
+      ],
+      "failedPatches": [],
+      "originBuild": "2026.10.10-5",
+      "publishedAt": "2026-10-10T21:36:31Z"
+    },
+    "showly-v3.72.0-x86.apk": {
+      "name": "showly",
+      "version": "3.72.0",
+      "appKey": "showly",
+      "appName": "Showly",
+      "arch": "x86",
+      "fileType": "APK",
+      "brandKey": "morphe",
+      "brandName": "Morphe",
+      "variant": null,
+      "subVariant": null,
+      "packageName": "com.michaldrabik.showly2",
+      "cli": "MorpheApp/morphe-desktop",
+      "patches": "hxreborn/patches-1.47.0.mpp",
+      "patchesSource": "hxreborn/morphe-patches",
+      "engineBrand": null,
+      "patchBrand": null,
+      "densities": [
+        "160",
+        "240",
+        "320",
+        "480",
+        "640",
+        "65534"
+      ],
+      "nativeLibraries": [
+        "arm64-v8a",
+        "armeabi-v7a",
+        "x86",
+        "x86_64"
+      ],
+      "minSdk": "28",
+      "versionCode": "843",
+      "patchSources": [
+        "hxreborn/patches-1.47.0.mpp"
+      ],
+      "changelogUrls": [
+        "https://github.com/hxreborn/morphe-patches/releases/tag/v1.47.0"
+      ],
+      "changelogs": [
+        "https://github.com/hxreborn/morphe-patches/releases/tag/v1.47.0"
+      ],
+      "appliedPatches": [
+        "AMOLED dark theme",
+        "Unlock premium"
+      ],
+      "skippedPatches": [
+        "Override certificate pinning (default)"
+      ],
+      "failedPatches": [],
+      "originBuild": "2026.10.10-5",
+      "publishedAt": "2026-10-10T21:36:31Z"
+    },
+    "proton-mail-experimental-v7.11.6-all.apk": {
+      "name": "proton-mail-experimental",
+      "version": "7.11.6",
+      "appKey": "protonmail",
+      "appName": "Proton Mail",
+      "arch": "all",
+      "fileType": "APK",
+      "brandKey": "morphe",
+      "brandName": "Morphe",
+      "variant": null,
+      "subVariant": "Experimental",
+      "packageName": "ch.protonmail.android",
+      "cli": "MorpheApp/morphe-desktop",
+      "patches": "hxreborn/patches-1.47.0.mpp",
+      "patchesSource": "hxreborn/morphe-patches",
+      "engineBrand": null,
+      "patchBrand": null,
+      "densities": [
+        "120",
+        "160",
+        "240",
+        "320",
+        "480",
+        "640",
+        "65534",
+        "65535"
+      ],
+      "nativeLibraries": [
+        "arm64-v8a",
+        "armeabi",
+        "armeabi-v7a",
+        "mips",
+        "mips64",
+        "x86",
+        "x86_64"
+      ],
+      "minSdk": "29",
+      "versionCode": "18320",
+      "patchSources": [
+        "hxreborn/patches-1.47.0.mpp"
+      ],
+      "changelogUrls": [
+        "https://github.com/hxreborn/morphe-patches/releases/tag/v1.47.0"
+      ],
+      "changelogs": [
+        "https://github.com/hxreborn/morphe-patches/releases/tag/v1.47.0"
+      ],
+      "appliedPatches": [
+        "AMOLED dark theme",
+        "Custom accent color",
+        "Hide upgrade promotions",
+        "Material 3 switches",
+        "Remove 'Sent from' signature",
+        "Remove free accounts limit",
+        "Scheduled Trash and Spam deletion",
+        "Unlock custom time picker"
+      ],
+      "skippedPatches": [
+        "Override certificate pinning (default)"
+      ],
+      "failedPatches": [],
+      "originBuild": "2026.10.10-5",
+      "publishedAt": "2026-10-10T21:33:14Z"
+    },
+    "proton-mail-experimental-v7.11.6-x86.apk": {
+      "name": "proton-mail-experimental",
+      "version": "7.11.6",
+      "appKey": "protonmail",
+      "appName": "Proton Mail",
+      "arch": "x86",
+      "fileType": "APK",
+      "brandKey": "morphe",
+      "brandName": "Morphe",
+      "variant": null,
+      "subVariant": "Experimental",
+      "packageName": "ch.protonmail.android",
+      "cli": "MorpheApp/morphe-desktop",
+      "patches": "hxreborn/patches-1.47.0.mpp",
+      "patchesSource": "hxreborn/morphe-patches",
+      "engineBrand": null,
+      "patchBrand": null,
+      "densities": [
+        "120",
+        "160",
+        "240",
+        "320",
+        "480",
+        "640",
+        "65534",
+        "65535"
+      ],
+      "nativeLibraries": [
+        "arm64-v8a",
+        "armeabi",
+        "armeabi-v7a",
+        "mips",
+        "mips64",
+        "x86",
+        "x86_64"
+      ],
+      "minSdk": "29",
+      "versionCode": "18320",
+      "patchSources": [
+        "hxreborn/patches-1.47.0.mpp"
+      ],
+      "changelogUrls": [
+        "https://github.com/hxreborn/morphe-patches/releases/tag/v1.47.0"
+      ],
+      "changelogs": [
+        "https://github.com/hxreborn/morphe-patches/releases/tag/v1.47.0"
+      ],
+      "appliedPatches": [
+        "AMOLED dark theme",
+        "Custom accent color",
+        "Hide upgrade promotions",
+        "Material 3 switches",
+        "Remove 'Sent from' signature",
+        "Remove free accounts limit",
+        "Scheduled Trash and Spam deletion",
+        "Unlock custom time picker"
+      ],
+      "skippedPatches": [
+        "Override certificate pinning (default)"
+      ],
+      "failedPatches": [],
+      "originBuild": "2026.10.10-5",
+      "publishedAt": "2026-10-10T21:33:14Z"
+    },
+    "proton-mail-experimental-v7.11.6-arm64-v8a.apk": {
+      "name": "proton-mail-experimental",
+      "version": "7.11.6",
+      "appKey": "protonmail",
+      "appName": "Proton Mail",
+      "arch": "arm64-v8a",
+      "fileType": "APK",
+      "brandKey": "morphe",
+      "brandName": "Morphe",
+      "variant": null,
+      "subVariant": "Experimental",
+      "packageName": "ch.protonmail.android",
+      "cli": "MorpheApp/morphe-desktop",
+      "patches": "hxreborn/patches-1.47.0.mpp",
+      "patchesSource": "hxreborn/morphe-patches",
+      "engineBrand": null,
+      "patchBrand": null,
+      "densities": [
+        "120",
+        "160",
+        "240",
+        "320",
+        "480",
+        "640",
+        "65534",
+        "65535"
+      ],
+      "nativeLibraries": [
+        "arm64-v8a",
+        "armeabi",
+        "armeabi-v7a",
+        "mips",
+        "mips64",
+        "x86",
+        "x86_64"
+      ],
+      "minSdk": "29",
+      "versionCode": "18320",
+      "patchSources": [
+        "hxreborn/patches-1.47.0.mpp"
+      ],
+      "changelogUrls": [
+        "https://github.com/hxreborn/morphe-patches/releases/tag/v1.47.0"
+      ],
+      "changelogs": [
+        "https://github.com/hxreborn/morphe-patches/releases/tag/v1.47.0"
+      ],
+      "appliedPatches": [
+        "AMOLED dark theme",
+        "Custom accent color",
+        "Hide upgrade promotions",
+        "Material 3 switches",
+        "Remove 'Sent from' signature",
+        "Remove free accounts limit",
+        "Scheduled Trash and Spam deletion",
+        "Unlock custom time picker"
+      ],
+      "skippedPatches": [
+        "Override certificate pinning (default)"
+      ],
+      "failedPatches": [],
+      "originBuild": "2026.10.10-5",
+      "publishedAt": "2026-10-10T21:33:14Z"
+    },
+    "proton-mail-experimental-v7.11.6-armeabi-v7a.apk": {
+      "name": "proton-mail-experimental",
+      "version": "7.11.6",
+      "appKey": "protonmail",
+      "appName": "Proton Mail",
+      "arch": "armeabi-v7a",
+      "fileType": "APK",
+      "brandKey": "morphe",
+      "brandName": "Morphe",
+      "variant": null,
+      "subVariant": "Experimental",
+      "packageName": "ch.protonmail.android",
+      "cli": "MorpheApp/morphe-desktop",
+      "patches": "hxreborn/patches-1.47.0.mpp",
+      "patchesSource": "hxreborn/morphe-patches",
+      "engineBrand": null,
+      "patchBrand": null,
+      "densities": [
+        "120",
+        "160",
+        "240",
+        "320",
+        "480",
+        "640",
+        "65534",
+        "65535"
+      ],
+      "nativeLibraries": [
+        "arm64-v8a",
+        "armeabi",
+        "armeabi-v7a",
+        "mips",
+        "mips64",
+        "x86",
+        "x86_64"
+      ],
+      "minSdk": "29",
+      "versionCode": "18320",
+      "patchSources": [
+        "hxreborn/patches-1.47.0.mpp"
+      ],
+      "changelogUrls": [
+        "https://github.com/hxreborn/morphe-patches/releases/tag/v1.47.0"
+      ],
+      "changelogs": [
+        "https://github.com/hxreborn/morphe-patches/releases/tag/v1.47.0"
+      ],
+      "appliedPatches": [
+        "AMOLED dark theme",
+        "Custom accent color",
+        "Hide upgrade promotions",
+        "Material 3 switches",
+        "Remove 'Sent from' signature",
+        "Remove free accounts limit",
+        "Scheduled Trash and Spam deletion",
+        "Unlock custom time picker"
+      ],
+      "skippedPatches": [
+        "Override certificate pinning (default)"
+      ],
+      "failedPatches": [],
+      "originBuild": "2026.10.10-5",
+      "publishedAt": "2026-10-10T21:33:14Z"
+    },
+    "proton-mail-experimental-v7.11.6-x86_64.apk": {
+      "name": "proton-mail-experimental",
+      "version": "7.11.6",
+      "appKey": "protonmail",
+      "appName": "Proton Mail",
+      "arch": "x86_64",
+      "fileType": "APK",
+      "brandKey": "morphe",
+      "brandName": "Morphe",
+      "variant": null,
+      "subVariant": "Experimental",
+      "packageName": "ch.protonmail.android",
+      "cli": "MorpheApp/morphe-desktop",
+      "patches": "hxreborn/patches-1.47.0.mpp",
+      "patchesSource": "hxreborn/morphe-patches",
+      "engineBrand": null,
+      "patchBrand": null,
+      "densities": [
+        "120",
+        "160",
+        "240",
+        "320",
+        "480",
+        "640",
+        "65534",
+        "65535"
+      ],
+      "nativeLibraries": [
+        "arm64-v8a",
+        "armeabi",
+        "armeabi-v7a",
+        "mips",
+        "mips64",
+        "x86",
+        "x86_64"
+      ],
+      "minSdk": "29",
+      "versionCode": "18320",
+      "patchSources": [
+        "hxreborn/patches-1.47.0.mpp"
+      ],
+      "changelogUrls": [
+        "https://github.com/hxreborn/morphe-patches/releases/tag/v1.47.0"
+      ],
+      "changelogs": [
+        "https://github.com/hxreborn/morphe-patches/releases/tag/v1.47.0"
+      ],
+      "appliedPatches": [
+        "AMOLED dark theme",
+        "Custom accent color",
+        "Hide upgrade promotions",
+        "Material 3 switches",
+        "Remove 'Sent from' signature",
+        "Remove free accounts limit",
+        "Scheduled Trash and Spam deletion",
+        "Unlock custom time picker"
+      ],
+      "skippedPatches": [
+        "Override certificate pinning (default)"
+      ],
+      "failedPatches": [],
+      "originBuild": "2026.10.10-5",
+      "publishedAt": "2026-10-10T21:33:14Z"
+    },
+    "proton-mail-v7.11.10-x86_64.apk": {
+      "name": "proton-mail",
+      "version": "7.11.10",
+      "appKey": "protonmail",
+      "appName": "Proton Mail",
+      "arch": "x86_64",
+      "fileType": "APK",
+      "brandKey": "morphe",
+      "brandName": "Morphe",
+      "variant": null,
+      "subVariant": null,
+      "packageName": "ch.protonmail.android",
+      "cli": "MorpheApp/morphe-desktop",
+      "patches": "hxreborn/patches-1.47.0.mpp",
+      "patchesSource": "hxreborn/morphe-patches",
+      "engineBrand": null,
+      "patchBrand": null,
+      "densities": [
+        "120",
+        "160",
+        "240",
+        "320",
+        "480",
+        "640",
+        "65534",
+        "65535"
+      ],
+      "nativeLibraries": [
+        "arm64-v8a",
+        "armeabi",
+        "armeabi-v7a",
+        "mips",
+        "mips64",
+        "x86",
+        "x86_64"
+      ],
+      "minSdk": "29",
+      "versionCode": "18325",
+      "patchSources": [
+        "hxreborn/patches-1.47.0.mpp"
+      ],
+      "changelogUrls": [
+        "https://github.com/hxreborn/morphe-patches/releases/tag/v1.47.0"
+      ],
+      "changelogs": [
+        "https://github.com/hxreborn/morphe-patches/releases/tag/v1.47.0"
+      ],
+      "appliedPatches": [
+        "AMOLED dark theme",
+        "Custom accent color",
+        "Hide upgrade promotions",
+        "Material 3 switches",
+        "Remove 'Sent from' signature",
+        "Remove free accounts limit",
+        "Scheduled Trash and Spam deletion",
+        "Unlock custom time picker"
+      ],
+      "skippedPatches": [
+        "Override certificate pinning (default)"
+      ],
+      "failedPatches": [],
+      "originBuild": "2026.10.10-5",
+      "publishedAt": "2026-10-10T21:42:30Z"
+    },
+    "proton-mail-v7.11.10-arm64-v8a.apk": {
+      "name": "proton-mail",
+      "version": "7.11.10",
+      "appKey": "protonmail",
+      "appName": "Proton Mail",
+      "arch": "arm64-v8a",
+      "fileType": "APK",
+      "brandKey": "morphe",
+      "brandName": "Morphe",
+      "variant": null,
+      "subVariant": null,
+      "packageName": "ch.protonmail.android",
+      "cli": "MorpheApp/morphe-desktop",
+      "patches": "hxreborn/patches-1.47.0.mpp",
+      "patchesSource": "hxreborn/morphe-patches",
+      "engineBrand": null,
+      "patchBrand": null,
+      "densities": [
+        "120",
+        "160",
+        "240",
+        "320",
+        "480",
+        "640",
+        "65534",
+        "65535"
+      ],
+      "nativeLibraries": [
+        "arm64-v8a",
+        "armeabi",
+        "armeabi-v7a",
+        "mips",
+        "mips64",
+        "x86",
+        "x86_64"
+      ],
+      "minSdk": "29",
+      "versionCode": "18325",
+      "patchSources": [
+        "hxreborn/patches-1.47.0.mpp"
+      ],
+      "changelogUrls": [
+        "https://github.com/hxreborn/morphe-patches/releases/tag/v1.47.0"
+      ],
+      "changelogs": [
+        "https://github.com/hxreborn/morphe-patches/releases/tag/v1.47.0"
+      ],
+      "appliedPatches": [
+        "AMOLED dark theme",
+        "Custom accent color",
+        "Hide upgrade promotions",
+        "Material 3 switches",
+        "Remove 'Sent from' signature",
+        "Remove free accounts limit",
+        "Scheduled Trash and Spam deletion",
+        "Unlock custom time picker"
+      ],
+      "skippedPatches": [
+        "Override certificate pinning (default)"
+      ],
+      "failedPatches": [],
+      "originBuild": "2026.10.10-5",
+      "publishedAt": "2026-10-10T21:42:30Z"
+    },
+    "proton-mail-v7.11.10-x86.apk": {
+      "name": "proton-mail",
+      "version": "7.11.10",
+      "appKey": "protonmail",
+      "appName": "Proton Mail",
+      "arch": "x86",
+      "fileType": "APK",
+      "brandKey": "morphe",
+      "brandName": "Morphe",
+      "variant": null,
+      "subVariant": null,
+      "packageName": "ch.protonmail.android",
+      "cli": "MorpheApp/morphe-desktop",
+      "patches": "hxreborn/patches-1.47.0.mpp",
+      "patchesSource": "hxreborn/morphe-patches",
+      "engineBrand": null,
+      "patchBrand": null,
+      "densities": [
+        "120",
+        "160",
+        "240",
+        "320",
+        "480",
+        "640",
+        "65534",
+        "65535"
+      ],
+      "nativeLibraries": [
+        "arm64-v8a",
+        "armeabi",
+        "armeabi-v7a",
+        "mips",
+        "mips64",
+        "x86",
+        "x86_64"
+      ],
+      "minSdk": "29",
+      "versionCode": "18325",
+      "patchSources": [
+        "hxreborn/patches-1.47.0.mpp"
+      ],
+      "changelogUrls": [
+        "https://github.com/hxreborn/morphe-patches/releases/tag/v1.47.0"
+      ],
+      "changelogs": [
+        "https://github.com/hxreborn/morphe-patches/releases/tag/v1.47.0"
+      ],
+      "appliedPatches": [
+        "AMOLED dark theme",
+        "Custom accent color",
+        "Hide upgrade promotions",
+        "Material 3 switches",
+        "Remove 'Sent from' signature",
+        "Remove free accounts limit",
+        "Scheduled Trash and Spam deletion",
+        "Unlock custom time picker"
+      ],
+      "skippedPatches": [
+        "Override certificate pinning (default)"
+      ],
+      "failedPatches": [],
+      "originBuild": "2026.10.10-5",
+      "publishedAt": "2026-10-10T21:42:30Z"
+    },
+    "proton-mail-v7.11.10-armeabi-v7a.apk": {
+      "name": "proton-mail",
+      "version": "7.11.10",
+      "appKey": "protonmail",
+      "appName": "Proton Mail",
+      "arch": "armeabi-v7a",
+      "fileType": "APK",
+      "brandKey": "morphe",
+      "brandName": "Morphe",
+      "variant": null,
+      "subVariant": null,
+      "packageName": "ch.protonmail.android",
+      "cli": "MorpheApp/morphe-desktop",
+      "patches": "hxreborn/patches-1.47.0.mpp",
+      "patchesSource": "hxreborn/morphe-patches",
+      "engineBrand": null,
+      "patchBrand": null,
+      "densities": [
+        "120",
+        "160",
+        "240",
+        "320",
+        "480",
+        "640",
+        "65534",
+        "65535"
+      ],
+      "nativeLibraries": [
+        "arm64-v8a",
+        "armeabi",
+        "armeabi-v7a",
+        "mips",
+        "mips64",
+        "x86",
+        "x86_64"
+      ],
+      "minSdk": "29",
+      "versionCode": "18325",
+      "patchSources": [
+        "hxreborn/patches-1.47.0.mpp"
+      ],
+      "changelogUrls": [
+        "https://github.com/hxreborn/morphe-patches/releases/tag/v1.47.0"
+      ],
+      "changelogs": [
+        "https://github.com/hxreborn/morphe-patches/releases/tag/v1.47.0"
+      ],
+      "appliedPatches": [
+        "AMOLED dark theme",
+        "Custom accent color",
+        "Hide upgrade promotions",
+        "Material 3 switches",
+        "Remove 'Sent from' signature",
+        "Remove free accounts limit",
+        "Scheduled Trash and Spam deletion",
+        "Unlock custom time picker"
+      ],
+      "skippedPatches": [
+        "Override certificate pinning (default)"
+      ],
+      "failedPatches": [],
+      "originBuild": "2026.10.10-5",
+      "publishedAt": "2026-10-10T21:42:30Z"
+    },
+    "proton-mail-v7.11.10-all.apk": {
+      "name": "proton-mail",
+      "version": "7.11.10",
+      "appKey": "protonmail",
+      "appName": "Proton Mail",
+      "arch": "all",
+      "fileType": "APK",
+      "brandKey": "morphe",
+      "brandName": "Morphe",
+      "variant": null,
+      "subVariant": null,
+      "packageName": "ch.protonmail.android",
+      "cli": "MorpheApp/morphe-desktop",
+      "patches": "hxreborn/patches-1.47.0.mpp",
+      "patchesSource": "hxreborn/morphe-patches",
+      "engineBrand": null,
+      "patchBrand": null,
+      "densities": [
+        "120",
+        "160",
+        "240",
+        "320",
+        "480",
+        "640",
+        "65534",
+        "65535"
+      ],
+      "nativeLibraries": [
+        "arm64-v8a",
+        "armeabi",
+        "armeabi-v7a",
+        "mips",
+        "mips64",
+        "x86",
+        "x86_64"
+      ],
+      "minSdk": "29",
+      "versionCode": "18325",
+      "patchSources": [
+        "hxreborn/patches-1.47.0.mpp"
+      ],
+      "changelogUrls": [
+        "https://github.com/hxreborn/morphe-patches/releases/tag/v1.47.0"
+      ],
+      "changelogs": [
+        "https://github.com/hxreborn/morphe-patches/releases/tag/v1.47.0"
+      ],
+      "appliedPatches": [
+        "AMOLED dark theme",
+        "Custom accent color",
+        "Hide upgrade promotions",
+        "Material 3 switches",
+        "Remove 'Sent from' signature",
+        "Remove free accounts limit",
+        "Scheduled Trash and Spam deletion",
+        "Unlock custom time picker"
+      ],
+      "skippedPatches": [
+        "Override certificate pinning (default)"
+      ],
+      "failedPatches": [],
+      "originBuild": "2026.10.10-5",
+      "publishedAt": "2026-10-10T21:42:30Z"
+    },
+    "atvtools-v1.3.2-arm64-v8a.apk": {
+      "name": "atvtools",
+      "version": "1.3.2",
+      "appKey": "atvtools",
+      "appName": "atvTools",
+      "arch": "arm64-v8a",
+      "fileType": "APK",
+      "brandKey": "morphe",
+      "brandName": "Morphe",
+      "variant": null,
+      "subVariant": null,
+      "packageName": "dev.vodik7.atvtools",
+      "cli": "MorpheApp/morphe-desktop",
+      "patches": "hxreborn/patches-1.47.0.mpp",
+      "patchesSource": "hxreborn/morphe-patches",
+      "engineBrand": null,
+      "patchBrand": null,
+      "densities": [
+        "160",
+        "240",
+        "320",
+        "480",
+        "640",
+        "65534"
+      ],
+      "nativeLibraries": [
+        "arm64-v8a"
+      ],
+      "minSdk": "26",
+      "versionCode": "49",
+      "patchSources": [
+        "hxreborn/patches-1.47.0.mpp"
+      ],
+      "changelogUrls": [
+        "https://github.com/hxreborn/morphe-patches/releases/tag/v1.47.0"
+      ],
+      "changelogs": [
+        "https://github.com/hxreborn/morphe-patches/releases/tag/v1.47.0"
+      ],
+      "appliedPatches": [
+        "Unlock premium"
+      ],
+      "skippedPatches": [
+        "Override certificate pinning (default)"
+      ],
+      "failedPatches": [],
+      "originBuild": "2026.10.10-5",
+      "publishedAt": "2026-10-10T21:40:35Z"
+    },
+    "atvtools-v1.3.2-armeabi-v7a.apk": {
+      "name": "atvtools",
+      "version": "1.3.2",
+      "appKey": "atvtools",
+      "appName": "atvTools",
+      "arch": "armeabi-v7a",
+      "fileType": "APK",
+      "brandKey": "morphe",
+      "brandName": "Morphe",
+      "variant": null,
+      "subVariant": null,
+      "packageName": "dev.vodik7.atvtools",
+      "cli": "MorpheApp/morphe-desktop",
+      "patches": "hxreborn/patches-1.47.0.mpp",
+      "patchesSource": "hxreborn/morphe-patches",
+      "engineBrand": null,
+      "patchBrand": null,
+      "densities": [
+        "160",
+        "240",
+        "320",
+        "480",
+        "640",
+        "65534"
+      ],
+      "nativeLibraries": [
+        "armeabi-v7a"
+      ],
+      "minSdk": "26",
+      "versionCode": "49",
+      "patchSources": [
+        "hxreborn/patches-1.47.0.mpp"
+      ],
+      "changelogUrls": [
+        "https://github.com/hxreborn/morphe-patches/releases/tag/v1.47.0"
+      ],
+      "changelogs": [
+        "https://github.com/hxreborn/morphe-patches/releases/tag/v1.47.0"
+      ],
+      "appliedPatches": [
+        "Unlock premium"
+      ],
+      "skippedPatches": [
+        "Override certificate pinning (default)"
+      ],
+      "failedPatches": [],
+      "originBuild": "2026.10.10-5",
+      "publishedAt": "2026-10-10T21:40:35Z"
+    },
+    "atvtools-v1.3.2-all.apk": {
+      "name": "atvtools",
+      "version": "1.3.2",
+      "appKey": "atvtools",
+      "appName": "atvTools",
+      "arch": "all",
+      "fileType": "APK",
+      "brandKey": "morphe",
+      "brandName": "Morphe",
+      "variant": null,
+      "subVariant": null,
+      "packageName": "dev.vodik7.atvtools",
+      "cli": "MorpheApp/morphe-desktop",
+      "patches": "hxreborn/patches-1.47.0.mpp",
+      "patchesSource": "hxreborn/morphe-patches",
+      "engineBrand": null,
+      "patchBrand": null,
+      "densities": [
+        "160",
+        "240",
+        "320",
+        "480",
+        "640",
+        "65534"
+      ],
+      "nativeLibraries": [
+        "armeabi-v7a"
+      ],
+      "minSdk": "26",
+      "versionCode": "49",
+      "patchSources": [
+        "hxreborn/patches-1.47.0.mpp"
+      ],
+      "changelogUrls": [
+        "https://github.com/hxreborn/morphe-patches/releases/tag/v1.47.0"
+      ],
+      "changelogs": [
+        "https://github.com/hxreborn/morphe-patches/releases/tag/v1.47.0"
+      ],
+      "appliedPatches": [
+        "Unlock premium"
+      ],
+      "skippedPatches": [
+        "Override certificate pinning (default)"
+      ],
+      "failedPatches": [],
+      "originBuild": "2026.10.10-5",
+      "publishedAt": "2026-10-10T21:40:35Z"
+    },
+    "pocket-whip-experimental-v2.3-armeabi-v7a.apk": {
+      "name": "pocket-whip-experimental",
+      "version": "2.3",
+      "appKey": "pocketwhip",
+      "appName": "Pocket Whip",
+      "arch": "armeabi-v7a",
+      "fileType": "APK",
+      "brandKey": "morphe",
+      "brandName": "Morphe",
+      "variant": null,
+      "subVariant": "Experimental",
+      "packageName": "com.greenstone.pocketwhip",
+      "cli": "MorpheApp/morphe-desktop",
+      "patches": "hxreborn/patches-1.47.0.mpp",
+      "patchesSource": "hxreborn/morphe-patches",
+      "engineBrand": null,
+      "patchBrand": null,
+      "densities": [
+        "160",
+        "240",
+        "320",
+        "480",
+        "640"
+      ],
+      "nativeLibraries": [
+        "arm64-v8a",
+        "armeabi-v7a"
+      ],
+      "minSdk": "26",
+      "versionCode": "20",
+      "patchSources": [
+        "hxreborn/patches-1.47.0.mpp"
+      ],
+      "changelogUrls": [
+        "https://github.com/hxreborn/morphe-patches/releases/tag/v1.47.0"
+      ],
+      "changelogs": [
+        "https://github.com/hxreborn/morphe-patches/releases/tag/v1.47.0"
+      ],
+      "appliedPatches": [
+        "Hide ads",
+        "Unlock premium"
+      ],
+      "skippedPatches": [
+        "Override certificate pinning (default)"
+      ],
+      "failedPatches": [],
+      "originBuild": "2026.10.10-5",
+      "publishedAt": "2026-10-10T21:40:35Z"
+    },
+    "pocket-whip-experimental-v2.3-arm64-v8a.apk": {
+      "name": "pocket-whip-experimental",
+      "version": "2.3",
+      "appKey": "pocketwhip",
+      "appName": "Pocket Whip",
+      "arch": "arm64-v8a",
+      "fileType": "APK",
+      "brandKey": "morphe",
+      "brandName": "Morphe",
+      "variant": null,
+      "subVariant": "Experimental",
+      "packageName": "com.greenstone.pocketwhip",
+      "cli": "MorpheApp/morphe-desktop",
+      "patches": "hxreborn/patches-1.47.0.mpp",
+      "patchesSource": "hxreborn/morphe-patches",
+      "engineBrand": null,
+      "patchBrand": null,
+      "densities": [
+        "160",
+        "240",
+        "320",
+        "480",
+        "640"
+      ],
+      "nativeLibraries": [
+        "arm64-v8a",
+        "armeabi-v7a"
+      ],
+      "minSdk": "26",
+      "versionCode": "20",
+      "patchSources": [
+        "hxreborn/patches-1.47.0.mpp"
+      ],
+      "changelogUrls": [
+        "https://github.com/hxreborn/morphe-patches/releases/tag/v1.47.0"
+      ],
+      "changelogs": [
+        "https://github.com/hxreborn/morphe-patches/releases/tag/v1.47.0"
+      ],
+      "appliedPatches": [
+        "Hide ads",
+        "Unlock premium"
+      ],
+      "skippedPatches": [
+        "Override certificate pinning (default)"
+      ],
+      "failedPatches": [],
+      "originBuild": "2026.10.10-5",
+      "publishedAt": "2026-10-10T21:40:35Z"
+    },
+    "pocket-whip-experimental-v2.3-all.apk": {
+      "name": "pocket-whip-experimental",
+      "version": "2.3",
+      "appKey": "pocketwhip",
+      "appName": "Pocket Whip",
+      "arch": "all",
+      "fileType": "APK",
+      "brandKey": "morphe",
+      "brandName": "Morphe",
+      "variant": null,
+      "subVariant": "Experimental",
+      "packageName": "com.greenstone.pocketwhip",
+      "cli": "MorpheApp/morphe-desktop",
+      "patches": "hxreborn/patches-1.47.0.mpp",
+      "patchesSource": "hxreborn/morphe-patches",
+      "engineBrand": null,
+      "patchBrand": null,
+      "densities": [
+        "160",
+        "240",
+        "320",
+        "480",
+        "640"
+      ],
+      "nativeLibraries": [
+        "arm64-v8a",
+        "armeabi-v7a"
+      ],
+      "minSdk": "26",
+      "versionCode": "20",
+      "patchSources": [
+        "hxreborn/patches-1.47.0.mpp"
+      ],
+      "changelogUrls": [
+        "https://github.com/hxreborn/morphe-patches/releases/tag/v1.47.0"
+      ],
+      "changelogs": [
+        "https://github.com/hxreborn/morphe-patches/releases/tag/v1.47.0"
+      ],
+      "appliedPatches": [
+        "Hide ads",
+        "Unlock premium"
+      ],
+      "skippedPatches": [
+        "Override certificate pinning (default)"
+      ],
+      "failedPatches": [],
+      "originBuild": "2026.10.10-5",
+      "publishedAt": "2026-10-10T21:40:35Z"
+    },
+    "proton-vpn-v5.20.57.0-armeabi-v7a.apk": {
+      "name": "proton-vpn",
+      "version": "5.20.57.0",
+      "appKey": "protonvpn",
+      "appName": "Proton VPN",
+      "arch": "armeabi-v7a",
+      "fileType": "APK",
+      "brandKey": "morphe",
+      "brandName": "Morphe",
+      "variant": null,
+      "subVariant": null,
+      "packageName": "ch.protonvpn.android",
+      "cli": "MorpheApp/morphe-desktop",
+      "patches": "hxreborn/patches-1.47.0.mpp",
+      "patchesSource": "hxreborn/morphe-patches",
+      "engineBrand": null,
+      "patchBrand": null,
+      "densities": [
+        "120",
+        "160",
+        "240",
+        "320",
+        "480",
+        "640",
+        "65534",
+        "65535"
+      ],
+      "nativeLibraries": [
+        "arm64-v8a",
+        "armeabi-v7a",
+        "x86",
+        "x86_64"
+      ],
+      "minSdk": "26",
+      "versionCode": "605205700",
+      "patchSources": [
+        "hxreborn/patches-1.47.0.mpp"
+      ],
+      "changelogUrls": [
+        "https://github.com/hxreborn/morphe-patches/releases/tag/v1.47.0"
+      ],
+      "changelogs": [
+        "https://github.com/hxreborn/morphe-patches/releases/tag/v1.47.0"
+      ],
+      "appliedPatches": [
+        "AMOLED dark theme",
+        "Custom accent color",
+        "Disable telemetry",
+        "Hide upgrade promotions",
+        "Material 3 switches",
+        "Remove server change delay",
+        "Show free server locations",
+        "Unlock LAN connections",
+        "Unlock NetShield",
+        "Unlock connection preferences",
+        "Unlock custom DNS",
+        "Unlock profiles",
+        "Unlock split tunneling"
+      ],
+      "skippedPatches": [
+        "Override certificate pinning (default)"
+      ],
+      "failedPatches": [],
+      "originBuild": "2026.10.10-5",
+      "publishedAt": "2026-10-10T21:33:14Z"
+    },
+    "proton-vpn-v5.20.57.0-x86_64.apk": {
+      "name": "proton-vpn",
+      "version": "5.20.57.0",
+      "appKey": "protonvpn",
+      "appName": "Proton VPN",
+      "arch": "x86_64",
+      "fileType": "APK",
+      "brandKey": "morphe",
+      "brandName": "Morphe",
+      "variant": null,
+      "subVariant": null,
+      "packageName": "ch.protonvpn.android",
+      "cli": "MorpheApp/morphe-desktop",
+      "patches": "hxreborn/patches-1.47.0.mpp",
+      "patchesSource": "hxreborn/morphe-patches",
+      "engineBrand": null,
+      "patchBrand": null,
+      "densities": [
+        "120",
+        "160",
+        "240",
+        "320",
+        "480",
+        "640",
+        "65534",
+        "65535"
+      ],
+      "nativeLibraries": [
+        "arm64-v8a",
+        "armeabi-v7a",
+        "x86",
+        "x86_64"
+      ],
+      "minSdk": "26",
+      "versionCode": "605205700",
+      "patchSources": [
+        "hxreborn/patches-1.47.0.mpp"
+      ],
+      "changelogUrls": [
+        "https://github.com/hxreborn/morphe-patches/releases/tag/v1.47.0"
+      ],
+      "changelogs": [
+        "https://github.com/hxreborn/morphe-patches/releases/tag/v1.47.0"
+      ],
+      "appliedPatches": [
+        "AMOLED dark theme",
+        "Custom accent color",
+        "Disable telemetry",
+        "Hide upgrade promotions",
+        "Material 3 switches",
+        "Remove server change delay",
+        "Show free server locations",
+        "Unlock LAN connections",
+        "Unlock NetShield",
+        "Unlock connection preferences",
+        "Unlock custom DNS",
+        "Unlock profiles",
+        "Unlock split tunneling"
+      ],
+      "skippedPatches": [
+        "Override certificate pinning (default)"
+      ],
+      "failedPatches": [],
+      "originBuild": "2026.10.10-5",
+      "publishedAt": "2026-10-10T21:33:14Z"
+    },
+    "proton-vpn-v5.20.57.0-arm64-v8a.apk": {
+      "name": "proton-vpn",
+      "version": "5.20.57.0",
+      "appKey": "protonvpn",
+      "appName": "Proton VPN",
+      "arch": "arm64-v8a",
+      "fileType": "APK",
+      "brandKey": "morphe",
+      "brandName": "Morphe",
+      "variant": null,
+      "subVariant": null,
+      "packageName": "ch.protonvpn.android",
+      "cli": "MorpheApp/morphe-desktop",
+      "patches": "hxreborn/patches-1.47.0.mpp",
+      "patchesSource": "hxreborn/morphe-patches",
+      "engineBrand": null,
+      "patchBrand": null,
+      "densities": [
+        "120",
+        "160",
+        "240",
+        "320",
+        "480",
+        "640",
+        "65534",
+        "65535"
+      ],
+      "nativeLibraries": [
+        "arm64-v8a",
+        "armeabi-v7a",
+        "x86",
+        "x86_64"
+      ],
+      "minSdk": "26",
+      "versionCode": "605205700",
+      "patchSources": [
+        "hxreborn/patches-1.47.0.mpp"
+      ],
+      "changelogUrls": [
+        "https://github.com/hxreborn/morphe-patches/releases/tag/v1.47.0"
+      ],
+      "changelogs": [
+        "https://github.com/hxreborn/morphe-patches/releases/tag/v1.47.0"
+      ],
+      "appliedPatches": [
+        "AMOLED dark theme",
+        "Custom accent color",
+        "Disable telemetry",
+        "Hide upgrade promotions",
+        "Material 3 switches",
+        "Remove server change delay",
+        "Show free server locations",
+        "Unlock LAN connections",
+        "Unlock NetShield",
+        "Unlock connection preferences",
+        "Unlock custom DNS",
+        "Unlock profiles",
+        "Unlock split tunneling"
+      ],
+      "skippedPatches": [
+        "Override certificate pinning (default)"
+      ],
+      "failedPatches": [],
+      "originBuild": "2026.10.10-5",
+      "publishedAt": "2026-10-10T21:33:14Z"
+    },
+    "proton-vpn-v5.20.57.0-x86.apk": {
+      "name": "proton-vpn",
+      "version": "5.20.57.0",
+      "appKey": "protonvpn",
+      "appName": "Proton VPN",
+      "arch": "x86",
+      "fileType": "APK",
+      "brandKey": "morphe",
+      "brandName": "Morphe",
+      "variant": null,
+      "subVariant": null,
+      "packageName": "ch.protonvpn.android",
+      "cli": "MorpheApp/morphe-desktop",
+      "patches": "hxreborn/patches-1.47.0.mpp",
+      "patchesSource": "hxreborn/morphe-patches",
+      "engineBrand": null,
+      "patchBrand": null,
+      "densities": [
+        "120",
+        "160",
+        "240",
+        "320",
+        "480",
+        "640",
+        "65534",
+        "65535"
+      ],
+      "nativeLibraries": [
+        "arm64-v8a",
+        "armeabi-v7a",
+        "x86",
+        "x86_64"
+      ],
+      "minSdk": "26",
+      "versionCode": "605205700",
+      "patchSources": [
+        "hxreborn/patches-1.47.0.mpp"
+      ],
+      "changelogUrls": [
+        "https://github.com/hxreborn/morphe-patches/releases/tag/v1.47.0"
+      ],
+      "changelogs": [
+        "https://github.com/hxreborn/morphe-patches/releases/tag/v1.47.0"
+      ],
+      "appliedPatches": [
+        "AMOLED dark theme",
+        "Custom accent color",
+        "Disable telemetry",
+        "Hide upgrade promotions",
+        "Material 3 switches",
+        "Remove server change delay",
+        "Show free server locations",
+        "Unlock LAN connections",
+        "Unlock NetShield",
+        "Unlock connection preferences",
+        "Unlock custom DNS",
+        "Unlock profiles",
+        "Unlock split tunneling"
+      ],
+      "skippedPatches": [
+        "Override certificate pinning (default)"
+      ],
+      "failedPatches": [],
+      "originBuild": "2026.10.10-5",
+      "publishedAt": "2026-10-10T21:33:14Z"
+    },
+    "proton-vpn-v5.20.57.0-all.apk": {
+      "name": "proton-vpn",
+      "version": "5.20.57.0",
+      "appKey": "protonvpn",
+      "appName": "Proton VPN",
+      "arch": "all",
+      "fileType": "APK",
+      "brandKey": "morphe",
+      "brandName": "Morphe",
+      "variant": null,
+      "subVariant": null,
+      "packageName": "ch.protonvpn.android",
+      "cli": "MorpheApp/morphe-desktop",
+      "patches": "hxreborn/patches-1.47.0.mpp",
+      "patchesSource": "hxreborn/morphe-patches",
+      "engineBrand": null,
+      "patchBrand": null,
+      "densities": [
+        "120",
+        "160",
+        "240",
+        "320",
+        "480",
+        "640",
+        "65534",
+        "65535"
+      ],
+      "nativeLibraries": [
+        "arm64-v8a",
+        "armeabi-v7a",
+        "x86",
+        "x86_64"
+      ],
+      "minSdk": "26",
+      "versionCode": "605205700",
+      "patchSources": [
+        "hxreborn/patches-1.47.0.mpp"
+      ],
+      "changelogUrls": [
+        "https://github.com/hxreborn/morphe-patches/releases/tag/v1.47.0"
+      ],
+      "changelogs": [
+        "https://github.com/hxreborn/morphe-patches/releases/tag/v1.47.0"
+      ],
+      "appliedPatches": [
+        "AMOLED dark theme",
+        "Custom accent color",
+        "Disable telemetry",
+        "Hide upgrade promotions",
+        "Material 3 switches",
+        "Remove server change delay",
+        "Show free server locations",
+        "Unlock LAN connections",
+        "Unlock NetShield",
+        "Unlock connection preferences",
+        "Unlock custom DNS",
+        "Unlock profiles",
+        "Unlock split tunneling"
+      ],
+      "skippedPatches": [
+        "Override certificate pinning (default)"
+      ],
+      "failedPatches": [],
+      "originBuild": "2026.10.10-5",
+      "publishedAt": "2026-10-10T21:33:14Z"
+    },
+    "showly-experimental-v3.72.0-arm64-v8a.apk": {
+      "name": "showly-experimental",
+      "version": "3.72.0",
+      "appKey": "showly",
+      "appName": "Showly",
+      "arch": "arm64-v8a",
+      "fileType": "APK",
+      "brandKey": "morphe",
+      "brandName": "Morphe",
+      "variant": null,
+      "subVariant": "Experimental",
+      "packageName": "com.michaldrabik.showly2",
+      "cli": "MorpheApp/morphe-desktop",
+      "patches": "hxreborn/patches-1.47.0.mpp",
+      "patchesSource": "hxreborn/morphe-patches",
+      "engineBrand": null,
+      "patchBrand": null,
+      "densities": [
+        "160",
+        "240",
+        "320",
+        "480",
+        "640",
+        "65534"
+      ],
+      "nativeLibraries": [
+        "arm64-v8a",
+        "armeabi-v7a",
+        "x86",
+        "x86_64"
+      ],
+      "minSdk": "28",
+      "versionCode": "843",
+      "patchSources": [
+        "hxreborn/patches-1.47.0.mpp"
+      ],
+      "changelogUrls": [
+        "https://github.com/hxreborn/morphe-patches/releases/tag/v1.47.0"
+      ],
+      "changelogs": [
+        "https://github.com/hxreborn/morphe-patches/releases/tag/v1.47.0"
+      ],
+      "appliedPatches": [
+        "AMOLED dark theme",
+        "Unlock premium"
+      ],
+      "skippedPatches": [
+        "Override certificate pinning (default)"
+      ],
+      "failedPatches": [],
+      "originBuild": "2026.10.10-5",
+      "publishedAt": "2026-10-10T21:33:14Z"
+    },
+    "showly-experimental-v3.72.0-all.apk": {
+      "name": "showly-experimental",
+      "version": "3.72.0",
+      "appKey": "showly",
+      "appName": "Showly",
+      "arch": "all",
+      "fileType": "APK",
+      "brandKey": "morphe",
+      "brandName": "Morphe",
+      "variant": null,
+      "subVariant": "Experimental",
+      "packageName": "com.michaldrabik.showly2",
+      "cli": "MorpheApp/morphe-desktop",
+      "patches": "hxreborn/patches-1.47.0.mpp",
+      "patchesSource": "hxreborn/morphe-patches",
+      "engineBrand": null,
+      "patchBrand": null,
+      "densities": [
+        "160",
+        "240",
+        "320",
+        "480",
+        "640",
+        "65534"
+      ],
+      "nativeLibraries": [
+        "arm64-v8a",
+        "armeabi-v7a",
+        "x86",
+        "x86_64"
+      ],
+      "minSdk": "28",
+      "versionCode": "843",
+      "patchSources": [
+        "hxreborn/patches-1.47.0.mpp"
+      ],
+      "changelogUrls": [
+        "https://github.com/hxreborn/morphe-patches/releases/tag/v1.47.0"
+      ],
+      "changelogs": [
+        "https://github.com/hxreborn/morphe-patches/releases/tag/v1.47.0"
+      ],
+      "appliedPatches": [
+        "AMOLED dark theme",
+        "Unlock premium"
+      ],
+      "skippedPatches": [
+        "Override certificate pinning (default)"
+      ],
+      "failedPatches": [],
+      "originBuild": "2026.10.10-5",
+      "publishedAt": "2026-10-10T21:33:14Z"
+    },
+    "showly-experimental-v3.72.0-x86_64.apk": {
+      "name": "showly-experimental",
+      "version": "3.72.0",
+      "appKey": "showly",
+      "appName": "Showly",
+      "arch": "x86_64",
+      "fileType": "APK",
+      "brandKey": "morphe",
+      "brandName": "Morphe",
+      "variant": null,
+      "subVariant": "Experimental",
+      "packageName": "com.michaldrabik.showly2",
+      "cli": "MorpheApp/morphe-desktop",
+      "patches": "hxreborn/patches-1.47.0.mpp",
+      "patchesSource": "hxreborn/morphe-patches",
+      "engineBrand": null,
+      "patchBrand": null,
+      "densities": [
+        "160",
+        "240",
+        "320",
+        "480",
+        "640",
+        "65534"
+      ],
+      "nativeLibraries": [
+        "arm64-v8a",
+        "armeabi-v7a",
+        "x86",
+        "x86_64"
+      ],
+      "minSdk": "28",
+      "versionCode": "843",
+      "patchSources": [
+        "hxreborn/patches-1.47.0.mpp"
+      ],
+      "changelogUrls": [
+        "https://github.com/hxreborn/morphe-patches/releases/tag/v1.47.0"
+      ],
+      "changelogs": [
+        "https://github.com/hxreborn/morphe-patches/releases/tag/v1.47.0"
+      ],
+      "appliedPatches": [
+        "AMOLED dark theme",
+        "Unlock premium"
+      ],
+      "skippedPatches": [
+        "Override certificate pinning (default)"
+      ],
+      "failedPatches": [],
+      "originBuild": "2026.10.10-5",
+      "publishedAt": "2026-10-10T21:33:14Z"
+    },
+    "showly-experimental-v3.72.0-armeabi-v7a.apk": {
+      "name": "showly-experimental",
+      "version": "3.72.0",
+      "appKey": "showly",
+      "appName": "Showly",
+      "arch": "armeabi-v7a",
+      "fileType": "APK",
+      "brandKey": "morphe",
+      "brandName": "Morphe",
+      "variant": null,
+      "subVariant": "Experimental",
+      "packageName": "com.michaldrabik.showly2",
+      "cli": "MorpheApp/morphe-desktop",
+      "patches": "hxreborn/patches-1.47.0.mpp",
+      "patchesSource": "hxreborn/morphe-patches",
+      "engineBrand": null,
+      "patchBrand": null,
+      "densities": [
+        "160",
+        "240",
+        "320",
+        "480",
+        "640",
+        "65534"
+      ],
+      "nativeLibraries": [
+        "arm64-v8a",
+        "armeabi-v7a",
+        "x86",
+        "x86_64"
+      ],
+      "minSdk": "28",
+      "versionCode": "843",
+      "patchSources": [
+        "hxreborn/patches-1.47.0.mpp"
+      ],
+      "changelogUrls": [
+        "https://github.com/hxreborn/morphe-patches/releases/tag/v1.47.0"
+      ],
+      "changelogs": [
+        "https://github.com/hxreborn/morphe-patches/releases/tag/v1.47.0"
+      ],
+      "appliedPatches": [
+        "AMOLED dark theme",
+        "Unlock premium"
+      ],
+      "skippedPatches": [
+        "Override certificate pinning (default)"
+      ],
+      "failedPatches": [],
+      "originBuild": "2026.10.10-5",
+      "publishedAt": "2026-10-10T21:33:14Z"
+    },
+    "showly-experimental-v3.72.0-x86.apk": {
+      "name": "showly-experimental",
+      "version": "3.72.0",
+      "appKey": "showly",
+      "appName": "Showly",
+      "arch": "x86",
+      "fileType": "APK",
+      "brandKey": "morphe",
+      "brandName": "Morphe",
+      "variant": null,
+      "subVariant": "Experimental",
+      "packageName": "com.michaldrabik.showly2",
+      "cli": "MorpheApp/morphe-desktop",
+      "patches": "hxreborn/patches-1.47.0.mpp",
+      "patchesSource": "hxreborn/morphe-patches",
+      "engineBrand": null,
+      "patchBrand": null,
+      "densities": [
+        "160",
+        "240",
+        "320",
+        "480",
+        "640",
+        "65534"
+      ],
+      "nativeLibraries": [
+        "arm64-v8a",
+        "armeabi-v7a",
+        "x86",
+        "x86_64"
+      ],
+      "minSdk": "28",
+      "versionCode": "843",
+      "patchSources": [
+        "hxreborn/patches-1.47.0.mpp"
+      ],
+      "changelogUrls": [
+        "https://github.com/hxreborn/morphe-patches/releases/tag/v1.47.0"
+      ],
+      "changelogs": [
+        "https://github.com/hxreborn/morphe-patches/releases/tag/v1.47.0"
+      ],
+      "appliedPatches": [
+        "AMOLED dark theme",
+        "Unlock premium"
+      ],
+      "skippedPatches": [
+        "Override certificate pinning (default)"
+      ],
+      "failedPatches": [],
+      "originBuild": "2026.10.10-5",
+      "publishedAt": "2026-10-10T21:33:14Z"
+    },
+    "pocket-whip-v2.3-arm64-v8a.apk": {
+      "name": "pocket-whip",
+      "version": "2.3",
+      "appKey": "pocketwhip",
+      "appName": "Pocket Whip",
+      "arch": "arm64-v8a",
+      "fileType": "APK",
+      "brandKey": "morphe",
+      "brandName": "Morphe",
+      "variant": null,
+      "subVariant": null,
+      "packageName": "com.greenstone.pocketwhip",
+      "cli": "MorpheApp/morphe-desktop",
+      "patches": "hxreborn/patches-1.47.0.mpp",
+      "patchesSource": "hxreborn/morphe-patches",
+      "engineBrand": null,
+      "patchBrand": null,
+      "densities": [
+        "160",
+        "240",
+        "320",
+        "480",
+        "640"
+      ],
+      "nativeLibraries": [
+        "arm64-v8a",
+        "armeabi-v7a"
+      ],
+      "minSdk": "26",
+      "versionCode": "20",
+      "patchSources": [
+        "hxreborn/patches-1.47.0.mpp"
+      ],
+      "changelogUrls": [
+        "https://github.com/hxreborn/morphe-patches/releases/tag/v1.47.0"
+      ],
+      "changelogs": [
+        "https://github.com/hxreborn/morphe-patches/releases/tag/v1.47.0"
+      ],
+      "appliedPatches": [
+        "Hide ads",
+        "Unlock premium"
+      ],
+      "skippedPatches": [
+        "Override certificate pinning (default)"
+      ],
+      "failedPatches": [],
+      "originBuild": "2026.10.10-5",
+      "publishedAt": "2026-10-10T21:43:10Z"
+    },
+    "pocket-whip-v2.3-all.apk": {
+      "name": "pocket-whip",
+      "version": "2.3",
+      "appKey": "pocketwhip",
+      "appName": "Pocket Whip",
+      "arch": "all",
+      "fileType": "APK",
+      "brandKey": "morphe",
+      "brandName": "Morphe",
+      "variant": null,
+      "subVariant": null,
+      "packageName": "com.greenstone.pocketwhip",
+      "cli": "MorpheApp/morphe-desktop",
+      "patches": "hxreborn/patches-1.47.0.mpp",
+      "patchesSource": "hxreborn/morphe-patches",
+      "engineBrand": null,
+      "patchBrand": null,
+      "densities": [
+        "160",
+        "240",
+        "320",
+        "480",
+        "640"
+      ],
+      "nativeLibraries": [
+        "arm64-v8a",
+        "armeabi-v7a"
+      ],
+      "minSdk": "26",
+      "versionCode": "20",
+      "patchSources": [
+        "hxreborn/patches-1.47.0.mpp"
+      ],
+      "changelogUrls": [
+        "https://github.com/hxreborn/morphe-patches/releases/tag/v1.47.0"
+      ],
+      "changelogs": [
+        "https://github.com/hxreborn/morphe-patches/releases/tag/v1.47.0"
+      ],
+      "appliedPatches": [
+        "Hide ads",
+        "Unlock premium"
+      ],
+      "skippedPatches": [
+        "Override certificate pinning (default)"
+      ],
+      "failedPatches": [],
+      "originBuild": "2026.10.10-5",
+      "publishedAt": "2026-10-10T21:43:10Z"
+    },
+    "pocket-whip-v2.3-armeabi-v7a.apk": {
+      "name": "pocket-whip",
+      "version": "2.3",
+      "appKey": "pocketwhip",
+      "appName": "Pocket Whip",
+      "arch": "armeabi-v7a",
+      "fileType": "APK",
+      "brandKey": "morphe",
+      "brandName": "Morphe",
+      "variant": null,
+      "subVariant": null,
+      "packageName": "com.greenstone.pocketwhip",
+      "cli": "MorpheApp/morphe-desktop",
+      "patches": "hxreborn/patches-1.47.0.mpp",
+      "patchesSource": "hxreborn/morphe-patches",
+      "engineBrand": null,
+      "patchBrand": null,
+      "densities": [
+        "160",
+        "240",
+        "320",
+        "480",
+        "640"
+      ],
+      "nativeLibraries": [
+        "arm64-v8a",
+        "armeabi-v7a"
+      ],
+      "minSdk": "26",
+      "versionCode": "20",
+      "patchSources": [
+        "hxreborn/patches-1.47.0.mpp"
+      ],
+      "changelogUrls": [
+        "https://github.com/hxreborn/morphe-patches/releases/tag/v1.47.0"
+      ],
+      "changelogs": [
+        "https://github.com/hxreborn/morphe-patches/releases/tag/v1.47.0"
+      ],
+      "appliedPatches": [
+        "Hide ads",
+        "Unlock premium"
+      ],
+      "skippedPatches": [
+        "Override certificate pinning (default)"
+      ],
+      "failedPatches": [],
+      "originBuild": "2026.10.10-5",
+      "publishedAt": "2026-10-10T21:43:10Z"
+    },
+    "proton-mail-v7.11.5-arm64-v8a.apk": {
+      "name": "proton-mail",
+      "version": "7.11.5",
+      "appKey": "protonmail",
+      "appName": "Proton Mail",
+      "arch": "arm64-v8a",
+      "fileType": "APK",
+      "brandKey": "morphe",
+      "brandName": "Morphe",
+      "variant": null,
+      "subVariant": null,
+      "packageName": "ch.protonmail.android",
+      "cli": "MorpheApp/morphe-desktop",
+      "patches": "dhrubonai/patches-1.26.1.mpp",
+      "patchesSource": "dhrubonai/morphe-patches",
+      "engineBrand": null,
+      "patchBrand": null,
+      "densities": [
+        "120",
+        "160",
+        "240",
+        "320",
+        "480",
+        "640",
+        "65534",
+        "65535"
+      ],
+      "nativeLibraries": [
+        "arm64-v8a",
+        "armeabi",
+        "armeabi-v7a",
+        "mips",
+        "mips64",
+        "x86",
+        "x86_64"
+      ],
+      "minSdk": "29",
+      "versionCode": "18317",
+      "patchSources": [
+        "dhrubonai/patches-1.26.1.mpp"
+      ],
+      "changelogUrls": [
+        "https://github.com/dhrubonai/morphe-patches/releases/tag/v1.26.1"
+      ],
+      "changelogs": [
+        "https://github.com/dhrubonai/morphe-patches/releases/tag/v1.26.1"
+      ],
+      "appliedPatches": [
+        "AMOLED dark theme",
+        "Hide upgrade upselling",
+        "Remove 'Sent from' signature",
+        "Remove free accounts limit",
+        "Unlock custom time picker"
+      ],
+      "skippedPatches": [],
+      "failedPatches": [],
+      "originBuild": "2026.10.10-5",
+      "publishedAt": "2026-10-10T21:43:10Z"
+    },
+    "proton-mail-v7.11.5-all.apk": {
+      "name": "proton-mail",
+      "version": "7.11.5",
+      "appKey": "protonmail",
+      "appName": "Proton Mail",
+      "arch": "all",
+      "fileType": "APK",
+      "brandKey": "morphe",
+      "brandName": "Morphe",
+      "variant": null,
+      "subVariant": null,
+      "packageName": "ch.protonmail.android",
+      "cli": "MorpheApp/morphe-desktop",
+      "patches": "dhrubonai/patches-1.26.1.mpp",
+      "patchesSource": "dhrubonai/morphe-patches",
+      "engineBrand": null,
+      "patchBrand": null,
+      "densities": [
+        "120",
+        "160",
+        "240",
+        "320",
+        "480",
+        "640",
+        "65534",
+        "65535"
+      ],
+      "nativeLibraries": [
+        "arm64-v8a",
+        "armeabi",
+        "armeabi-v7a",
+        "mips",
+        "mips64",
+        "x86",
+        "x86_64"
+      ],
+      "minSdk": "29",
+      "versionCode": "18317",
+      "patchSources": [
+        "dhrubonai/patches-1.26.1.mpp"
+      ],
+      "changelogUrls": [
+        "https://github.com/dhrubonai/morphe-patches/releases/tag/v1.26.1"
+      ],
+      "changelogs": [
+        "https://github.com/dhrubonai/morphe-patches/releases/tag/v1.26.1"
+      ],
+      "appliedPatches": [
+        "AMOLED dark theme",
+        "Hide upgrade upselling",
+        "Remove 'Sent from' signature",
+        "Remove free accounts limit",
+        "Unlock custom time picker"
+      ],
+      "skippedPatches": [],
+      "failedPatches": [],
+      "originBuild": "2026.10.10-5",
+      "publishedAt": "2026-10-10T21:43:10Z"
+    },
+    "proton-mail-v7.11.5-armeabi-v7a.apk": {
+      "name": "proton-mail",
+      "version": "7.11.5",
+      "appKey": "protonmail",
+      "appName": "Proton Mail",
+      "arch": "armeabi-v7a",
+      "fileType": "APK",
+      "brandKey": "morphe",
+      "brandName": "Morphe",
+      "variant": null,
+      "subVariant": null,
+      "packageName": "ch.protonmail.android",
+      "cli": "MorpheApp/morphe-desktop",
+      "patches": "dhrubonai/patches-1.26.1.mpp",
+      "patchesSource": "dhrubonai/morphe-patches",
+      "engineBrand": null,
+      "patchBrand": null,
+      "densities": [
+        "120",
+        "160",
+        "240",
+        "320",
+        "480",
+        "640",
+        "65534",
+        "65535"
+      ],
+      "nativeLibraries": [
+        "arm64-v8a",
+        "armeabi",
+        "armeabi-v7a",
+        "mips",
+        "mips64",
+        "x86",
+        "x86_64"
+      ],
+      "minSdk": "29",
+      "versionCode": "18317",
+      "patchSources": [
+        "dhrubonai/patches-1.26.1.mpp"
+      ],
+      "changelogUrls": [
+        "https://github.com/dhrubonai/morphe-patches/releases/tag/v1.26.1"
+      ],
+      "changelogs": [
+        "https://github.com/dhrubonai/morphe-patches/releases/tag/v1.26.1"
+      ],
+      "appliedPatches": [
+        "AMOLED dark theme",
+        "Hide upgrade upselling",
+        "Remove 'Sent from' signature",
+        "Remove free accounts limit",
+        "Unlock custom time picker"
+      ],
+      "skippedPatches": [],
+      "failedPatches": [],
+      "originBuild": "2026.10.10-5",
+      "publishedAt": "2026-10-10T21:43:10Z"
+    },
+    "proton-mail-v7.11.5-x86_64.apk": {
+      "name": "proton-mail",
+      "version": "7.11.5",
+      "appKey": "protonmail",
+      "appName": "Proton Mail",
+      "arch": "x86_64",
+      "fileType": "APK",
+      "brandKey": "morphe",
+      "brandName": "Morphe",
+      "variant": null,
+      "subVariant": null,
+      "packageName": "ch.protonmail.android",
+      "cli": "MorpheApp/morphe-desktop",
+      "patches": "dhrubonai/patches-1.26.1.mpp",
+      "patchesSource": "dhrubonai/morphe-patches",
+      "engineBrand": null,
+      "patchBrand": null,
+      "densities": [
+        "120",
+        "160",
+        "240",
+        "320",
+        "480",
+        "640",
+        "65534",
+        "65535"
+      ],
+      "nativeLibraries": [
+        "arm64-v8a",
+        "armeabi",
+        "armeabi-v7a",
+        "mips",
+        "mips64",
+        "x86",
+        "x86_64"
+      ],
+      "minSdk": "29",
+      "versionCode": "18317",
+      "patchSources": [
+        "dhrubonai/patches-1.26.1.mpp"
+      ],
+      "changelogUrls": [
+        "https://github.com/dhrubonai/morphe-patches/releases/tag/v1.26.1"
+      ],
+      "changelogs": [
+        "https://github.com/dhrubonai/morphe-patches/releases/tag/v1.26.1"
+      ],
+      "appliedPatches": [
+        "AMOLED dark theme",
+        "Hide upgrade upselling",
+        "Remove 'Sent from' signature",
+        "Remove free accounts limit",
+        "Unlock custom time picker"
+      ],
+      "skippedPatches": [],
+      "failedPatches": [],
+      "originBuild": "2026.10.10-5",
+      "publishedAt": "2026-10-10T21:43:10Z"
+    },
+    "proton-mail-v7.11.5-x86.apk": {
+      "name": "proton-mail",
+      "version": "7.11.5",
+      "appKey": "protonmail",
+      "appName": "Proton Mail",
+      "arch": "x86",
+      "fileType": "APK",
+      "brandKey": "morphe",
+      "brandName": "Morphe",
+      "variant": null,
+      "subVariant": null,
+      "packageName": "ch.protonmail.android",
+      "cli": "MorpheApp/morphe-desktop",
+      "patches": "dhrubonai/patches-1.26.1.mpp",
+      "patchesSource": "dhrubonai/morphe-patches",
+      "engineBrand": null,
+      "patchBrand": null,
+      "densities": [
+        "120",
+        "160",
+        "240",
+        "320",
+        "480",
+        "640",
+        "65534",
+        "65535"
+      ],
+      "nativeLibraries": [
+        "arm64-v8a",
+        "armeabi",
+        "armeabi-v7a",
+        "mips",
+        "mips64",
+        "x86",
+        "x86_64"
+      ],
+      "minSdk": "29",
+      "versionCode": "18317",
+      "patchSources": [
+        "dhrubonai/patches-1.26.1.mpp"
+      ],
+      "changelogUrls": [
+        "https://github.com/dhrubonai/morphe-patches/releases/tag/v1.26.1"
+      ],
+      "changelogs": [
+        "https://github.com/dhrubonai/morphe-patches/releases/tag/v1.26.1"
+      ],
+      "appliedPatches": [
+        "AMOLED dark theme",
+        "Hide upgrade upselling",
+        "Remove 'Sent from' signature",
+        "Remove free accounts limit",
+        "Unlock custom time picker"
+      ],
+      "skippedPatches": [],
+      "failedPatches": [],
+      "originBuild": "2026.10.10-5",
+      "publishedAt": "2026-10-10T21:43:10Z"
+    }
+  }
+}
