@@ -1,0 +1,49 @@
+{
+  "patches-version": "stable",
+  "enable-module-update": true,
+  "Showly-hxreborn-Experimental": {
+    "patches-source": "hxreborn/morphe-patches",
+    "brand": "hxreborn",
+    "enabled": true,
+    "app-name": "Showly",
+    "sub-variant": "Experimental",
+    "version": "latest",
+    "patcher-args": "-f --continue-on-error",
+    "skip-patch-app-check": true,
+    "pkg-name": "com.michaldrabik.showly2",
+    "apkmirror-dlurl": "https://www.apkmirror.com/apk/trakt/showly",
+    "uptodown-dlurl": "https://showly-2-0.en.uptodown.com/android",
+    "apkpure-dlurl": "https://apkpure.com/showly-track-tv-shows-movie/com.michaldrabik.showly2",
+    "apkcombo-dlurl": "https://apkcombo.com/showly-track-shows-movies/com.michaldrabik.showly2"
+  },
+  "ProtonMail-hxreborn-Experimental": {
+    "enabled": true,
+    "pkg-name": "ch.protonmail.android",
+    "app-name": "Proton Mail",
+    "brand": "hxreborn",
+    "patches-source": "hxreborn/morphe-patches",
+    "sub-variant": "Experimental",
+    "version": "latest",
+    "skip-patch-app-check": true,
+    "patcher-args": "-f --continue-on-error",
+    "prefer-dl-mode": "bundle",
+    "dpi": "120-640dpi",
+    "apkmirror-dlurl": "https://apkmirror.com/apk/proton-technologies-ag/protonmail-encrypted-email",
+    "uptodown-dlurl": "https://protonmail.en.uptodown.com/android",
+    "apkpure-dlurl": "https://apkpure.com/proton-mail-encrypted-email/ch.protonmail.android",
+    "apkcombo-dlurl": "https://apkcombo.com/proton-mail/ch.protonmail.android",
+    "archive-dlurl": "https://archive.org/download/geologically/apks/ch.protonmail.android"
+  },
+  "ProtonVPN-hxreborn": {
+    "enabled": true,
+    "pkg-name": "ch.protonvpn.android",
+    "app-name": "Proton VPN",
+    "patches-source": "hxreborn/morphe-patches",
+    "brand": "hxreborn",
+    "prefer-dl-mode": "bundle",
+    "dpi": "120-640dpi",
+    "apkmirror-dlurl": "https://www.apkmirror.com/apk/proton-technologies-ag/protonvpn-secure-and-free-vpn",
+    "uptodown-dlurl": "https://protonvpn.en.uptodown.com/android",
+    "apkcombo-dlurl": "https://apkcombo.com/proton-vpn/ch.protonvpn.android"
+  }
+}
