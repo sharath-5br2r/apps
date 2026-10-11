@@ -1,0 +1,19 @@
+{
+  "patches-version": "beta",
+  "enable-module-update": true,
+  "SwiftBackup-byehi98-Experimental": {
+    "enabled": true,
+    "app-name": "Swift Backup",
+    "sub-variant": "Experimental",
+    "version": "latest",
+    "patcher-args": "-f --continue-on-error",
+    "skip-patch-app-check": true,
+    "pkg-name": "org.swiftapps.swiftbackup",
+    "patches-source": "byehi98/okish-morphe-patches",
+    "brand": "byehi98",
+    "apkmirror-dlurl": "https://www.apkmirror.com/apk/swiftapps-org/swift-backup",
+    "uptodown-dlurl": "https://swift-backup.en.uptodown.com/android",
+    "apkpure-dlurl": "https://apkpure.com/swift-backup/org.swiftapps.swiftbackup",
+    "apkcombo-dlurl": "https://apkcombo.com/swift-backup/org.swiftapps.swiftbackup"
+  }
+}
