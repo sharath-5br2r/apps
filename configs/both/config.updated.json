@@ -1,5 +1,47 @@
 {
   "patches-version": "both",
+  "Viber-DeVanced-Experimental": {
+    "patches-source": "RookieEnough/De-Vanced",
+    "brand": "DeVanced",
+    "enabled": true,
+    "app-name": "Viber",
+    "sub-variant": "Experimental",
+    "version": "latest",
+    "patcher-args": "-f --continue-on-error",
+    "skip-patch-app-check": true,
+    "pkg-name": "com.viber.voip",
+    "apkmirror-dlurl": "https://www.apkmirror.com/apk/viber-media-s-a-r-l/viber",
+    "archive-dlurl": "https://archive.org/download/geologically/apks/com.viber.voip"
+  },
+  "Cricbuzz-Paresh-Experimental": {
+    "patches-source": "Paresh-Maheshwari/paresh-patches",
+    "patches-source-host": "gitlab",
+    "brand": "Paresh",
+    "enabled": true,
+    "app-name": "Cricbuzz",
+    "sub-variant": "Experimental",
+    "version": "latest",
+    "patcher-args": "-f --continue-on-error",
+    "skip-patch-app-check": true,
+    "pkg-name": "com.cricbuzz.android",
+    "uptodown-dlurl": "https://cricbuzz-cricket-scores-and-news.en.uptodown.com/android",
+    "apkmirror-dlurl": "https://www.apkmirror.com/apk/cricbuzz-com/cricbuzz-live-cricket-scores-news"
+  },
+  "HolaVPN-rushiranpise-Experimental": {
+    "patches-source": "rushiranpise/morphe-patches",
+    "brand": "rushiranpise",
+    "enabled": true,
+    "app-name": "Hola VPN",
+    "sub-variant": "Experimental",
+    "version": "latest",
+    "patcher-args": "-f --continue-on-error",
+    "skip-patch-app-check": true,
+    "arch": "arm64-v8a",
+    "pkg-name": "org.hola.play",
+    "uptodown-dlurl": "https://holavpn.en.uptodown.com/android",
+    "apkpure-dlurl": "https://apkpure.com/hola-free-vpn-proxy-unblocker/org.hola",
+    "apkcombo-dlurl": "https://apkcombo.com/hola-vpn-fast-free-vpn-proxy/org.hola.play"
+  },
   "RAR-rushiranpise-Experimental": {
     "patches-source": "rushiranpise/morphe-patches",
     "brand": "rushiranpise",

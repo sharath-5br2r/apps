@@ -1,33 +1,75 @@
 {
   "patches-version": "stable",
   "enable-module-update": true,
-  "FairEmail-heval99": {
+  "GoogleMaps-bearinmindcat": {
+    "patches-source": "bearinmindcat/morphe-patches",
+    "brand": "bearinmindcat",
     "enabled": true,
-    "pkg-name": "eu.faircode.email",
-    "app-name": "FairEmail",
-    "brand": "heval99",
-    "patches-source": "heval99/Heval-Morphe-Patches",
-    "uptodown-dlurl": "https://fairemail.en.uptodown.com/android",
-    "apkmirror-dlurl": "https://www.apkmirror.com/apk/marcel-bokhorst/fairemail-open-source-privacy-oriented-email",
-    "apkpure-dlurl": "https://apkpure.com/fairemail-privacy-aware-email/eu.faircode.email",
-    "apkcombo-dlurl": "https://apkcombo.com/fairemail-privacy-aware-email/eu.faircode.email"
+    "pkg-name": "com.google.android.apps.maps",
+    "app-name": "Google Maps",
+    "apkmirror-dlurl": "https://www.apkmirror.com/apk/google-inc/maps",
+    "uptodown-dlurl": "https://google-maps.en.uptodown.com/android/download",
+    "apkpure-dlurl": "https://apkpure.com/google-maps-app/com.google.android.apps.maps",
+    "apkcombo-dlurl": "https://apkcombo.com/google-maps/com.google.android.apps.maps"
   },
-  "ProtonMail-dhrubonai-Experimental": {
+  "HillClimbRacing-Byehi98": {
     "enabled": true,
-    "pkg-name": "ch.protonmail.android",
-    "app-name": "Proton Mail",
-    "patches-source": "dhrubonai/morphe-patches",
-    "brand": "dhrubonai",
+    "app-name": "Hill Climb Racing",
+    "arch": "arm64-v8a armeabi-v7a",
+    "pkg-name": "com.fingersoft.hillclimb",
+    "uptodown-dlurl": "https://hill-climb-racing.en.uptodown.com/android",
+    "apkmirror-dlurl": "https://www.apkmirror.com/apk/fingersoft/hill-climb-racing/"
+  },
+  "HillClimbRacing-Byehi98-Experimental": {
+    "enabled": true,
+    "app-name": "Hill Climb Racing",
     "sub-variant": "Experimental",
     "version": "latest",
-    "skip-patch-app-check": true,
     "patcher-args": "-f --continue-on-error",
-    "prefer-dl-mode": "bundle",
-    "dpi": "120-640dpi",
-    "apkmirror-dlurl": "https://apkmirror.com/apk/proton-technologies-ag/protonmail-encrypted-email",
-    "uptodown-dlurl": "https://protonmail.en.uptodown.com/android",
-    "apkpure-dlurl": "https://apkpure.com/proton-mail-encrypted-email/ch.protonmail.android",
-    "apkcombo-dlurl": "https://apkcombo.com/proton-mail/ch.protonmail.android",
-    "archive-dlurl": "https://archive.org/download/geologically/apks/ch.protonmail.android"
+    "skip-patch-app-check": true,
+    "arch": "arm64-v8a armeabi-v7a",
+    "pkg-name": "com.fingersoft.hillclimb",
+    "apkmirror-dlurl": "https://www.apkmirror.com/apk/fingersoft/hill-climb-racing/",
+    "uptodown-dlurl": "https://hill-climb-racing.en.uptodown.com/android"
+  },
+  "Pinterest-Browzomje": {
+    "enabled": true,
+    "app-name": "Pinterest",
+    "pkg-name": "com.pinterest",
+    "uptodown-dlurl": "https://pinterest.en.uptodown.com/android",
+    "apkmirror-dlurl": "https://www.apkmirror.com/apk/pinterest/pinterest-one-destination-for-a-world-of-inspiration"
+  },
+  "Reddit-Morphe-Experimental": {
+    "enabled": true,
+    "pkg-name": "com.reddit.frontpage",
+    "app-name": "Reddit",
+    "patches-source": "MorpheApp/morphe-patches",
+    "brand": "Morphe",
+    "patches-version": "both",
+    "build-mode": "both",
+    "variant": "Experimental",
+    "version": "exp",
+    "apkmirror-dlurl": "https://apkmirror.com/apk/redditinc/reddit",
+    "uptodown-dlurl": "https://reddit-official-app.en.uptodown.com/android",
+    "apkpure-dlurl": "https://apkpure.com/reddit-app/com.reddit.frontpage",
+    "apkcombo-dlurl": "https://apkcombo.com/reddit/com.reddit.frontpage"
+  },
+  "YouTubeMusic-Morphe-AMOLED-Experimental": {
+    "enabled": true,
+    "pkg-name": "com.google.android.apps.youtube.music",
+    "app-name": "YouTube Music",
+    "patches-source": "MorpheApp/morphe-patches",
+    "brand": "Morphe",
+    "variant": "AMOLED",
+    "sub-variant": "Experimental",
+    "build-mode": "both",
+    "arch": "arm64-v8a x86_64 armeabi-v7a x86",
+    "version": "exp",
+    "included-patches": "'Theme'",
+    "patcher-args": "-OdarkThemeBackgroundColor=#000000",
+    "uptodown-dlurl": "https://youtube-music.en.uptodown.com/android",
+    "apkmirror-dlurl": "https://apkmirror.com/apk/google-inc/youtube-music",
+    "apkpure-dlurl": "https://apkpure.com/youtube-music/com.google.android.apps.youtube.music",
+    "apkcombo-dlurl": "https://apkcombo.com/youtube-music/com.google.android.apps.youtube.music"
   }
 }

@@ -1,12 +1,39 @@
 {
   "patches-version": "stable",
   "enable-module-update": true,
-  "ProtonMail-SatanMerde-Experimental": {
+  "SmashHit-Byehi98": {
+    "enabled": true,
+    "app-name": "Smash Hit",
+    "pkg-name": "com.mediocre.smashhit",
+    "uptodown-dlurl": "https://smash-hit.en.uptodown.com/android",
+    "apkmirror-dlurl": "https://www.apkmirror.com/apk/mediocre/smash-hit/"
+  },
+  "SmashHit-Byehi98-Experimental": {
+    "enabled": true,
+    "app-name": "Smash Hit",
+    "sub-variant": "Experimental",
+    "version": "latest",
+    "patcher-args": "-f --continue-on-error",
+    "skip-patch-app-check": true,
+    "pkg-name": "com.mediocre.smashhit",
+    "apkmirror-dlurl": "https://www.apkmirror.com/apk/mediocre/smash-hit/",
+    "uptodown-dlurl": "https://smash-hit.en.uptodown.com/android"
+  },
+  "Instagram-Piko": {
+    "enabled": true,
+    "app-name": "Instagram",
+    "arch": "arm64-v8a x86_64",
+    "pkg-name": "com.instagram.android",
+    "patcher-args": "--continue-on-error",
+    "apkmirror-dlurl": "https://www.apkmirror.com/apk/instagram/instagram-instagram",
+    "apkmirror-example-url": "https://www.apkmirror.com/apk/instagram/instagram-instagram/instagram-439-0-0-37-89-release/"
+  },
+  "ProtonMail-dhrubonai-Experimental": {
     "enabled": true,
     "pkg-name": "ch.protonmail.android",
     "app-name": "Proton Mail",
-    "patches-source": "SatanMerde/D-moniakPatches",
-    "brand": "SatanMerde",
+    "patches-source": "dhrubonai/morphe-patches",
+    "brand": "dhrubonai",
     "sub-variant": "Experimental",
     "version": "latest",
     "skip-patch-app-check": true,
@@ -19,18 +46,33 @@
     "apkcombo-dlurl": "https://apkcombo.com/proton-mail/ch.protonmail.android",
     "archive-dlurl": "https://archive.org/download/geologically/apks/ch.protonmail.android"
   },
-  "Telegram-HushTelegram-FOSS-Experimental": {
+  "YouTubeMusic-Morphe": {
     "enabled": true,
-    "app-name": "Telegram",
-    "variant": "FOSS",
+    "pkg-name": "com.google.android.apps.youtube.music",
+    "app-name": "YouTube Music",
+    "patches-source": "MorpheApp/morphe-patches",
+    "brand": "Morphe",
+    "patches-version": "both",
+    "build-mode": "both",
+    "patch-folder": "music",
+    "apkmirror-dlurl": "https://apkmirror.com/apk/google-inc/youtube-music",
+    "uptodown-dlurl": "https://youtube-music.en.uptodown.com/android",
+    "apkpure-dlurl": "https://apkpure.com/youtube-music/com.google.android.apps.youtube.music",
+    "apkcombo-dlurl": "https://apkcombo.com/youtube-music/com.google.android.apps.youtube.music"
+  },
+  "YouTube-Morphe-Experimental": {
+    "enabled": true,
+    "pkg-name": "com.google.android.youtube",
+    "app-name": "YouTube",
+    "patches-source": "MorpheApp/morphe-patches",
+    "brand": "Morphe",
     "sub-variant": "Experimental",
-    "version": "latest",
-    "patcher-args": "-f --continue-on-error",
-    "skip-patch-app-check": true,
-    "pkg-name": "org.telegram.messenger.web",
-    "patches-source": "SysAdminDoc/HushTelegram",
-    "brand": "HushTelegram",
-    "apkmirror-dlurl": "https://www.apkmirror.com/apk/telegram-fz-llc/telegram-web-version",
-    "uptodown-dlurl": "https://telegram.en.uptodown.com/android"
+    "build-mode": "both",
+    "version": "exp",
+    "included-patches": "'Theme'",
+    "uptodown-dlurl": "https://youtube.en.uptodown.com/android",
+    "apkmirror-dlurl": "https://apkmirror.com/apk/google-inc/youtube",
+    "apkpure-dlurl": "https://apkpure.com/youtube-app/com.google.android.youtube",
+    "apkcombo-dlurl": "https://apkcombo.com/youtube/com.google.android.youtube"
   }
 }

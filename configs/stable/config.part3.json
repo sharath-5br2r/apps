@@ -1,12 +1,51 @@
 {
   "patches-version": "stable",
   "enable-module-update": true,
-  "ProtonMail-SatanMerde": {
+  "SwiftBackup-byehi98": {
+    "enabled": true,
+    "pkg-name": "org.swiftapps.swiftbackup",
+    "app-name": "Swift Backup",
+    "patches-source": "byehi98/okish-morphe-patches",
+    "brand": "byehi98",
+    "uptodown-dlurl": "https://swift-backup.en.uptodown.com/android",
+    "apkmirror-dlurl": "https://www.apkmirror.com/apk/swiftapps-org/swift-backup",
+    "apkpure-dlurl": "https://apkpure.com/swift-backup/org.swiftapps.swiftbackup",
+    "apkcombo-dlurl": "https://apkcombo.com/swift-backup/org.swiftapps.swiftbackup"
+  },
+  "SwiftBackup-byehi98-Experimental": {
+    "enabled": true,
+    "app-name": "Swift Backup",
+    "sub-variant": "Experimental",
+    "version": "latest",
+    "patcher-args": "-f --continue-on-error",
+    "skip-patch-app-check": true,
+    "pkg-name": "org.swiftapps.swiftbackup",
+    "patches-source": "byehi98/okish-morphe-patches",
+    "brand": "byehi98",
+    "apkmirror-dlurl": "https://www.apkmirror.com/apk/swiftapps-org/swift-backup",
+    "uptodown-dlurl": "https://swift-backup.en.uptodown.com/android",
+    "apkpure-dlurl": "https://apkpure.com/swift-backup/org.swiftapps.swiftbackup",
+    "apkcombo-dlurl": "https://apkcombo.com/swift-backup/org.swiftapps.swiftbackup"
+  },
+  "Viber-DeVanced-Experimental": {
+    "patches-source": "RookieEnough/De-Vanced",
+    "brand": "DeVanced",
+    "enabled": true,
+    "app-name": "Viber",
+    "sub-variant": "Experimental",
+    "version": "latest",
+    "patcher-args": "-f --continue-on-error",
+    "skip-patch-app-check": true,
+    "pkg-name": "com.viber.voip",
+    "apkmirror-dlurl": "https://www.apkmirror.com/apk/viber-media-s-a-r-l/viber",
+    "archive-dlurl": "https://archive.org/download/geologically/apks/com.viber.voip"
+  },
+  "ProtonMail-dhrubonai": {
     "enabled": true,
     "pkg-name": "ch.protonmail.android",
     "app-name": "Proton Mail",
-    "patches-source": "SatanMerde/D-moniakPatches",
-    "brand": "SatanMerde",
+    "patches-source": "dhrubonai/morphe-patches",
+    "brand": "dhrubonai",
     "prefer-dl-mode": "bundle",
     "dpi": "120-640dpi",
     "apkmirror-dlurl": "https://apkmirror.com/apk/proton-technologies-ag/protonmail-encrypted-email",
@@ -15,14 +54,34 @@
     "apkcombo-dlurl": "https://apkcombo.com/proton-mail/ch.protonmail.android",
     "archive-dlurl": "https://archive.org/download/geologically/apks/ch.protonmail.android"
   },
-  "Telegram-HushTelegram-FOSS": {
+  "RAR-rushiranpise-Experimental": {
+    "patches-source": "rushiranpise/morphe-patches",
+    "brand": "rushiranpise",
     "enabled": true,
-    "pkg-name": "org.telegram.messenger.web",
-    "app-name": "Telegram",
-    "variant": "FOSS",
-    "patches-source": "SysAdminDoc/HushTelegram",
-    "brand": "HushTelegram",
-    "uptodown-dlurl": "https://telegram.en.uptodown.com/android",
-    "apkmirror-dlurl": "https://www.apkmirror.com/apk/telegram-fz-llc/telegram-web-version"
+    "app-name": "RAR",
+    "sub-variant": "Experimental",
+    "version": "latest",
+    "patcher-args": "-f --continue-on-error",
+    "skip-patch-app-check": true,
+    "pkg-name": "com.rarlab.rar",
+    "apkmirror-dlurl": "https://www.apkmirror.com/apk/rar-lab/rar-for-android",
+    "uptodown-dlurl": "https://rar-for-android.en.uptodown.com/android",
+    "apkpure-dlurl": "https://apkpure.com/rar-extractor-manager/com.rarlab.rar",
+    "apkcombo-dlurl": "https://apkcombo.com/rar/com.rarlab.rar"
+  },
+  "YouTube-Morphe-AMOLED": {
+    "enabled": true,
+    "pkg-name": "com.google.android.youtube",
+    "app-name": "YouTube",
+    "patches-source": "MorpheApp/morphe-patches",
+    "brand": "Morphe",
+    "variant": "AMOLED",
+    "build-mode": "both",
+    "included-patches": "'Theme'",
+    "patcher-args": "-OdarkThemeBackgroundColor=#000000 -OlightThemeBackgroundColor=#FFFFFF",
+    "uptodown-dlurl": "https://youtube.en.uptodown.com/android",
+    "apkmirror-dlurl": "https://apkmirror.com/apk/google-inc/youtube",
+    "apkpure-dlurl": "https://apkpure.com/youtube-app/com.google.android.youtube",
+    "apkcombo-dlurl": "https://apkcombo.com/youtube/com.google.android.youtube"
   }
 }
