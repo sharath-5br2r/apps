@@ -1,11 +1,21 @@
 #!/usr/bin/env bash
 
+# Resolve Python binary once; all callers use $PYTHON instead of hardcoding
+# python3 so that environments that only ship "python" still work.
+if command -v python3 >/dev/null 2>&1; then
+	PYTHON="python3"
+elif command -v python >/dev/null 2>&1; then
+	PYTHON="python"
+else
+	PYTHON=""
+fi
+
 # Cloudflare fallback dependency. Keep this local to the runtime so direct
 # builds and CI use the same behavior; do not fail builds when Python/pip is
 # unavailable because curl/trawl fallbacks remain supported.
-if command -v python3 >/dev/null 2>&1 && ! python3 -c 'import curl_cffi' >/dev/null 2>&1; then
-	python3 -m pip install --user --quiet curl_cffi >/dev/null 2>&1 || \
-	python3 -m pip install --quiet curl_cffi >/dev/null 2>&1 || true
+if [ -n "$PYTHON" ] && ! "$PYTHON" -c 'import curl_cffi' >/dev/null 2>&1; then
+	"$PYTHON" -m pip install --user --quiet curl_cffi >/dev/null 2>&1 || \
+	"$PYTHON" -m pip install --quiet curl_cffi >/dev/null 2>&1 || true
 fi
 
 MODULE_TEMPLATE_DIR="module"
@@ -24,7 +34,7 @@ RVB_LOG_JSON="${RVB_LOG_JSON:-build_log.jsonl}"
 run_locked() {
 	local lock_path=$1
 	shift
-	python3 "${CWD}/.github/scripts/build_json_lock.py" "$lock_path" "$@"
+	"$PYTHON" "${CWD}/.github/scripts/build_json_lock.py" "$lock_path" "$@"
 }
 
 if [ -z "${GITHUB_TOKEN-}" ] && command -v gh >/dev/null 2>&1; then
@@ -35,6 +45,15 @@ NEXT_VER_CODE=${NEXT_VER_CODE:-$(date +'%Y%m%d')}
 OS=$(uname -o)
 [[ $(uname -s) == *"NT"* ]] && javapathsep=";" || javapathsep=":"
 DEFAULT_UA="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/154.0.0.0 Safari/537.36"
+
+# On Windows (MSYS2/Git Bash) System32 tools (find.exe, sort.exe) shadow the
+# GNU equivalents. Prepend /usr/bin so MSYS2 wins for the lifetime of this script.
+[[ $(uname -s) == *"NT"* ]] && PATH="/usr/bin:$PATH"
+
+# unzip is required for zip-integrity checks; warn early so the cause is obvious.
+if ! command -v unzip >/dev/null 2>&1; then
+	echo "WARNING: unzip not found — ZIP/JAR integrity checks will fall back to jar(1) only." >&2
+fi
 
 # Signing identity — configured via universal keystore variables:
 # KEYSTORE, KEYSTORE_FILE, KEYSTORE_BASE64, KEYSTORE_PASSWORD, KEYSTORE_KEY_PASSWORD, KEYSTORE_ALIAS.
@@ -134,9 +153,7 @@ toml_file_to_json() {
 	if [[ "$f" == *.toml ]]; then
 		local res=""
 		if command -v python3 >/dev/null 2>&1 || command -v python >/dev/null 2>&1; then
-			local py_bin="python3"
-			command -v python3 >/dev/null 2>&1 || py_bin="python"
-			if res=$("$py_bin" -c "
+			if res=$("$PYTHON" -c "
 try:
     import tomllib
 except ImportError:
@@ -218,7 +235,7 @@ log_build_event() {
 	local app="${CURRENT_APP_NAME:-}"
 	local part="${CURRENT_BUILD_PART:-}"
 	if [ -f "${CWD}/.github/scripts/append_build_log.py" ]; then
-		python3 "${CWD}/.github/scripts/append_build_log.py" "$RVB_LOG_JSON" "$level" "$msg" "$app" "$part" 2>/dev/null || true
+		"$PYTHON" "${CWD}/.github/scripts/append_build_log.py" "$RVB_LOG_JSON" "$level" "$msg" "$app" "$part" 2>/dev/null || true
 	fi
 }
 
@@ -409,8 +426,6 @@ is_valid_zip_or_jar() {
 	fi
 	if command -v unzip >/dev/null 2>&1; then
 		unzip -t "$f" >/dev/null 2>&1
-	elif command -v zip >/dev/null 2>&1; then
-		zip -T "$f" >/dev/null 2>&1
 	elif command -v jar >/dev/null 2>&1; then
 		jar tf "$f" >/dev/null 2>&1
 	else
@@ -1157,7 +1172,7 @@ gh_dl() {
 log() { echo -e "$1  " >>"build.md"; }
 get_highest_ver() {
 	local vers valid_vers=""
-	vers=$(tee)
+	vers=$(cat)
 	
 	# Try to find the highest valid semver first
 	while IFS= read -r v; do
@@ -1175,7 +1190,7 @@ get_highest_ver() {
 }
 sort_vers() {
 	local vers valid_vers=""
-	vers=$(tee)
+	vers=$(cat)
 	
 	# Try to find valid semvers first
 	while IFS= read -r v; do
@@ -1856,10 +1871,10 @@ merge_splits() {
 	local _universal_lock="${CWD}/.github/scripts/universal_lock.py"
 	[ ! -f "$_universal_lock" ] && [ -n "${BASH_SOURCE[0]:-}" ] && _universal_lock="$(dirname "$(dirname "${BASH_SOURCE[0]}")")/.github/scripts/universal_lock.py"
 
-	if [ -f "$_universal_lock" ] && command -v python3 >/dev/null 2>&1; then
+	if [ -f "$_universal_lock" ] && [ -n "$PYTHON" ]; then
 		mkdir -p "${TEMP_DIR}/mergesplits_locks"
 		_ms_lock_ready="${TEMP_DIR}/mergesplits_locks/.ready-$$-${RANDOM}"
-		python3 "$_universal_lock" "$_ms_lock" "$_ms_lock_ready" &
+		"$PYTHON" "$_universal_lock" "$_ms_lock" "$_ms_lock_ready" &
 		_ms_lock_pid=$!
 		for _lock_wait in $(seq 1 100); do
 			[ -f "$_ms_lock_ready" ] && break
@@ -1927,12 +1942,7 @@ _merge_splits_locked() {
 
 _cf_cffi_download() {
 	local url=$1 dest=$2 referer=${3:-}
-	local py_cmd=""
-	if command -v python3 >/dev/null 2>&1; then
-		py_cmd="python3"
-	elif command -v python >/dev/null 2>&1; then
-		py_cmd="python"
-	fi
+	local py_cmd="$PYTHON"
 	[ -z "$py_cmd" ] && return 2
 	local py_script="${CWD}/scripts/cf_get.py"
 	[ ! -f "$py_script" ] && [ -n "${BASH_SOURCE[0]:-}" ] && py_script="$(dirname "${BASH_SOURCE[0]}")/cf_get.py"
@@ -1944,12 +1954,7 @@ _cf_cffi_download() {
 _cf_get_python() {
 	local url=$1
 	local referer=${2:-}
-	local py_cmd=""
-	if command -v python3 >/dev/null 2>&1; then
-		py_cmd="python3"
-	elif command -v python >/dev/null 2>&1; then
-		py_cmd="python"
-	fi
+	local py_cmd="$PYTHON"
 	[ -z "$py_cmd" ] && return 2
 	local py_script="${CWD}/scripts/cf_get.py"
 	[ ! -f "$py_script" ] && [ -n "${BASH_SOURCE[0]:-}" ] && py_script="$(dirname "${BASH_SOURCE[0]}")/cf_get.py"
@@ -2010,12 +2015,7 @@ get_apkmirror_vers() {
 	_cf_get "https://www.apkmirror.com/uploads/?appcategory=${__APKMIRROR_CAT__}" || return 1
 	apkm_resp="$html"
 
-	local py_cmd=""
-	if command -v python3 >/dev/null 2>&1; then
-		py_cmd="python3"
-	elif command -v python >/dev/null 2>&1; then
-		py_cmd="python"
-	fi
+	local py_cmd="$PYTHON"
 
 	local py_script="${CWD}/scripts/apkmirror_search.py"
 	[ ! -f "$py_script" ] && [ -n "${BASH_SOURCE[0]:-}" ] && py_script="$(dirname "${BASH_SOURCE[0]}")/apkmirror_search.py"
@@ -2056,12 +2056,7 @@ get_apkmirror_vers() {
 # as the config's category page.
 _apkmirror_html_pkg_name() {
 	local resp="$1"
-	local py_cmd=""
-	if command -v python3 >/dev/null 2>&1; then
-		py_cmd="python3"
-	elif command -v python >/dev/null 2>&1; then
-		py_cmd="python"
-	fi
+	local py_cmd="$PYTHON"
 
 	local py_script="${CWD}/scripts/apkmirror_search.py"
 	[ ! -f "$py_script" ] && [ -n "${BASH_SOURCE[0]:-}" ] && py_script="$(dirname "${BASH_SOURCE[0]}")/apkmirror_search.py"
@@ -2092,12 +2087,7 @@ apkmirror_search() {
 	local rel_filter="${args[apkmirror_release_filter]:-${__APKMIRROR_RELEASE_FILTER__:-${apkmirror_release_filter:-}}}"
 	set -u
 	
-	local py_cmd=""
-	if command -v python3 >/dev/null 2>&1; then
-		py_cmd="python3"
-	elif command -v python >/dev/null 2>&1; then
-		py_cmd="python"
-	fi
+	local py_cmd="$PYTHON"
 
 	local py_script="${CWD}/scripts/apkmirror_search.py"
 	[ ! -f "$py_script" ] && [ -n "${BASH_SOURCE[0]:-}" ] && py_script="$(dirname "${BASH_SOURCE[0]}")/apkmirror_search.py"
@@ -3169,12 +3159,7 @@ get_uptodown_resp() {
 }
 
 get_uptodown_vers() {
-	local py_cmd=""
-	if command -v python3 >/dev/null 2>&1; then
-		py_cmd="python3"
-	elif command -v python >/dev/null 2>&1; then
-		py_cmd="python"
-	fi
+	local py_cmd="$PYTHON"
 
 	local py_script="${CWD}/scripts/uptodown.py"
 	[ ! -f "$py_script" ] && [ -n "${BASH_SOURCE[0]:-}" ] && py_script="$(dirname "${BASH_SOURCE[0]}")/uptodown.py"
@@ -3200,12 +3185,7 @@ get_uptodown_vers() {
 }
 
 get_uptodown_pkg_name() {
-	local py_cmd=""
-	if command -v python3 >/dev/null 2>&1; then
-		py_cmd="python3"
-	elif command -v python >/dev/null 2>&1; then
-		py_cmd="python"
-	fi
+	local py_cmd="$PYTHON"
 
 	local py_script="${CWD}/scripts/uptodown.py"
 	[ ! -f "$py_script" ] && [ -n "${BASH_SOURCE[0]:-}" ] && py_script="$(dirname "${BASH_SOURCE[0]}")/uptodown.py"
@@ -3233,12 +3213,7 @@ dl_uptodown() {
 	local _arch_f="$arch"
 	if [ "$arch" = "arm-v7a" ]; then arch="armeabi-v7a"; fi
 
-	local py_cmd=""
-	if command -v python3 >/dev/null 2>&1; then
-		py_cmd="python3"
-	elif command -v python >/dev/null 2>&1; then
-		py_cmd="python"
-	fi
+	local py_cmd="$PYTHON"
 
 	local py_script="${CWD}/scripts/uptodown.py"
 	[ ! -f "$py_script" ] && [ -n "${BASH_SOURCE[0]:-}" ] && py_script="$(dirname "${BASH_SOURCE[0]}")/uptodown.py"
@@ -3374,10 +3349,8 @@ get_archive_resp() {
 	__DL_RESP_CACHE__["archive_pkg_$url"]="$__ARCHIVE_PKG_NAME__"
 }
 get_archive_vers() {
-	if command -v python3 >/dev/null 2>&1 || command -v python >/dev/null 2>&1; then
-		local py_bin="python3"
-		command -v python3 >/dev/null 2>&1 || py_bin="python"
-		"$py_bin" -c "
+	if [ -n "$PYTHON" ]; then
+		"$PYTHON" -c "
 import sys, re
 pat = re.compile(r'^[^-]*-|(-[0-9]+)?-(all|arm64-v8a|armeabi-v7a|x86|x86_64)\.(apk|apkm|xapk|apks)$')
 for line in sys.stdin:
@@ -3428,8 +3401,8 @@ dl_github() {
             # A mapping is written as `arch: regex | arch: regex`, but each
             # regex may itself contain alternation pipes. Split only at a pipe
             # that starts the next architecture key.
-            if command -v python3 >/dev/null 2>&1; then
-                regex=$(printf '%s\n' "${args[github_regex]}" | python3 -c '
+            if [ -n "$PYTHON" ]; then
+                regex=$(printf '%s\n' "${args[github_regex]}" | "$PYTHON" -c '
 import re, sys
 mapping, wanted = sys.stdin.read().rstrip("\n"), sys.argv[1]
 for key, value in re.findall(r"(?:^|\|)\s*([A-Za-z0-9_-]+)\s*:\s*(.*?)(?=\s*\|\s*[A-Za-z0-9_-]+\s*:|$)", mapping):
@@ -5167,7 +5140,7 @@ build_rv() {
 			local _apk_lock_pid="" _apk_lock_ready=""
 			mkdir -p "${TEMP_DIR}/apkslocks"
 			_apk_lock_ready="${TEMP_DIR}/apkslocks/.ready-$$-${RANDOM}"
-			python3 "${CWD}/.github/scripts/universal_lock.py" \
+			"$PYTHON" "${CWD}/.github/scripts/universal_lock.py" \
 				"${TEMP_DIR}/apkslocks/${pkg_name}-${version_f}${vc_infix}.lock" \
 				"$_apk_lock_ready" &
 			_apk_lock_pid=$!
