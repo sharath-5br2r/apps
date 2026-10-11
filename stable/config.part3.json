@@ -1,0 +1,28 @@
+{
+  "patches-version": "stable",
+  "enable-module-update": true,
+  "ProtonMail-SatanMerde": {
+    "enabled": true,
+    "pkg-name": "ch.protonmail.android",
+    "app-name": "Proton Mail",
+    "patches-source": "SatanMerde/D-moniakPatches",
+    "brand": "SatanMerde",
+    "prefer-dl-mode": "bundle",
+    "dpi": "120-640dpi",
+    "apkmirror-dlurl": "https://apkmirror.com/apk/proton-technologies-ag/protonmail-encrypted-email",
+    "uptodown-dlurl": "https://protonmail.en.uptodown.com/android",
+    "apkpure-dlurl": "https://apkpure.com/proton-mail-encrypted-email/ch.protonmail.android",
+    "apkcombo-dlurl": "https://apkcombo.com/proton-mail/ch.protonmail.android",
+    "archive-dlurl": "https://archive.org/download/geologically/apks/ch.protonmail.android"
+  },
+  "Telegram-HushTelegram-FOSS": {
+    "enabled": true,
+    "pkg-name": "org.telegram.messenger.web",
+    "app-name": "Telegram",
+    "variant": "FOSS",
+    "patches-source": "SysAdminDoc/HushTelegram",
+    "brand": "HushTelegram",
+    "uptodown-dlurl": "https://telegram.en.uptodown.com/android",
+    "apkmirror-dlurl": "https://www.apkmirror.com/apk/telegram-fz-llc/telegram-web-version"
+  }
+}
