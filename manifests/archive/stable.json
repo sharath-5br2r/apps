@@ -4,7 +4,7 @@
   "meta": {
     "build": "stable",
     "channel": "stable",
-    "publishedAt": "2026-10-10T21:44:11Z"
+    "publishedAt": "2026-10-11T00:26:43Z"
   },
   "files": {
     "byair-experimental-v2.41.0-x86_64.apk": {
@@ -279,14 +279,14 @@
       "appName": "Proton Mail",
       "arch": "all",
       "fileType": "APK",
-      "brandKey": "morphe",
-      "brandName": "Morphe",
+      "brandKey": "d",
+      "brandName": "D",
       "variant": null,
       "subVariant": "Experimental",
       "packageName": "ch.protonmail.android",
       "cli": "MorpheApp/morphe-desktop",
-      "patches": "hxreborn/patches-1.47.0.mpp",
-      "patchesSource": "hxreborn/morphe-patches",
+      "patches": "SatanMerde/patches-1.49.0.mpp",
+      "patchesSource": "SatanMerde/D-moniakPatches",
       "engineBrand": null,
       "patchBrand": null,
       "densities": [
@@ -311,30 +311,33 @@
       "minSdk": "29",
       "versionCode": "18320",
       "patchSources": [
-        "hxreborn/patches-1.47.0.mpp"
+        "SatanMerde/patches-1.49.0.mpp"
       ],
       "changelogUrls": [
-        "https://github.com/hxreborn/morphe-patches/releases/tag/v1.47.0"
+        "https://github.com/SatanMerde/D-moniakPatches/releases/tag/v1.49.0"
       ],
       "changelogs": [
-        "https://github.com/hxreborn/morphe-patches/releases/tag/v1.47.0"
+        "https://github.com/SatanMerde/D-moniakPatches/releases/tag/v1.49.0"
       ],
       "appliedPatches": [
-        "AMOLED dark theme",
-        "Custom accent color",
-        "Hide upgrade promotions",
-        "Material 3 switches",
-        "Remove 'Sent from' signature",
-        "Remove free accounts limit",
-        "Scheduled Trash and Spam deletion",
-        "Unlock custom time picker"
+        "AMOLED Black Theme - Proton Mail (Experimental)",
+        "Declutter UI & Hide Upsells - Proton Mail (Experimental)",
+        "Enhanced Privacy & Tracker Blocker - Proton Mail (Experimental)"
       ],
       "skippedPatches": [
-        "Override certificate pinning (default)"
+        "Universal AMOLED Black Theme (Experimental) (default)",
+        "Universal Bypass Play Store Install Check (Experimental) (default)",
+        "Universal App Clone (Experimental) (default)",
+        "Universal Disable Haptics & Vibration (Experimental) (default)",
+        "GmsCore (MicroG) Support (Experimental) (default)",
+        "Force 120Hz High Refresh Rate (Universal) (default)",
+        "Keep Screen Awake (Universal) (default)",
+        "Universal Enable Screen Rotation (Experimental) (default)",
+        "Universal WebView Debugging (Experimental) (default)"
       ],
       "failedPatches": [],
-      "originBuild": "2026.10.10-5",
-      "publishedAt": "2026-10-10T21:33:14Z"
+      "originBuild": "2026.10.11-1",
+      "publishedAt": "2026-10-11T00:24:26Z"
     },
     "proton-mail-experimental-v7.11.6-x86.apk": {
       "name": "proton-mail-experimental",
@@ -343,14 +346,14 @@
       "appName": "Proton Mail",
       "arch": "x86",
       "fileType": "APK",
-      "brandKey": "morphe",
-      "brandName": "Morphe",
+      "brandKey": "d",
+      "brandName": "D",
       "variant": null,
       "subVariant": "Experimental",
       "packageName": "ch.protonmail.android",
       "cli": "MorpheApp/morphe-desktop",
-      "patches": "hxreborn/patches-1.47.0.mpp",
-      "patchesSource": "hxreborn/morphe-patches",
+      "patches": "SatanMerde/patches-1.49.0.mpp",
+      "patchesSource": "SatanMerde/D-moniakPatches",
       "engineBrand": null,
       "patchBrand": null,
       "densities": [
@@ -375,30 +378,33 @@
       "minSdk": "29",
       "versionCode": "18320",
       "patchSources": [
-        "hxreborn/patches-1.47.0.mpp"
+        "SatanMerde/patches-1.49.0.mpp"
       ],
       "changelogUrls": [
-        "https://github.com/hxreborn/morphe-patches/releases/tag/v1.47.0"
+        "https://github.com/SatanMerde/D-moniakPatches/releases/tag/v1.49.0"
       ],
       "changelogs": [
-        "https://github.com/hxreborn/morphe-patches/releases/tag/v1.47.0"
+        "https://github.com/SatanMerde/D-moniakPatches/releases/tag/v1.49.0"
       ],
       "appliedPatches": [
-        "AMOLED dark theme",
-        "Custom accent color",
-        "Hide upgrade promotions",
-        "Material 3 switches",
-        "Remove 'Sent from' signature",
-        "Remove free accounts limit",
-        "Scheduled Trash and Spam deletion",
-        "Unlock custom time picker"
+        "AMOLED Black Theme - Proton Mail (Experimental)",
+        "Declutter UI & Hide Upsells - Proton Mail (Experimental)",
+        "Enhanced Privacy & Tracker Blocker - Proton Mail (Experimental)"
       ],
       "skippedPatches": [
-        "Override certificate pinning (default)"
+        "Universal AMOLED Black Theme (Experimental) (default)",
+        "Universal Bypass Play Store Install Check (Experimental) (default)",
+        "Universal App Clone (Experimental) (default)",
+        "Universal Disable Haptics & Vibration (Experimental) (default)",
+        "GmsCore (MicroG) Support (Experimental) (default)",
+        "Force 120Hz High Refresh Rate (Universal) (default)",
+        "Keep Screen Awake (Universal) (default)",
+        "Universal Enable Screen Rotation (Experimental) (default)",
+        "Universal WebView Debugging (Experimental) (default)"
       ],
       "failedPatches": [],
-      "originBuild": "2026.10.10-5",
-      "publishedAt": "2026-10-10T21:33:14Z"
+      "originBuild": "2026.10.11-1",
+      "publishedAt": "2026-10-11T00:24:26Z"
     },
     "proton-mail-experimental-v7.11.6-arm64-v8a.apk": {
       "name": "proton-mail-experimental",
@@ -407,14 +413,14 @@
       "appName": "Proton Mail",
       "arch": "arm64-v8a",
       "fileType": "APK",
-      "brandKey": "morphe",
-      "brandName": "Morphe",
+      "brandKey": "d",
+      "brandName": "D",
       "variant": null,
       "subVariant": "Experimental",
       "packageName": "ch.protonmail.android",
       "cli": "MorpheApp/morphe-desktop",
-      "patches": "hxreborn/patches-1.47.0.mpp",
-      "patchesSource": "hxreborn/morphe-patches",
+      "patches": "SatanMerde/patches-1.49.0.mpp",
+      "patchesSource": "SatanMerde/D-moniakPatches",
       "engineBrand": null,
       "patchBrand": null,
       "densities": [
@@ -439,30 +445,33 @@
       "minSdk": "29",
       "versionCode": "18320",
       "patchSources": [
-        "hxreborn/patches-1.47.0.mpp"
+        "SatanMerde/patches-1.49.0.mpp"
       ],
       "changelogUrls": [
-        "https://github.com/hxreborn/morphe-patches/releases/tag/v1.47.0"
+        "https://github.com/SatanMerde/D-moniakPatches/releases/tag/v1.49.0"
       ],
       "changelogs": [
-        "https://github.com/hxreborn/morphe-patches/releases/tag/v1.47.0"
+        "https://github.com/SatanMerde/D-moniakPatches/releases/tag/v1.49.0"
       ],
       "appliedPatches": [
-        "AMOLED dark theme",
-        "Custom accent color",
-        "Hide upgrade promotions",
-        "Material 3 switches",
-        "Remove 'Sent from' signature",
-        "Remove free accounts limit",
-        "Scheduled Trash and Spam deletion",
-        "Unlock custom time picker"
+        "AMOLED Black Theme - Proton Mail (Experimental)",
+        "Declutter UI & Hide Upsells - Proton Mail (Experimental)",
+        "Enhanced Privacy & Tracker Blocker - Proton Mail (Experimental)"
       ],
       "skippedPatches": [
-        "Override certificate pinning (default)"
+        "Universal AMOLED Black Theme (Experimental) (default)",
+        "Universal Bypass Play Store Install Check (Experimental) (default)",
+        "Universal App Clone (Experimental) (default)",
+        "Universal Disable Haptics & Vibration (Experimental) (default)",
+        "GmsCore (MicroG) Support (Experimental) (default)",
+        "Force 120Hz High Refresh Rate (Universal) (default)",
+        "Keep Screen Awake (Universal) (default)",
+        "Universal Enable Screen Rotation (Experimental) (default)",
+        "Universal WebView Debugging (Experimental) (default)"
       ],
       "failedPatches": [],
-      "originBuild": "2026.10.10-5",
-      "publishedAt": "2026-10-10T21:33:14Z"
+      "originBuild": "2026.10.11-1",
+      "publishedAt": "2026-10-11T00:24:26Z"
     },
     "proton-mail-experimental-v7.11.6-armeabi-v7a.apk": {
       "name": "proton-mail-experimental",
@@ -471,14 +480,14 @@
       "appName": "Proton Mail",
       "arch": "armeabi-v7a",
       "fileType": "APK",
-      "brandKey": "morphe",
-      "brandName": "Morphe",
+      "brandKey": "d",
+      "brandName": "D",
       "variant": null,
       "subVariant": "Experimental",
       "packageName": "ch.protonmail.android",
       "cli": "MorpheApp/morphe-desktop",
-      "patches": "hxreborn/patches-1.47.0.mpp",
-      "patchesSource": "hxreborn/morphe-patches",
+      "patches": "SatanMerde/patches-1.49.0.mpp",
+      "patchesSource": "SatanMerde/D-moniakPatches",
       "engineBrand": null,
       "patchBrand": null,
       "densities": [
@@ -503,30 +512,33 @@
       "minSdk": "29",
       "versionCode": "18320",
       "patchSources": [
-        "hxreborn/patches-1.47.0.mpp"
+        "SatanMerde/patches-1.49.0.mpp"
       ],
       "changelogUrls": [
-        "https://github.com/hxreborn/morphe-patches/releases/tag/v1.47.0"
+        "https://github.com/SatanMerde/D-moniakPatches/releases/tag/v1.49.0"
       ],
       "changelogs": [
-        "https://github.com/hxreborn/morphe-patches/releases/tag/v1.47.0"
+        "https://github.com/SatanMerde/D-moniakPatches/releases/tag/v1.49.0"
       ],
       "appliedPatches": [
-        "AMOLED dark theme",
-        "Custom accent color",
-        "Hide upgrade promotions",
-        "Material 3 switches",
-        "Remove 'Sent from' signature",
-        "Remove free accounts limit",
-        "Scheduled Trash and Spam deletion",
-        "Unlock custom time picker"
+        "AMOLED Black Theme - Proton Mail (Experimental)",
+        "Declutter UI & Hide Upsells - Proton Mail (Experimental)",
+        "Enhanced Privacy & Tracker Blocker - Proton Mail (Experimental)"
       ],
       "skippedPatches": [
-        "Override certificate pinning (default)"
+        "Universal AMOLED Black Theme (Experimental) (default)",
+        "Universal Bypass Play Store Install Check (Experimental) (default)",
+        "Universal App Clone (Experimental) (default)",
+        "Universal Disable Haptics & Vibration (Experimental) (default)",
+        "GmsCore (MicroG) Support (Experimental) (default)",
+        "Force 120Hz High Refresh Rate (Universal) (default)",
+        "Keep Screen Awake (Universal) (default)",
+        "Universal Enable Screen Rotation (Experimental) (default)",
+        "Universal WebView Debugging (Experimental) (default)"
       ],
       "failedPatches": [],
-      "originBuild": "2026.10.10-5",
-      "publishedAt": "2026-10-10T21:33:14Z"
+      "originBuild": "2026.10.11-1",
+      "publishedAt": "2026-10-11T00:24:26Z"
     },
     "proton-mail-experimental-v7.11.6-x86_64.apk": {
       "name": "proton-mail-experimental",
@@ -535,14 +547,14 @@
       "appName": "Proton Mail",
       "arch": "x86_64",
       "fileType": "APK",
-      "brandKey": "morphe",
-      "brandName": "Morphe",
+      "brandKey": "d",
+      "brandName": "D",
       "variant": null,
       "subVariant": "Experimental",
       "packageName": "ch.protonmail.android",
       "cli": "MorpheApp/morphe-desktop",
-      "patches": "hxreborn/patches-1.47.0.mpp",
-      "patchesSource": "hxreborn/morphe-patches",
+      "patches": "SatanMerde/patches-1.49.0.mpp",
+      "patchesSource": "SatanMerde/D-moniakPatches",
       "engineBrand": null,
       "patchBrand": null,
       "densities": [
@@ -567,30 +579,33 @@
       "minSdk": "29",
       "versionCode": "18320",
       "patchSources": [
-        "hxreborn/patches-1.47.0.mpp"
+        "SatanMerde/patches-1.49.0.mpp"
       ],
       "changelogUrls": [
-        "https://github.com/hxreborn/morphe-patches/releases/tag/v1.47.0"
+        "https://github.com/SatanMerde/D-moniakPatches/releases/tag/v1.49.0"
       ],
       "changelogs": [
-        "https://github.com/hxreborn/morphe-patches/releases/tag/v1.47.0"
+        "https://github.com/SatanMerde/D-moniakPatches/releases/tag/v1.49.0"
       ],
       "appliedPatches": [
-        "AMOLED dark theme",
-        "Custom accent color",
-        "Hide upgrade promotions",
-        "Material 3 switches",
-        "Remove 'Sent from' signature",
-        "Remove free accounts limit",
-        "Scheduled Trash and Spam deletion",
-        "Unlock custom time picker"
+        "AMOLED Black Theme - Proton Mail (Experimental)",
+        "Declutter UI & Hide Upsells - Proton Mail (Experimental)",
+        "Enhanced Privacy & Tracker Blocker - Proton Mail (Experimental)"
       ],
       "skippedPatches": [
-        "Override certificate pinning (default)"
+        "Universal AMOLED Black Theme (Experimental) (default)",
+        "Universal Bypass Play Store Install Check (Experimental) (default)",
+        "Universal App Clone (Experimental) (default)",
+        "Universal Disable Haptics & Vibration (Experimental) (default)",
+        "GmsCore (MicroG) Support (Experimental) (default)",
+        "Force 120Hz High Refresh Rate (Universal) (default)",
+        "Keep Screen Awake (Universal) (default)",
+        "Universal Enable Screen Rotation (Experimental) (default)",
+        "Universal WebView Debugging (Experimental) (default)"
       ],
       "failedPatches": [],
-      "originBuild": "2026.10.10-5",
-      "publishedAt": "2026-10-10T21:33:14Z"
+      "originBuild": "2026.10.11-1",
+      "publishedAt": "2026-10-11T00:24:26Z"
     },
     "instagram-clone-v447.0.0.55.81-arm64-v8a.apk": {
       "name": "instagram-clone",
@@ -1755,7 +1770,7 @@
       "subVariant": null,
       "packageName": "ch.protonmail.android",
       "cli": "MorpheApp/morphe-desktop",
-      "patches": "SatanMerde/patches-1.48.14.mpp",
+      "patches": "SatanMerde/patches-1.49.0.mpp",
       "patchesSource": "SatanMerde/D-moniakPatches",
       "engineBrand": null,
       "patchBrand": null,
@@ -1781,13 +1796,13 @@
       "minSdk": "29",
       "versionCode": "18320",
       "patchSources": [
-        "SatanMerde/patches-1.48.14.mpp"
+        "SatanMerde/patches-1.49.0.mpp"
       ],
       "changelogUrls": [
-        "https://github.com/SatanMerde/D-moniakPatches/releases/tag/v1.48.14"
+        "https://github.com/SatanMerde/D-moniakPatches/releases/tag/v1.49.0"
       ],
       "changelogs": [
-        "https://github.com/SatanMerde/D-moniakPatches/releases/tag/v1.48.14"
+        "https://github.com/SatanMerde/D-moniakPatches/releases/tag/v1.49.0"
       ],
       "appliedPatches": [
         "AMOLED Black Theme - Proton Mail (Experimental)",
@@ -1800,14 +1815,14 @@
         "Universal App Clone (Experimental) (default)",
         "Universal Disable Haptics & Vibration (Experimental) (default)",
         "GmsCore (MicroG) Support (Experimental) (default)",
-        "Universal High Refresh Rate 120Hz (Experimental) (default)",
-        "Universal Keep Screen On (Experimental) (default)",
+        "Force 120Hz High Refresh Rate (Universal) (default)",
+        "Keep Screen Awake (Universal) (default)",
         "Universal Enable Screen Rotation (Experimental) (default)",
         "Universal WebView Debugging (Experimental) (default)"
       ],
       "failedPatches": [],
-      "originBuild": "2026.10.10-5",
-      "publishedAt": "2026-10-10T21:36:31Z"
+      "originBuild": "2026.10.11-1",
+      "publishedAt": "2026-10-11T00:25:52Z"
     },
     "proton-mail-v7.11.6-x86.apk": {
       "name": "proton-mail",
@@ -1822,7 +1837,7 @@
       "subVariant": null,
       "packageName": "ch.protonmail.android",
       "cli": "MorpheApp/morphe-desktop",
-      "patches": "SatanMerde/patches-1.48.14.mpp",
+      "patches": "SatanMerde/patches-1.49.0.mpp",
       "patchesSource": "SatanMerde/D-moniakPatches",
       "engineBrand": null,
       "patchBrand": null,
@@ -1848,13 +1863,13 @@
       "minSdk": "29",
       "versionCode": "18320",
       "patchSources": [
-        "SatanMerde/patches-1.48.14.mpp"
+        "SatanMerde/patches-1.49.0.mpp"
       ],
       "changelogUrls": [
-        "https://github.com/SatanMerde/D-moniakPatches/releases/tag/v1.48.14"
+        "https://github.com/SatanMerde/D-moniakPatches/releases/tag/v1.49.0"
       ],
       "changelogs": [
-        "https://github.com/SatanMerde/D-moniakPatches/releases/tag/v1.48.14"
+        "https://github.com/SatanMerde/D-moniakPatches/releases/tag/v1.49.0"
       ],
       "appliedPatches": [
         "AMOLED Black Theme - Proton Mail (Experimental)",
@@ -1867,14 +1882,14 @@
         "Universal App Clone (Experimental) (default)",
         "Universal Disable Haptics & Vibration (Experimental) (default)",
         "GmsCore (MicroG) Support (Experimental) (default)",
-        "Universal High Refresh Rate 120Hz (Experimental) (default)",
-        "Universal Keep Screen On (Experimental) (default)",
+        "Force 120Hz High Refresh Rate (Universal) (default)",
+        "Keep Screen Awake (Universal) (default)",
         "Universal Enable Screen Rotation (Experimental) (default)",
         "Universal WebView Debugging (Experimental) (default)"
       ],
       "failedPatches": [],
-      "originBuild": "2026.10.10-5",
-      "publishedAt": "2026-10-10T21:36:31Z"
+      "originBuild": "2026.10.11-1",
+      "publishedAt": "2026-10-11T00:25:52Z"
     },
     "proton-mail-v7.11.6-arm64-v8a.apk": {
       "name": "proton-mail",
@@ -1889,7 +1904,7 @@
       "subVariant": null,
       "packageName": "ch.protonmail.android",
       "cli": "MorpheApp/morphe-desktop",
-      "patches": "SatanMerde/patches-1.48.14.mpp",
+      "patches": "SatanMerde/patches-1.49.0.mpp",
       "patchesSource": "SatanMerde/D-moniakPatches",
       "engineBrand": null,
       "patchBrand": null,
@@ -1915,13 +1930,13 @@
       "minSdk": "29",
       "versionCode": "18320",
       "patchSources": [
-        "SatanMerde/patches-1.48.14.mpp"
+        "SatanMerde/patches-1.49.0.mpp"
       ],
       "changelogUrls": [
-        "https://github.com/SatanMerde/D-moniakPatches/releases/tag/v1.48.14"
+        "https://github.com/SatanMerde/D-moniakPatches/releases/tag/v1.49.0"
       ],
       "changelogs": [
-        "https://github.com/SatanMerde/D-moniakPatches/releases/tag/v1.48.14"
+        "https://github.com/SatanMerde/D-moniakPatches/releases/tag/v1.49.0"
       ],
       "appliedPatches": [
         "AMOLED Black Theme - Proton Mail (Experimental)",
@@ -1934,14 +1949,14 @@
         "Universal App Clone (Experimental) (default)",
         "Universal Disable Haptics & Vibration (Experimental) (default)",
         "GmsCore (MicroG) Support (Experimental) (default)",
-        "Universal High Refresh Rate 120Hz (Experimental) (default)",
-        "Universal Keep Screen On (Experimental) (default)",
+        "Force 120Hz High Refresh Rate (Universal) (default)",
+        "Keep Screen Awake (Universal) (default)",
         "Universal Enable Screen Rotation (Experimental) (default)",
         "Universal WebView Debugging (Experimental) (default)"
       ],
       "failedPatches": [],
-      "originBuild": "2026.10.10-5",
-      "publishedAt": "2026-10-10T21:36:31Z"
+      "originBuild": "2026.10.11-1",
+      "publishedAt": "2026-10-11T00:25:52Z"
     },
     "proton-mail-v7.11.6-armeabi-v7a.apk": {
       "name": "proton-mail",
@@ -1956,7 +1971,7 @@
       "subVariant": null,
       "packageName": "ch.protonmail.android",
       "cli": "MorpheApp/morphe-desktop",
-      "patches": "SatanMerde/patches-1.48.14.mpp",
+      "patches": "SatanMerde/patches-1.49.0.mpp",
       "patchesSource": "SatanMerde/D-moniakPatches",
       "engineBrand": null,
       "patchBrand": null,
@@ -1982,13 +1997,13 @@
       "minSdk": "29",
       "versionCode": "18320",
       "patchSources": [
-        "SatanMerde/patches-1.48.14.mpp"
+        "SatanMerde/patches-1.49.0.mpp"
       ],
       "changelogUrls": [
-        "https://github.com/SatanMerde/D-moniakPatches/releases/tag/v1.48.14"
+        "https://github.com/SatanMerde/D-moniakPatches/releases/tag/v1.49.0"
       ],
       "changelogs": [
-        "https://github.com/SatanMerde/D-moniakPatches/releases/tag/v1.48.14"
+        "https://github.com/SatanMerde/D-moniakPatches/releases/tag/v1.49.0"
       ],
       "appliedPatches": [
         "AMOLED Black Theme - Proton Mail (Experimental)",
@@ -2001,14 +2016,14 @@
         "Universal App Clone (Experimental) (default)",
         "Universal Disable Haptics & Vibration (Experimental) (default)",
         "GmsCore (MicroG) Support (Experimental) (default)",
-        "Universal High Refresh Rate 120Hz (Experimental) (default)",
-        "Universal Keep Screen On (Experimental) (default)",
+        "Force 120Hz High Refresh Rate (Universal) (default)",
+        "Keep Screen Awake (Universal) (default)",
         "Universal Enable Screen Rotation (Experimental) (default)",
         "Universal WebView Debugging (Experimental) (default)"
       ],
       "failedPatches": [],
-      "originBuild": "2026.10.10-5",
-      "publishedAt": "2026-10-10T21:36:31Z"
+      "originBuild": "2026.10.11-1",
+      "publishedAt": "2026-10-11T00:25:52Z"
     },
     "proton-mail-v7.11.6-x86_64.apk": {
       "name": "proton-mail",
@@ -2023,7 +2038,7 @@
       "subVariant": null,
       "packageName": "ch.protonmail.android",
       "cli": "MorpheApp/morphe-desktop",
-      "patches": "SatanMerde/patches-1.48.14.mpp",
+      "patches": "SatanMerde/patches-1.49.0.mpp",
       "patchesSource": "SatanMerde/D-moniakPatches",
       "engineBrand": null,
       "patchBrand": null,
@@ -2049,13 +2064,13 @@
       "minSdk": "29",
       "versionCode": "18320",
       "patchSources": [
-        "SatanMerde/patches-1.48.14.mpp"
+        "SatanMerde/patches-1.49.0.mpp"
       ],
       "changelogUrls": [
-        "https://github.com/SatanMerde/D-moniakPatches/releases/tag/v1.48.14"
+        "https://github.com/SatanMerde/D-moniakPatches/releases/tag/v1.49.0"
       ],
       "changelogs": [
-        "https://github.com/SatanMerde/D-moniakPatches/releases/tag/v1.48.14"
+        "https://github.com/SatanMerde/D-moniakPatches/releases/tag/v1.49.0"
       ],
       "appliedPatches": [
         "AMOLED Black Theme - Proton Mail (Experimental)",
@@ -2068,14 +2083,14 @@
         "Universal App Clone (Experimental) (default)",
         "Universal Disable Haptics & Vibration (Experimental) (default)",
         "GmsCore (MicroG) Support (Experimental) (default)",
-        "Universal High Refresh Rate 120Hz (Experimental) (default)",
-        "Universal Keep Screen On (Experimental) (default)",
+        "Force 120Hz High Refresh Rate (Universal) (default)",
+        "Keep Screen Awake (Universal) (default)",
         "Universal Enable Screen Rotation (Experimental) (default)",
         "Universal WebView Debugging (Experimental) (default)"
       ],
       "failedPatches": [],
-      "originBuild": "2026.10.10-5",
-      "publishedAt": "2026-10-10T21:36:31Z"
+      "originBuild": "2026.10.11-1",
+      "publishedAt": "2026-10-11T00:25:52Z"
     },
     "x-material-you-v12.19.1-release.0-x86.apk": {
       "name": "x-material-you",
