@@ -1,40 +1,6 @@
 {
   "patches-version": "beta",
   "enable-module-update": true,
-  "HillClimbRacing-Byehi98": {
-    "enabled": true,
-    "app-name": "Hill Climb Racing",
-    "arch": "arm64-v8a armeabi-v7a",
-    "pkg-name": "com.fingersoft.hillclimb",
-    "uptodown-dlurl": "https://hill-climb-racing.en.uptodown.com/android",
-    "apkmirror-dlurl": "https://www.apkmirror.com/apk/fingersoft/hill-climb-racing/"
-  },
-  "JetpackJoyride-Byehi98-Experimental": {
-    "enabled": true,
-    "app-name": "Jetpack Joyride",
-    "sub-variant": "Experimental",
-    "version": "latest",
-    "patcher-args": "-f --continue-on-error",
-    "skip-patch-app-check": true,
-    "pkg-name": "com.halfbrick.jetpackjoyride",
-    "apkmirror-dlurl": "https://www.apkmirror.com/apk/halfbrick-studios/jetpack-joyride/",
-    "uptodown-dlurl": "https://jetpack-joyride.en.uptodown.com/android",
-    "apkmirror-example-url": "https://www.apkmirror.com/apk/halfbrick-studios/jetpack-joyride/jetpack-joyride-1-104-1-release/"
-  },
-  "BraveBrowser-Kveld9-Experimental": {
-    "patches-source": "kveld9/kveld-morphe-patches",
-    "brand": "kveld9",
-    "enabled": true,
-    "app-name": "Brave Browser",
-    "sub-variant": "Experimental",
-    "version": "latest",
-    "patcher-args": "-f --continue-on-error",
-    "skip-patch-app-check": true,
-    "arch": "arm64-v8a x86_64 armeabi-v7a x86",
-    "pkg-name": "com.brave.browser",
-    "patch-brand": "Kveld9",
-    "github-dlurl": "https://github.com/brave/brave-browser/releases"
-  },
   "TikTok-Kveld9": {
     "enabled": true,
     "app-name": "TikTok",
@@ -46,18 +12,5 @@
     "apkpure-dlurl": "https://apkpure.com/tiktok-app/com.zhiliaoapp.musically",
     "apkcombo-dlurl": "https://apkcombo.com/tiktok-videos-shop-live/com.zhiliaoapp.musically",
     "patches-source": "kveld9/kveld-morphe-patches"
-  },
-  "YouTube-Morphe": {
-    "enabled": true,
-    "pkg-name": "com.google.android.youtube",
-    "app-name": "YouTube",
-    "patches-source": "MorpheApp/morphe-patches",
-    "brand": "Morphe",
-    "build-mode": "both",
-    "included-patches": "'Theme'",
-    "uptodown-dlurl": "https://youtube.en.uptodown.com/android",
-    "apkmirror-dlurl": "https://apkmirror.com/apk/google-inc/youtube",
-    "apkpure-dlurl": "https://apkpure.com/youtube-app/com.google.android.youtube",
-    "apkcombo-dlurl": "https://apkcombo.com/youtube/com.google.android.youtube"
   }
 }

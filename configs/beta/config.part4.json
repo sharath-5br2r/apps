@@ -1,32 +1,6 @@
 {
   "patches-version": "beta",
   "enable-module-update": true,
-  "JetpackJoyride-Byehi98": {
-    "enabled": true,
-    "app-name": "Jetpack Joyride",
-    "pkg-name": "com.halfbrick.jetpackjoyride",
-    "uptodown-dlurl": "https://jetpack-joyride.en.uptodown.com/android",
-    "apkmirror-dlurl": "https://www.apkmirror.com/apk/halfbrick-studios/jetpack-joyride/",
-    "apkmirror-example-url": "https://www.apkmirror.com/apk/halfbrick-studios/jetpack-joyride/jetpack-joyride-1-104-1-release/"
-  },
-  "FairEmail-heval99": {
-    "enabled": true,
-    "pkg-name": "eu.faircode.email",
-    "app-name": "FairEmail",
-    "brand": "heval99",
-    "patches-source": "heval99/Heval-Morphe-Patches",
-    "uptodown-dlurl": "https://fairemail.en.uptodown.com/android",
-    "apkmirror-dlurl": "https://www.apkmirror.com/apk/marcel-bokhorst/fairemail-open-source-privacy-oriented-email",
-    "apkpure-dlurl": "https://apkpure.com/fairemail-privacy-aware-email/eu.faircode.email",
-    "apkcombo-dlurl": "https://apkcombo.com/fairemail-privacy-aware-email/eu.faircode.email"
-  },
-  "Pinterest-Browzomje": {
-    "enabled": true,
-    "app-name": "Pinterest",
-    "pkg-name": "com.pinterest",
-    "uptodown-dlurl": "https://pinterest.en.uptodown.com/android",
-    "apkmirror-dlurl": "https://www.apkmirror.com/apk/pinterest/pinterest-one-destination-for-a-world-of-inspiration"
-  },
   "TikTok-Kveld9-Asia": {
     "enabled": true,
     "app-name": "TikTok",
@@ -39,20 +13,5 @@
     "apkpure-dlurl": "https://apkpure.com/tiktok-asia-app/com.ss.android.ugc.trill",
     "apkcombo-dlurl": "https://apkcombo.com/tiktok-asia/com.ss.android.ugc.trill",
     "patches-source": "kveld9/kveld-morphe-patches"
-  },
-  "YouTube-Morphe-AMOLED": {
-    "enabled": true,
-    "pkg-name": "com.google.android.youtube",
-    "app-name": "YouTube",
-    "patches-source": "MorpheApp/morphe-patches",
-    "brand": "Morphe",
-    "variant": "AMOLED",
-    "build-mode": "both",
-    "included-patches": "'Theme'",
-    "patcher-args": "-OdarkThemeBackgroundColor=#000000 -OlightThemeBackgroundColor=#FFFFFF",
-    "uptodown-dlurl": "https://youtube.en.uptodown.com/android",
-    "apkmirror-dlurl": "https://apkmirror.com/apk/google-inc/youtube",
-    "apkpure-dlurl": "https://apkpure.com/youtube-app/com.google.android.youtube",
-    "apkcombo-dlurl": "https://apkcombo.com/youtube/com.google.android.youtube"
   }
 }
