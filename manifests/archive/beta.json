@@ -4,7 +4,7 @@
   "meta": {
     "build": "beta",
     "channel": "beta",
-    "publishedAt": "2026-10-11T15:39:05Z"
+    "publishedAt": "2026-10-11T16:35:23Z"
   },
   "files": {
     "youtube-amoled-v21.40.161-armeabi-v7a.apk": {
@@ -12571,6 +12571,561 @@
       "failedPatches": [],
       "originBuild": "2026.10.11-7",
       "publishedAt": "2026-10-11T15:31:55Z"
+    },
+    "cricbuzz-experimental-v16.11.01-arm64-v8a.apk": {
+      "name": "cricbuzz-experimental",
+      "version": "16.11.01",
+      "appKey": "cricbuzz",
+      "appName": "Cricbuzz",
+      "arch": "arm64-v8a",
+      "fileType": "APK",
+      "brandKey": "paresh",
+      "brandName": "Paresh",
+      "variant": null,
+      "subVariant": "Experimental",
+      "packageName": "com.cricbuzz.android",
+      "cli": "MorpheApp/morphe-desktop",
+      "patches": "Paresh-Maheshwari/patches-1.20.0.mpp",
+      "patchesSource": "Paresh-Maheshwari/paresh-patches",
+      "engineBrand": null,
+      "patchBrand": null,
+      "densities": [
+        "120",
+        "160",
+        "240",
+        "320",
+        "480",
+        "640",
+        "65534",
+        "65535"
+      ],
+      "nativeLibraries": [
+        "arm64-v8a",
+        "armeabi-v7a",
+        "x86",
+        "x86_64"
+      ],
+      "minSdk": "24",
+      "versionCode": "1521161101",
+      "patchSources": [
+        "Paresh-Maheshwari/patches-1.20.0.mpp"
+      ],
+      "changelogUrls": [
+        "https://gitlab.com/Paresh-Maheshwari/paresh-patches/-/releases/v1.20.0"
+      ],
+      "changelogs": [
+        "https://gitlab.com/Paresh-Maheshwari/paresh-patches/-/releases/v1.20.0"
+      ],
+      "appliedPatches": [
+        "Cricbuzz Disable Ads",
+        "Cricbuzz Premium"
+      ],
+      "skippedPatches": [],
+      "failedPatches": [],
+      "originBuild": "2026.10.11-9",
+      "publishedAt": "2026-10-11T16:30:32Z"
+    },
+    "cricbuzz-experimental-v16.11.01-all.apk": {
+      "name": "cricbuzz-experimental",
+      "version": "16.11.01",
+      "appKey": "cricbuzz",
+      "appName": "Cricbuzz",
+      "arch": "all",
+      "fileType": "APK",
+      "brandKey": "paresh",
+      "brandName": "Paresh",
+      "variant": null,
+      "subVariant": "Experimental",
+      "packageName": "com.cricbuzz.android",
+      "cli": "MorpheApp/morphe-desktop",
+      "patches": "Paresh-Maheshwari/patches-1.20.0.mpp",
+      "patchesSource": "Paresh-Maheshwari/paresh-patches",
+      "engineBrand": null,
+      "patchBrand": null,
+      "densities": [
+        "120",
+        "160",
+        "240",
+        "320",
+        "480",
+        "640",
+        "65534",
+        "65535"
+      ],
+      "nativeLibraries": [
+        "arm64-v8a",
+        "armeabi-v7a",
+        "x86",
+        "x86_64"
+      ],
+      "minSdk": "24",
+      "versionCode": "1521161101",
+      "patchSources": [
+        "Paresh-Maheshwari/patches-1.20.0.mpp"
+      ],
+      "changelogUrls": [
+        "https://gitlab.com/Paresh-Maheshwari/paresh-patches/-/releases/v1.20.0"
+      ],
+      "changelogs": [
+        "https://gitlab.com/Paresh-Maheshwari/paresh-patches/-/releases/v1.20.0"
+      ],
+      "appliedPatches": [
+        "Cricbuzz Disable Ads",
+        "Cricbuzz Premium"
+      ],
+      "skippedPatches": [],
+      "failedPatches": [],
+      "originBuild": "2026.10.11-9",
+      "publishedAt": "2026-10-11T16:30:32Z"
+    },
+    "cricbuzz-experimental-v16.11.01-x86.apk": {
+      "name": "cricbuzz-experimental",
+      "version": "16.11.01",
+      "appKey": "cricbuzz",
+      "appName": "Cricbuzz",
+      "arch": "x86",
+      "fileType": "APK",
+      "brandKey": "paresh",
+      "brandName": "Paresh",
+      "variant": null,
+      "subVariant": "Experimental",
+      "packageName": "com.cricbuzz.android",
+      "cli": "MorpheApp/morphe-desktop",
+      "patches": "Paresh-Maheshwari/patches-1.20.0.mpp",
+      "patchesSource": "Paresh-Maheshwari/paresh-patches",
+      "engineBrand": null,
+      "patchBrand": null,
+      "densities": [
+        "120",
+        "160",
+        "240",
+        "320",
+        "480",
+        "640",
+        "65534",
+        "65535"
+      ],
+      "nativeLibraries": [
+        "arm64-v8a",
+        "armeabi-v7a",
+        "x86",
+        "x86_64"
+      ],
+      "minSdk": "24",
+      "versionCode": "1521161101",
+      "patchSources": [
+        "Paresh-Maheshwari/patches-1.20.0.mpp"
+      ],
+      "changelogUrls": [
+        "https://gitlab.com/Paresh-Maheshwari/paresh-patches/-/releases/v1.20.0"
+      ],
+      "changelogs": [
+        "https://gitlab.com/Paresh-Maheshwari/paresh-patches/-/releases/v1.20.0"
+      ],
+      "appliedPatches": [
+        "Cricbuzz Disable Ads",
+        "Cricbuzz Premium"
+      ],
+      "skippedPatches": [],
+      "failedPatches": [],
+      "originBuild": "2026.10.11-9",
+      "publishedAt": "2026-10-11T16:30:32Z"
+    },
+    "cricbuzz-experimental-v16.11.01-x86_64.apk": {
+      "name": "cricbuzz-experimental",
+      "version": "16.11.01",
+      "appKey": "cricbuzz",
+      "appName": "Cricbuzz",
+      "arch": "x86_64",
+      "fileType": "APK",
+      "brandKey": "paresh",
+      "brandName": "Paresh",
+      "variant": null,
+      "subVariant": "Experimental",
+      "packageName": "com.cricbuzz.android",
+      "cli": "MorpheApp/morphe-desktop",
+      "patches": "Paresh-Maheshwari/patches-1.20.0.mpp",
+      "patchesSource": "Paresh-Maheshwari/paresh-patches",
+      "engineBrand": null,
+      "patchBrand": null,
+      "densities": [
+        "120",
+        "160",
+        "240",
+        "320",
+        "480",
+        "640",
+        "65534",
+        "65535"
+      ],
+      "nativeLibraries": [
+        "arm64-v8a",
+        "armeabi-v7a",
+        "x86",
+        "x86_64"
+      ],
+      "minSdk": "24",
+      "versionCode": "1521161101",
+      "patchSources": [
+        "Paresh-Maheshwari/patches-1.20.0.mpp"
+      ],
+      "changelogUrls": [
+        "https://gitlab.com/Paresh-Maheshwari/paresh-patches/-/releases/v1.20.0"
+      ],
+      "changelogs": [
+        "https://gitlab.com/Paresh-Maheshwari/paresh-patches/-/releases/v1.20.0"
+      ],
+      "appliedPatches": [
+        "Cricbuzz Disable Ads",
+        "Cricbuzz Premium"
+      ],
+      "skippedPatches": [],
+      "failedPatches": [],
+      "originBuild": "2026.10.11-9",
+      "publishedAt": "2026-10-11T16:30:32Z"
+    },
+    "cricbuzz-experimental-v16.11.01-armeabi-v7a.apk": {
+      "name": "cricbuzz-experimental",
+      "version": "16.11.01",
+      "appKey": "cricbuzz",
+      "appName": "Cricbuzz",
+      "arch": "armeabi-v7a",
+      "fileType": "APK",
+      "brandKey": "paresh",
+      "brandName": "Paresh",
+      "variant": null,
+      "subVariant": "Experimental",
+      "packageName": "com.cricbuzz.android",
+      "cli": "MorpheApp/morphe-desktop",
+      "patches": "Paresh-Maheshwari/patches-1.20.0.mpp",
+      "patchesSource": "Paresh-Maheshwari/paresh-patches",
+      "engineBrand": null,
+      "patchBrand": null,
+      "densities": [
+        "120",
+        "160",
+        "240",
+        "320",
+        "480",
+        "640",
+        "65534",
+        "65535"
+      ],
+      "nativeLibraries": [
+        "arm64-v8a",
+        "armeabi-v7a",
+        "x86",
+        "x86_64"
+      ],
+      "minSdk": "24",
+      "versionCode": "1521161101",
+      "patchSources": [
+        "Paresh-Maheshwari/patches-1.20.0.mpp"
+      ],
+      "changelogUrls": [
+        "https://gitlab.com/Paresh-Maheshwari/paresh-patches/-/releases/v1.20.0"
+      ],
+      "changelogs": [
+        "https://gitlab.com/Paresh-Maheshwari/paresh-patches/-/releases/v1.20.0"
+      ],
+      "appliedPatches": [
+        "Cricbuzz Disable Ads",
+        "Cricbuzz Premium"
+      ],
+      "skippedPatches": [],
+      "failedPatches": [],
+      "originBuild": "2026.10.11-9",
+      "publishedAt": "2026-10-11T16:30:32Z"
+    },
+    "viber-experimental-v29.0.1.0-x86_64.apk": {
+      "name": "viber-experimental",
+      "version": "29.0.1.0",
+      "appKey": "viber",
+      "appName": "Viber",
+      "arch": "x86_64",
+      "fileType": "APK",
+      "brandKey": "de",
+      "brandName": "De",
+      "variant": null,
+      "subVariant": "Experimental",
+      "packageName": "com.viber.voip",
+      "cli": "MorpheApp/morphe-desktop",
+      "patches": "RookieEnough/patches-1.5.1.mpp",
+      "patchesSource": "RookieEnough/De-Vanced",
+      "engineBrand": null,
+      "patchBrand": null,
+      "densities": [
+        "120",
+        "160",
+        "213",
+        "240",
+        "320",
+        "400",
+        "480",
+        "560",
+        "640",
+        "65534",
+        "65535"
+      ],
+      "nativeLibraries": [
+        "arm64-v8a",
+        "armeabi-v7a",
+        "x86",
+        "x86_64"
+      ],
+      "minSdk": "23",
+      "versionCode": "1290001",
+      "patchSources": [
+        "RookieEnough/patches-1.5.1.mpp"
+      ],
+      "changelogUrls": [
+        "https://github.com/RookieEnough/De-Vanced/releases/tag/v1.5.1"
+      ],
+      "changelogs": [
+        "https://github.com/RookieEnough/De-Vanced/releases/tag/v1.5.1"
+      ],
+      "appliedPatches": [
+        "Hide Ads"
+      ],
+      "skippedPatches": [
+        "Clone app (default)",
+        "Hide navigation buttons (default)"
+      ],
+      "failedPatches": [],
+      "originBuild": "2026.10.11-9",
+      "publishedAt": "2026-10-11T16:31:09Z"
+    },
+    "viber-experimental-v29.0.1.0-arm64-v8a.apk": {
+      "name": "viber-experimental",
+      "version": "29.0.1.0",
+      "appKey": "viber",
+      "appName": "Viber",
+      "arch": "arm64-v8a",
+      "fileType": "APK",
+      "brandKey": "de",
+      "brandName": "De",
+      "variant": null,
+      "subVariant": "Experimental",
+      "packageName": "com.viber.voip",
+      "cli": "MorpheApp/morphe-desktop",
+      "patches": "RookieEnough/patches-1.5.1.mpp",
+      "patchesSource": "RookieEnough/De-Vanced",
+      "engineBrand": null,
+      "patchBrand": null,
+      "densities": [
+        "120",
+        "160",
+        "213",
+        "240",
+        "320",
+        "400",
+        "480",
+        "560",
+        "640",
+        "65534",
+        "65535"
+      ],
+      "nativeLibraries": [
+        "arm64-v8a",
+        "armeabi-v7a",
+        "x86",
+        "x86_64"
+      ],
+      "minSdk": "23",
+      "versionCode": "1290001",
+      "patchSources": [
+        "RookieEnough/patches-1.5.1.mpp"
+      ],
+      "changelogUrls": [
+        "https://github.com/RookieEnough/De-Vanced/releases/tag/v1.5.1"
+      ],
+      "changelogs": [
+        "https://github.com/RookieEnough/De-Vanced/releases/tag/v1.5.1"
+      ],
+      "appliedPatches": [
+        "Hide Ads"
+      ],
+      "skippedPatches": [
+        "Clone app (default)",
+        "Hide navigation buttons (default)"
+      ],
+      "failedPatches": [],
+      "originBuild": "2026.10.11-9",
+      "publishedAt": "2026-10-11T16:31:09Z"
+    },
+    "viber-experimental-v29.0.1.0-x86.apk": {
+      "name": "viber-experimental",
+      "version": "29.0.1.0",
+      "appKey": "viber",
+      "appName": "Viber",
+      "arch": "x86",
+      "fileType": "APK",
+      "brandKey": "de",
+      "brandName": "De",
+      "variant": null,
+      "subVariant": "Experimental",
+      "packageName": "com.viber.voip",
+      "cli": "MorpheApp/morphe-desktop",
+      "patches": "RookieEnough/patches-1.5.1.mpp",
+      "patchesSource": "RookieEnough/De-Vanced",
+      "engineBrand": null,
+      "patchBrand": null,
+      "densities": [
+        "120",
+        "160",
+        "213",
+        "240",
+        "320",
+        "400",
+        "480",
+        "560",
+        "640",
+        "65534",
+        "65535"
+      ],
+      "nativeLibraries": [
+        "arm64-v8a",
+        "armeabi-v7a",
+        "x86",
+        "x86_64"
+      ],
+      "minSdk": "23",
+      "versionCode": "1290001",
+      "patchSources": [
+        "RookieEnough/patches-1.5.1.mpp"
+      ],
+      "changelogUrls": [
+        "https://github.com/RookieEnough/De-Vanced/releases/tag/v1.5.1"
+      ],
+      "changelogs": [
+        "https://github.com/RookieEnough/De-Vanced/releases/tag/v1.5.1"
+      ],
+      "appliedPatches": [
+        "Hide Ads"
+      ],
+      "skippedPatches": [
+        "Clone app (default)",
+        "Hide navigation buttons (default)"
+      ],
+      "failedPatches": [],
+      "originBuild": "2026.10.11-9",
+      "publishedAt": "2026-10-11T16:31:09Z"
+    },
+    "viber-experimental-v29.0.1.0-all.apk": {
+      "name": "viber-experimental",
+      "version": "29.0.1.0",
+      "appKey": "viber",
+      "appName": "Viber",
+      "arch": "all",
+      "fileType": "APK",
+      "brandKey": "de",
+      "brandName": "De",
+      "variant": null,
+      "subVariant": "Experimental",
+      "packageName": "com.viber.voip",
+      "cli": "MorpheApp/morphe-desktop",
+      "patches": "RookieEnough/patches-1.5.1.mpp",
+      "patchesSource": "RookieEnough/De-Vanced",
+      "engineBrand": null,
+      "patchBrand": null,
+      "densities": [
+        "120",
+        "160",
+        "213",
+        "240",
+        "320",
+        "400",
+        "480",
+        "560",
+        "640",
+        "65534",
+        "65535"
+      ],
+      "nativeLibraries": [
+        "arm64-v8a",
+        "armeabi-v7a",
+        "x86",
+        "x86_64"
+      ],
+      "minSdk": "23",
+      "versionCode": "1290001",
+      "patchSources": [
+        "RookieEnough/patches-1.5.1.mpp"
+      ],
+      "changelogUrls": [
+        "https://github.com/RookieEnough/De-Vanced/releases/tag/v1.5.1"
+      ],
+      "changelogs": [
+        "https://github.com/RookieEnough/De-Vanced/releases/tag/v1.5.1"
+      ],
+      "appliedPatches": [
+        "Hide Ads"
+      ],
+      "skippedPatches": [
+        "Clone app (default)",
+        "Hide navigation buttons (default)"
+      ],
+      "failedPatches": [],
+      "originBuild": "2026.10.11-9",
+      "publishedAt": "2026-10-11T16:31:09Z"
+    },
+    "viber-experimental-v29.0.1.0-armeabi-v7a.apk": {
+      "name": "viber-experimental",
+      "version": "29.0.1.0",
+      "appKey": "viber",
+      "appName": "Viber",
+      "arch": "armeabi-v7a",
+      "fileType": "APK",
+      "brandKey": "de",
+      "brandName": "De",
+      "variant": null,
+      "subVariant": "Experimental",
+      "packageName": "com.viber.voip",
+      "cli": "MorpheApp/morphe-desktop",
+      "patches": "RookieEnough/patches-1.5.1.mpp",
+      "patchesSource": "RookieEnough/De-Vanced",
+      "engineBrand": null,
+      "patchBrand": null,
+      "densities": [
+        "120",
+        "160",
+        "213",
+        "240",
+        "320",
+        "400",
+        "480",
+        "560",
+        "640",
+        "65534",
+        "65535"
+      ],
+      "nativeLibraries": [
+        "arm64-v8a",
+        "armeabi-v7a",
+        "x86",
+        "x86_64"
+      ],
+      "minSdk": "23",
+      "versionCode": "1290001",
+      "patchSources": [
+        "RookieEnough/patches-1.5.1.mpp"
+      ],
+      "changelogUrls": [
+        "https://github.com/RookieEnough/De-Vanced/releases/tag/v1.5.1"
+      ],
+      "changelogs": [
+        "https://github.com/RookieEnough/De-Vanced/releases/tag/v1.5.1"
+      ],
+      "appliedPatches": [
+        "Hide Ads"
+      ],
+      "skippedPatches": [
+        "Clone app (default)",
+        "Hide navigation buttons (default)"
+      ],
+      "failedPatches": [],
+      "originBuild": "2026.10.11-9",
+      "publishedAt": "2026-10-11T16:31:09Z"
     }
   }
 }
