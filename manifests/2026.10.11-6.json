@@ -1,0 +1,127 @@
+{
+  "schema": 1,
+  "kind": "build",
+  "meta": {
+    "build": "2026.10.11-6",
+    "channel": "beta",
+    "publishedAt": "2026-10-11T12:53:56Z"
+  },
+  "files": {
+    "rar-experimental-v7.23.-arm64-v8a.apk": {
+      "name": "rar-experimental",
+      "version": "7.23.",
+      "appKey": "rar",
+      "appName": "RAR",
+      "arch": "arm64-v8a",
+      "fileType": "APK",
+      "brandKey": "morphe",
+      "brandName": "Morphe",
+      "variant": null,
+      "subVariant": "Experimental",
+      "packageName": "com.rarlab.rar",
+      "cli": "MorpheApp/morphe-desktop",
+      "patches": "rushiranpise/patches-1.23.0-dev.1.mpp",
+      "patchesSource": "rushiranpise/morphe-patches",
+      "engineBrand": null,
+      "patchBrand": null,
+      "densities": [
+        "160",
+        "240",
+        "320",
+        "480",
+        "640",
+        "65534"
+      ],
+      "nativeLibraries": [
+        "arm64-v8a",
+        "armeabi-v7a",
+        "x86",
+        "x86_64"
+      ],
+      "minSdk": "23",
+      "versionCode": "134",
+      "patchSources": [
+        "rushiranpise/patches-1.23.0-dev.1.mpp"
+      ],
+      "changelogUrls": [
+        "https://github.com/rushiranpise/morphe-patches/releases/tag/v1.23.0-dev.1"
+      ],
+      "changelogs": [
+        "https://github.com/rushiranpise/morphe-patches/releases/tag/v1.23.0-dev.1"
+      ],
+      "appliedPatches": [
+        "Unlock Pro"
+      ],
+      "skippedPatches": [
+        "Disable PairIP license check (default)",
+        "Provide Original app certificate (default)",
+        "Spoof Widevine / DRM level (default)",
+        "Fix Firebase after re-signing (default)",
+        "GmsCore support (MicroG) (default)",
+        "Spoof install source (default)",
+        "Spoof app signature (default)"
+      ],
+      "failedPatches": [],
+      "originBuild": "2026.10.11-6",
+      "publishedAt": "2026-10-11T12:53:56Z"
+    },
+    "rar-experimental-v7.23.-armeabi-v7a.apk": {
+      "name": "rar-experimental",
+      "version": "7.23.",
+      "appKey": "rar",
+      "appName": "RAR",
+      "arch": "armeabi-v7a",
+      "fileType": "APK",
+      "brandKey": "morphe",
+      "brandName": "Morphe",
+      "variant": null,
+      "subVariant": "Experimental",
+      "packageName": "com.rarlab.rar",
+      "cli": "MorpheApp/morphe-desktop",
+      "patches": "rushiranpise/patches-1.23.0-dev.1.mpp",
+      "patchesSource": "rushiranpise/morphe-patches",
+      "engineBrand": null,
+      "patchBrand": null,
+      "densities": [
+        "160",
+        "240",
+        "320",
+        "480",
+        "640",
+        "65534"
+      ],
+      "nativeLibraries": [
+        "arm64-v8a",
+        "armeabi-v7a",
+        "x86",
+        "x86_64"
+      ],
+      "minSdk": "23",
+      "versionCode": "134",
+      "patchSources": [
+        "rushiranpise/patches-1.23.0-dev.1.mpp"
+      ],
+      "changelogUrls": [
+        "https://github.com/rushiranpise/morphe-patches/releases/tag/v1.23.0-dev.1"
+      ],
+      "changelogs": [
+        "https://github.com/rushiranpise/morphe-patches/releases/tag/v1.23.0-dev.1"
+      ],
+      "appliedPatches": [
+        "Unlock Pro"
+      ],
+      "skippedPatches": [
+        "Disable PairIP license check (default)",
+        "Provide Original app certificate (default)",
+        "Spoof Widevine / DRM level (default)",
+        "Fix Firebase after re-signing (default)",
+        "GmsCore support (MicroG) (default)",
+        "Spoof install source (default)",
+        "Spoof app signature (default)"
+      ],
+      "failedPatches": [],
+      "originBuild": "2026.10.11-6",
+      "publishedAt": "2026-10-11T12:53:56Z"
+    }
+  }
+}
