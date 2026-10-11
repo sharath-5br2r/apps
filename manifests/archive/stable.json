@@ -4,7 +4,7 @@
   "meta": {
     "build": "stable",
     "channel": "stable",
-    "publishedAt": "2026-10-11T00:26:43Z"
+    "publishedAt": "2026-10-11T06:41:47Z"
   },
   "files": {
     "byair-experimental-v2.41.0-x86_64.apk": {
@@ -3469,326 +3469,6 @@
       "originBuild": "2026.10.10-5",
       "publishedAt": "2026-10-10T21:36:31Z"
     },
-    "proton-mail-v7.11.10-x86_64.apk": {
-      "name": "proton-mail",
-      "version": "7.11.10",
-      "appKey": "protonmail",
-      "appName": "Proton Mail",
-      "arch": "x86_64",
-      "fileType": "APK",
-      "brandKey": "morphe",
-      "brandName": "Morphe",
-      "variant": null,
-      "subVariant": null,
-      "packageName": "ch.protonmail.android",
-      "cli": "MorpheApp/morphe-desktop",
-      "patches": "hxreborn/patches-1.47.0.mpp",
-      "patchesSource": "hxreborn/morphe-patches",
-      "engineBrand": null,
-      "patchBrand": null,
-      "densities": [
-        "120",
-        "160",
-        "240",
-        "320",
-        "480",
-        "640",
-        "65534",
-        "65535"
-      ],
-      "nativeLibraries": [
-        "arm64-v8a",
-        "armeabi",
-        "armeabi-v7a",
-        "mips",
-        "mips64",
-        "x86",
-        "x86_64"
-      ],
-      "minSdk": "29",
-      "versionCode": "18325",
-      "patchSources": [
-        "hxreborn/patches-1.47.0.mpp"
-      ],
-      "changelogUrls": [
-        "https://github.com/hxreborn/morphe-patches/releases/tag/v1.47.0"
-      ],
-      "changelogs": [
-        "https://github.com/hxreborn/morphe-patches/releases/tag/v1.47.0"
-      ],
-      "appliedPatches": [
-        "AMOLED dark theme",
-        "Custom accent color",
-        "Hide upgrade promotions",
-        "Material 3 switches",
-        "Remove 'Sent from' signature",
-        "Remove free accounts limit",
-        "Scheduled Trash and Spam deletion",
-        "Unlock custom time picker"
-      ],
-      "skippedPatches": [
-        "Override certificate pinning (default)"
-      ],
-      "failedPatches": [],
-      "originBuild": "2026.10.10-5",
-      "publishedAt": "2026-10-10T21:42:30Z"
-    },
-    "proton-mail-v7.11.10-arm64-v8a.apk": {
-      "name": "proton-mail",
-      "version": "7.11.10",
-      "appKey": "protonmail",
-      "appName": "Proton Mail",
-      "arch": "arm64-v8a",
-      "fileType": "APK",
-      "brandKey": "morphe",
-      "brandName": "Morphe",
-      "variant": null,
-      "subVariant": null,
-      "packageName": "ch.protonmail.android",
-      "cli": "MorpheApp/morphe-desktop",
-      "patches": "hxreborn/patches-1.47.0.mpp",
-      "patchesSource": "hxreborn/morphe-patches",
-      "engineBrand": null,
-      "patchBrand": null,
-      "densities": [
-        "120",
-        "160",
-        "240",
-        "320",
-        "480",
-        "640",
-        "65534",
-        "65535"
-      ],
-      "nativeLibraries": [
-        "arm64-v8a",
-        "armeabi",
-        "armeabi-v7a",
-        "mips",
-        "mips64",
-        "x86",
-        "x86_64"
-      ],
-      "minSdk": "29",
-      "versionCode": "18325",
-      "patchSources": [
-        "hxreborn/patches-1.47.0.mpp"
-      ],
-      "changelogUrls": [
-        "https://github.com/hxreborn/morphe-patches/releases/tag/v1.47.0"
-      ],
-      "changelogs": [
-        "https://github.com/hxreborn/morphe-patches/releases/tag/v1.47.0"
-      ],
-      "appliedPatches": [
-        "AMOLED dark theme",
-        "Custom accent color",
-        "Hide upgrade promotions",
-        "Material 3 switches",
-        "Remove 'Sent from' signature",
-        "Remove free accounts limit",
-        "Scheduled Trash and Spam deletion",
-        "Unlock custom time picker"
-      ],
-      "skippedPatches": [
-        "Override certificate pinning (default)"
-      ],
-      "failedPatches": [],
-      "originBuild": "2026.10.10-5",
-      "publishedAt": "2026-10-10T21:42:30Z"
-    },
-    "proton-mail-v7.11.10-x86.apk": {
-      "name": "proton-mail",
-      "version": "7.11.10",
-      "appKey": "protonmail",
-      "appName": "Proton Mail",
-      "arch": "x86",
-      "fileType": "APK",
-      "brandKey": "morphe",
-      "brandName": "Morphe",
-      "variant": null,
-      "subVariant": null,
-      "packageName": "ch.protonmail.android",
-      "cli": "MorpheApp/morphe-desktop",
-      "patches": "hxreborn/patches-1.47.0.mpp",
-      "patchesSource": "hxreborn/morphe-patches",
-      "engineBrand": null,
-      "patchBrand": null,
-      "densities": [
-        "120",
-        "160",
-        "240",
-        "320",
-        "480",
-        "640",
-        "65534",
-        "65535"
-      ],
-      "nativeLibraries": [
-        "arm64-v8a",
-        "armeabi",
-        "armeabi-v7a",
-        "mips",
-        "mips64",
-        "x86",
-        "x86_64"
-      ],
-      "minSdk": "29",
-      "versionCode": "18325",
-      "patchSources": [
-        "hxreborn/patches-1.47.0.mpp"
-      ],
-      "changelogUrls": [
-        "https://github.com/hxreborn/morphe-patches/releases/tag/v1.47.0"
-      ],
-      "changelogs": [
-        "https://github.com/hxreborn/morphe-patches/releases/tag/v1.47.0"
-      ],
-      "appliedPatches": [
-        "AMOLED dark theme",
-        "Custom accent color",
-        "Hide upgrade promotions",
-        "Material 3 switches",
-        "Remove 'Sent from' signature",
-        "Remove free accounts limit",
-        "Scheduled Trash and Spam deletion",
-        "Unlock custom time picker"
-      ],
-      "skippedPatches": [
-        "Override certificate pinning (default)"
-      ],
-      "failedPatches": [],
-      "originBuild": "2026.10.10-5",
-      "publishedAt": "2026-10-10T21:42:30Z"
-    },
-    "proton-mail-v7.11.10-armeabi-v7a.apk": {
-      "name": "proton-mail",
-      "version": "7.11.10",
-      "appKey": "protonmail",
-      "appName": "Proton Mail",
-      "arch": "armeabi-v7a",
-      "fileType": "APK",
-      "brandKey": "morphe",
-      "brandName": "Morphe",
-      "variant": null,
-      "subVariant": null,
-      "packageName": "ch.protonmail.android",
-      "cli": "MorpheApp/morphe-desktop",
-      "patches": "hxreborn/patches-1.47.0.mpp",
-      "patchesSource": "hxreborn/morphe-patches",
-      "engineBrand": null,
-      "patchBrand": null,
-      "densities": [
-        "120",
-        "160",
-        "240",
-        "320",
-        "480",
-        "640",
-        "65534",
-        "65535"
-      ],
-      "nativeLibraries": [
-        "arm64-v8a",
-        "armeabi",
-        "armeabi-v7a",
-        "mips",
-        "mips64",
-        "x86",
-        "x86_64"
-      ],
-      "minSdk": "29",
-      "versionCode": "18325",
-      "patchSources": [
-        "hxreborn/patches-1.47.0.mpp"
-      ],
-      "changelogUrls": [
-        "https://github.com/hxreborn/morphe-patches/releases/tag/v1.47.0"
-      ],
-      "changelogs": [
-        "https://github.com/hxreborn/morphe-patches/releases/tag/v1.47.0"
-      ],
-      "appliedPatches": [
-        "AMOLED dark theme",
-        "Custom accent color",
-        "Hide upgrade promotions",
-        "Material 3 switches",
-        "Remove 'Sent from' signature",
-        "Remove free accounts limit",
-        "Scheduled Trash and Spam deletion",
-        "Unlock custom time picker"
-      ],
-      "skippedPatches": [
-        "Override certificate pinning (default)"
-      ],
-      "failedPatches": [],
-      "originBuild": "2026.10.10-5",
-      "publishedAt": "2026-10-10T21:42:30Z"
-    },
-    "proton-mail-v7.11.10-all.apk": {
-      "name": "proton-mail",
-      "version": "7.11.10",
-      "appKey": "protonmail",
-      "appName": "Proton Mail",
-      "arch": "all",
-      "fileType": "APK",
-      "brandKey": "morphe",
-      "brandName": "Morphe",
-      "variant": null,
-      "subVariant": null,
-      "packageName": "ch.protonmail.android",
-      "cli": "MorpheApp/morphe-desktop",
-      "patches": "hxreborn/patches-1.47.0.mpp",
-      "patchesSource": "hxreborn/morphe-patches",
-      "engineBrand": null,
-      "patchBrand": null,
-      "densities": [
-        "120",
-        "160",
-        "240",
-        "320",
-        "480",
-        "640",
-        "65534",
-        "65535"
-      ],
-      "nativeLibraries": [
-        "arm64-v8a",
-        "armeabi",
-        "armeabi-v7a",
-        "mips",
-        "mips64",
-        "x86",
-        "x86_64"
-      ],
-      "minSdk": "29",
-      "versionCode": "18325",
-      "patchSources": [
-        "hxreborn/patches-1.47.0.mpp"
-      ],
-      "changelogUrls": [
-        "https://github.com/hxreborn/morphe-patches/releases/tag/v1.47.0"
-      ],
-      "changelogs": [
-        "https://github.com/hxreborn/morphe-patches/releases/tag/v1.47.0"
-      ],
-      "appliedPatches": [
-        "AMOLED dark theme",
-        "Custom accent color",
-        "Hide upgrade promotions",
-        "Material 3 switches",
-        "Remove 'Sent from' signature",
-        "Remove free accounts limit",
-        "Scheduled Trash and Spam deletion",
-        "Unlock custom time picker"
-      ],
-      "skippedPatches": [
-        "Override certificate pinning (default)"
-      ],
-      "failedPatches": [],
-      "originBuild": "2026.10.10-5",
-      "publishedAt": "2026-10-10T21:42:30Z"
-    },
     "atvtools-v1.3.2-arm64-v8a.apk": {
       "name": "atvtools",
       "version": "1.3.2",
@@ -4830,6 +4510,274 @@
       "failedPatches": [],
       "originBuild": "2026.10.10-5",
       "publishedAt": "2026-10-10T21:43:10Z"
+    },
+    "facebook-v582.0.0.50.54-arm64-v8a.apk": {
+      "name": "facebook",
+      "version": "582.0.0.50.54",
+      "appKey": "facebook",
+      "appName": "Facebook",
+      "arch": "arm64-v8a",
+      "fileType": "APK",
+      "brandKey": "hushfacebook",
+      "brandName": "HushFacebook",
+      "variant": null,
+      "subVariant": null,
+      "packageName": "com.facebook.katana",
+      "cli": "MorpheApp/morphe-desktop",
+      "patches": "SysAdminDoc/patches-0.10.0.mpp",
+      "patchesSource": "SysAdminDoc/HushFacebook",
+      "engineBrand": null,
+      "patchBrand": null,
+      "densities": [
+        "120",
+        "160",
+        "240",
+        "320",
+        "480",
+        "640",
+        "65534",
+        "65535"
+      ],
+      "nativeLibraries": [
+        "arm64-v8a"
+      ],
+      "minSdk": "30",
+      "versionCode": "475417104",
+      "patchSources": [
+        "SysAdminDoc/patches-0.10.0.mpp"
+      ],
+      "changelogUrls": [
+        "https://github.com/SysAdminDoc/HushFacebook/releases/tag/v0.10.0"
+      ],
+      "changelogs": [
+        "https://github.com/SysAdminDoc/HushFacebook/releases/tag/v0.10.0"
+      ],
+      "appliedPatches": [
+        "Allow screenshots",
+        "Block Instant Games ads",
+        "Block ad telemetry",
+        "Block background ad prefetch",
+        "Block background-return feed refresh",
+        "Block promotional notifications",
+        "Block screenshot detection",
+        "Clean up Facebook's chat list",
+        "Clean up Reels",
+        "Comment sheet options",
+        "Default comment order",
+        "Default playback quality",
+        "Disable Audience Network",
+        "Don't send reel watch history",
+        "Download any photo",
+        "Download any reel",
+        "Download any story",
+        "Download any video",
+        "Following feed on Home",
+        "Force dark mode",
+        "Hide AI-detected posts",
+        "Hide Menu promotions",
+        "Hide Meta AI comment summaries",
+        "Hide Meta AI in search",
+        "Hide Meta AI questions under posts",
+        "Hide Meta upsells",
+        "Hide Reels in the feed",
+        "Hide Stories tray",
+        "Hide affiliate product links",
+        "Hide post prompts",
+        "Hide posts by words",
+        "Hide read receipts",
+        "Hide reel interest prompts",
+        "Hide seen posts",
+        "Hide sponsored Marketplace listings",
+        "Hide sponsored posts",
+        "Hide sponsored profile posts",
+        "Hide sponsored reels",
+        "Hide sponsored search results",
+        "Hide sponsored stories",
+        "Hide suggested and promoted posts",
+        "Hide suggested stories",
+        "Hide tab badges",
+        "Hide tabs",
+        "Hide the Feeds header",
+        "Hide the Get Messenger card",
+        "Hide the Reels tab",
+        "Hide the Reels tab dot",
+        "Hide typing indicator",
+        "Hold a reel for 2x",
+        "Hold back analytics uploads",
+        "Hushfacebook in the Menu",
+        "Hushfacebook settings",
+        "Install beside Meta's apps",
+        "Keep post dates",
+        "Keep the progress bar",
+        "Keep the reel speed",
+        "Marketplace only",
+        "Open Messenger from the top bar",
+        "Open links in external browser",
+        "Open on a chosen tab",
+        "Picture-in-picture",
+        "Restore screens on re-signed builds",
+        "Resume long videos",
+        "Sanitize sharing links",
+        "Send chat photos and videos at original quality",
+        "Share sheet items",
+        "Show View profile on Marketplace sellers",
+        "Start on x86 devices",
+        "Stop Story auto-advance",
+        "Stop update prompts",
+        "Tab bar at the bottom",
+        "Tag suggestions only after @",
+        "Tap to play",
+        "Turn off HDR brightness",
+        "Turn off auto-translation",
+        "Turn off double tap to like",
+        "Turn off haptics",
+        "Turn off screen transitions",
+        "Unlock app icons",
+        "Use the phone's emoji",
+        "Use the system font",
+        "View stories anonymously",
+        "Accent color"
+      ],
+      "skippedPatches": [
+        "AMOLED black theme (default)",
+        "Material You theme (default)",
+        "Disable Play Store updates (default)"
+      ],
+      "failedPatches": [],
+      "originBuild": "2026.10.11-3",
+      "publishedAt": "2026-10-11T06:24:38Z"
+    },
+    "threads-v450.0.0.51.78-arm64-v8a.apk": {
+      "name": "threads",
+      "version": "450.0.0.51.78",
+      "appKey": "threads",
+      "appName": "Threads",
+      "arch": "arm64-v8a",
+      "fileType": "APK",
+      "brandKey": "hushthreads",
+      "brandName": "HushThreads",
+      "variant": null,
+      "subVariant": null,
+      "packageName": "com.instagram.barcelona",
+      "cli": "MorpheApp/morphe-desktop",
+      "patches": "SysAdminDoc/patches-0.0.13.mpp",
+      "patchesSource": "SysAdminDoc/HushThreads",
+      "engineBrand": null,
+      "patchBrand": null,
+      "densities": [
+        "160",
+        "240",
+        "320",
+        "480",
+        "640",
+        "65534",
+        "65535"
+      ],
+      "nativeLibraries": [
+        "arm64-v8a"
+      ],
+      "minSdk": "28",
+      "versionCode": "2147483647",
+      "patchSources": [
+        "SysAdminDoc/patches-0.0.13.mpp"
+      ],
+      "changelogUrls": [
+        "https://github.com/SysAdminDoc/HushThreads/releases/tag/v0.0.13"
+      ],
+      "changelogs": [
+        "https://github.com/SysAdminDoc/HushThreads/releases/tag/v0.0.13"
+      ],
+      "appliedPatches": [
+        "Block background-return feed refresh",
+        "Change version code",
+        "Disable analytics",
+        "Disable screenshot detection",
+        "Disable video autoplay",
+        "Hide ads",
+        "Hide ghost post bubbles",
+        "Hide suggested users",
+        "Hide the Instagram button",
+        "HushThreads settings",
+        "Max image quality",
+        "Open links in browser",
+        "Pure black dark mode",
+        "Remove share targets",
+        "Remove the advertising ID",
+        "Restore screens on re-signed builds",
+        "Sanitize sharing links",
+        "Save photos and videos",
+        "Trust user-added certificates"
+      ],
+      "skippedPatches": [],
+      "failedPatches": [],
+      "originBuild": "2026.10.11-3",
+      "publishedAt": "2026-10-11T06:25:21Z"
+    },
+    "threads-v450.0.0.51.78-x86_64.apk": {
+      "name": "threads",
+      "version": "450.0.0.51.78",
+      "appKey": "threads",
+      "appName": "Threads",
+      "arch": "x86_64",
+      "fileType": "APK",
+      "brandKey": "hushthreads",
+      "brandName": "HushThreads",
+      "variant": null,
+      "subVariant": null,
+      "packageName": "com.instagram.barcelona",
+      "cli": "MorpheApp/morphe-desktop",
+      "patches": "SysAdminDoc/patches-0.0.13.mpp",
+      "patchesSource": "SysAdminDoc/HushThreads",
+      "engineBrand": null,
+      "patchBrand": null,
+      "densities": [
+        "160",
+        "240",
+        "320",
+        "480",
+        "640",
+        "65534",
+        "65535"
+      ],
+      "nativeLibraries": [
+        "x86_64"
+      ],
+      "minSdk": "28",
+      "versionCode": "2147483647",
+      "patchSources": [
+        "SysAdminDoc/patches-0.0.13.mpp"
+      ],
+      "changelogUrls": [
+        "https://github.com/SysAdminDoc/HushThreads/releases/tag/v0.0.13"
+      ],
+      "changelogs": [
+        "https://github.com/SysAdminDoc/HushThreads/releases/tag/v0.0.13"
+      ],
+      "appliedPatches": [
+        "Block background-return feed refresh",
+        "Change version code",
+        "Disable analytics",
+        "Disable screenshot detection",
+        "Disable video autoplay",
+        "Hide ads",
+        "Hide ghost post bubbles",
+        "Hide suggested users",
+        "Hide the Instagram button",
+        "HushThreads settings",
+        "Max image quality",
+        "Open links in browser",
+        "Pure black dark mode",
+        "Remove share targets",
+        "Remove the advertising ID",
+        "Restore screens on re-signed builds",
+        "Sanitize sharing links",
+        "Save photos and videos",
+        "Trust user-added certificates"
+      ],
+      "skippedPatches": [],
+      "failedPatches": [],
+      "originBuild": "2026.10.11-3",
+      "publishedAt": "2026-10-11T06:25:21Z"
     }
   }
 }
