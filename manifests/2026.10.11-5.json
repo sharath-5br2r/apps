@@ -1,0 +1,2092 @@
+{
+  "schema": 1,
+  "kind": "build",
+  "meta": {
+    "build": "2026.10.11-5",
+    "channel": "stable",
+    "publishedAt": "2026-10-11T12:49:13Z"
+  },
+  "files": {
+    "fairemail-v1.2338-arm64-v8a.apk": {
+      "name": "fairemail",
+      "version": "1.2338",
+      "appKey": "fairemail",
+      "appName": "FairEmail",
+      "arch": "arm64-v8a",
+      "fileType": "APK",
+      "brandKey": "heval",
+      "brandName": "Heval",
+      "variant": null,
+      "subVariant": null,
+      "packageName": "eu.faircode.email",
+      "cli": "MorpheApp/morphe-desktop",
+      "patches": "heval99/patches-1.13.0.mpp",
+      "patchesSource": "heval99/Heval-Morphe-Patches",
+      "engineBrand": null,
+      "patchBrand": null,
+      "densities": [
+        "120",
+        "160",
+        "240",
+        "320",
+        "480",
+        "640",
+        "65534",
+        "65535"
+      ],
+      "nativeLibraries": [
+        "arm64-v8a",
+        "armeabi-v7a",
+        "x86",
+        "x86_64"
+      ],
+      "minSdk": "23",
+      "versionCode": "2338",
+      "patchSources": [
+        "heval99/patches-1.13.0.mpp"
+      ],
+      "changelogUrls": [
+        "https://github.com/heval99/Heval-Morphe-Patches/releases/tag/v1.13.0"
+      ],
+      "changelogs": [
+        "https://github.com/heval99/Heval-Morphe-Patches/releases/tag/v1.13.0"
+      ],
+      "appliedPatches": [
+        "Enable Pro"
+      ],
+      "skippedPatches": [],
+      "failedPatches": [],
+      "originBuild": "2026.10.11-5",
+      "publishedAt": "2026-10-11T12:16:12Z"
+    },
+    "fairemail-v1.2338-x86.apk": {
+      "name": "fairemail",
+      "version": "1.2338",
+      "appKey": "fairemail",
+      "appName": "FairEmail",
+      "arch": "x86",
+      "fileType": "APK",
+      "brandKey": "heval",
+      "brandName": "Heval",
+      "variant": null,
+      "subVariant": null,
+      "packageName": "eu.faircode.email",
+      "cli": "MorpheApp/morphe-desktop",
+      "patches": "heval99/patches-1.13.0.mpp",
+      "patchesSource": "heval99/Heval-Morphe-Patches",
+      "engineBrand": null,
+      "patchBrand": null,
+      "densities": [
+        "120",
+        "160",
+        "240",
+        "320",
+        "480",
+        "640",
+        "65534",
+        "65535"
+      ],
+      "nativeLibraries": [
+        "arm64-v8a",
+        "armeabi-v7a",
+        "x86",
+        "x86_64"
+      ],
+      "minSdk": "23",
+      "versionCode": "2338",
+      "patchSources": [
+        "heval99/patches-1.13.0.mpp"
+      ],
+      "changelogUrls": [
+        "https://github.com/heval99/Heval-Morphe-Patches/releases/tag/v1.13.0"
+      ],
+      "changelogs": [
+        "https://github.com/heval99/Heval-Morphe-Patches/releases/tag/v1.13.0"
+      ],
+      "appliedPatches": [
+        "Enable Pro"
+      ],
+      "skippedPatches": [],
+      "failedPatches": [],
+      "originBuild": "2026.10.11-5",
+      "publishedAt": "2026-10-11T12:16:12Z"
+    },
+    "fairemail-v1.2338-all.apk": {
+      "name": "fairemail",
+      "version": "1.2338",
+      "appKey": "fairemail",
+      "appName": "FairEmail",
+      "arch": "all",
+      "fileType": "APK",
+      "brandKey": "heval",
+      "brandName": "Heval",
+      "variant": null,
+      "subVariant": null,
+      "packageName": "eu.faircode.email",
+      "cli": "MorpheApp/morphe-desktop",
+      "patches": "heval99/patches-1.13.0.mpp",
+      "patchesSource": "heval99/Heval-Morphe-Patches",
+      "engineBrand": null,
+      "patchBrand": null,
+      "densities": [
+        "120",
+        "160",
+        "240",
+        "320",
+        "480",
+        "640",
+        "65534",
+        "65535"
+      ],
+      "nativeLibraries": [
+        "arm64-v8a",
+        "armeabi-v7a",
+        "x86",
+        "x86_64"
+      ],
+      "minSdk": "23",
+      "versionCode": "2338",
+      "patchSources": [
+        "heval99/patches-1.13.0.mpp"
+      ],
+      "changelogUrls": [
+        "https://github.com/heval99/Heval-Morphe-Patches/releases/tag/v1.13.0"
+      ],
+      "changelogs": [
+        "https://github.com/heval99/Heval-Morphe-Patches/releases/tag/v1.13.0"
+      ],
+      "appliedPatches": [
+        "Enable Pro"
+      ],
+      "skippedPatches": [],
+      "failedPatches": [],
+      "originBuild": "2026.10.11-5",
+      "publishedAt": "2026-10-11T12:16:12Z"
+    },
+    "fairemail-v1.2338-armeabi-v7a.apk": {
+      "name": "fairemail",
+      "version": "1.2338",
+      "appKey": "fairemail",
+      "appName": "FairEmail",
+      "arch": "armeabi-v7a",
+      "fileType": "APK",
+      "brandKey": "heval",
+      "brandName": "Heval",
+      "variant": null,
+      "subVariant": null,
+      "packageName": "eu.faircode.email",
+      "cli": "MorpheApp/morphe-desktop",
+      "patches": "heval99/patches-1.13.0.mpp",
+      "patchesSource": "heval99/Heval-Morphe-Patches",
+      "engineBrand": null,
+      "patchBrand": null,
+      "densities": [
+        "120",
+        "160",
+        "240",
+        "320",
+        "480",
+        "640",
+        "65534",
+        "65535"
+      ],
+      "nativeLibraries": [
+        "arm64-v8a",
+        "armeabi-v7a",
+        "x86",
+        "x86_64"
+      ],
+      "minSdk": "23",
+      "versionCode": "2338",
+      "patchSources": [
+        "heval99/patches-1.13.0.mpp"
+      ],
+      "changelogUrls": [
+        "https://github.com/heval99/Heval-Morphe-Patches/releases/tag/v1.13.0"
+      ],
+      "changelogs": [
+        "https://github.com/heval99/Heval-Morphe-Patches/releases/tag/v1.13.0"
+      ],
+      "appliedPatches": [
+        "Enable Pro"
+      ],
+      "skippedPatches": [],
+      "failedPatches": [],
+      "originBuild": "2026.10.11-5",
+      "publishedAt": "2026-10-11T12:16:12Z"
+    },
+    "fairemail-v1.2338-x86_64.apk": {
+      "name": "fairemail",
+      "version": "1.2338",
+      "appKey": "fairemail",
+      "appName": "FairEmail",
+      "arch": "x86_64",
+      "fileType": "APK",
+      "brandKey": "heval",
+      "brandName": "Heval",
+      "variant": null,
+      "subVariant": null,
+      "packageName": "eu.faircode.email",
+      "cli": "MorpheApp/morphe-desktop",
+      "patches": "heval99/patches-1.13.0.mpp",
+      "patchesSource": "heval99/Heval-Morphe-Patches",
+      "engineBrand": null,
+      "patchBrand": null,
+      "densities": [
+        "120",
+        "160",
+        "240",
+        "320",
+        "480",
+        "640",
+        "65534",
+        "65535"
+      ],
+      "nativeLibraries": [
+        "arm64-v8a",
+        "armeabi-v7a",
+        "x86",
+        "x86_64"
+      ],
+      "minSdk": "23",
+      "versionCode": "2338",
+      "patchSources": [
+        "heval99/patches-1.13.0.mpp"
+      ],
+      "changelogUrls": [
+        "https://github.com/heval99/Heval-Morphe-Patches/releases/tag/v1.13.0"
+      ],
+      "changelogs": [
+        "https://github.com/heval99/Heval-Morphe-Patches/releases/tag/v1.13.0"
+      ],
+      "appliedPatches": [
+        "Enable Pro"
+      ],
+      "skippedPatches": [],
+      "failedPatches": [],
+      "originBuild": "2026.10.11-5",
+      "publishedAt": "2026-10-11T12:16:12Z"
+    },
+    "proton-mail-experimental-v7.11.6-all.apk": {
+      "name": "proton-mail-experimental",
+      "version": "7.11.6",
+      "appKey": "protonmail",
+      "appName": "Proton Mail",
+      "arch": "all",
+      "fileType": "APK",
+      "brandKey": "d",
+      "brandName": "D",
+      "variant": null,
+      "subVariant": "Experimental",
+      "packageName": "ch.protonmail.android",
+      "cli": "MorpheApp/morphe-desktop",
+      "patches": "SatanMerde/patches-1.52.0.mpp",
+      "patchesSource": "SatanMerde/D-moniakPatches",
+      "engineBrand": null,
+      "patchBrand": null,
+      "densities": [
+        "120",
+        "160",
+        "240",
+        "320",
+        "480",
+        "640",
+        "65534",
+        "65535"
+      ],
+      "nativeLibraries": [
+        "arm64-v8a",
+        "armeabi",
+        "armeabi-v7a",
+        "mips",
+        "mips64",
+        "x86",
+        "x86_64"
+      ],
+      "minSdk": "29",
+      "versionCode": "18320",
+      "patchSources": [
+        "SatanMerde/patches-1.52.0.mpp"
+      ],
+      "changelogUrls": [
+        "https://github.com/SatanMerde/D-moniakPatches/releases/tag/v1.52.0"
+      ],
+      "changelogs": [
+        "https://github.com/SatanMerde/D-moniakPatches/releases/tag/v1.52.0"
+      ],
+      "appliedPatches": [
+        "AMOLED Black Theme - Proton Mail (Experimental)",
+        "Declutter UI & Hide Upsells - Proton Mail (Experimental)",
+        "Enhanced Privacy & Tracker Blocker - Proton Mail (Experimental)"
+      ],
+      "skippedPatches": [
+        "Universal AMOLED Black Theme (Experimental) (default)",
+        "Universal Bypass Play Store Install Check (Experimental) (default)",
+        "Universal App Clone (Experimental) (default)",
+        "Universal Disable Haptics & Vibration (Experimental) (default)",
+        "GmsCore (MicroG) Support (Experimental) (default)",
+        "Force 120Hz High Refresh Rate (Universal) (default)",
+        "Keep Screen Awake (Universal) (default)",
+        "Universal Enable Screen Rotation (Experimental) (default)",
+        "Universal WebView Debugging (Experimental) (default)"
+      ],
+      "failedPatches": [],
+      "originBuild": "2026.10.11-5",
+      "publishedAt": "2026-10-11T12:20:57Z"
+    },
+    "proton-mail-experimental-v7.11.6-x86.apk": {
+      "name": "proton-mail-experimental",
+      "version": "7.11.6",
+      "appKey": "protonmail",
+      "appName": "Proton Mail",
+      "arch": "x86",
+      "fileType": "APK",
+      "brandKey": "d",
+      "brandName": "D",
+      "variant": null,
+      "subVariant": "Experimental",
+      "packageName": "ch.protonmail.android",
+      "cli": "MorpheApp/morphe-desktop",
+      "patches": "SatanMerde/patches-1.52.0.mpp",
+      "patchesSource": "SatanMerde/D-moniakPatches",
+      "engineBrand": null,
+      "patchBrand": null,
+      "densities": [
+        "120",
+        "160",
+        "240",
+        "320",
+        "480",
+        "640",
+        "65534",
+        "65535"
+      ],
+      "nativeLibraries": [
+        "arm64-v8a",
+        "armeabi",
+        "armeabi-v7a",
+        "mips",
+        "mips64",
+        "x86",
+        "x86_64"
+      ],
+      "minSdk": "29",
+      "versionCode": "18320",
+      "patchSources": [
+        "SatanMerde/patches-1.52.0.mpp"
+      ],
+      "changelogUrls": [
+        "https://github.com/SatanMerde/D-moniakPatches/releases/tag/v1.52.0"
+      ],
+      "changelogs": [
+        "https://github.com/SatanMerde/D-moniakPatches/releases/tag/v1.52.0"
+      ],
+      "appliedPatches": [
+        "AMOLED Black Theme - Proton Mail (Experimental)",
+        "Declutter UI & Hide Upsells - Proton Mail (Experimental)",
+        "Enhanced Privacy & Tracker Blocker - Proton Mail (Experimental)"
+      ],
+      "skippedPatches": [
+        "Universal AMOLED Black Theme (Experimental) (default)",
+        "Universal Bypass Play Store Install Check (Experimental) (default)",
+        "Universal App Clone (Experimental) (default)",
+        "Universal Disable Haptics & Vibration (Experimental) (default)",
+        "GmsCore (MicroG) Support (Experimental) (default)",
+        "Force 120Hz High Refresh Rate (Universal) (default)",
+        "Keep Screen Awake (Universal) (default)",
+        "Universal Enable Screen Rotation (Experimental) (default)",
+        "Universal WebView Debugging (Experimental) (default)"
+      ],
+      "failedPatches": [],
+      "originBuild": "2026.10.11-5",
+      "publishedAt": "2026-10-11T12:20:57Z"
+    },
+    "proton-mail-experimental-v7.11.6-arm64-v8a.apk": {
+      "name": "proton-mail-experimental",
+      "version": "7.11.6",
+      "appKey": "protonmail",
+      "appName": "Proton Mail",
+      "arch": "arm64-v8a",
+      "fileType": "APK",
+      "brandKey": "d",
+      "brandName": "D",
+      "variant": null,
+      "subVariant": "Experimental",
+      "packageName": "ch.protonmail.android",
+      "cli": "MorpheApp/morphe-desktop",
+      "patches": "SatanMerde/patches-1.52.0.mpp",
+      "patchesSource": "SatanMerde/D-moniakPatches",
+      "engineBrand": null,
+      "patchBrand": null,
+      "densities": [
+        "120",
+        "160",
+        "240",
+        "320",
+        "480",
+        "640",
+        "65534",
+        "65535"
+      ],
+      "nativeLibraries": [
+        "arm64-v8a",
+        "armeabi",
+        "armeabi-v7a",
+        "mips",
+        "mips64",
+        "x86",
+        "x86_64"
+      ],
+      "minSdk": "29",
+      "versionCode": "18320",
+      "patchSources": [
+        "SatanMerde/patches-1.52.0.mpp"
+      ],
+      "changelogUrls": [
+        "https://github.com/SatanMerde/D-moniakPatches/releases/tag/v1.52.0"
+      ],
+      "changelogs": [
+        "https://github.com/SatanMerde/D-moniakPatches/releases/tag/v1.52.0"
+      ],
+      "appliedPatches": [
+        "AMOLED Black Theme - Proton Mail (Experimental)",
+        "Declutter UI & Hide Upsells - Proton Mail (Experimental)",
+        "Enhanced Privacy & Tracker Blocker - Proton Mail (Experimental)"
+      ],
+      "skippedPatches": [
+        "Universal AMOLED Black Theme (Experimental) (default)",
+        "Universal Bypass Play Store Install Check (Experimental) (default)",
+        "Universal App Clone (Experimental) (default)",
+        "Universal Disable Haptics & Vibration (Experimental) (default)",
+        "GmsCore (MicroG) Support (Experimental) (default)",
+        "Force 120Hz High Refresh Rate (Universal) (default)",
+        "Keep Screen Awake (Universal) (default)",
+        "Universal Enable Screen Rotation (Experimental) (default)",
+        "Universal WebView Debugging (Experimental) (default)"
+      ],
+      "failedPatches": [],
+      "originBuild": "2026.10.11-5",
+      "publishedAt": "2026-10-11T12:20:57Z"
+    },
+    "proton-mail-experimental-v7.11.6-armeabi-v7a.apk": {
+      "name": "proton-mail-experimental",
+      "version": "7.11.6",
+      "appKey": "protonmail",
+      "appName": "Proton Mail",
+      "arch": "armeabi-v7a",
+      "fileType": "APK",
+      "brandKey": "d",
+      "brandName": "D",
+      "variant": null,
+      "subVariant": "Experimental",
+      "packageName": "ch.protonmail.android",
+      "cli": "MorpheApp/morphe-desktop",
+      "patches": "SatanMerde/patches-1.52.0.mpp",
+      "patchesSource": "SatanMerde/D-moniakPatches",
+      "engineBrand": null,
+      "patchBrand": null,
+      "densities": [
+        "120",
+        "160",
+        "240",
+        "320",
+        "480",
+        "640",
+        "65534",
+        "65535"
+      ],
+      "nativeLibraries": [
+        "arm64-v8a",
+        "armeabi",
+        "armeabi-v7a",
+        "mips",
+        "mips64",
+        "x86",
+        "x86_64"
+      ],
+      "minSdk": "29",
+      "versionCode": "18320",
+      "patchSources": [
+        "SatanMerde/patches-1.52.0.mpp"
+      ],
+      "changelogUrls": [
+        "https://github.com/SatanMerde/D-moniakPatches/releases/tag/v1.52.0"
+      ],
+      "changelogs": [
+        "https://github.com/SatanMerde/D-moniakPatches/releases/tag/v1.52.0"
+      ],
+      "appliedPatches": [
+        "AMOLED Black Theme - Proton Mail (Experimental)",
+        "Declutter UI & Hide Upsells - Proton Mail (Experimental)",
+        "Enhanced Privacy & Tracker Blocker - Proton Mail (Experimental)"
+      ],
+      "skippedPatches": [
+        "Universal AMOLED Black Theme (Experimental) (default)",
+        "Universal Bypass Play Store Install Check (Experimental) (default)",
+        "Universal App Clone (Experimental) (default)",
+        "Universal Disable Haptics & Vibration (Experimental) (default)",
+        "GmsCore (MicroG) Support (Experimental) (default)",
+        "Force 120Hz High Refresh Rate (Universal) (default)",
+        "Keep Screen Awake (Universal) (default)",
+        "Universal Enable Screen Rotation (Experimental) (default)",
+        "Universal WebView Debugging (Experimental) (default)"
+      ],
+      "failedPatches": [],
+      "originBuild": "2026.10.11-5",
+      "publishedAt": "2026-10-11T12:20:57Z"
+    },
+    "proton-mail-experimental-v7.11.6-x86_64.apk": {
+      "name": "proton-mail-experimental",
+      "version": "7.11.6",
+      "appKey": "protonmail",
+      "appName": "Proton Mail",
+      "arch": "x86_64",
+      "fileType": "APK",
+      "brandKey": "d",
+      "brandName": "D",
+      "variant": null,
+      "subVariant": "Experimental",
+      "packageName": "ch.protonmail.android",
+      "cli": "MorpheApp/morphe-desktop",
+      "patches": "SatanMerde/patches-1.52.0.mpp",
+      "patchesSource": "SatanMerde/D-moniakPatches",
+      "engineBrand": null,
+      "patchBrand": null,
+      "densities": [
+        "120",
+        "160",
+        "240",
+        "320",
+        "480",
+        "640",
+        "65534",
+        "65535"
+      ],
+      "nativeLibraries": [
+        "arm64-v8a",
+        "armeabi",
+        "armeabi-v7a",
+        "mips",
+        "mips64",
+        "x86",
+        "x86_64"
+      ],
+      "minSdk": "29",
+      "versionCode": "18320",
+      "patchSources": [
+        "SatanMerde/patches-1.52.0.mpp"
+      ],
+      "changelogUrls": [
+        "https://github.com/SatanMerde/D-moniakPatches/releases/tag/v1.52.0"
+      ],
+      "changelogs": [
+        "https://github.com/SatanMerde/D-moniakPatches/releases/tag/v1.52.0"
+      ],
+      "appliedPatches": [
+        "AMOLED Black Theme - Proton Mail (Experimental)",
+        "Declutter UI & Hide Upsells - Proton Mail (Experimental)",
+        "Enhanced Privacy & Tracker Blocker - Proton Mail (Experimental)"
+      ],
+      "skippedPatches": [
+        "Universal AMOLED Black Theme (Experimental) (default)",
+        "Universal Bypass Play Store Install Check (Experimental) (default)",
+        "Universal App Clone (Experimental) (default)",
+        "Universal Disable Haptics & Vibration (Experimental) (default)",
+        "GmsCore (MicroG) Support (Experimental) (default)",
+        "Force 120Hz High Refresh Rate (Universal) (default)",
+        "Keep Screen Awake (Universal) (default)",
+        "Universal Enable Screen Rotation (Experimental) (default)",
+        "Universal WebView Debugging (Experimental) (default)"
+      ],
+      "failedPatches": [],
+      "originBuild": "2026.10.11-5",
+      "publishedAt": "2026-10-11T12:20:57Z"
+    },
+    "telegram-foss-experimental-v13.0.1-armeabi-v7a.apk": {
+      "name": "telegram-foss-experimental",
+      "version": "13.0.1",
+      "appKey": "telegram",
+      "appName": "Telegram",
+      "arch": "armeabi-v7a",
+      "fileType": "APK",
+      "brandKey": "hushtelegram",
+      "brandName": "HushTelegram",
+      "variant": "FOSS",
+      "subVariant": "Experimental",
+      "packageName": "org.telegram.messenger.web",
+      "cli": "MorpheApp/morphe-desktop",
+      "patches": "SysAdminDoc/patches-0.0.13.mpp",
+      "patchesSource": "SysAdminDoc/HushTelegram",
+      "engineBrand": null,
+      "patchBrand": null,
+      "densities": [
+        "120",
+        "160",
+        "240",
+        "320",
+        "480",
+        "640",
+        "65534",
+        "65535"
+      ],
+      "nativeLibraries": [
+        "arm64-v8a",
+        "armeabi-v7a",
+        "x86",
+        "x86_64"
+      ],
+      "minSdk": "28",
+      "versionCode": "71679",
+      "patchSources": [
+        "SysAdminDoc/patches-0.0.13.mpp"
+      ],
+      "changelogUrls": [
+        "https://github.com/SysAdminDoc/HushTelegram/releases/tag/v0.0.13"
+      ],
+      "changelogs": [
+        "https://github.com/SysAdminDoc/HushTelegram/releases/tag/v0.0.13"
+      ],
+      "appliedPatches": [
+        "AMOLED black",
+        "Add Repeat to the message menu",
+        "Allow chat blur on slower phones",
+        "Ask before sending a sticker",
+        "Change sticker size",
+        "Disable analytics",
+        "Disable call debug upload",
+        "Disable chat swipe actions",
+        "Disable double-tap reactions",
+        "Disable draft link previews",
+        "Disable pull to archive",
+        "Disable pull to next channel",
+        "Disable update checks",
+        "Exact numbers",
+        "Faster downloads",
+        "Folders by chat type",
+        "Gallery camera on tap",
+        "Hide Contacts tab",
+        "Hide Premium, gifts and Stars",
+        "Hide Send as button",
+        "Hide Stories",
+        "Hide Telegram Features and Invite Friends",
+        "Hide ads",
+        "Hide blocked users in groups",
+        "Hide channel bar buttons",
+        "Hide contacts on Telegram",
+        "Hide folder tab counters",
+        "Hide gallery camera tile",
+        "Hide greeting stickers",
+        "Hide keyboard on scroll",
+        "Hide messages by keyword",
+        "Hide phone number",
+        "Hide popular apps",
+        "Hide promotional banners",
+        "Hide recommendations",
+        "Hide sender names when forwarding",
+        "Hide sponsored proxy channel",
+        "Hide time on stickers",
+        "Hide translate bar",
+        "Holiday look all year",
+        "HushTelegram settings",
+        "Ignore mentions in muted chats",
+        "Keep deleted messages",
+        "Keep videos muted on volume keys",
+        "Message times with seconds",
+        "Open links externally",
+        "Play voice messages one at a time",
+        "Quiet contacts nag",
+        "Repair Firebase push registration",
+        "Reveal spoilers",
+        "Save downloaded files",
+        "Show user and chat IDs",
+        "Silence people outside your contacts",
+        "Start the camera on the rear lens",
+        "Strip link tracking",
+        "Swipe back on profiles",
+        "Translate with an outside service",
+        "Turn off beta debug logs",
+        "Turn off haptic feedback",
+        "Turn off reaction effects",
+        "UnifiedPush notifications",
+        "Use normal paste",
+        "Use system font",
+        "Voice messages in the music player"
+      ],
+      "skippedPatches": [
+        "Use registered Telegram API credentials (default)",
+        "HushTelegram icon and name (default)",
+        "Use registered Maps API key (default)",
+        "Black and white launch logo (default)"
+      ],
+      "failedPatches": [],
+      "originBuild": "2026.10.11-5",
+      "publishedAt": "2026-10-11T12:20:57Z"
+    },
+    "telegram-foss-experimental-v13.0.1-arm64-v8a.apk": {
+      "name": "telegram-foss-experimental",
+      "version": "13.0.1",
+      "appKey": "telegram",
+      "appName": "Telegram",
+      "arch": "arm64-v8a",
+      "fileType": "APK",
+      "brandKey": "hushtelegram",
+      "brandName": "HushTelegram",
+      "variant": "FOSS",
+      "subVariant": "Experimental",
+      "packageName": "org.telegram.messenger.web",
+      "cli": "MorpheApp/morphe-desktop",
+      "patches": "SysAdminDoc/patches-0.0.13.mpp",
+      "patchesSource": "SysAdminDoc/HushTelegram",
+      "engineBrand": null,
+      "patchBrand": null,
+      "densities": [
+        "120",
+        "160",
+        "240",
+        "320",
+        "480",
+        "640",
+        "65534",
+        "65535"
+      ],
+      "nativeLibraries": [
+        "arm64-v8a",
+        "armeabi-v7a",
+        "x86",
+        "x86_64"
+      ],
+      "minSdk": "28",
+      "versionCode": "71679",
+      "patchSources": [
+        "SysAdminDoc/patches-0.0.13.mpp"
+      ],
+      "changelogUrls": [
+        "https://github.com/SysAdminDoc/HushTelegram/releases/tag/v0.0.13"
+      ],
+      "changelogs": [
+        "https://github.com/SysAdminDoc/HushTelegram/releases/tag/v0.0.13"
+      ],
+      "appliedPatches": [
+        "AMOLED black",
+        "Add Repeat to the message menu",
+        "Allow chat blur on slower phones",
+        "Ask before sending a sticker",
+        "Change sticker size",
+        "Disable analytics",
+        "Disable call debug upload",
+        "Disable chat swipe actions",
+        "Disable double-tap reactions",
+        "Disable draft link previews",
+        "Disable pull to archive",
+        "Disable pull to next channel",
+        "Disable update checks",
+        "Exact numbers",
+        "Faster downloads",
+        "Folders by chat type",
+        "Gallery camera on tap",
+        "Hide Contacts tab",
+        "Hide Premium, gifts and Stars",
+        "Hide Send as button",
+        "Hide Stories",
+        "Hide Telegram Features and Invite Friends",
+        "Hide ads",
+        "Hide blocked users in groups",
+        "Hide channel bar buttons",
+        "Hide contacts on Telegram",
+        "Hide folder tab counters",
+        "Hide gallery camera tile",
+        "Hide greeting stickers",
+        "Hide keyboard on scroll",
+        "Hide messages by keyword",
+        "Hide phone number",
+        "Hide popular apps",
+        "Hide promotional banners",
+        "Hide recommendations",
+        "Hide sender names when forwarding",
+        "Hide sponsored proxy channel",
+        "Hide time on stickers",
+        "Hide translate bar",
+        "Holiday look all year",
+        "HushTelegram settings",
+        "Ignore mentions in muted chats",
+        "Keep deleted messages",
+        "Keep videos muted on volume keys",
+        "Message times with seconds",
+        "Open links externally",
+        "Play voice messages one at a time",
+        "Quiet contacts nag",
+        "Repair Firebase push registration",
+        "Reveal spoilers",
+        "Save downloaded files",
+        "Show user and chat IDs",
+        "Silence people outside your contacts",
+        "Start the camera on the rear lens",
+        "Strip link tracking",
+        "Swipe back on profiles",
+        "Translate with an outside service",
+        "Turn off beta debug logs",
+        "Turn off haptic feedback",
+        "Turn off reaction effects",
+        "UnifiedPush notifications",
+        "Use normal paste",
+        "Use system font",
+        "Voice messages in the music player"
+      ],
+      "skippedPatches": [
+        "Use registered Telegram API credentials (default)",
+        "HushTelegram icon and name (default)",
+        "Use registered Maps API key (default)",
+        "Black and white launch logo (default)"
+      ],
+      "failedPatches": [],
+      "originBuild": "2026.10.11-5",
+      "publishedAt": "2026-10-11T12:20:57Z"
+    },
+    "fairemail-experimental-v1.2337-all.apk": {
+      "name": "fairemail-experimental",
+      "version": "1.2337",
+      "appKey": "fairemail",
+      "appName": "FairEmail",
+      "arch": "all",
+      "fileType": "APK",
+      "brandKey": "heval",
+      "brandName": "Heval",
+      "variant": null,
+      "subVariant": "Experimental",
+      "packageName": "eu.faircode.email",
+      "cli": "MorpheApp/morphe-desktop",
+      "patches": "heval99/patches-1.13.0.mpp",
+      "patchesSource": "heval99/Heval-Morphe-Patches",
+      "engineBrand": null,
+      "patchBrand": null,
+      "densities": [
+        "120",
+        "160",
+        "240",
+        "320",
+        "480",
+        "640",
+        "65534",
+        "65535"
+      ],
+      "nativeLibraries": [
+        "arm64-v8a",
+        "armeabi-v7a",
+        "x86",
+        "x86_64"
+      ],
+      "minSdk": "23",
+      "versionCode": "2337",
+      "patchSources": [
+        "heval99/patches-1.13.0.mpp"
+      ],
+      "changelogUrls": [
+        "https://github.com/heval99/Heval-Morphe-Patches/releases/tag/v1.13.0"
+      ],
+      "changelogs": [
+        "https://github.com/heval99/Heval-Morphe-Patches/releases/tag/v1.13.0"
+      ],
+      "appliedPatches": [
+        "Enable Pro"
+      ],
+      "skippedPatches": [],
+      "failedPatches": [],
+      "originBuild": "2026.10.11-5",
+      "publishedAt": "2026-10-11T12:24:34Z"
+    },
+    "fairemail-experimental-v1.2337-x86_64.apk": {
+      "name": "fairemail-experimental",
+      "version": "1.2337",
+      "appKey": "fairemail",
+      "appName": "FairEmail",
+      "arch": "x86_64",
+      "fileType": "APK",
+      "brandKey": "heval",
+      "brandName": "Heval",
+      "variant": null,
+      "subVariant": "Experimental",
+      "packageName": "eu.faircode.email",
+      "cli": "MorpheApp/morphe-desktop",
+      "patches": "heval99/patches-1.13.0.mpp",
+      "patchesSource": "heval99/Heval-Morphe-Patches",
+      "engineBrand": null,
+      "patchBrand": null,
+      "densities": [
+        "120",
+        "160",
+        "240",
+        "320",
+        "480",
+        "640",
+        "65534",
+        "65535"
+      ],
+      "nativeLibraries": [
+        "arm64-v8a",
+        "armeabi-v7a",
+        "x86",
+        "x86_64"
+      ],
+      "minSdk": "23",
+      "versionCode": "2337",
+      "patchSources": [
+        "heval99/patches-1.13.0.mpp"
+      ],
+      "changelogUrls": [
+        "https://github.com/heval99/Heval-Morphe-Patches/releases/tag/v1.13.0"
+      ],
+      "changelogs": [
+        "https://github.com/heval99/Heval-Morphe-Patches/releases/tag/v1.13.0"
+      ],
+      "appliedPatches": [
+        "Enable Pro"
+      ],
+      "skippedPatches": [],
+      "failedPatches": [],
+      "originBuild": "2026.10.11-5",
+      "publishedAt": "2026-10-11T12:24:34Z"
+    },
+    "fairemail-experimental-v1.2337-x86.apk": {
+      "name": "fairemail-experimental",
+      "version": "1.2337",
+      "appKey": "fairemail",
+      "appName": "FairEmail",
+      "arch": "x86",
+      "fileType": "APK",
+      "brandKey": "heval",
+      "brandName": "Heval",
+      "variant": null,
+      "subVariant": "Experimental",
+      "packageName": "eu.faircode.email",
+      "cli": "MorpheApp/morphe-desktop",
+      "patches": "heval99/patches-1.13.0.mpp",
+      "patchesSource": "heval99/Heval-Morphe-Patches",
+      "engineBrand": null,
+      "patchBrand": null,
+      "densities": [
+        "120",
+        "160",
+        "240",
+        "320",
+        "480",
+        "640",
+        "65534",
+        "65535"
+      ],
+      "nativeLibraries": [
+        "arm64-v8a",
+        "armeabi-v7a",
+        "x86",
+        "x86_64"
+      ],
+      "minSdk": "23",
+      "versionCode": "2337",
+      "patchSources": [
+        "heval99/patches-1.13.0.mpp"
+      ],
+      "changelogUrls": [
+        "https://github.com/heval99/Heval-Morphe-Patches/releases/tag/v1.13.0"
+      ],
+      "changelogs": [
+        "https://github.com/heval99/Heval-Morphe-Patches/releases/tag/v1.13.0"
+      ],
+      "appliedPatches": [
+        "Enable Pro"
+      ],
+      "skippedPatches": [],
+      "failedPatches": [],
+      "originBuild": "2026.10.11-5",
+      "publishedAt": "2026-10-11T12:24:34Z"
+    },
+    "fairemail-experimental-v1.2337-arm64-v8a.apk": {
+      "name": "fairemail-experimental",
+      "version": "1.2337",
+      "appKey": "fairemail",
+      "appName": "FairEmail",
+      "arch": "arm64-v8a",
+      "fileType": "APK",
+      "brandKey": "heval",
+      "brandName": "Heval",
+      "variant": null,
+      "subVariant": "Experimental",
+      "packageName": "eu.faircode.email",
+      "cli": "MorpheApp/morphe-desktop",
+      "patches": "heval99/patches-1.13.0.mpp",
+      "patchesSource": "heval99/Heval-Morphe-Patches",
+      "engineBrand": null,
+      "patchBrand": null,
+      "densities": [
+        "120",
+        "160",
+        "240",
+        "320",
+        "480",
+        "640",
+        "65534",
+        "65535"
+      ],
+      "nativeLibraries": [
+        "arm64-v8a",
+        "armeabi-v7a",
+        "x86",
+        "x86_64"
+      ],
+      "minSdk": "23",
+      "versionCode": "2337",
+      "patchSources": [
+        "heval99/patches-1.13.0.mpp"
+      ],
+      "changelogUrls": [
+        "https://github.com/heval99/Heval-Morphe-Patches/releases/tag/v1.13.0"
+      ],
+      "changelogs": [
+        "https://github.com/heval99/Heval-Morphe-Patches/releases/tag/v1.13.0"
+      ],
+      "appliedPatches": [
+        "Enable Pro"
+      ],
+      "skippedPatches": [],
+      "failedPatches": [],
+      "originBuild": "2026.10.11-5",
+      "publishedAt": "2026-10-11T12:24:34Z"
+    },
+    "fairemail-experimental-v1.2337-armeabi-v7a.apk": {
+      "name": "fairemail-experimental",
+      "version": "1.2337",
+      "appKey": "fairemail",
+      "appName": "FairEmail",
+      "arch": "armeabi-v7a",
+      "fileType": "APK",
+      "brandKey": "heval",
+      "brandName": "Heval",
+      "variant": null,
+      "subVariant": "Experimental",
+      "packageName": "eu.faircode.email",
+      "cli": "MorpheApp/morphe-desktop",
+      "patches": "heval99/patches-1.13.0.mpp",
+      "patchesSource": "heval99/Heval-Morphe-Patches",
+      "engineBrand": null,
+      "patchBrand": null,
+      "densities": [
+        "120",
+        "160",
+        "240",
+        "320",
+        "480",
+        "640",
+        "65534",
+        "65535"
+      ],
+      "nativeLibraries": [
+        "arm64-v8a",
+        "armeabi-v7a",
+        "x86",
+        "x86_64"
+      ],
+      "minSdk": "23",
+      "versionCode": "2337",
+      "patchSources": [
+        "heval99/patches-1.13.0.mpp"
+      ],
+      "changelogUrls": [
+        "https://github.com/heval99/Heval-Morphe-Patches/releases/tag/v1.13.0"
+      ],
+      "changelogs": [
+        "https://github.com/heval99/Heval-Morphe-Patches/releases/tag/v1.13.0"
+      ],
+      "appliedPatches": [
+        "Enable Pro"
+      ],
+      "skippedPatches": [],
+      "failedPatches": [],
+      "originBuild": "2026.10.11-5",
+      "publishedAt": "2026-10-11T12:24:34Z"
+    },
+    "rar-experimental-v7.23.-arm64-v8a.apk": {
+      "name": "rar-experimental",
+      "version": "7.23.",
+      "appKey": "rar",
+      "appName": "RAR",
+      "arch": "arm64-v8a",
+      "fileType": "APK",
+      "brandKey": "morphe",
+      "brandName": "Morphe",
+      "variant": null,
+      "subVariant": "Experimental",
+      "packageName": "com.rarlab.rar",
+      "cli": "MorpheApp/morphe-desktop",
+      "patches": "rushiranpise/patches-1.22.0.mpp",
+      "patchesSource": "rushiranpise/morphe-patches",
+      "engineBrand": null,
+      "patchBrand": null,
+      "densities": [
+        "160",
+        "240",
+        "320",
+        "480",
+        "640",
+        "65534"
+      ],
+      "nativeLibraries": [
+        "arm64-v8a",
+        "armeabi-v7a",
+        "x86",
+        "x86_64"
+      ],
+      "minSdk": "23",
+      "versionCode": "134",
+      "patchSources": [
+        "rushiranpise/patches-1.22.0.mpp"
+      ],
+      "changelogUrls": [
+        "https://github.com/rushiranpise/morphe-patches/releases/tag/v1.22.0"
+      ],
+      "changelogs": [
+        "https://github.com/rushiranpise/morphe-patches/releases/tag/v1.22.0"
+      ],
+      "appliedPatches": [
+        "Unlock Pro"
+      ],
+      "skippedPatches": [
+        "Disable PairIP license check (default)",
+        "Provide Original app certificate (default)",
+        "Spoof Widevine / DRM level (default)",
+        "Fix Firebase after re-signing (default)",
+        "GmsCore support (MicroG) (default)",
+        "Spoof install source (default)",
+        "Spoof app signature (default)"
+      ],
+      "failedPatches": [],
+      "originBuild": "2026.10.11-5",
+      "publishedAt": "2026-10-11T12:24:34Z"
+    },
+    "rar-experimental-v7.23.-armeabi-v7a.apk": {
+      "name": "rar-experimental",
+      "version": "7.23.",
+      "appKey": "rar",
+      "appName": "RAR",
+      "arch": "armeabi-v7a",
+      "fileType": "APK",
+      "brandKey": "morphe",
+      "brandName": "Morphe",
+      "variant": null,
+      "subVariant": "Experimental",
+      "packageName": "com.rarlab.rar",
+      "cli": "MorpheApp/morphe-desktop",
+      "patches": "rushiranpise/patches-1.22.0.mpp",
+      "patchesSource": "rushiranpise/morphe-patches",
+      "engineBrand": null,
+      "patchBrand": null,
+      "densities": [
+        "160",
+        "240",
+        "320",
+        "480",
+        "640",
+        "65534"
+      ],
+      "nativeLibraries": [
+        "arm64-v8a",
+        "armeabi-v7a",
+        "x86",
+        "x86_64"
+      ],
+      "minSdk": "23",
+      "versionCode": "134",
+      "patchSources": [
+        "rushiranpise/patches-1.22.0.mpp"
+      ],
+      "changelogUrls": [
+        "https://github.com/rushiranpise/morphe-patches/releases/tag/v1.22.0"
+      ],
+      "changelogs": [
+        "https://github.com/rushiranpise/morphe-patches/releases/tag/v1.22.0"
+      ],
+      "appliedPatches": [
+        "Unlock Pro"
+      ],
+      "skippedPatches": [
+        "Disable PairIP license check (default)",
+        "Provide Original app certificate (default)",
+        "Spoof Widevine / DRM level (default)",
+        "Fix Firebase after re-signing (default)",
+        "GmsCore support (MicroG) (default)",
+        "Spoof install source (default)",
+        "Spoof app signature (default)"
+      ],
+      "failedPatches": [],
+      "originBuild": "2026.10.11-5",
+      "publishedAt": "2026-10-11T12:24:34Z"
+    },
+    "proton-mail-v7.11.5-arm64-v8a.apk": {
+      "name": "proton-mail",
+      "version": "7.11.5",
+      "appKey": "protonmail",
+      "appName": "Proton Mail",
+      "arch": "arm64-v8a",
+      "fileType": "APK",
+      "brandKey": "morphe",
+      "brandName": "Morphe",
+      "variant": null,
+      "subVariant": null,
+      "packageName": "ch.protonmail.android",
+      "cli": "MorpheApp/morphe-desktop",
+      "patches": "dhrubonai/patches-1.28.0.mpp",
+      "patchesSource": "dhrubonai/morphe-patches",
+      "engineBrand": null,
+      "patchBrand": null,
+      "densities": [
+        "120",
+        "160",
+        "240",
+        "320",
+        "480",
+        "640",
+        "65534",
+        "65535"
+      ],
+      "nativeLibraries": [
+        "arm64-v8a",
+        "armeabi",
+        "armeabi-v7a",
+        "mips",
+        "mips64",
+        "x86",
+        "x86_64"
+      ],
+      "minSdk": "29",
+      "versionCode": "18317",
+      "patchSources": [
+        "dhrubonai/patches-1.28.0.mpp"
+      ],
+      "changelogUrls": [
+        "https://github.com/dhrubonai/morphe-patches/releases/tag/v1.28.0"
+      ],
+      "changelogs": [
+        "https://github.com/dhrubonai/morphe-patches/releases/tag/v1.28.0"
+      ],
+      "appliedPatches": [
+        "AMOLED dark theme",
+        "Hide upgrade upselling",
+        "Remove 'Sent from' signature",
+        "Remove free accounts limit",
+        "Unlock custom time picker"
+      ],
+      "skippedPatches": [],
+      "failedPatches": [],
+      "originBuild": "2026.10.11-5",
+      "publishedAt": "2026-10-11T12:10:15Z"
+    },
+    "proton-mail-v7.11.5-all.apk": {
+      "name": "proton-mail",
+      "version": "7.11.5",
+      "appKey": "protonmail",
+      "appName": "Proton Mail",
+      "arch": "all",
+      "fileType": "APK",
+      "brandKey": "morphe",
+      "brandName": "Morphe",
+      "variant": null,
+      "subVariant": null,
+      "packageName": "ch.protonmail.android",
+      "cli": "MorpheApp/morphe-desktop",
+      "patches": "dhrubonai/patches-1.28.0.mpp",
+      "patchesSource": "dhrubonai/morphe-patches",
+      "engineBrand": null,
+      "patchBrand": null,
+      "densities": [
+        "120",
+        "160",
+        "240",
+        "320",
+        "480",
+        "640",
+        "65534",
+        "65535"
+      ],
+      "nativeLibraries": [
+        "arm64-v8a",
+        "armeabi",
+        "armeabi-v7a",
+        "mips",
+        "mips64",
+        "x86",
+        "x86_64"
+      ],
+      "minSdk": "29",
+      "versionCode": "18317",
+      "patchSources": [
+        "dhrubonai/patches-1.28.0.mpp"
+      ],
+      "changelogUrls": [
+        "https://github.com/dhrubonai/morphe-patches/releases/tag/v1.28.0"
+      ],
+      "changelogs": [
+        "https://github.com/dhrubonai/morphe-patches/releases/tag/v1.28.0"
+      ],
+      "appliedPatches": [
+        "AMOLED dark theme",
+        "Hide upgrade upselling",
+        "Remove 'Sent from' signature",
+        "Remove free accounts limit",
+        "Unlock custom time picker"
+      ],
+      "skippedPatches": [],
+      "failedPatches": [],
+      "originBuild": "2026.10.11-5",
+      "publishedAt": "2026-10-11T12:10:15Z"
+    },
+    "proton-mail-v7.11.5-armeabi-v7a.apk": {
+      "name": "proton-mail",
+      "version": "7.11.5",
+      "appKey": "protonmail",
+      "appName": "Proton Mail",
+      "arch": "armeabi-v7a",
+      "fileType": "APK",
+      "brandKey": "morphe",
+      "brandName": "Morphe",
+      "variant": null,
+      "subVariant": null,
+      "packageName": "ch.protonmail.android",
+      "cli": "MorpheApp/morphe-desktop",
+      "patches": "dhrubonai/patches-1.28.0.mpp",
+      "patchesSource": "dhrubonai/morphe-patches",
+      "engineBrand": null,
+      "patchBrand": null,
+      "densities": [
+        "120",
+        "160",
+        "240",
+        "320",
+        "480",
+        "640",
+        "65534",
+        "65535"
+      ],
+      "nativeLibraries": [
+        "arm64-v8a",
+        "armeabi",
+        "armeabi-v7a",
+        "mips",
+        "mips64",
+        "x86",
+        "x86_64"
+      ],
+      "minSdk": "29",
+      "versionCode": "18317",
+      "patchSources": [
+        "dhrubonai/patches-1.28.0.mpp"
+      ],
+      "changelogUrls": [
+        "https://github.com/dhrubonai/morphe-patches/releases/tag/v1.28.0"
+      ],
+      "changelogs": [
+        "https://github.com/dhrubonai/morphe-patches/releases/tag/v1.28.0"
+      ],
+      "appliedPatches": [
+        "AMOLED dark theme",
+        "Hide upgrade upselling",
+        "Remove 'Sent from' signature",
+        "Remove free accounts limit",
+        "Unlock custom time picker"
+      ],
+      "skippedPatches": [],
+      "failedPatches": [],
+      "originBuild": "2026.10.11-5",
+      "publishedAt": "2026-10-11T12:10:15Z"
+    },
+    "proton-mail-v7.11.5-x86_64.apk": {
+      "name": "proton-mail",
+      "version": "7.11.5",
+      "appKey": "protonmail",
+      "appName": "Proton Mail",
+      "arch": "x86_64",
+      "fileType": "APK",
+      "brandKey": "morphe",
+      "brandName": "Morphe",
+      "variant": null,
+      "subVariant": null,
+      "packageName": "ch.protonmail.android",
+      "cli": "MorpheApp/morphe-desktop",
+      "patches": "dhrubonai/patches-1.28.0.mpp",
+      "patchesSource": "dhrubonai/morphe-patches",
+      "engineBrand": null,
+      "patchBrand": null,
+      "densities": [
+        "120",
+        "160",
+        "240",
+        "320",
+        "480",
+        "640",
+        "65534",
+        "65535"
+      ],
+      "nativeLibraries": [
+        "arm64-v8a",
+        "armeabi",
+        "armeabi-v7a",
+        "mips",
+        "mips64",
+        "x86",
+        "x86_64"
+      ],
+      "minSdk": "29",
+      "versionCode": "18317",
+      "patchSources": [
+        "dhrubonai/patches-1.28.0.mpp"
+      ],
+      "changelogUrls": [
+        "https://github.com/dhrubonai/morphe-patches/releases/tag/v1.28.0"
+      ],
+      "changelogs": [
+        "https://github.com/dhrubonai/morphe-patches/releases/tag/v1.28.0"
+      ],
+      "appliedPatches": [
+        "AMOLED dark theme",
+        "Hide upgrade upselling",
+        "Remove 'Sent from' signature",
+        "Remove free accounts limit",
+        "Unlock custom time picker"
+      ],
+      "skippedPatches": [],
+      "failedPatches": [],
+      "originBuild": "2026.10.11-5",
+      "publishedAt": "2026-10-11T12:10:15Z"
+    },
+    "proton-mail-v7.11.5-x86.apk": {
+      "name": "proton-mail",
+      "version": "7.11.5",
+      "appKey": "protonmail",
+      "appName": "Proton Mail",
+      "arch": "x86",
+      "fileType": "APK",
+      "brandKey": "morphe",
+      "brandName": "Morphe",
+      "variant": null,
+      "subVariant": null,
+      "packageName": "ch.protonmail.android",
+      "cli": "MorpheApp/morphe-desktop",
+      "patches": "dhrubonai/patches-1.28.0.mpp",
+      "patchesSource": "dhrubonai/morphe-patches",
+      "engineBrand": null,
+      "patchBrand": null,
+      "densities": [
+        "120",
+        "160",
+        "240",
+        "320",
+        "480",
+        "640",
+        "65534",
+        "65535"
+      ],
+      "nativeLibraries": [
+        "arm64-v8a",
+        "armeabi",
+        "armeabi-v7a",
+        "mips",
+        "mips64",
+        "x86",
+        "x86_64"
+      ],
+      "minSdk": "29",
+      "versionCode": "18317",
+      "patchSources": [
+        "dhrubonai/patches-1.28.0.mpp"
+      ],
+      "changelogUrls": [
+        "https://github.com/dhrubonai/morphe-patches/releases/tag/v1.28.0"
+      ],
+      "changelogs": [
+        "https://github.com/dhrubonai/morphe-patches/releases/tag/v1.28.0"
+      ],
+      "appliedPatches": [
+        "AMOLED dark theme",
+        "Hide upgrade upselling",
+        "Remove 'Sent from' signature",
+        "Remove free accounts limit",
+        "Unlock custom time picker"
+      ],
+      "skippedPatches": [],
+      "failedPatches": [],
+      "originBuild": "2026.10.11-5",
+      "publishedAt": "2026-10-11T12:10:15Z"
+    },
+    "proton-mail-v7.11.6-all.apk": {
+      "name": "proton-mail",
+      "version": "7.11.6",
+      "appKey": "protonmail",
+      "appName": "Proton Mail",
+      "arch": "all",
+      "fileType": "APK",
+      "brandKey": "d",
+      "brandName": "D",
+      "variant": null,
+      "subVariant": null,
+      "packageName": "ch.protonmail.android",
+      "cli": "MorpheApp/morphe-desktop",
+      "patches": "SatanMerde/patches-1.52.0.mpp",
+      "patchesSource": "SatanMerde/D-moniakPatches",
+      "engineBrand": null,
+      "patchBrand": null,
+      "densities": [
+        "120",
+        "160",
+        "240",
+        "320",
+        "480",
+        "640",
+        "65534",
+        "65535"
+      ],
+      "nativeLibraries": [
+        "arm64-v8a",
+        "armeabi",
+        "armeabi-v7a",
+        "mips",
+        "mips64",
+        "x86",
+        "x86_64"
+      ],
+      "minSdk": "29",
+      "versionCode": "18320",
+      "patchSources": [
+        "SatanMerde/patches-1.52.0.mpp"
+      ],
+      "changelogUrls": [
+        "https://github.com/SatanMerde/D-moniakPatches/releases/tag/v1.52.0"
+      ],
+      "changelogs": [
+        "https://github.com/SatanMerde/D-moniakPatches/releases/tag/v1.52.0"
+      ],
+      "appliedPatches": [
+        "AMOLED Black Theme - Proton Mail (Experimental)",
+        "Declutter UI & Hide Upsells - Proton Mail (Experimental)",
+        "Enhanced Privacy & Tracker Blocker - Proton Mail (Experimental)"
+      ],
+      "skippedPatches": [
+        "Universal AMOLED Black Theme (Experimental) (default)",
+        "Universal Bypass Play Store Install Check (Experimental) (default)",
+        "Universal App Clone (Experimental) (default)",
+        "Universal Disable Haptics & Vibration (Experimental) (default)",
+        "GmsCore (MicroG) Support (Experimental) (default)",
+        "Force 120Hz High Refresh Rate (Universal) (default)",
+        "Keep Screen Awake (Universal) (default)",
+        "Universal Enable Screen Rotation (Experimental) (default)",
+        "Universal WebView Debugging (Experimental) (default)"
+      ],
+      "failedPatches": [],
+      "originBuild": "2026.10.11-5",
+      "publishedAt": "2026-10-11T12:49:13Z"
+    },
+    "proton-mail-v7.11.6-x86.apk": {
+      "name": "proton-mail",
+      "version": "7.11.6",
+      "appKey": "protonmail",
+      "appName": "Proton Mail",
+      "arch": "x86",
+      "fileType": "APK",
+      "brandKey": "d",
+      "brandName": "D",
+      "variant": null,
+      "subVariant": null,
+      "packageName": "ch.protonmail.android",
+      "cli": "MorpheApp/morphe-desktop",
+      "patches": "SatanMerde/patches-1.52.0.mpp",
+      "patchesSource": "SatanMerde/D-moniakPatches",
+      "engineBrand": null,
+      "patchBrand": null,
+      "densities": [
+        "120",
+        "160",
+        "240",
+        "320",
+        "480",
+        "640",
+        "65534",
+        "65535"
+      ],
+      "nativeLibraries": [
+        "arm64-v8a",
+        "armeabi",
+        "armeabi-v7a",
+        "mips",
+        "mips64",
+        "x86",
+        "x86_64"
+      ],
+      "minSdk": "29",
+      "versionCode": "18320",
+      "patchSources": [
+        "SatanMerde/patches-1.52.0.mpp"
+      ],
+      "changelogUrls": [
+        "https://github.com/SatanMerde/D-moniakPatches/releases/tag/v1.52.0"
+      ],
+      "changelogs": [
+        "https://github.com/SatanMerde/D-moniakPatches/releases/tag/v1.52.0"
+      ],
+      "appliedPatches": [
+        "AMOLED Black Theme - Proton Mail (Experimental)",
+        "Declutter UI & Hide Upsells - Proton Mail (Experimental)",
+        "Enhanced Privacy & Tracker Blocker - Proton Mail (Experimental)"
+      ],
+      "skippedPatches": [
+        "Universal AMOLED Black Theme (Experimental) (default)",
+        "Universal Bypass Play Store Install Check (Experimental) (default)",
+        "Universal App Clone (Experimental) (default)",
+        "Universal Disable Haptics & Vibration (Experimental) (default)",
+        "GmsCore (MicroG) Support (Experimental) (default)",
+        "Force 120Hz High Refresh Rate (Universal) (default)",
+        "Keep Screen Awake (Universal) (default)",
+        "Universal Enable Screen Rotation (Experimental) (default)",
+        "Universal WebView Debugging (Experimental) (default)"
+      ],
+      "failedPatches": [],
+      "originBuild": "2026.10.11-5",
+      "publishedAt": "2026-10-11T12:49:13Z"
+    },
+    "proton-mail-v7.11.6-arm64-v8a.apk": {
+      "name": "proton-mail",
+      "version": "7.11.6",
+      "appKey": "protonmail",
+      "appName": "Proton Mail",
+      "arch": "arm64-v8a",
+      "fileType": "APK",
+      "brandKey": "d",
+      "brandName": "D",
+      "variant": null,
+      "subVariant": null,
+      "packageName": "ch.protonmail.android",
+      "cli": "MorpheApp/morphe-desktop",
+      "patches": "SatanMerde/patches-1.52.0.mpp",
+      "patchesSource": "SatanMerde/D-moniakPatches",
+      "engineBrand": null,
+      "patchBrand": null,
+      "densities": [
+        "120",
+        "160",
+        "240",
+        "320",
+        "480",
+        "640",
+        "65534",
+        "65535"
+      ],
+      "nativeLibraries": [
+        "arm64-v8a",
+        "armeabi",
+        "armeabi-v7a",
+        "mips",
+        "mips64",
+        "x86",
+        "x86_64"
+      ],
+      "minSdk": "29",
+      "versionCode": "18320",
+      "patchSources": [
+        "SatanMerde/patches-1.52.0.mpp"
+      ],
+      "changelogUrls": [
+        "https://github.com/SatanMerde/D-moniakPatches/releases/tag/v1.52.0"
+      ],
+      "changelogs": [
+        "https://github.com/SatanMerde/D-moniakPatches/releases/tag/v1.52.0"
+      ],
+      "appliedPatches": [
+        "AMOLED Black Theme - Proton Mail (Experimental)",
+        "Declutter UI & Hide Upsells - Proton Mail (Experimental)",
+        "Enhanced Privacy & Tracker Blocker - Proton Mail (Experimental)"
+      ],
+      "skippedPatches": [
+        "Universal AMOLED Black Theme (Experimental) (default)",
+        "Universal Bypass Play Store Install Check (Experimental) (default)",
+        "Universal App Clone (Experimental) (default)",
+        "Universal Disable Haptics & Vibration (Experimental) (default)",
+        "GmsCore (MicroG) Support (Experimental) (default)",
+        "Force 120Hz High Refresh Rate (Universal) (default)",
+        "Keep Screen Awake (Universal) (default)",
+        "Universal Enable Screen Rotation (Experimental) (default)",
+        "Universal WebView Debugging (Experimental) (default)"
+      ],
+      "failedPatches": [],
+      "originBuild": "2026.10.11-5",
+      "publishedAt": "2026-10-11T12:49:13Z"
+    },
+    "proton-mail-v7.11.6-armeabi-v7a.apk": {
+      "name": "proton-mail",
+      "version": "7.11.6",
+      "appKey": "protonmail",
+      "appName": "Proton Mail",
+      "arch": "armeabi-v7a",
+      "fileType": "APK",
+      "brandKey": "d",
+      "brandName": "D",
+      "variant": null,
+      "subVariant": null,
+      "packageName": "ch.protonmail.android",
+      "cli": "MorpheApp/morphe-desktop",
+      "patches": "SatanMerde/patches-1.52.0.mpp",
+      "patchesSource": "SatanMerde/D-moniakPatches",
+      "engineBrand": null,
+      "patchBrand": null,
+      "densities": [
+        "120",
+        "160",
+        "240",
+        "320",
+        "480",
+        "640",
+        "65534",
+        "65535"
+      ],
+      "nativeLibraries": [
+        "arm64-v8a",
+        "armeabi",
+        "armeabi-v7a",
+        "mips",
+        "mips64",
+        "x86",
+        "x86_64"
+      ],
+      "minSdk": "29",
+      "versionCode": "18320",
+      "patchSources": [
+        "SatanMerde/patches-1.52.0.mpp"
+      ],
+      "changelogUrls": [
+        "https://github.com/SatanMerde/D-moniakPatches/releases/tag/v1.52.0"
+      ],
+      "changelogs": [
+        "https://github.com/SatanMerde/D-moniakPatches/releases/tag/v1.52.0"
+      ],
+      "appliedPatches": [
+        "AMOLED Black Theme - Proton Mail (Experimental)",
+        "Declutter UI & Hide Upsells - Proton Mail (Experimental)",
+        "Enhanced Privacy & Tracker Blocker - Proton Mail (Experimental)"
+      ],
+      "skippedPatches": [
+        "Universal AMOLED Black Theme (Experimental) (default)",
+        "Universal Bypass Play Store Install Check (Experimental) (default)",
+        "Universal App Clone (Experimental) (default)",
+        "Universal Disable Haptics & Vibration (Experimental) (default)",
+        "GmsCore (MicroG) Support (Experimental) (default)",
+        "Force 120Hz High Refresh Rate (Universal) (default)",
+        "Keep Screen Awake (Universal) (default)",
+        "Universal Enable Screen Rotation (Experimental) (default)",
+        "Universal WebView Debugging (Experimental) (default)"
+      ],
+      "failedPatches": [],
+      "originBuild": "2026.10.11-5",
+      "publishedAt": "2026-10-11T12:49:13Z"
+    },
+    "proton-mail-v7.11.6-x86_64.apk": {
+      "name": "proton-mail",
+      "version": "7.11.6",
+      "appKey": "protonmail",
+      "appName": "Proton Mail",
+      "arch": "x86_64",
+      "fileType": "APK",
+      "brandKey": "d",
+      "brandName": "D",
+      "variant": null,
+      "subVariant": null,
+      "packageName": "ch.protonmail.android",
+      "cli": "MorpheApp/morphe-desktop",
+      "patches": "SatanMerde/patches-1.52.0.mpp",
+      "patchesSource": "SatanMerde/D-moniakPatches",
+      "engineBrand": null,
+      "patchBrand": null,
+      "densities": [
+        "120",
+        "160",
+        "240",
+        "320",
+        "480",
+        "640",
+        "65534",
+        "65535"
+      ],
+      "nativeLibraries": [
+        "arm64-v8a",
+        "armeabi",
+        "armeabi-v7a",
+        "mips",
+        "mips64",
+        "x86",
+        "x86_64"
+      ],
+      "minSdk": "29",
+      "versionCode": "18320",
+      "patchSources": [
+        "SatanMerde/patches-1.52.0.mpp"
+      ],
+      "changelogUrls": [
+        "https://github.com/SatanMerde/D-moniakPatches/releases/tag/v1.52.0"
+      ],
+      "changelogs": [
+        "https://github.com/SatanMerde/D-moniakPatches/releases/tag/v1.52.0"
+      ],
+      "appliedPatches": [
+        "AMOLED Black Theme - Proton Mail (Experimental)",
+        "Declutter UI & Hide Upsells - Proton Mail (Experimental)",
+        "Enhanced Privacy & Tracker Blocker - Proton Mail (Experimental)"
+      ],
+      "skippedPatches": [
+        "Universal AMOLED Black Theme (Experimental) (default)",
+        "Universal Bypass Play Store Install Check (Experimental) (default)",
+        "Universal App Clone (Experimental) (default)",
+        "Universal Disable Haptics & Vibration (Experimental) (default)",
+        "GmsCore (MicroG) Support (Experimental) (default)",
+        "Force 120Hz High Refresh Rate (Universal) (default)",
+        "Keep Screen Awake (Universal) (default)",
+        "Universal Enable Screen Rotation (Experimental) (default)",
+        "Universal WebView Debugging (Experimental) (default)"
+      ],
+      "failedPatches": [],
+      "originBuild": "2026.10.11-5",
+      "publishedAt": "2026-10-11T12:49:13Z"
+    },
+    "telegram-foss-v13.0.1-armeabi-v7a.apk": {
+      "name": "telegram-foss",
+      "version": "13.0.1",
+      "appKey": "telegram",
+      "appName": "Telegram",
+      "arch": "armeabi-v7a",
+      "fileType": "APK",
+      "brandKey": "hushtelegram",
+      "brandName": "HushTelegram",
+      "variant": "FOSS",
+      "subVariant": null,
+      "packageName": "org.telegram.messenger.web",
+      "cli": "MorpheApp/morphe-desktop",
+      "patches": "SysAdminDoc/patches-0.0.13.mpp",
+      "patchesSource": "SysAdminDoc/HushTelegram",
+      "engineBrand": null,
+      "patchBrand": null,
+      "densities": [
+        "120",
+        "160",
+        "240",
+        "320",
+        "480",
+        "640",
+        "65534",
+        "65535"
+      ],
+      "nativeLibraries": [
+        "arm64-v8a",
+        "armeabi-v7a",
+        "x86",
+        "x86_64"
+      ],
+      "minSdk": "28",
+      "versionCode": "71679",
+      "patchSources": [
+        "SysAdminDoc/patches-0.0.13.mpp"
+      ],
+      "changelogUrls": [
+        "https://github.com/SysAdminDoc/HushTelegram/releases/tag/v0.0.13"
+      ],
+      "changelogs": [
+        "https://github.com/SysAdminDoc/HushTelegram/releases/tag/v0.0.13"
+      ],
+      "appliedPatches": [
+        "AMOLED black",
+        "Add Repeat to the message menu",
+        "Allow chat blur on slower phones",
+        "Ask before sending a sticker",
+        "Change sticker size",
+        "Disable analytics",
+        "Disable call debug upload",
+        "Disable chat swipe actions",
+        "Disable double-tap reactions",
+        "Disable draft link previews",
+        "Disable pull to archive",
+        "Disable pull to next channel",
+        "Disable update checks",
+        "Exact numbers",
+        "Faster downloads",
+        "Folders by chat type",
+        "Gallery camera on tap",
+        "Hide Contacts tab",
+        "Hide Premium, gifts and Stars",
+        "Hide Send as button",
+        "Hide Stories",
+        "Hide Telegram Features and Invite Friends",
+        "Hide ads",
+        "Hide blocked users in groups",
+        "Hide channel bar buttons",
+        "Hide contacts on Telegram",
+        "Hide folder tab counters",
+        "Hide gallery camera tile",
+        "Hide greeting stickers",
+        "Hide keyboard on scroll",
+        "Hide messages by keyword",
+        "Hide phone number",
+        "Hide popular apps",
+        "Hide promotional banners",
+        "Hide recommendations",
+        "Hide sender names when forwarding",
+        "Hide sponsored proxy channel",
+        "Hide time on stickers",
+        "Hide translate bar",
+        "Holiday look all year",
+        "HushTelegram settings",
+        "Ignore mentions in muted chats",
+        "Keep deleted messages",
+        "Keep videos muted on volume keys",
+        "Message times with seconds",
+        "Open links externally",
+        "Play voice messages one at a time",
+        "Quiet contacts nag",
+        "Repair Firebase push registration",
+        "Reveal spoilers",
+        "Save downloaded files",
+        "Show user and chat IDs",
+        "Silence people outside your contacts",
+        "Start the camera on the rear lens",
+        "Strip link tracking",
+        "Swipe back on profiles",
+        "Translate with an outside service",
+        "Turn off beta debug logs",
+        "Turn off haptic feedback",
+        "Turn off reaction effects",
+        "UnifiedPush notifications",
+        "Use normal paste",
+        "Use system font",
+        "Voice messages in the music player"
+      ],
+      "skippedPatches": [
+        "Use registered Telegram API credentials (default)",
+        "HushTelegram icon and name (default)",
+        "Use registered Maps API key (default)",
+        "Black and white launch logo (default)"
+      ],
+      "failedPatches": [],
+      "originBuild": "2026.10.11-5",
+      "publishedAt": "2026-10-11T12:49:13Z"
+    },
+    "telegram-foss-v13.0.1-arm64-v8a.apk": {
+      "name": "telegram-foss",
+      "version": "13.0.1",
+      "appKey": "telegram",
+      "appName": "Telegram",
+      "arch": "arm64-v8a",
+      "fileType": "APK",
+      "brandKey": "hushtelegram",
+      "brandName": "HushTelegram",
+      "variant": "FOSS",
+      "subVariant": null,
+      "packageName": "org.telegram.messenger.web",
+      "cli": "MorpheApp/morphe-desktop",
+      "patches": "SysAdminDoc/patches-0.0.13.mpp",
+      "patchesSource": "SysAdminDoc/HushTelegram",
+      "engineBrand": null,
+      "patchBrand": null,
+      "densities": [
+        "120",
+        "160",
+        "240",
+        "320",
+        "480",
+        "640",
+        "65534",
+        "65535"
+      ],
+      "nativeLibraries": [
+        "arm64-v8a",
+        "armeabi-v7a",
+        "x86",
+        "x86_64"
+      ],
+      "minSdk": "28",
+      "versionCode": "71679",
+      "patchSources": [
+        "SysAdminDoc/patches-0.0.13.mpp"
+      ],
+      "changelogUrls": [
+        "https://github.com/SysAdminDoc/HushTelegram/releases/tag/v0.0.13"
+      ],
+      "changelogs": [
+        "https://github.com/SysAdminDoc/HushTelegram/releases/tag/v0.0.13"
+      ],
+      "appliedPatches": [
+        "AMOLED black",
+        "Add Repeat to the message menu",
+        "Allow chat blur on slower phones",
+        "Ask before sending a sticker",
+        "Change sticker size",
+        "Disable analytics",
+        "Disable call debug upload",
+        "Disable chat swipe actions",
+        "Disable double-tap reactions",
+        "Disable draft link previews",
+        "Disable pull to archive",
+        "Disable pull to next channel",
+        "Disable update checks",
+        "Exact numbers",
+        "Faster downloads",
+        "Folders by chat type",
+        "Gallery camera on tap",
+        "Hide Contacts tab",
+        "Hide Premium, gifts and Stars",
+        "Hide Send as button",
+        "Hide Stories",
+        "Hide Telegram Features and Invite Friends",
+        "Hide ads",
+        "Hide blocked users in groups",
+        "Hide channel bar buttons",
+        "Hide contacts on Telegram",
+        "Hide folder tab counters",
+        "Hide gallery camera tile",
+        "Hide greeting stickers",
+        "Hide keyboard on scroll",
+        "Hide messages by keyword",
+        "Hide phone number",
+        "Hide popular apps",
+        "Hide promotional banners",
+        "Hide recommendations",
+        "Hide sender names when forwarding",
+        "Hide sponsored proxy channel",
+        "Hide time on stickers",
+        "Hide translate bar",
+        "Holiday look all year",
+        "HushTelegram settings",
+        "Ignore mentions in muted chats",
+        "Keep deleted messages",
+        "Keep videos muted on volume keys",
+        "Message times with seconds",
+        "Open links externally",
+        "Play voice messages one at a time",
+        "Quiet contacts nag",
+        "Repair Firebase push registration",
+        "Reveal spoilers",
+        "Save downloaded files",
+        "Show user and chat IDs",
+        "Silence people outside your contacts",
+        "Start the camera on the rear lens",
+        "Strip link tracking",
+        "Swipe back on profiles",
+        "Translate with an outside service",
+        "Turn off beta debug logs",
+        "Turn off haptic feedback",
+        "Turn off reaction effects",
+        "UnifiedPush notifications",
+        "Use normal paste",
+        "Use system font",
+        "Voice messages in the music player"
+      ],
+      "skippedPatches": [
+        "Use registered Telegram API credentials (default)",
+        "HushTelegram icon and name (default)",
+        "Use registered Maps API key (default)",
+        "Black and white launch logo (default)"
+      ],
+      "failedPatches": [],
+      "originBuild": "2026.10.11-5",
+      "publishedAt": "2026-10-11T12:49:13Z"
+    }
+  }
+}
