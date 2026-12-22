@@ -20,7 +20,8 @@ shift 2>/dev/null || true
 FIXTURES=("${@:-}")
 
 rm -rf "$RUN_ROOT"
-mkdir -p "$RUN_ROOT/out" "$RUN_ROOT/bin"
+mkdir -p "$RUN_ROOT/out" "$RUN_ROOT/bin" "$RUN_ROOT/.github"
+ln -s "$RVB_ROOT/.github/scripts" "$RUN_ROOT/.github/scripts"
 for s in curl java; do
 	tr -d '\r' < "$TRACES_DIR/stubs/$s" > "$RUN_ROOT/bin/$s"
 	chmod +x "$RUN_ROOT/bin/$s"

@@ -139,8 +139,8 @@ def apkmirror_search(html_content, dpi, arch, apk_bundle, clean_search_version, 
     match_any_dpi = False
     
     dpi_items = []
-    if isinstance(dpi_raw, str):
-        dpi_str = dpi_raw.strip()
+    if isinstance(dpi_str, str):
+        dpi_str = dpi_str.strip()
         if (dpi_str.startswith("[") and dpi_str.endswith("]")) or (dpi_str.startswith("{") and dpi_str.endswith("}")):
             try:
                 import json

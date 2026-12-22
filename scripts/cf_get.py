@@ -49,18 +49,14 @@ def is_challenge(status_code: int, text: str, headers: dict = None) -> bool:
         if "cf-mitigated" in h:
             return True
     lower = (text or "").lower()
+    if status_code == 200 and len(text or "") > 100_000:
+        return False
     return any(phrase in lower for phrase in (
         "just a moment...",
         "attention required!",
         "please wait... | cloudflare",
-        "verify you are human",
-        "turnstile",
         "_cf_chl_opt",
-        "challenges.cloudflare.com",
-        "__cf_chl_",
         "/cdn-cgi/challenge-platform/",
-        "cdn-cgi/challenge-platform",
-        "ray id:",
         "checking your browser",
         "cf-browser-verification",
     ))
@@ -466,6 +462,9 @@ def curl_cffi_get(url: str, cookie_file: str) -> None:
                     f"[cf_get] curl_cffi ({imp}): CF challenge page "
                     f"(status={resp.status_code}); trying next profile.\n"
                 )
+                if os.environ.get("CF_GET_DEBUG", os.environ.get("DEBUG", "")).lower() in ("1", "true", "yes"):
+                    snippet = (resp.text or "")[:500].replace("\n", " ")
+                    sys.stderr.write(f"[cf_get][debug] html snippet ({imp}): {snippet}\n")
                 continue
             if resp.status_code == 200 and resp.text:
                 cf_cookies = cookies_to_header_str(s)
@@ -647,7 +646,16 @@ def main() -> None:
     lock_file = sys.argv[3] if len(sys.argv) > 3 else ""
     referer = sys.argv[4] if len(sys.argv) > 4 else ""
 
+    debug = os.environ.get("CF_GET_DEBUG", os.environ.get("DEBUG", "")).lower() in ("1", "true", "yes")
     sys.stderr.write(f"[cf_get] fetching: {url}\n")
+    if debug:
+        sys.stderr.write(
+            "[cf_get][debug] env: "
+            f"CFB_URL={bool(os.environ.get('CFB_URL'))} "
+            f"TRAWL_URL={bool(os.environ.get('TRAWL_URL'))} "
+            f"FS_URL={bool(os.environ.get('FS_URL') or os.environ.get('FLARESOLVERR_URL') or os.environ.get('CF_BYPASS_SOLVER_FS_URL'))} "
+            f"cookie_file={cookie_file!r}\n"
+        )
 
     # Serialise concurrent requests via an exclusive file lock.
     _lock_fd = acquire_lock(lock_file) if lock_file else None  # noqa: F841

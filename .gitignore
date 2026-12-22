@@ -28,3 +28,10 @@ configs/patches/merged/
 built_files*.txt
 build_files*.txt
 .updated_pointers
+
+# Local build logs & host-specific tool binaries
+build_log.jsonl
+build_log.md
+bin/aapt
+bin/apksigner
+bin/zipalign
