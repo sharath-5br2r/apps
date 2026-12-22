@@ -57,8 +57,20 @@ resolve_patcher() {
 	local kind flow bundle_re list_arg list_x list_b lv_sub lp_sub has_list any_ver needs_bks signing per_bundle_ed exp_unsup mount keystore_fmt dedup binary=false
 
 	case "$src" in
+		*"apksigner"*)
+			kind=apksigner; flow=signing; bundle_re=""
+			list_arg=""; list_x=""; list_b=""; lv_sub=""; lp_sub=""
+			has_list=false; any_ver=true; needs_bks=false; signing=true
+			keystore_fmt=pkcs12
+			per_bundle_ed=false; exp_unsup=false; mount=""; dedup=false ;;
+		*"none"*)
+			kind=none; flow=passthrough; bundle_re=""
+			list_arg=""; list_x=""; list_b=""; lv_sub=""; lp_sub=""
+			has_list=false; any_ver=true; needs_bks=false; signing=false
+			keystore_fmt=""
+			per_bundle_ed=false; exp_unsup=false; mount=""; dedup=false ;;
 		*"npatch"*|*"lspatch"*)
-			kind=xposed; flow=xposed-module; bundle_re="\\.apk$"
+			flow=xposed-module; bundle_re="\\.apk$"
 			list_arg=""; list_x=""; list_b=""; lv_sub=""; lp_sub=""
 			# Only NPatch needs the BouncyCastle provider *in the JVM*: it calls the
 			# single-argument KeyStore.getInstance("BKS") and ships its built-in stores
@@ -72,9 +84,9 @@ resolve_patcher() {
 			has_list=false; any_ver=true; signing=true
 			needs_bks=false
 			if [[ "$src" == *"npatch"* ]]; then
-				needs_bks=true; keystore_fmt=bks
+				kind=npatch; needs_bks=true; keystore_fmt=bks
 			else
-				keystore_fmt=pkcs12
+				kind=lspatch; keystore_fmt=pkcs12
 			fi
 			per_bundle_ed=false; exp_unsup=false; mount=""; dedup=false ;;
 		*instafel*)

@@ -10,7 +10,7 @@ single-writer lives on another branch, so `main`'s history stays human.
 |---|---|---|---|
 | `main` | engine, workflows, scripts, `module/`, `bin/`, `docs/`, `CONFIG.md` | maintainer, via PRs | every CI job (checked out first) |
 | `data` | `configs/` (human TOMLs + generated pool JSON), `state/` (watcher JSONs) | `commit_data_branch.sh` (CI, `*.json` — run by the watcher, and by the build job for `build_content_hashes.json` after a successful upload), `push_data_configs.sh` (maintainer, `*.toml`) | watcher + build jobs through `fetch_data_branch.sh` |
-| `website` | `manifests/<tag>.json`, `archive/{stable,beta}.json` | `merge_archive_branch.sh`; pruned by `cleanup_website_branch.sh` | the site's `rebuild_catalog.py` |
+| `gh-pages` | web frontend, `manifests/<tag>.json`, `manifests/archive/{stable,beta}.json`, `data.json` | `merge_archive_branch.sh`, `cleanup_website_branch.sh`, `rebuild_catalog.py` | GitHub Pages & web catalog visitors |
 | `update` | `changelogs/<code>.md`, `<channel>/<module-id>.json` | `build_update_changelog.sh`; pruned by `cleanup_update_branch.sh` | KernelSU / Magisk module updaters on phones |
 | `notify-queue` | `queue.jsonl` (pending debounced issue/PR alerts) | `notify_enqueue.sh` (append) + `notify_drain.sh` (prune), both via `notify_queue.sh` | the drain job only |
 
@@ -27,10 +27,12 @@ treat the branch copy as the one a contributor reading the branch will see first
 
 ```
 configs/
-  config.manual.toml          hand-built config for Manual CI
   patches/<author>.toml       one file per patch source family (the real config)
-  stable_build.json           generated: the stable pool for the next build
-  beta_build.json             generated: the beta pool
+  config.manual.toml          hand-built config for Manual CI (optional)
+  stable/                     generated: split config parts (config.part*.json)
+  beta/                       generated: split config parts (config.part*.json)
+  batch/                      generated: split config parts (config.part*.json)
+  both/                       generated: split config parts (config.part*.json)
 state/
   patch_sources.json          per source: host, repo, stable tag+date, beta tag+date, blocked
   app_versions.json           app: {keys: […], version}; "_check_only_listed": true
@@ -54,12 +56,14 @@ state/
 
 - Both directories are ignored on `main` ([.gitignore](../.gitignore)) and exist
   locally only as materialisations. Never `git add` them.
+- Strictly lives under `configs/` and `state/`. Temporary directories such as `temp_configs/` are not used; `fetch_data_branch.sh` materialises files directly from the `data` branch into `configs/` and `state/` (preserving `configs/patches/` from HEAD).
+- Split config parts (`configs/<channel>/config.part*.json`) generated during CI are committed directly to the `data` branch and fetched across parallel build jobs without relying on ephemeral actions artifacts.
 - **`fetch_data_branch.sh` overwrites local `configs/` and `state/`.** Publish
   hand-edited TOMLs *before* fetching, or lose them:
-  `bash .github/scripts/push_data_configs.sh "<message>"` — plumbing temp-index
+  `bash scripts/push_data_configs.sh "<message>"` — plumbing temp-index
   commit of `configs/**/*.toml` only, using your git identity.
 - Writer boundaries are enforced by glob, not convention: the CI committer commits
-  only `*.json` directly under those two directories, so it can never sweep a
+  only `*.json` directly under those directories, so it can never sweep a
   half-edited TOML into history — and equally, it cannot delete one. A *renamed*
   TOML must therefore be removed on `data` explicitly, or the old name lingers.
 - `state/` is regenerable: the watcher rebuilds it from the forges. `configs/`
@@ -70,13 +74,13 @@ state/
 - `git switch data` for an occasional hand-edit is legitimate, but the ignored
   local copies get clobbered on switch — re-run `fetch_data_branch.sh` afterwards.
 
-## `website`
+## `gh-pages`
 
-Per-build manifests plus two cumulative archives. This branch replaced release
-assets as the manifest store on **2026-09-25**: numbered releases no longer carry
-a `build.json`, so branch history is the only metadata history. The move and the
-failure it eliminated are recorded in
-[decisions/0002](decisions/0002-manifests-live-on-a-branch.md).
+Per-build manifests plus two cumulative archives, alongside website HTML/JS/CSS assets.
+In this downstream fork, the legacy standalone `website` branch was retired in favor of `gh-pages`
+([decisions/fork/2-Website-Files-Live-In-Branch.md](decisions/fork/2-Website-Files-Live-In-Branch.md)):
+numbered manifests live under `manifests/<tag>.json` and cumulative archive manifests under
+`manifests/archive/{stable,beta}.json`.
 
 Schema v1 envelope (produced by `build_make_manifest.py`):
 
@@ -106,9 +110,9 @@ file ([decisions/0007](decisions/0007-requested-arch-is-a-hard-requirement.md)).
 An archive envelope restamps `meta` as `{build: <channel>, channel: <channel>,
 publishedAt: <merge time>}` while keeping the surviving file entries.
 
-Merge semantics for `archive/<channel>.json` (`merge_archive_branch.sh`):
+Merge semantics for `manifests/archive/<channel>.json` (`merge_archive_branch.sh`):
 
-1. Fetch and check out `website`; copy the current cumulative file. A fetch
+1. Fetch and check out `gh-pages`; copy the current cumulative file. A fetch
    failure **fails the job** — there is deliberately no "start from empty" path,
    which is what eliminated the 2026-09-24 collapse where a failed asset download
    silently restarted the cumulative manifest.
@@ -119,11 +123,6 @@ Merge semantics for `archive/<channel>.json` (`merge_archive_branch.sh`):
    result kept fewer entries than that.
 4. Push with retries, rebasing over concurrent updates (the `build` concurrency
    group is what makes "concurrent" rare).
-
-Recovery order for a damaged `archive/*.json`: **branch history first**
-(`git log -p archive/stable.json`, `git show <rev>:archive/stable.json`, force-push
-to undo), then `repair_archive_manifest.py` (dry-run by default), and only while
-legacy release assets still exist does `seed_website_branch.py` make sense.
 
 ## `update`
 
@@ -153,8 +152,7 @@ URL and would 404, which is a forced re-flash for the user.
 
 A transient working branch, not product data: one append-only `queue.jsonl` holding
 issue/PR alerts that have not been delivered yet, so a burst of events coalesces
-into one debounced Telegram message (see
-[ci-pipelines.md](ci-pipelines.md#notify-notifyyml)). The branch is created by the
+into one debounced notification batch. The branch is created by the
 first `notify_enqueue.sh` append (a root commit off the empty tree), grows via
 push-retry under concurrent runs, and is emptied by `notify_drain.sh` once the
 batch posts — pruning exactly the prefix it sent, so an event that landed mid-send
@@ -217,7 +215,7 @@ was withdrawn and recreated the same afternoon). A version code is therefore not
 stable unique identifier across a withdrawal — the site keys on filenames and
 manifests, so those are what must be cleaned, not the tag alone.
 
-## `nullcpy/apks` (shared download cache)
+## `sharath-5br2r-apps/apks-dump` (shared download cache)
 
 A **separate repository**, not a branch: one release per Android package name,
 holding the stock APKs and bundles the engine has already fetched, named

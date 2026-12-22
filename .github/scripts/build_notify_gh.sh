@@ -1,9 +1,9 @@
 #!/bin/bash
 # build_notify_gh.sh — publish one build's durable report to GitHub Discussions.
-# Additive: Telegram and Discord are untouched. One discussion per build, titled
-# "Build <tag> · <Channel> · <UTC date>", with the compact download table at the
-# top of the body and the build report beneath it. Full failure logs live in a
-# dedicated comment so the body stays small and a retry can edit in place.
+# One discussion per build, titled "Build <tag> · <Channel> · <UTC date>", with
+# the compact download table at the top of the body and the build report beneath
+# it. Full failure logs live in a dedicated comment so the body stays small and
+# a retry can edit in place.
 #
 # The download links come from build.archive.md, whose URLs already point at the
 # permanent archive repo — a numbered rvb release being deleted cannot break

@@ -4,16 +4,121 @@ set -euo pipefail
 shopt -s nullglob
 
 # Engine is run with repo root as CWD (workflows, CI scripts) but lives beside
-# utils.sh under scripts/; source the sibling explicitly. The path is also
-# handed to pooled children (parallel-jobs) through RVB_UTILS_SH.
+# utils.sh under scripts/; keep the absolute path for isolated worker shells.
 RVB_UTILS_SH="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/utils.sh"
+export RVB_UTILS_SH
 source "$RVB_UTILS_SH"
 echo '{}' > "$BUILD_JSON_FILE"
+: > "${RVB_ERROR_LOG:-error.log}"
+: > "${RVB_LOG_JSON:-build_log.jsonl}"
+
+CONFIG_FILE="config.toml"
+ALLOWED_APPS=""
+OUTPUT_DIR=""
+PATCHES_VERSION_OVERRIDE=""
+
+print_help() {
+	cat <<'EOF'
+Usage: build.sh [OPTIONS] [CONFIG_FILE]
+
+Build patched APKs from a TOML configuration file.
+
+Options:
+  --config=PATH, --config PATH
+      Path to the TOML config file (default: config.toml).
+      Can also be passed as the first positional argument.
+
+  --allowed-apps=REGEX, --allowed-apps REGEX
+      Only build app tables whose name matches the given regex.
+
+  --output=DIR, --output DIR
+      Override the output directory for built APKs.
+
+  --patches-version=VER, --patches-version VER
+      Override the patches version for all apps.
+      Values: stable | latest | both | <specific-tag>
+
+  --clean, clean
+      Remove all temp/build artifacts and exit.
+
+  --help, -h
+      Show this help message and exit.
+
+Note:
+  When building locally without pinned versions, run scripts/fetch_versions.sh
+  first to discover and populate latest APK versions in state/app_versions.json.
+
+For config file keys and per-app table options, see CONFIG.md.
+
+Environment variables:
+  GITHUB_TOKEN              GitHub API token (increases rate limit; required for private repos)
+  PARALLEL_JOBS             Number of parallel build jobs (default: nproc)
+  NEXT_VER_CODE             Override version code for built APKs (default: YYYYMMDD)
+  NORB                      Set to 'true' to skip rebuilding already-patched APKs
+
+  Keystore / signing:
+  KEYSTORE / KEYSTORE_FILE  Path to keystore file (e.g. ks.keystore)
+  KEYSTORE_BASE64           Alternative: base64-encoded keystore content
+  KEYSTORE_PASSWORD         Keystore password
+  KEYSTORE_KEY_PASSWORD     Key password (defaults to KEYSTORE_PASSWORD if unset)
+  KEYSTORE_ALIAS            Key alias in keystore
+  RVB_KEYSTORE*             Legacy aliases for KEYSTORE, KEYSTORE_PASSWORD, KEYSTORE_ALIAS
+
+  Downloads:
+  RVB_DL_MAX_TIME           Max download time in seconds (default: 1800)
+  APK_CACHE_DIR             Directory to cache downloaded APKs (default: TEMP_DIR/apks)
+  UPLOAD_APKS_REPO          GitHub repo (user/repo) to upload built APKs to
+
+  Cloudflare bypass (cf_get.py):
+  CF_COOKIES                Cloudflare cookies to inject into protected downloads
+  TRAWL_URL                 Base URL of a Trawl/FlareSolverr-8191 sidecar
+  CFB_URL                   Base URL of a cf-bypasser sidecar (default: http://localhost:8000)
+  FS_URL                    Base URL of a FlareSolverr instance
+  FLARESOLVERR_URL          Alias for FS_URL
+  CF_BYPASS_SOLVER_FS_URL   Alias for FS_URL (legacy name)
+
+  Patcher behaviour:
+  RVB_CHECK_SIG             Verify APK signature before patching (default: false)
+  RVB_BUNDLE_PASSTHROUGH    Set to 'false' to use legacy merge-at-download flow (morphe, reseam)
+  RVB_MORPHE_STRIPLIBS      Set to 'false' to disable Morphe's own --striplibs
+  RVB_INSTAFEL_DEFAULT_PATCHES   Space-separated default patches for Instafel
+  RVB_INSTAFEL_FALLBACK_COMMIT   Instafel fallback git commit to use if latest fails
+
+  Paths (usually auto-detected):
+  ANDROID_HOME              Android SDK root (also: ANDROID_SDK_ROOT)
+  JAVA_HOME                 Java installation root
+  TMPDIR                    Override system temp directory
+EOF
+}
+
+[ $# -eq 0 ] && { print_help; exit 0; }
+
+while [ $# -gt 0 ]; do
+	case "$1" in
+		--help|-h) print_help; exit 0 ;;
+		--config=*) CONFIG_FILE="${1#*=}" ;;
+		--config) shift; CONFIG_FILE="${1:?missing value for --config}" ;;
+		--allowed-apps=*) ALLOWED_APPS="${1#*=}" ;;
+		--allowed-apps) shift; ALLOWED_APPS="${1:?missing value for --allowed-apps}" ;;
+		--output=*) OUTPUT_DIR="${1#*=}" ;;
+		--output) shift; OUTPUT_DIR="${1:?missing value for --output}" ;;
+		--patches-version=*) PATCHES_VERSION_OVERRIDE="${1#*=}" ;;
+		--patches-version) shift; PATCHES_VERSION_OVERRIDE="${1:?missing value for --patches-version}" ;;
+		--clean) CLEAN_REQUESTED=true ;;
+		clean) CLEAN_REQUESTED=true ;;
+		*) [ "$CONFIG_FILE" = config.toml ] && CONFIG_FILE="$1" || abort "Unknown option: $1" ;;
+	esac
+	shift
+done
+
+if [ -n "$OUTPUT_DIR" ]; then BUILD_DIR="$OUTPUT_DIR"; fi
+
+export CURRENT_BUILD_PART="${CURRENT_BUILD_PART:-}"
 
 trap "abort" INT
 
-if [ "${1-}" = "clean" ]; then
-	rm -r "$TEMP_DIR" "$BUILD_DIR" build.md
+if [ "${CLEAN_REQUESTED:-false}" = true ]; then
+	rm -rf "$TEMP_DIR" "$BUILD_DIR" build.md error.log error.json error.jsonl build_log.json build_log.jsonl error.md build_log.md build.json.lock
 	exit 0
 fi
 
@@ -30,7 +135,7 @@ set_prebuilts
 vtf() { if ! isoneof "${1}" "true" "false"; then abort "ERROR: '${1}' is not a valid option for '${2}': only true or false is allowed"; fi; }
 
 # -- Main config --
-toml_prep "${1:-config.toml}" || abort "could not find config file '${1:-config.toml}'\n\tUsage: $0 <config.toml>"
+toml_prep "$CONFIG_FILE" || { print_help; abort "could not find config file '$CONFIG_FILE'"; }
 main_config_t=$(toml_get_table_main)
 COMPRESSION_LEVEL=$(toml_get "$main_config_t" compression-level) || COMPRESSION_LEVEL="9"
 # Duplicate-build suppression mode (CI-only, see check_duplicate_build in
@@ -47,7 +152,7 @@ if ! isoneof "$RVB_DEDUP_MODE" off log enforce; then
 fi
 pr "RVB_DEDUP_MODE: $RVB_DEDUP_MODE"
 REMOVE_RV_INTEGRATIONS_CHECKS=$(toml_get "$main_config_t" remove-rv-integrations-checks) || REMOVE_RV_INTEGRATIONS_CHECKS="false"
-DEF_PATCHES_VER=$(toml_get "$main_config_t" patches-version) || DEF_PATCHES_VER="stable"
+DEF_PATCHES_VER=$(toml_get "$main_config_t" patches-version) || DEF_PATCHES_VER="both"
 # "both" means "whichever pool this config is for", and the only signal for that is
 # the file being built: the beta pool is configs/beta_build.json (a hand-written
 # config names itself with .beta.).
@@ -55,19 +160,34 @@ DEF_PATCHES_VER=$(toml_get "$main_config_t" patches-version) || DEF_PATCHES_VER=
 DEF_CLI_VER=$(toml_get "$main_config_t" cli-version) || DEF_CLI_VER="stable"
 DEF_PATCHES_SRC=$(toml_get "$main_config_t" patches-source) || DEF_PATCHES_SRC="MorpheApp/morphe-patches"
 DEF_PATCHES_SRC_HOST=$(toml_get "$main_config_t" patches-source-host) || DEF_PATCHES_SRC_HOST="github"
-DEF_CLI_SRC=$(toml_get "$main_config_t" cli-source) || DEF_CLI_SRC="MorpheApp/morphe-desktop"
+DEF_CLI_TYPE=$(toml_get "$main_config_t" cli-type) || DEF_CLI_TYPE=""
+DEF_CLI_SRC=$(toml_get "$main_config_t" cli-source) || DEF_CLI_SRC=""
+if [ -z "$DEF_CLI_SRC" ]; then
+	case "${DEF_CLI_TYPE,,}" in
+		morphe) DEF_CLI_SRC="MorpheApp/morphe-desktop" ;;
+		revanced) DEF_CLI_SRC="ReVanced/revanced-cli" ;;
+		npatch) DEF_CLI_SRC="7723mod/NPatch" ;;
+		lspatch) DEF_CLI_SRC="JingMatrix/LSPatch" ;;
+		instafel) DEF_CLI_SRC="instafel/p-rel" ;;
+		none|apksigner) DEF_CLI_SRC="" ;;
+		*) DEF_CLI_SRC="MorpheApp/morphe-desktop" ;;
+	esac
+fi
 DEF_CLI_SRC_HOST=$(toml_get "$main_config_t" cli-source-host) || DEF_CLI_SRC_HOST="github"
-DEF_BRAND=$(toml_get "$main_config_t" brand) || DEF_BRAND=""
+DEF_ENGINE_BRAND=$(toml_get "$main_config_t" engine-brand) || DEF_ENGINE_BRAND=""
+DEF_PATCH_BRAND=$(toml_get "$main_config_t" patch-brand) || DEF_PATCH_BRAND=""
 DEF_VARIANT=$(toml_get "$main_config_t" variant) || DEF_VARIANT=""
 DEF_SUB_VARIANT=$(toml_get "$main_config_t" sub-variant) || DEF_SUB_VARIANT=""
 DEF_DPI=$(toml_get "$main_config_t" dpi) || DEF_DPI="nodpi anydpi auto"
 # Download-format preference (see _pref_class_order in utils.sh). Unset asserts
 # nothing: every source keeps its own built-in variant order.
 DEF_PREFERRED_FORMAT=$(toml_get "$main_config_t" preferred-format) || DEF_PREFERRED_FORMAT=""
-DEF_ARCH=$(toml_get "$main_config_t" arch) || DEF_ARCH="both"
+DEF_ARCH=$(toml_get "$main_config_t" arch) || DEF_ARCH="all arm64-v8a armeabi-v7a x86_64 x86"
 DEF_BUILD_MODE=$(toml_get "$main_config_t" build-mode) || DEF_BUILD_MODE="apk"
-DEF_AUTHOR_NAME=$(toml_get "$main_config_t" author) || DEF_AUTHOR_NAME="nullcpy"
-DEF_AUTHOR_PAGE=$(toml_get "$main_config_t" author-page) || DEF_AUTHOR_PAGE="github.com/nullcpy/rvb"
+DEF_AUTHOR_NAME=$(toml_get "$main_config_t" author) || DEF_AUTHOR_NAME="sharath-5br2r"
+DEF_AUTHOR_PAGE=$(toml_get "$main_config_t" author-page) || DEF_AUTHOR_PAGE="github.com/sharath-5br2r-apps/revanced-morphe-xposed-builder"
+mkdir -p "$TEMP_DIR" "$BUILD_DIR"
+
 # Concurrent table builds. The ONLY knob is the PARALLEL_JOBS env set in
 # .github/workflows/build.yml — it is not read from any config file.
 # 1 (default) keeps the historical fully-sequential path untouched.
@@ -168,7 +288,7 @@ JOB_SEQ=0
 if ((PAR_JOBS > 1)); then
 	mkdir -p "$QUEUE_DIR"
 	# vars build_rv reads as globals; children get them through the env
-	export RVB_UTILS_SH COMPRESSION_LEVEL ENABLE_MODULE_UPDATE DEF_AUTHOR_NAME REMOVE_RV_INTEGRATIONS_CHECKS
+	export RVB_UTILS_SH COMPRESSION_LEVEL ENABLE_MODULE_UPDATE DEF_AUTHOR_NAME REMOVE_RV_INTEGRATIONS_CHECKS RVB_ERROR_LOG RVB_LOG_JSON CURRENT_BUILD_PART
 
 	_reap_done() {
 		local id rc
@@ -180,16 +300,24 @@ if ((PAR_JOBS > 1)); then
 				echo 137 >"${JOB_RC[$id]}"
 			fi
 			rc=$(cat "${JOB_RC[$id]}" 2>/dev/null) || rc=1
-			if [ -n "${GITHUB_REPOSITORY:-}" ]; then echo "::group::Building ${JOB_LABEL[$id]}"; fi
+			if [ -n "${GITHUB_REPOSITORY:-}" ]; then
+				echo "::group::Building ${JOB_LABEL[$id]}"
+			else
+				CURRENT_APP_NAME="${JOB_LABEL[$id]}" CURRENT_BUILD_PART="" pr "Building ${JOB_LABEL[$id]}"
+			fi
 			cat "${JOB_LOG[$id]}" 2>/dev/null
-			if [ -n "${GITHUB_REPOSITORY:-}" ]; then echo "::endgroup::"; fi
+			if [ -n "${GITHUB_REPOSITORY:-}" ]; then
+				echo "::endgroup::"
+			else
+				CURRENT_APP_NAME="${JOB_LABEL[$id]}" CURRENT_BUILD_PART="" pr "End of ${JOB_LABEL[$id]}"
+			fi
 			if [ "$rc" = 0 ]; then
 				# second arg: this child's queue log, relocated onto <slug>_pf.log
 				# when the child recorded a patcher abort (the plain descriptor
 				# would otherwise take it to the sweep as a "clean" return).
 				_clear_failure_record "${JOB_LABEL[$id]}" "${JOB_LOG[$id]}"
 			else
-				epr "Build failed for ${JOB_LABEL[$id]} (exit $rc)"
+				CURRENT_APP_NAME="${JOB_LABEL[$id]}" epr "Build failed for ${JOB_LABEL[$id]} (exit $rc)"
 				_attach_failure_log "${JOB_LABEL[$id]}" "${JOB_LOG[$id]}"
 			fi
 			rm -f "${JOB_LOG[$id]}" "${JOB_RC[$id]}"
@@ -206,43 +334,33 @@ if ((PAR_JOBS > 1)); then
 		done
 		return 0
 	}
-	_enqueue_build() { # $1=declare-p app_args $2=label
+	_enqueue_build() {
 		_wait_slot
-		local id=$((JOB_SEQ + 1))
-		JOB_SEQ=$id
+		local id=$((JOB_SEQ + 1)); JOB_SEQ=$id
 		(
-			# set +e: the wrapper must survive a failing child to record its rc
 			set +e
-			RVB_CHILD=1 bash -c 'set -euo pipefail; shopt -s nullglob; source "$RVB_UTILS_SH"; set_prebuilts; build_rv "$1"' _ "$1" \
-				>"$QUEUE_DIR/$id.log" 2>&1
+			export CURRENT_APP_NAME="$2"
+			if [[ "$-" == *x* ]]; then
+				RVB_CHILD=1 bash -xc 'set -euo pipefail; shopt -s nullglob; source "$RVB_UTILS_SH"; set_prebuilts; build_rv "$1"' _ "$1" >"$QUEUE_DIR/$id.log" 2>&1
+			else
+				RVB_CHILD=1 bash -c 'set -euo pipefail; shopt -s nullglob; source "$RVB_UTILS_SH"; set_prebuilts; build_rv "$1"' _ "$1" >"$QUEUE_DIR/$id.log" 2>&1
+			fi
 			echo $? >"$QUEUE_DIR/$id.rc"
 		) &
-		JOB_PID[$id]=$!
-		JOB_LABEL[$id]="$2"
-		JOB_LOG[$id]="$QUEUE_DIR/$id.log"
-		JOB_RC[$id]="$QUEUE_DIR/$id.rc"
+		JOB_PID[$id]=$!; JOB_LABEL[$id]="$2"; JOB_LOG[$id]="$QUEUE_DIR/$id.log"; JOB_RC[$id]="$QUEUE_DIR/$id.rc"
 	}
-	_kill_jobs() {
-		local p
-		for p in "${JOB_PID[@]}"; do
-			pkill -P "$p" 2>/dev/null || true
-			kill "$p" 2>/dev/null || true
-		done
-		return 0
-	}
-	# INT: children must die with the parent, then run the normal abort sweep
-	trap 'pr "Interrupted — stopping ${#JOB_PID[@]} in-flight job(s)"; _kill_jobs; abort' INT
 fi
-
-# Single entry point for kicking one table build: inline in serial mode
-# (original behavior, incl. per-build groups), pooled otherwise (the group is
-# emitted by _reap_done from the captured log).
-_run_build() { # $1=label $2=declare-p app_args
+_run_build() {
 	if ((PAR_JOBS <= 1)); then
 		local _slug _log
 		_slug=$(failure_slug "$1")
 		_log="$FAILURES_DIR/$_slug.log"
-		if [ -n "${GITHUB_REPOSITORY:-}" ]; then echo "::group::Building $1"; fi
+		if [ -n "${GITHUB_REPOSITORY:-}" ]; then
+			echo "::group::Building $1"
+		else
+			CURRENT_APP_NAME="$1" CURRENT_BUILD_PART="" pr "Building $1"
+		fi
+		export CURRENT_APP_NAME="$1"
 		# Tee so a serial failure still has a per-app log to upload; trimmed on success.
 		if build_rv "$2" 2>&1 | tee "$_log"; then
 			_clear_failure_record "$1"
@@ -250,20 +368,26 @@ _run_build() { # $1=label $2=declare-p app_args
 			epr "Build failed for $1"
 			_attach_failure_log "$1" "$_log"
 		fi
-		if [ -n "${GITHUB_REPOSITORY:-}" ]; then echo "::endgroup::"; fi
+		if [ -n "${GITHUB_REPOSITORY:-}" ]; then
+			echo "::endgroup::"
+		else
+			CURRENT_APP_NAME="$1" CURRENT_BUILD_PART="" pr "End of $1"
+		fi
 	else
 		_enqueue_build "$2" "$1"
 	fi
-	return 0
 }
 
 for table_name in $(toml_get_table_names); do
 	if [ -z "$table_name" ]; then continue; fi
+	if [ -n "$ALLOWED_APPS" ] && ! [[ "$table_name" =~ $ALLOWED_APPS ]]; then continue; fi
 	t=$(toml_get_table "$table_name")
 	enabled=$(toml_get "$t" enabled) || enabled=true
 	vtf "$enabled" "enabled"
 	if [ "$enabled" = false ]; then continue; fi
 
+	CURRENT_APP_NAME="$table_name"
+	CURRENT_BUILD_PART="prebuilts"
 	declare -A app_args
 	patches_src=$(toml_get "$t" patches-source) || patches_src=$DEF_PATCHES_SRC
 	patches_src_host=$(toml_get "$t" patches-source-host) || patches_src_host=$DEF_PATCHES_SRC_HOST
@@ -294,9 +418,15 @@ for table_name in $(toml_get_table_names); do
 		if ! _valid_source_host "$h"; then abort "ERROR: patches-source-host '$h' is not a valid option for '$table_name': only 'github', 'gitlab', 'codeberg' or a Forgejo http(s) URL is allowed"; fi
 	done
 
+	cli_filter=$(toml_get "$t" cli-source-filter) || cli_filter=""
+	cli_tag_filter=$(toml_get "$t" cli-tag-filter) || cli_tag_filter=""
+	cli_name_filter=$(toml_get "$t" cli-release-name-filter) || cli_name_filter=""
+	patches_filter=$(toml_get "$t" patches-source-filter) || patches_filter=""
+	patches_tag_filter=$(toml_get "$t" patches-tag-filter) || patches_tag_filter=""
+	patches_name_filter=$(toml_get "$t" patches-release-name-filter) || patches_name_filter=""
 	# NOTE: called directly, not via $(...), so the __PREBUILTS_CACHE__ write in
 	# get_prebuilts survives in this shell (see get_prebuilts in utils.sh).
-	if ! get_prebuilts "$cli_src_host" "$cli_src" "$cli_ver" "$patches_src_host" "$patches_src" "$patches_ver"; then
+	if ! get_prebuilts "$cli_src_host" "$cli_src" "$cli_ver" "$patches_src_host" "$patches_src" "$patches_ver" "${cli_type:-}" "$cli_filter" "$patches_filter" "$cli_tag_filter" "$patches_tag_filter" "$cli_name_filter" "$patches_name_filter"; then
 		epr "Could not get prebuilts"
 		continue
 	fi
@@ -309,12 +439,16 @@ for table_name in $(toml_get_table_names); do
 	app_args[cli]=$cli_jar
 	app_args[ptjar]=$patches_jar_all
 	app_args[cli_source]=$cli_src
+	app_args[cli_type]=${cli_type:-}
 	app_args[patches_sources_all]="${p_srcs[*]}"
 
 	# Build aggregated patches_ref and changelog_url from all sources
 	patches_ref_all="" changelog_url_all=""
 	for i in "${!p_srcs[@]}"; do
 		psrc="${p_srcs[$i]}"
+		# The explicit none or empty patcher has no patch bundle. Do not search for a
+		# synthetic temp/none-rv directory or manufacture patch metadata.
+		[ -z "$psrc" ] || [ "${psrc,,}" = none ] && continue
 		phost="${p_hosts[$i]:-${p_hosts[0]}}"
 		# Use the exact bundle resolved for THIS build (index-aligned with p_srcs)
 		# instead of re-scanning the folder, which would report the highest-sorted
@@ -344,8 +478,11 @@ for table_name in $(toml_get_table_names); do
 	app_args[patches_src]=${p_srcs[0]}
 	app_args[dup_channel]="$dup_channel"
 	app_args[patches_ref]="${patches_ref_all% }"
+	app_args[patches_version]="$patches_ver"
 	app_args[changelog_url]="${changelog_url_all% }"
-	app_args[brand]=$(toml_get "$t" brand) || app_args[brand]="${DEF_BRAND:-${p_srcs[0]%%/*}}"
+	configured_engine_brand=$(toml_get "$t" engine-brand) || configured_engine_brand=""
+	app_args[engine_brand]="${configured_engine_brand:-${resolved_engine_brand:-}}"
+	app_args[patch_brand]=$(toml_get "$t" patch-brand) || app_args[patch_brand]="$DEF_PATCH_BRAND"
 	app_args[variant]=$(toml_get "$t" variant) || app_args[variant]="$DEF_VARIANT"
 	app_args[sub_variant]=$(toml_get "$t" sub-variant) || app_args[sub_variant]="$DEF_SUB_VARIANT"
 
@@ -367,9 +504,44 @@ for table_name in $(toml_get_table_names); do
 		abort "ERROR: inclusive-patches and exclusive-patches are opposites; set only one for '$table_name'"
 	fi
 	app_args[version]=$(toml_get "$t" version) || app_args[version]="auto"
+	app_args[skip_patch_app_check]=$(toml_get "$t" skip-patch-app-check) || app_args[skip_patch_app_check]=false
+	# `latest` is explicitly allowed to build the newest stock app even when
+	# patch metadata has not caught up with its compatibility declaration.
+	# Version fallback still handles download failures independently.
+	[ "${app_args[version]}" = latest ] && app_args[skip_patch_app_check]=true
+	case "${app_args[cli_type],,}" in
+		npatch|lspatch|none|apksigner) app_args[skip_patch_app_check]=true ;;
+	esac
+	case "${PATCHER_KIND:-}" in
+		npatch|lspatch) app_args[skip_patch_app_check]=true ;;
+	esac
 	app_args[version_code]=$(toml_get "$t" version-code) || app_args[version_code]=""
+	app_args[skip_version_code_check]=$(toml_get "$t" skip-version-code-check) || app_args[skip_version_code_check]=false
 	app_args[app_name]=$(toml_get "$t" app-name) || app_args[app_name]=$table_name
 	app_args[patcher_args]=$(toml_get "$t" patcher-args) || app_args[patcher_args]=""
+	# Preserve the extended source/download controls supported by utils.sh.
+	for opt in \
+		github-asset-regex \
+		github-dlurl-regex github-release-regex github-release-name-regex github-dlurl-source \
+		gitlab-dlurl-regex gitlab-release-regex gitlab-release-name-regex gitlab-dlurl-exclude-filter \
+		forgejo-dlurl-regex forgejo-release-regex forgejo-release-name-regex forgejo-dlurl-exclude-filter \
+		apkmirror-example-url apkmirror-release-filter check-sig prefer-dl-mode custom-microg-patches version-filter; do
+		key="${opt//-/_}"
+		app_args[$key]=$(toml_get "$t" "$opt") || app_args[$key]=""
+	done
+	app_args[check_sig]=$(toml_get "$t" check-sig) || app_args[check_sig]="false"
+	[ -n "${app_args[check_sig]}" ] || app_args[check_sig]="false"
+	app_args[github_asset_regex]=$(toml_get "$t" github-asset-regex) || app_args[github_asset_regex]=""
+	[ -n "${app_args[github_asset_regex]}" ] || app_args[github_asset_regex]=$(toml_get "$t" github-regex) || app_args[github_asset_regex]=""
+	app_args[github_regex]="${app_args[github_asset_regex]}"
+	app_args[gitlab_regex]="${app_args[github_asset_regex]}"
+	app_args[forgejo_regex]="${app_args[github_asset_regex]}"
+	app_args[apkmirror_version_filter]="${app_args[version_filter]}"
+	for opt in cli-source-filter cli-tag-filter cli-release-name-filter \
+		patches-source-filter patches-tag-filter patches-release-name-filter; do
+		key="${opt//-/_}"
+		app_args[$key]=$(toml_get "$t" "$opt") || app_args[$key]=""
+	done
 	app_args[table]=$table_name
 	app_args[build_mode]=$(toml_get "$t" build-mode) || app_args[build_mode]="$DEF_BUILD_MODE"
 	if ! isoneof "${app_args[build_mode]}" both apk module; then
@@ -393,7 +565,17 @@ for table_name in $(toml_get_table_names); do
 	done
 	if [ -z "${app_args[dl_from]-}" ]; then abort "ERROR: no 'dlurl' option was set for '$table_name'. (${DL_SRCS[*]})"; fi
 	app_args[arch]=$(toml_get "$t" arch) || app_args[arch]="$DEF_ARCH"
-	if ! isoneof "${app_args[arch]}" "auto" "both" "all" "arm64-v8a" "arm-v7a" "x86_64" "x86"; then
+	arch_valid=true
+	read -r -a arch_values <<< "${app_args[arch]}"
+	app_args[arch]="${arch_values[*]}"
+	[ "${#arch_values[@]}" -eq 0 ] && arch_values=("${app_args[arch]}")
+	for arch_value in "${arch_values[@]}"; do
+		if ! isoneof "$arch_value" "auto" "all" "arm64-v8a" "armeabi-v7a" "x86_64" "x86"; then
+			arch_valid=false
+			break
+		fi
+	done
+	if [ "$arch_valid" != true ]; then
 		abort "wrong arch '${app_args[arch]}' for '$table_name'"
 	fi
 
@@ -421,24 +603,23 @@ for table_name in $(toml_get_table_names); do
 		app_args[module_prop_name]="${app_args[module_prop_name]}-beta"
 	fi
 
-	if [ "${app_args[arch]}" = both ]; then
-		module_prop_name_b=${app_args[module_prop_name]}
-		app_args[table]="$table_name (arm64-v8a)"
-		app_args[arch]="arm64-v8a"
-		app_args[module_prop_name]="${module_prop_name_b}-arm64"
+	module_prop_name_b=${app_args[module_prop_name]}
+	read -r -a arch_values <<< "${app_args[arch]}"
+	[ "${#arch_values[@]}" -gt 0 ] || arch_values=("${app_args[arch]}")
+	case " ${arch_values[*]} " in
+	esac
+	for arch_value in "${arch_values[@]}"; do
+		app_args[table]="$table_name ($arch_value)"
+		app_args[arch]="$arch_value"
+		app_args[module_prop_name]="$module_prop_name_b"
+		case "$arch_value" in
+			arm64-v8a) app_args[module_prop_name]="${module_prop_name_b}-arm64" ;;
+			armeabi-v7a) app_args[module_prop_name]="${module_prop_name_b}-arm" ;;
+		esac
 		_run_build "${app_args[table]}" "$(declare -p app_args)"
-		app_args[table]="$table_name (arm-v7a)"
-		app_args[arch]="arm-v7a"
-		app_args[module_prop_name]="${module_prop_name_b}-arm"
-		_run_build "${app_args[table]}" "$(declare -p app_args)"
-	else
-		if [ "${app_args[arch]}" = "arm64-v8a" ]; then
-			app_args[module_prop_name]="${app_args[module_prop_name]}-arm64"
-		elif [ "${app_args[arch]}" = "arm-v7a" ]; then
-			app_args[module_prop_name]="${app_args[module_prop_name]}-arm"
-		fi
-		_run_build "${app_args[table]}" "$(declare -p app_args)"
-	fi
+	done
+	CURRENT_APP_NAME=""
+	CURRENT_BUILD_PART=""
 done
 
 # Drain the pool: replay every remaining job log as it finishes, then fold
@@ -465,7 +646,10 @@ if [ -z "$(ls -A1 "${BUILD_DIR}")" ]; then
 fi
 
 if command -v python3 >/dev/null 2>&1; then
-	python3 .github/scripts/generate_release_notes.py
+	python3 .github/scripts/generate_release_notes.py || true
+	if [ -f .github/scripts/generate_error_markdown.py ]; then
+		python3 .github/scripts/generate_error_markdown.py . build_log.md || true
+	fi
 fi
 
 pr "Done"

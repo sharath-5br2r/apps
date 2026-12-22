@@ -21,11 +21,9 @@ import urllib.request
 import urllib.parse
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-# Sibling modules, importable only because of the insert above - keep them after
-# it. isort:skip stops the formatter lifting them back over the path setup.
-import jsonfmt  # isort:skip  # noqa: E402
+# Sibling module, importable only because of the insert above - keep it after it.
+# isort:skip stops the formatter lifting it back over the path setup.
 import derive_source_changes  # isort:skip  # noqa: E402
-import channels  # isort:skip  # noqa: E402
 
 try:
     import tomllib
@@ -38,7 +36,7 @@ except ImportError:
 
 
 PATCHES_DIR = "configs/patches"
-STATE_FILE = "state/patch_sources.json"
+STATE_FILE = "state/patch_sources.json" if os.path.exists("state/patch_sources.json") else "configs/patch_sources.json"
 
 
 def split_quoted_list(text):
@@ -58,7 +56,7 @@ def split_quoted_list(text):
 def discover_active_sources(patches_dir=PATCHES_DIR):
     """Scans all TOML files and returns a dict: repo -> host for all enabled apps."""
     active_sources = {}
-    toml_files = sorted(glob.glob(os.path.join(patches_dir, "*.toml")))
+    toml_files = sorted(glob.glob(os.path.join(patches_dir, "*.toml")) + glob.glob(os.path.join(patches_dir, "**/*.toml")))
 
     for filepath in toml_files:
         try:
@@ -91,13 +89,13 @@ def discover_active_sources(patches_dir=PATCHES_DIR):
 
             src_list = split_quoted_list(src_str)
             host_list = split_quoted_list(host_str)
-
             for i, src in enumerate(src_list):
+                if not src or src.lower() == "none":
+                    continue
                 host = host_list[i] if i < len(host_list) else (
                     host_list[0] if host_list else "github")
                 host = host.lower()
-                if src:
-                    active_sources[src] = host
+                active_sources[src] = host
 
     return active_sources
 
@@ -184,25 +182,24 @@ def fetch_codeberg_releases(repo, token=None):
     )
 
 
-def fetch_forgejo_releases(repo, base_url, token=None):
-    """Release list from an opt-in Forgejo/Gitea instance.
-
-    `base_url` is the host value itself (a full http(s) URL), so no config key
-    or private instance map is needed. The API shape matches Codeberg's; only
-    the origin changes.
-    """
-    url = f"{base_url.rstrip('/')}/api/v1/repos/{repo}/releases?limit=50"
-    headers = {
-        "User-Agent": "Mozilla/5.0 (rvb-patch-sync)",
-        "Accept": "application/json"
-    }
-    if token:
-        headers["Authorization"] = f"token {token}"
-
+def fetch_forgejo_releases(repo, host_instance="codeberg.org"):
+    instance = host_instance or "codeberg.org"
+    if not instance.startswith("http"):
+        instance = f"https://{instance}"
+    url = f"{instance.rstrip('/')}/api/v1/repos/{repo}/releases?per_page=100"
+    headers = {"User-Agent": "Mozilla/5.0 (rvb-patch-sync)"}
     req = urllib.request.Request(url, headers=headers)
-    return _fetch_releases_with_retry(
-        req, repo, "Forgejo", blocked_codes=(403, 404, 451), timeout=45, max_retries=3
-    )
+    try:
+        with urllib.request.urlopen(req, timeout=15) as resp:
+            return json.loads(resp.read().decode("utf-8")), False
+    except urllib.error.HTTPError as e:
+        if e.code in (403, 404):
+            return None, True
+        print(f"Warning: Forgejo API error {e.code} for {repo} on {instance}", file=sys.stderr)
+        return None, False
+    except Exception as e:
+        print(f"Warning: Failed to fetch Forgejo releases for {repo} on {instance}: {e}", file=sys.stderr)
+        return None, False
 
 
 def parse_releases(releases, host):
@@ -214,17 +211,15 @@ def parse_releases(releases, host):
     beta_tag = ""
     beta_date = ""
 
-    # channels.py owns the marker words, the engine's GitLab arm mirrors them and
-    # test_channel_markers.sh keeps the two honest. GitLab releases carry no
-    # pre-release flag, so there the tag is the whole signal; GitHub and Forgejo
-    # have the flag, and the tag only names a pre-release the flag forgot.
+    beta_pattern = re.compile(r"(dev|alpha|beta|rc)", re.IGNORECASE)
+
     if host == "gitlab":
         for rel in releases:
             tag = rel.get("tag_name") or ""
             date = rel.get("released_at") or rel.get("created_at") or ""
             if not tag:
                 continue
-            if channels.is_pre_release_tag(tag):
+            if beta_pattern.search(tag):
                 if not beta_tag or date > beta_date:
                     beta_tag = tag
                     beta_date = date
@@ -232,7 +227,7 @@ def parse_releases(releases, host):
                 if not stable_tag or date > stable_date:
                     stable_tag = tag
                     stable_date = date
-    else:  # github, codeberg and Forgejo: prerelease flag + published_at
+    else:  # github and codeberg: same release shape, prerelease flag + published_at
         for rel in releases:
             tag = rel.get("tag_name") or ""
             date = rel.get("published_at") or rel.get("created_at") or ""
@@ -240,8 +235,8 @@ def parse_releases(releases, host):
             # release is no one's channel release.
             if rel.get("draft"):
                 continue
-            is_pre = (bool(rel.get("prerelease"))
-                      or channels.is_pre_release_tag(tag))
+            is_pre = rel.get("prerelease", False) or bool(
+                beta_pattern.search(tag))
             if not tag:
                 continue
             if is_pre:
@@ -259,7 +254,6 @@ def parse_releases(releases, host):
 def main():
     token = os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN")
     codeberg_token = os.environ.get("CODEBERG_TOKEN")
-    forgejo_token = os.environ.get("FORGEJO_TOKEN")
     active_sources = discover_active_sources()
     print(
         f"Discovered {len(active_sources)} active patch source(s) across TOML configs.")
@@ -285,10 +279,8 @@ def main():
 
         if host == "gitlab":
             releases, blocked = fetch_gitlab_releases(repo)
-        elif host == "codeberg":
+        elif host in ("forgejo", "gitea", "codeberg"):
             releases, blocked = fetch_codeberg_releases(repo, codeberg_token)
-        elif host.startswith(("http://", "https://")):
-            releases, blocked = fetch_forgejo_releases(repo, host, forgejo_token)
         else:
             releases, blocked = fetch_github_releases(repo, token)
 
@@ -362,18 +354,22 @@ def main():
 
     # Save state files
     os.makedirs(os.path.dirname(STATE_FILE), exist_ok=True)
-    jsonfmt.write(STATE_FILE, new_state, sort_keys=True)
+    with open(STATE_FILE, "w", encoding="utf-8") as f:
+        json.dump(new_state, f, indent=2, sort_keys=True)
 
-    jsonfmt.write("tags_old.json", old_state)
+    with open("tags_old.json", "w", encoding="utf-8") as f:
+        json.dump(old_state, f, indent=2)
 
-    jsonfmt.write("tags_new.json", new_state)
+    with open("tags_new.json", "w", encoding="utf-8") as f:
+        json.dump(new_state, f, indent=2)
 
     # One derivation of "what changed", shared by every later step instead of
     # each re-diffing tags_old/tags_new with its own rules. The trigger flags
     # below are read out of these records, so a trigger can never disagree with
     # what ci_check_app_patches.py and ci_generate_configs.sh will act on.
     changed_records = derive_source_changes.derive(old_state, new_state)
-    jsonfmt.write("changed_sources.json", changed_records, sort_keys=True)
+    with open("changed_sources.json", "w", encoding="utf-8") as f:
+        json.dump(changed_records, f, indent=2, sort_keys=True)
     if any(r["channel"] == "stable" for r in changed_records):
         trigger_stable = 1
     if any(r["channel"] == "beta" and r["newer_than_base"] for r in changed_records):
@@ -385,6 +381,7 @@ def main():
         with open(github_output, "a", encoding="utf-8") as f:
             f.write(f"TRIGGER_STABLE={trigger_stable}\n")
             f.write(f"TRIGGER_BETA={trigger_beta}\n")
+            f.write(f"TRIGGER_PRERELEASE={trigger_beta}\n")
             f.write(f"TRIGGER_BLOCKED={trigger_blocked}\n")
 
     print(

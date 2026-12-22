@@ -1,43 +1,34 @@
-<div align="center"><a href="https://github.com/Safouene1/support-palestine-banner/blob/master/Markdown-pages/Support.md"><img src="https://raw.githubusercontent.com/Safouene1/support-palestine-banner/master/banner-support.svg" alt="Support Palestine" style="width: 100%;"></a></div>
 
-# NullForge
+<div align="center"><h1><img src="https://raw.githubusercontent.com/sharath-5br2r-apps/revanced-morphe-xposed-builder/a5af1123e55c63119c6b81be894602e2f032fe08/.github/assets/icon.png"> <img src="https://raw.githubusercontent.com/sharath-5br2r-apps/revanced-morphe-xposed-builder/a5af1123e55c63119c6b81be894602e2f032fe08/.github/assets/icon1.png"><br>ReVanced & Morphe Builder</h1></div>
 
-Automatically builds and publishes APKs & Magisk/KernelSU Modules whenever new patches are released.
+<p align="center"><b>Automatically builds and publishes APKs & Magisk/KernelSU Modules whenever new patches are released.</b></p>
 
-## 🔗 Links
+<p align="center"><a href="https://sharath-5br2r.github.io/apps"><img src="https://img.shields.io/badge/Download-21a378?style=flat&logo=data:image/svg+xml;base64,PHN2ZyBmaWxsPSIjZmZmZmZmIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0Ij48cGF0aCBkPSJNNSAyMGgxNHYtMkg1djJ6TTE5IDloLTRWM0g5djZINWw3IDcgNy03eiIvPjwvc3ZnPg==&logoColor=white"></a> <a href="#credits--acknowledgements"><img src="https://img.shields.io/badge/Donate%20to%20Upstream-ea4335?style=flat&logo=ko-fi&logoColor=white"></a></p>
 
-- 🌐 [Download Builds](https://nullcpy.github.io/nullstore)
-- 🗄️ [Build Archive](https://nullcpy.github.io/archive)
-- 💬 [Signal Group](https://signal.group/#CjQKIIDpf91TwJUxU6LZkmkAI0u3RcxDGhXWg9A8iHSppTZlEhC4n8INU0LQJ4KEhkHb5U44)
-- 📫 [Discord Server](https://discord.gg/d4VHpybpQq)
-- 👥 [Telegram Group](https://t.me/nullstoretg)
-- 📣 [Telegram Channel](https://t.me/s/nullstore_updates)
-- ❤️ [Donate](https://fahim-ahmed05.github.io/donate)
-- 🐞 [Report an Issue](https://github.com/nullcpy/rvb/issues/new/choose)
+<p align="center"><a href="https://github.com/sharath-5br2r-apps/revanced-morphe-xposed-builder"><img src="https://img.shields.io/github/stars/sharath-5br2r-apps/revanced-morphe-xposed-builder?label=Stars&logo=github&style=social"></a> <a href="https://sharath-5br2r.github.io/apps"><img src="https://img.shields.io/github/downloads/sharath-5br2r-apps/revanced-morphe-xposed-builder/total?logo=data:image/svg+xml;base64,PHN2ZyBmaWxsPSIjMDAwMDAwIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0Ij48cGF0aCBkPSJNNSAyMGgxNHYtMkg1djJ6TTE5IDloLTRWM0g5djZINWw3IDcgNy03eiIvPjwvc3ZnPg==&label=Downloads&style=social"></a></p>
 
-## 📊 Stats
+<p align="center"><a href="https://sharath-5br2r.github.io/apps"><img src="https://visitor-badge.laobi.icu/badge?page_id=sharath-5br2r.github.io.my-patched-apks&left_text=Website%20Visitors&right_color=%231283c3&format=true&query_only=true"></a> <a href="https://github.com/sharath-5br2r-apps/revanced-morphe-xposed-builder"><img src="https://visitor-badge.laobi.icu/badge?page_id=sharath-5br2r.my-patched-apks&left_text=GitHub%20Visitors&format=true"></a> </p>
 
-<p align="left">
-  <a href="https://github.com/nullcpy/nullcpy.github.io"><img alt="Website stars" src="https://img.shields.io/github/stars/nullcpy/nullcpy.github.io?label=Website%20Stars&style=flat&color=007ec6"></a>
-  <a href="https://github.com/nullcpy/rvb"><img alt="Builder stars" src="https://img.shields.io/github/stars/nullcpy/rvb?label=Builder%20Stars&style=flat&color=007ec6"></a>
-  <a href="https://nullcpy.github.io/nullstore"><img alt="Downloads" src="https://img.shields.io/github/downloads/nullcpy/rvb/total?label=Downloads&style=flat&color=007ec6"></a>
-  <a href="https://github.com/nullcpy/archive/releases"><img alt="Archive Downloads" src="https://img.shields.io/github/downloads/nullcpy/archive/total?label=Archive%20Downloads&style=flat&color=007ec6"></a>
-  <a href="https://github.com/nullcpy/rvb"><img alt="GitHub visitors" src="https://visitor-badge.laobi.icu/badge?page_id=nullcpy.rvb&left_text=GitHub%20Visitors&right_color=%23007ec6&format=true"></a>
-</p>
+---
 
-## 🤝 Support the Project
+<p align="center"><a href="https://github.com/sharath-5br2r-apps/revanced-morphe-xposed-builder/issues"><img src="https://img.shields.io/badge/Issues-2f2f2f?style=flat&logo=github&logoColor=white"></a> <a href="https://github.com/sharath-5br2r-apps/revanced-morphe-xposed-builder/pulls"><img src="https://img.shields.io/badge/Pull%20Requests-2f2f2f?style=flat&logo=github&logoColor=white"></a> <a href="https://github.com/sharath-5br2r-apps/revanced-morphe-xposed-builder/discussions"><img src="https://img.shields.io/badge/Discussions-2f2f2f?style=flat&logo=github&logoColor=white"></a> <a href="https://github.com/sharath-5br2r-apps/revanced-morphe-xposed-builder/actions"><img src="https://img.shields.io/badge/Actions-2f2f2f?style=flat&logo=github&logoColor=white"></a></p>
 
-Building, testing, and maintaining these automated workflows takes a significant amount of time. If this builder has saved you time or made your life easier, any support is hugely appreciated!
+---
 
-- **❤️ [Donate](https://fahim-ahmed05.github.io/donate)** if you can.
+## 🤝 Support the Upstream Projects
+
+Building, testing, and maintaining these patches and automated workflows relies on the dedication of upstream developers and open-source teams.
+
 - **⭐ Star this repository** (This is a huge help!)
 - **📢 Share the project** with others who might find it useful.
 
-Thank you to everyone who helps keep this project alive!
+Thank you to everyone in the open-source community who helps keep these projects alive!
+
+---
 
 > [!NOTE]
 >
-> 🌐 **[Visit Download Website](https://nullcpy.github.io/nullstore)**
+> 🌐 **[Visit Download Website](https://sharath-5br2r.github.io/apps)**
 >
 > For the best experience, please download from the website. It features:
 >
@@ -48,11 +39,21 @@ Thank you to everyone who helps keep this project alive!
 >
 > **🤖 Fully Automated Builds**
 >
-> All APKs and modules in this repository are 100% automated. Direct each request to the right place:
+> All APKs and modules in this repository are 100% automated. If you need help, please direct your feedback to the right place:
 >
-> - 🐞 **Requests & issues → GitHub.** **[Open an Issue](https://github.com/nullcpy/rvb/issues/new/choose)** to **request a new app**, **request a patch**, or **report a problem** (an app fails to build, a download link is broken, the catalog looks wrong). Not comfortable with GitHub? Raise it on **[Discord](https://discord.gg/d4VHpybpQq)** instead. If a **feature inside a specific patch** is misbehaving (e.g., ads still showing), file it in the **respective patch developer's repository** so the fix reaches everyone.
-> - 💬 **Everything else → Discord.** Install help, general questions, and community chat all happen on the **[Discord server](https://discord.gg/d4VHpybpQq)**.
-> - 📣 **Announcements** are posted on **[Discord](https://discord.gg/d4VHpybpQq)**; only **major** updates are also posted on the **GitHub**.
+> - 🧩 **Patch Issues:** If a specific feature/mod is broken (e.g., ads are showing), please open an issue in the **respective patch developer's repository**.
+> - 🛠️ **Builder Issues:** If an app fails to build, or the download links are broken, **[open an Issue here on GitHub](https://github.com/sharath-5br2r-apps/revanced-morphe-xposed-builder/issues/new/choose)**.
+> - 💬 **General Help & Requests:** Need help installing, or want to request a new app? **[Open an Issue here on GitHub](https://github.com/sharath-5br2r-apps/revanced-morphe-xposed-builder/issues/new/choose)** or **[open a discussion here on GitHub](https://github.com/sharath-5br2r-apps/revanced-morphe-xposed-builder/discussions/new?category=general)**.
+
+---
+
+## ⚙️ Configuration and Local Builds
+
+Configuration syntax, available options, prerequisites, local `build.sh`
+usage, architecture selection, keystore setup, and CI behavior are documented
+in the [Configuration and Usage Guide](CONFIG.md).
+
+---
 
 ## 📚 Documentation
 
@@ -65,11 +66,29 @@ releases feed the download website, and how to set up a local build or contribut
 - AI agents → [docs/ai-context.md](docs/ai-context.md) and [AGENTS.md](AGENTS.md)
 - App/patch configuration reference → [CONFIG.md](CONFIG.md)
 
+---
+
 ## 💖 Credits & Acknowledgements
 
 This automated builder would not be possible without the incredible work and dedication of the open-source Android community. A massive thank you to:
 
-- **[peternmuller](https://github.com/peternmuller)**, **[nvbangg](https://github.com/nvbangg/revanced-morphe-builder)**, and **[j-hc](https://github.com/j-hc)** for their phenomenal foundational build scripts, CI/CD pipelines, and automation logic that power the core of this repository.
-- **The Patch Maintainers:** Huge appreciation to the development teams behind **ReVanced**, **MorpheApp**, **Anddea**, **RVX**, **Piko**, **De-Vanced**, and all the other independent developers who spend countless hours reverse-engineering, updating, and keeping these patches alive for everyone.
+- **Upstream Repositories & Tools:**
+  - **[nullcpy/rvb](https://github.com/nullcpy/rvb)** for the foundational builder workflow.
+  - **[peternmuller](https://github.com/peternmuller)**, **[nvbangg](https://github.com/nvbangg/revanced-morphe-builder)**, and **[j-hc](https://github.com/j-hc)** for build scripts, CI/CD pipelines, and automation logic.
+  - **[ReVanced](https://github.com/revanced)** & **[MorpheApp](https://github.com/MorpheApp)** for patcher engines and core tools.
+- **Upstream Patch Developers:**
+  - **[Anddea](https://github.com/anddea)** (ReVanced Patches)
+  - **[crimera](https://github.com/crimera)** (Piko)
+  - **[jasonwu1994](https://github.com/jasonwu1994)** (Gboard Patches)
+  - **[arandomhooman](https://github.com/arandomhooman)** (Hooman's Morphe Patches)
+  - **[rushiranpise](https://github.com/rushiranpise)** (Rushiranpise Morphe Patches)
+  - **[hoo-dles](https://github.com/hoo-dles)** (Hoo-dles Morphe Patches)
+  - **[binarymend](https://github.com/binarymend)** (Binarymend Morphe Patches)
+  - **[BholeyKaBhakt](https://github.com/BholeyKaBhakt)** (ReVanced Patches Xtra)
+  - **[icysymmetra](https://github.com/icysymmetra)** (TikTok Patches)
+  - **[revenge-mod](https://github.com/revenge-mod)** (Revenge Xposed)
+  - **[Paresh-Maheshwari](https://gitlab.com/Paresh-Maheshwari)** (Paresh Patches)
+  - **[inotia00](https://gitlab.com/inotia00)** (X-Shim)
+  - **[browzomje](https://github.com/browzomje)** (Browzomje Patches)
 
 _If you enjoy using these builds, please consider starring their upstream repositories and supporting the original patch developers!_

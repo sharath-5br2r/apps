@@ -36,7 +36,7 @@ copying a neighbour's guess. The rules that people get wrong:
 ```bash
 bash .github/scripts/fetch_data_branch.sh            # materialise configs/ + state/
 # edit configs/patches/<family>.toml in the working tree (these paths are ignored on main)
-bash .github/scripts/push_data_configs.sh "feat(config): add Pinterest builds"
+bash scripts/push_data_configs.sh "feat(config): add Pinterest builds"
 ```
 
 `fetch_data_branch.sh` **overwrites** local `configs/`, so publish before you
@@ -55,7 +55,7 @@ immediately instead of waiting, run **Manual CI** (`workflow_dispatch`) against
 
 ```bash
 git clone <this repo> && cd rvb
-bash .github/scripts/fetch_data_branch.sh    # you cannot build or test without this
+bash .github/scripts/fetch_data_branch.sh    # or `bash scripts/fetch_local_data.sh` to checkout from local data branch
 ```
 
 Requirements: bash 4+ (the project's tests are written against bash 5.x under Git
@@ -83,9 +83,8 @@ writes). Python keeps its formatter.
 Run a build locally to see the engine work end to end. It will refuse to start
 without a signing identity, on purpose: every artifact this project produces is
 signed, and the repository ships no keystore (the template's had a public private
-key - see [decisions/0008](decisions/0008-signing-identity-is-secret-only.md)). In
-CI the identity arrives from the four `KEYSTORE_*` secrets, so a local run has to
-supply the same four variables itself:
+key - see [decisions/0008](decisions/0008-signing-identity-is-secret-only.md)). In CI the identity arrives from the `KEYSTORE_*` secrets, so a local run has to
+supply the signing variables itself (or specify them in a `.env` file):
 
 ```bash
 export RVB_KEYSTORE=~/keys/ks.keystore           # BKS:    Morphe / ReVanced CLI, NPatch
@@ -133,7 +132,7 @@ talking). And never put a keystore path with its password into `configs/**`: the
 Expect it to need real network access to the stores. Module auto-update is
 disabled locally by design (there is no published `update` branch for a local run
 to point at), and output lands in `build/` with `build.json` + `build.md`
-describing it. `bash scripts/build.sh clean` resets.
+describing it. For complete local build options, arguments, and syntax, see [**`docs/local-build.md`**](local-build.md). `bash scripts/build.sh clean` resets.
 
 ### Test what you changed
 
@@ -195,7 +194,7 @@ about which flags actually reached the tool. Two lessons baked into the habit:
 
 ### Pull request checklist
 
-1. `bash .github/traces/trace_runner.sh verify` passes (if you touched the engine).
+1. `bash .github/traces/test_cache_helpers.sh` and `test_bundle_helpers.sh` pass.
 2. Any new/changed wire format is reflected in
    [storage-and-branches.md](storage-and-branches.md) and, if it crosses the seam,
    in [website-contract.md](website-contract.md). Filename-parsing rules belong in
@@ -210,9 +209,9 @@ about which flags actually reached the tool. Two lessons baked into the habit:
 ## Reading the running system
 
 ```bash
-gh run list --repo nullcpy/rvb                     # recent CI / Build / Cleanup runs
+gh run list --repo sharath-5br2r-apps/rvb          # recent CI / Build / Cleanup runs
 gh run view <id> --log-failed                      # the failing step, filtered
-gh api repos/nullcpy/rvb/releases/tags/stable -q '.assets[].name'   # what is downloadable now
+gh api repos/sharath-5br2r-apps/rvb/releases/tags/stable -q '.assets[].name'   # what is downloadable now
 git fetch origin website && git show FETCH_HEAD:archive/stable.json | jq '.files | length'
 ```
 

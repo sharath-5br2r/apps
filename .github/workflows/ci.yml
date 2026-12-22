@@ -1,5 +1,6 @@
-name: CI
-
+name: "CI / Update Versions / Manual CI"
+run-name: "CI Run [Mode: ${{ inputs.mode || 'Scheduled/Default' }}]"
+permissions: write-all
 on:
   schedule:
     - cron: "11 0 * * *"
@@ -8,33 +9,91 @@ on:
     - cron: "52 12 * * *"
     - cron: "29 16 * * *"
     - cron: "03 20 * * *"
+  workflow_call:
+    inputs:
+      mode:
+        required: false
+        type: string
+        default: "Default"
   workflow_dispatch:
     inputs:
-      remove_apks:
-        description: "Optional: stock APKs to drop from the runner APK cache before building (space-separated globs, e.g. me.proton.android.lumo-2.1.5-nogms-79-all.apkm). A mislabeled cached file is otherwise restored and used for every later run. Never set on a scheduled run."
+      mode:
+        description: "Select CI execution mode"
+        required: true
+        type: choice
+        default: "Default"
+        options:
+          - "Default"
+          - "Update Versions Only"
+          - "Generate Configs Only (No Build)"
+          - "Build Only"
+          - "Batch Build (Stable)"
+          - "Batch Build (Both)"
+          - "Manual Config"
+      config_branch:
+        description: "Config source branch (Manual Config mode)"
+        required: false
+        type: choice
+        default: "main"
+        options:
+          - "main"
+          - "data"
+      config_file:
+        description: "Config file to use (Manual Config mode)"
+        required: false
+        type: choice
+        default: "configs/config.manual.generated.toml"
+        options:
+          - "configs/config.manual.generated.toml"
+          - "configs/config.manual.toml"
+          - "configs/stable/config.updated.json"
+          - "configs/beta/config.updated.json"
+          - "configs/both/config.updated.json"
+          - "configs/beta_build.json"
+          - "configs/stable_build.json"
+      manual_config_file:
+        description: "Optional config path or patch config name (Manual Config mode)"
         required: false
         type: string
         default: ""
+      exclusive_apps:
+        description: "Optional app table filter (Manual Config mode)"
+        required: false
+        type: string
+        default: ""
+      remove_apks:
+        description: "Optional cached APK regex (Manual Config mode)"
+        required: false
+        type: string
+        default: ""
+      patches_version:
+        description: "Optional patches version override (Manual Config mode)"
+        required: false
+        type: string
+        default: ""
+      do_not_release:
+        description: "Do not upload to releases or commit anything; only upload artifacts (Manual Config mode)"
+        required: false
+        type: boolean
+        default: false
 
 concurrency:
   group: ci
   cancel-in-progress: false
 
 jobs:
-  check_patch:
+  check_app_versions:
+    if: ${{ inputs.mode != 'Build Only' }}
     runs-on: ubuntu-latest
-    permissions:
-      contents: write
-      actions: write
-    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3, 4, 5, 6]
     services:
       cf_solver:
         image: ghcr.io/sarperavci/cloudflarebypassforscraping:latest
         ports:
           - 8000:8000
-    outputs:
-      trigger_stable: ${{ steps.effective_triggers.outputs.TRIGGER_STABLE }}
-      trigger_beta: ${{ steps.effective_triggers.outputs.TRIGGER_BETA }}
     steps:
       - name: Checkout
         uses: actions/checkout@v7
@@ -48,188 +107,901 @@ jobs:
       - name: Fetch configs & state (data branch)
         run: bash .github/scripts/fetch_data_branch.sh
 
-      - name: Compile Base Configs (JSON)
-        run: bash .github/scripts/ci_compile_base_configs.sh
-
-      - name: Sync Patch Sources
-        id: sync_patch_sources
+      - name: Fetch App Versions (Shard ${{ matrix.shard }}/6)
         env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          CFB_URL: "http://localhost:8000"
+          FETCHED_APP_VERSIONS_FILE: "fetched_app_versions_${{ matrix.shard }}.json"
+        run: bash .github/scripts/ci_fetch_app_versions.sh --parallel="${{ matrix.shard }}:6"
+
+      - name: Upload Shard Artifact
+        uses: actions/upload-artifact@v7
+        with:
+          name: fetched-shard-${{ matrix.shard }}
+          path: |
+            fetched_app_versions_${{ matrix.shard }}.json
+            check_list.txt
+          if-no-files-found: ignore
+
+  check_patch:
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    needs: [check_app_versions]
+    if: ${{ always() && !cancelled() && (needs.check_app_versions.result == 'success' || needs.check_app_versions.result == 'skipped') }}
+    env:
+      KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+      KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+      KEYSTORE_KEY_PASSWORD: ${{ secrets.KEYSTORE_KEY_PASSWORD }}
+      KEYSTORE_ALIAS: ${{ vars.KEYSTORE_ALIAS }}
+    services:
+      cf_solver:
+        image: ghcr.io/sarperavci/cloudflarebypassforscraping:latest
+        ports:
+          - 8000:8000
+    outputs:
+      trigger_stable: ${{ steps.effective_triggers.outputs.TRIGGER_STABLE }}
+      trigger_prerelease: ${{ steps.effective_triggers.outputs.TRIGGER_PRERELEASE }}
+      trigger_latest: ${{ steps.effective_triggers.outputs.TRIGGER_LATEST }}
+      has_dev_1: ${{ steps.effective_triggers.outputs.HAS_DEV_1 }}
+      has_dev_2: ${{ steps.effective_triggers.outputs.HAS_DEV_2 }}
+      has_dev_3: ${{ steps.effective_triggers.outputs.HAS_DEV_3 }}
+      has_dev_4: ${{ steps.effective_triggers.outputs.HAS_DEV_4 }}
+      has_dev_5: ${{ steps.effective_triggers.outputs.HAS_DEV_5 }}
+      has_stable_1: ${{ steps.effective_triggers.outputs.HAS_STABLE_1 }}
+      has_stable_2: ${{ steps.effective_triggers.outputs.HAS_STABLE_2 }}
+      has_stable_3: ${{ steps.effective_triggers.outputs.HAS_STABLE_3 }}
+      has_stable_4: ${{ steps.effective_triggers.outputs.HAS_STABLE_4 }}
+      has_stable_5: ${{ steps.effective_triggers.outputs.HAS_STABLE_5 }}
+      has_latest_1: ${{ steps.effective_triggers.outputs.HAS_LATEST_1 }}
+      has_latest_2: ${{ steps.effective_triggers.outputs.HAS_LATEST_2 }}
+      has_latest_3: ${{ steps.effective_triggers.outputs.HAS_LATEST_3 }}
+      has_latest_4: ${{ steps.effective_triggers.outputs.HAS_LATEST_4 }}
+      has_latest_5: ${{ steps.effective_triggers.outputs.HAS_LATEST_5 }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          ref: main
+          fetch-depth: 1
+
+      - name: Setup Python dependencies
+        run: pip install --no-cache-dir curl_cffi || true
+
+      - name: Fetch configs & state (data branch)
+        run: bash .github/scripts/fetch_data_branch.sh
+
+      - name: Download all fetched version shards
+        if: ${{ inputs.mode != 'Build Only' }}
+        uses: actions/download-artifact@v7
+        with:
+          pattern: fetched-shard-*
+          merge-multiple: true
+
+      - name: Merge Fetched App Versions
+        if: ${{ inputs.mode != 'Build Only' }}
+        id: merge_versions
+        run: |
+          python3 .github/scripts/merge_fetched_versions.py
+          if [ -f fetched_app_versions.json ]; then
+            echo "merged=$(cat fetched_app_versions.json | jq -c .)" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Sync patch sources and fetch tags
+        if: ${{ inputs.mode != 'Build Only' }}
+        id: compare
+        env:
+          GH_TOKEN: ${{ secrets.PERSONAL_ACCESS_TOKEN || secrets.GITHUB_TOKEN }}
+          GITHUB_TOKEN: ${{ secrets.PERSONAL_ACCESS_TOKEN || secrets.GITHUB_TOKEN }}
           CODEBERG_TOKEN: ${{ secrets.CODEBERG_TOKEN }}
         run: python3 .github/scripts/sync_patch_sources.py
 
-      - name: Fetch App Versions
-        id: fetch_app_versions
-        env:
-          CF_SOLVER_URL: "http://localhost:8000"
-        run: bash .github/scripts/ci_fetch_app_versions.sh
-
+      - name: Upload Fetch Versions log artifact
+        if: ${{ inputs.mode != 'Build Only' && hashFiles('fetched_app_versions.json') != '' }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: fetched-app-versions
+          path: |
+            fetched_app_versions.json
+            check_list.txt
+          if-no-files-found: ignore
+        
       - name: Compare App Versions
+        if: ${{ inputs.mode != 'Build Only' }}
         id: compare_apps
+        env:
+          FETCHED_APP_VERSIONS: ${{ steps.merge_versions.outputs.merged }}
         run: bash .github/scripts/ci_compare_app_versions.sh
 
-      # Reconcile the config against what was last built (ADR 0010): enqueue new
-      # apps/arches, prune retries whose arch left the config, and carry over the
-      # build job's pending retries. Always runs (cheap, local jq only) so a
-      # pending item from a previous run keeps the build alive even when nothing
-      # else moved. Writes state/built_shape.json, state/pending_builds.json and
-      # the pending.<channel>.json arrays the generator consumes.
-      - name: Detect config changes
-        id: detect_changes
-        run: bash .github/scripts/ci_detect_config_changes.sh
-
-      # Single owner of "is there any work left downstream". Every step below
-      # reads these two outputs instead of re-pasting the trigger expressions.
-      - name: Classify triggers
-        id: flags
+      - name: Check App Patches (Bytecode Diff)
+        if: ${{ inputs.mode != 'Build Only' && (steps.compare.outputs.TRIGGER_STABLE == '1' || steps.compare.outputs.TRIGGER_PRERELEASE == '1' || steps.compare.outputs.TRIGGER_BETA == '1') }}
+        id: check_app_patches
         env:
-          TRIGGER_STABLE: ${{ steps.sync_patch_sources.outputs.TRIGGER_STABLE || '0' }}
-          TRIGGER_BETA: ${{ steps.sync_patch_sources.outputs.TRIGGER_BETA || '0' }}
-          TRIGGER_BLOCKED: ${{ steps.sync_patch_sources.outputs.TRIGGER_BLOCKED || '0' }}
-          TRIGGER_APP_UPDATE: ${{ steps.compare_apps.outputs.TRIGGER_APP_UPDATE || '0' }}
-          TRIGGER_CONFIG_CHANGE: ${{ steps.detect_changes.outputs.TRIGGER_CONFIG_CHANGE || '0' }}
-        run: bash .github/scripts/ci_trigger_flags.sh
-
-      - name: Check Patch App Updates
-        if: ${{ steps.flags.outputs.SOURCES_CHANGED == '1' }}
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_TOKEN: ${{ secrets.PERSONAL_ACCESS_TOKEN || secrets.GITHUB_TOKEN }}
+          GITHUB_TOKEN: ${{ secrets.PERSONAL_ACCESS_TOKEN || secrets.GITHUB_TOKEN }}
         run: python3 .github/scripts/ci_check_app_patches.py
 
       - name: Generate configs (JSON)
-        if: ${{ steps.flags.outputs.ANYTHING_CHANGED == '1' }}
+        if: ${{ inputs.mode != 'Build Only' && (inputs.mode == 'Update Versions Only' || inputs.mode == 'Default' || inputs.mode == 'Generate Configs Only (No Build)' || inputs.mode == 'Batch Build (Stable)' || inputs.mode == 'Batch Build (Both)' || steps.compare.outputs.TRIGGER_STABLE == '1' || steps.compare.outputs.TRIGGER_PRERELEASE == '1' || steps.compare.outputs.TRIGGER_BLOCKED == '1' || steps.compare_apps.outputs.TRIGGER_APP_UPDATE == '1') }}
         id: generate_configs
         env:
-          TRIGGER_STABLE: ${{ steps.sync_patch_sources.outputs.TRIGGER_STABLE }}
-          TRIGGER_BETA: ${{ steps.sync_patch_sources.outputs.TRIGGER_BETA }}
+          TAGS_OLD: ${{ steps.compare.outputs.tags_old }}
+          TAGS_NEW: ${{ steps.compare.outputs.tags_new }}
+          TRIGGER_STABLE: ${{ steps.compare.outputs.TRIGGER_STABLE }}
+          TRIGGER_PRERELEASE: ${{ steps.compare.outputs.TRIGGER_PRERELEASE }}
           TRIGGER_APP_UPDATE: ${{ steps.compare_apps.outputs.TRIGGER_APP_UPDATE }}
-          TRIGGER_BLOCKED: ${{ steps.sync_patch_sources.outputs.TRIGGER_BLOCKED }}
-          TRIGGER_CONFIG_CHANGE: ${{ steps.detect_changes.outputs.TRIGGER_CONFIG_CHANGE }}
+          FORCE_BATCH_CONFIGS: ${{ startsWith(inputs.mode, 'Batch Build') && 'true' || 'false' }}
+          DISABLE_CONFIG_UPDATE: "false"
+          SKIP_VERSION_CHECK: ${{ inputs.mode == 'Build Only' && 'true' || 'false' }}
         run: bash .github/scripts/ci_generate_configs.sh
 
       - name: Resolve effective triggers
         id: effective_triggers
         env:
-          RAW_TRIGGER_STABLE: ${{ steps.sync_patch_sources.outputs.TRIGGER_STABLE || '0' }}
-          RAW_TRIGGER_BETA: ${{ steps.sync_patch_sources.outputs.TRIGGER_BETA || '0' }}
+          MODE: ${{ inputs.mode || 'Default' }}
+          RAW_TRIGGER_STABLE: ${{ steps.compare.outputs.TRIGGER_STABLE || '0' }}
+          RAW_TRIGGER_PRERELEASE: ${{ steps.compare.outputs.TRIGGER_PRERELEASE || '0' }}
           RAW_TRIGGER_APP_UPDATE: ${{ steps.compare_apps.outputs.TRIGGER_APP_UPDATE || '0' }}
-          RAW_TRIGGER_CONFIG_CHANGE: ${{ steps.detect_changes.outputs.TRIGGER_CONFIG_CHANGE || '0' }}
         run: bash .github/scripts/ci_resolve_triggers.sh
 
-      - name: Notify telegram
-        if: ${{ steps.flags.outputs.ANYTHING_CHANGED == '1' }}
-        # continue-on-error because check_patch gates every build job below: a
-        # missing chat handle or topic ID is a notification-config error and must
-        # not fail the job, block build_beta/build_stable on their needs, and stop
-        # a release that the watcher has already decided to trigger.
+      - name: Generate First Step Summary (Fetch Versions / Configs)
+        if: ${{ inputs.mode != 'Build Only' }}
         continue-on-error: true
         env:
-          TG_TOKEN: ${{ secrets.TG_TOKEN }}
-          TG_CHAT_ID: ${{ vars.TG_CHAT_ID }}
-          TG_THREAD_CI: ${{ vars.TG_THREAD_CI }}
-          # Optional Discord mirror of this same text (#patch-alert); unset means
-          # "not mirrored", never "send somewhere else" (see notify_discord.sh).
-          DISCORD_WEBHOOK_PATCH_ALERT: ${{ secrets.DISCORD_WEBHOOK_PATCH_ALERT }}
-          TRIGGER_STABLE: ${{ steps.sync_patch_sources.outputs.TRIGGER_STABLE }}
-          TRIGGER_BETA: ${{ steps.sync_patch_sources.outputs.TRIGGER_BETA }}
+          CI_MODE: ${{ inputs.mode || 'Default' }}
+          TRIGGER_STABLE: ${{ steps.effective_triggers.outputs.TRIGGER_STABLE }}
+          TRIGGER_PRERELEASE: ${{ steps.effective_triggers.outputs.TRIGGER_PRERELEASE }}
           TRIGGER_APP_UPDATE: ${{ steps.compare_apps.outputs.TRIGGER_APP_UPDATE }}
-          EFFECTIVE_STABLE: ${{ steps.effective_triggers.outputs.TRIGGER_STABLE }}
-          EFFECTIVE_BETA: ${{ steps.effective_triggers.outputs.TRIGGER_BETA }}
-        run: bash .github/scripts/ci_notify_telegram.sh
+        run: python3 .github/scripts/generate_first_step_summary.py
 
-      - name: Notify build queue
-        if: ${{ steps.flags.outputs.ANYTHING_CHANGED == '1' }}
-        # ONE message on the log topic naming every app this run will actually build,
-        # grouped by patch source and by the release tag that source resolves to. Reads
-        # the EFFECTIVE triggers rather than the raw ones, because
-        # ci_resolve_triggers.sh has already dropped any channel whose regenerated pool
-        # has no enabled apps - naming such a pool would announce builds nobody starts.
-        # The build jobs cannot report this: each sees only its own pool.
-        # continue-on-error for the same reason as the step above: a notify-config error
-        # must not fail check_patch and block both build jobs.
-        continue-on-error: true
+      - name: Commit updated state and configs to data branch
+        if: ${{ inputs.mode == 'Update Versions Only' || inputs.mode == 'Generate Configs Only (No Build)' || inputs.mode == 'Default' || inputs.mode == 'Batch Build (Stable)' || inputs.mode == 'Batch Build (Both)' || steps.compare.outputs.TRIGGER_STABLE == '1' || steps.compare.outputs.TRIGGER_PRERELEASE == '1' || steps.compare.outputs.TRIGGER_BLOCKED == '1' || steps.compare_apps.outputs.TRIGGER_APP_UPDATE == '1' }}
         env:
-          TG_TOKEN: ${{ secrets.TG_TOKEN }}
-          TG_CHAT_ID: ${{ vars.TG_CHAT_ID }}
-          TG_THREAD_NOTIFY: ${{ vars.TG_THREAD_NOTIFY }}
-          DISCORD_WEBHOOK_GITHUB_LOG: ${{ secrets.DISCORD_WEBHOOK_GITHUB_LOG }}
-          EFFECTIVE_STABLE: ${{ steps.effective_triggers.outputs.TRIGGER_STABLE }}
-          EFFECTIVE_BETA: ${{ steps.effective_triggers.outputs.TRIGGER_BETA }}
-        run: bash .github/scripts/ci_notify_queue.sh
-
-      - name: Notify announcements
-        if: ${{ steps.flags.outputs.ANYTHING_CHANGED == '1' }}
-        # One message on the NullStore announcement topic, separate from the CI
-        # thread: apps newly added to the config, and apps the watcher woke because
-        # their own tracked config moved (with the field that changed). No-op unless
-        # ci_detect_config_changes.sh enqueued something this run. Fail-soft like
-        # every other notify path.
-        continue-on-error: true
-        env:
-          TG_TOKEN: ${{ secrets.TG_TOKEN }}
-          TG_CHAT_ID: ${{ vars.TG_CHAT_ID }}
-          TG_THREAD_ANNOUNCE: ${{ vars.TG_THREAD_ANNOUNCE }}
-          DISCORD_WEBHOOK_GITHUB_LOG: ${{ secrets.DISCORD_WEBHOOK_GITHUB_LOG }}
-          WEBSITE_LINK: ${{ vars.RELEASE_NOTES_WEBSITE_LINK }}
-        run: bash .github/scripts/ci_notify_announcements.sh
-
-      - name: Commit updated patch sources and configs
-        if: ${{ steps.flags.outputs.ANYTHING_CHANGED == '1' }}
-        # Commits state/*.json + configs/*_build.json to the `data` branch
-        # (plumbing-only, keeps main's history human-only; TOMLs are excluded
-        # and go through push_data_configs.sh). Counterpart: fetch_data_branch.sh.
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: bash .github/scripts/commit_data_branch.sh
 
-  build_beta:
+  resolve_dev_version:
     needs: check_patch
-    if: ${{ needs.check_patch.outputs.trigger_beta == '1' }}
+    if: ${{ needs.check_patch.outputs.trigger_prerelease == '1' }}
+    runs-on: ubuntu-latest
+    outputs:
+      next_ver_code_dev: ${{ steps.version_dev.outputs.NEXT_VER_CODE }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Resolve next version code (Dev)
+        id: version_dev
+        env:
+          GH_TOKEN: ${{ secrets.PERSONAL_ACCESS_TOKEN || secrets.GITHUB_TOKEN }}
+        run: bash .github/scripts/build_resolve_version.sh
+
+  build_dev_1:
+    needs: [check_patch, resolve_dev_version]
+    if: ${{ needs.check_patch.outputs.trigger_prerelease == '1' && needs.check_patch.outputs.has_dev_1 == '1' }}
     uses: ./.github/workflows/build.yml
     with:
-      config_file: "configs/beta_build.json"
-      remove_apks: ${{ inputs.remove_apks }}
+      config_file: "configs/beta/config.part1.json"
+      release_version_code: ${{ needs.resolve_dev_version.outputs.next_ver_code_dev }}
+      upload_release_metadata: false
+      aggregate_flavor: "dev"
     secrets: inherit
 
-  build_stable:
-    needs: [check_patch, build_beta]
-    if: ${{ always() && needs.check_patch.outputs.trigger_stable == '1' && needs.check_patch.result == 'success' && needs.build_beta.result != 'cancelled' }}
+  build_dev_2:
+    needs: [check_patch, resolve_dev_version]
+    if: ${{ needs.check_patch.outputs.trigger_prerelease == '1' && needs.check_patch.outputs.has_dev_2 == '1' }}
     uses: ./.github/workflows/build.yml
     with:
-      config_file: "configs/stable_build.json"
-      # Both pools get it: either can run alone, and the cleaned cache is saved back
-      # under a new content key either way.
-      remove_apks: ${{ inputs.remove_apks }}
+      config_file: "configs/beta/config.part2.json"
+      release_version_code: ${{ needs.resolve_dev_version.outputs.next_ver_code_dev }}
+      upload_release_metadata: false
+      aggregate_flavor: "dev"
+    secrets: inherit
+
+  build_dev_3:
+    needs: [check_patch, resolve_dev_version]
+    if: ${{ needs.check_patch.outputs.trigger_prerelease == '1' && needs.check_patch.outputs.has_dev_3 == '1' }}
+    uses: ./.github/workflows/build.yml
+    with:
+      config_file: "configs/beta/config.part3.json"
+      release_version_code: ${{ needs.resolve_dev_version.outputs.next_ver_code_dev }}
+      upload_release_metadata: false
+      aggregate_flavor: "dev"
+    secrets: inherit
+
+  build_dev_4:
+    needs: [check_patch, resolve_dev_version]
+    if: ${{ needs.check_patch.outputs.trigger_prerelease == '1' && needs.check_patch.outputs.has_dev_4 == '1' }}
+    uses: ./.github/workflows/build.yml
+    with:
+      config_file: "configs/beta/config.part4.json"
+      release_version_code: ${{ needs.resolve_dev_version.outputs.next_ver_code_dev }}
+      upload_release_metadata: false
+      aggregate_flavor: "dev"
+    secrets: inherit
+
+  build_dev_5:
+    needs: [check_patch, resolve_dev_version]
+    if: ${{ needs.check_patch.outputs.trigger_prerelease == '1' && needs.check_patch.outputs.has_dev_5 == '1' }}
+    uses: ./.github/workflows/build.yml
+    with:
+      config_file: "configs/beta/config.part5.json"
+      release_version_code: ${{ needs.resolve_dev_version.outputs.next_ver_code_dev }}
+      upload_release_metadata: false
+      aggregate_flavor: "dev"
+    secrets: inherit
+
+  aggregate_dev_logs:
+    needs: [check_patch, resolve_dev_version, build_dev_1, build_dev_2, build_dev_3, build_dev_4, build_dev_5]
+    if: ${{ !cancelled() && needs.check_patch.result == 'success' && needs.check_patch.outputs.trigger_prerelease == '1' && (needs.build_dev_1.result == 'success' || needs.build_dev_2.result == 'success' || needs.build_dev_3.result == 'success' || needs.build_dev_4.result == 'success' || needs.build_dev_5.result == 'success') }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Download dev part-logs artifacts
+        uses: actions/download-artifact@v8
+        with:
+          pattern: part-logs-dev-*
+          path: logs_artifacts
+          merge-multiple: false
+
+      - name: Aggregate logs for Dev
+        run: |
+          mkdir -p dev_logs
+          cp -r logs_artifacts/* dev_logs/ 2>/dev/null || true
+          cd dev_logs && bash ../.github/scripts/build_aggregate_logs.sh dev && cd ..
+
+      - name: Upload aggregated dev logs artifact
+        uses: actions/upload-artifact@v7
+        with:
+          name: aggregated-dev-build-logs
+          path: dev_logs/aggregated_out/*
+          if-no-files-found: ignore
+
+      - name: Upload dev build.json to numbered release via GitHub CLI
+        env:
+          GH_TOKEN: ${{ secrets.PERSONAL_ACCESS_TOKEN || secrets.GITHUB_TOKEN }}
+        run: |
+          tag="${{ needs.resolve_dev_version.outputs.next_ver_code_dev }}"
+          json_file="dev_logs/aggregated_out/build.json"
+          md_file="dev_logs/aggregated_out/build.md"
+
+          if [ ! -s "$json_file" ]; then
+            echo "::error::Dev build.json was not found"
+            exit 1
+          fi
+
+          cp -f "$json_file" build.json
+          [ -s "$md_file" ] && cp -f "$md_file" release_notes.md
+
+          mkdir -p dev_logs/release-manifest
+          cp -f "$json_file" dev_logs/release-manifest/build.json
+          if [ -n "$tag" ]; then
+            release_title="Build No. ${tag} (Beta)"
+            notes_arg=("--notes" "")
+            [ -s "$md_file" ] && notes_arg=("--notes-file" "$md_file")
+            [ -s "$md_file" ] && mkdir -p changelogs && cp -f  $md_file changelogs/$tag.md
+            if gh release view "$tag" >/dev/null 2>&1; then
+              [ -s "$md_file" ] && gh release edit "$tag" --notes-file "$md_file" || true
+            else
+              gh release create "$tag" --title "$release_title" --prerelease "${notes_arg[@]}" || true
+            fi
+          fi
+
+      - name: Upload dev release manifest artifact
+        uses: actions/upload-artifact@v7
+        with:
+          name: dev-release-manifest
+          path: dev_logs/release-manifest/build.json
+          if-no-files-found: error
+
+      - name: Merge and upload archive manifest (Dev)
+        env:
+          GH_TOKEN: ${{ secrets.PERSONAL_ACCESS_TOKEN || secrets.GITHUB_TOKEN }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          BUILD_TAG: ${{ needs.resolve_dev_version.outputs.next_ver_code_dev }}
+          ARCHIVE_TAG: beta
+          BUILT_FILES_FILE: dev_logs/aggregated_out/built_files.txt
+          NEW_MANIFEST: dev_logs/aggregated_out/build.json
+        run: bash .github/scripts/merge_archive_branch.sh
+
+      - name: Collect update branch files (Dev)
+        id: collect_update
+        run: |
+          set -euo pipefail
+          tag="${{ needs.resolve_dev_version.outputs.next_ver_code_dev }}"
+          json_file="dev_logs/aggregated_out/build.json"
+          changelog_file="dev_logs/aggregated_out/build.md"
+          mkdir -p changelogs stable beta
+          if [ -n "$tag" ] && [ -s "$changelog_file" ]; then
+            cp -f "$changelog_file" "changelogs/${tag}.md"
+          fi
+          # Collect stable and beta module update files aggregated from parts
+          [ -d dev_logs/aggregated_out/stable ] && cp -f dev_logs/aggregated_out/stable/*.json stable/ 2>/dev/null || true
+          [ -d dev_logs/aggregated_out/beta ] && cp -f dev_logs/aggregated_out/beta/*.json beta/ 2>/dev/null || true
+          [ -d dev_logs/aggregated_out/changelogs ] && cp -f dev_logs/aggregated_out/changelogs/*.md changelogs/ 2>/dev/null || true
+          # Clean up transient directories to prevent polluting the update branch
+          rm -rf logs_artifacts dev_logs
+          if [ -n "$(find stable beta -name "*.json" -print -quit 2>/dev/null)" ]; then
+            echo "has_modules=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "has_modules=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Commit update branch files (Dev)
+        if: steps.collect_update.outputs.has_modules == 'true'
+        run: bash .github/scripts/commit_update_branch.sh "${{ needs.resolve_dev_version.outputs.next_ver_code_dev }}"
+
+  resolve_stable_version:
+    needs: [check_patch, build_dev_1, build_dev_2, build_dev_3, build_dev_4, build_dev_5, aggregate_dev_logs]
+    if: ${{ !cancelled() && needs.check_patch.result == 'success' && needs.check_patch.outputs.trigger_stable == '1' }}
+    runs-on: ubuntu-latest
+    outputs:
+      next_ver_code_stable: ${{ steps.version_stable.outputs.NEXT_VER_CODE }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Resolve next version code (Stable)
+        id: version_stable
+        env:
+          GH_TOKEN: ${{ secrets.PERSONAL_ACCESS_TOKEN || secrets.GITHUB_TOKEN }}
+        run: bash .github/scripts/build_resolve_version.sh
+
+  build_stable_1:
+    needs: [check_patch, resolve_stable_version]
+    if: ${{ !cancelled() && needs.check_patch.result == 'success' && needs.check_patch.outputs.trigger_stable == '1' && needs.check_patch.outputs.has_stable_1 == '1' }}
+    uses: ./.github/workflows/build.yml
+    with:
+      config_file: "configs/stable/config.part1.json"
+      release_version_code: ${{ needs.resolve_stable_version.outputs.next_ver_code_stable }}
+      upload_release_metadata: false
+      aggregate_flavor: "stable"
+    secrets: inherit
+
+  build_stable_2:
+    needs: [check_patch, resolve_stable_version]
+    if: ${{ !cancelled() && needs.check_patch.result == 'success' && needs.check_patch.outputs.trigger_stable == '1' && needs.check_patch.outputs.has_stable_2 == '1' }}
+    uses: ./.github/workflows/build.yml
+    with:
+      config_file: "configs/stable/config.part2.json"
+      release_version_code: ${{ needs.resolve_stable_version.outputs.next_ver_code_stable }}
+      upload_release_metadata: false
+      aggregate_flavor: "stable"
+    secrets: inherit
+
+  build_stable_3:
+    needs: [check_patch, resolve_stable_version]
+    if: ${{ !cancelled() && needs.check_patch.result == 'success' && needs.check_patch.outputs.trigger_stable == '1' && needs.check_patch.outputs.has_stable_3 == '1' }}
+    uses: ./.github/workflows/build.yml
+    with:
+      config_file: "configs/stable/config.part3.json"
+      release_version_code: ${{ needs.resolve_stable_version.outputs.next_ver_code_stable }}
+      upload_release_metadata: false
+      aggregate_flavor: "stable"
+    secrets: inherit
+
+  build_stable_4:
+    needs: [check_patch, resolve_stable_version]
+    if: ${{ !cancelled() && needs.check_patch.result == 'success' && needs.check_patch.outputs.trigger_stable == '1' && needs.check_patch.outputs.has_stable_4 == '1' }}
+    uses: ./.github/workflows/build.yml
+    with:
+      config_file: "configs/stable/config.part4.json"
+      release_version_code: ${{ needs.resolve_stable_version.outputs.next_ver_code_stable }}
+      upload_release_metadata: false
+      aggregate_flavor: "stable"
+    secrets: inherit
+
+  build_stable_5:
+    needs: [check_patch, resolve_stable_version]
+    if: ${{ !cancelled() && needs.check_patch.result == 'success' && needs.check_patch.outputs.trigger_stable == '1' && needs.check_patch.outputs.has_stable_5 == '1' }}
+    uses: ./.github/workflows/build.yml
+    with:
+      config_file: "configs/stable/config.part5.json"
+      release_version_code: ${{ needs.resolve_stable_version.outputs.next_ver_code_stable }}
+      upload_release_metadata: false
+      aggregate_flavor: "stable"
+    secrets: inherit
+
+  aggregate_stable_logs:
+    needs: [check_patch, resolve_stable_version, build_stable_1, build_stable_2, build_stable_3, build_stable_4, build_stable_5]
+    if: ${{ !cancelled() && needs.check_patch.result == 'success' && needs.check_patch.outputs.trigger_stable == '1' && (needs.build_stable_1.result == 'success' || needs.build_stable_2.result == 'success' || needs.build_stable_3.result == 'success' || needs.build_stable_4.result == 'success' || needs.build_stable_5.result == 'success') }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Download stable part-logs artifacts
+        uses: actions/download-artifact@v8
+        with:
+          pattern: part-logs-stable-*
+          path: logs_artifacts
+          merge-multiple: false
+
+      - name: Aggregate logs for Stable
+        run: |
+          mkdir -p stable_logs
+          cp -r logs_artifacts/* stable_logs/ 2>/dev/null || true
+          cd stable_logs && bash ../.github/scripts/build_aggregate_logs.sh stable && cd ..
+
+      - name: Upload aggregated stable logs artifact
+        uses: actions/upload-artifact@v7
+        with:
+          name: aggregated-stable-build-logs
+          path: stable_logs/aggregated_out/*
+          if-no-files-found: ignore
+
+      - name: Upload stable build.json to numbered release via GitHub CLI
+        env:
+          GH_TOKEN: ${{ secrets.PERSONAL_ACCESS_TOKEN || secrets.GITHUB_TOKEN }}
+        run: |
+          tag="${{ needs.resolve_stable_version.outputs.next_ver_code_stable }}"
+          json_file="stable_logs/aggregated_out/build.json"
+          md_file="stable_logs/aggregated_out/build.md"
+
+          if [ ! -s "$json_file" ]; then
+            echo "::error::Stable build.json was not found"
+            exit 1
+          fi
+
+          cp -f "$json_file" build.json
+          [ -s "$md_file" ] && cp -f "$md_file" release_notes.md
+
+          mkdir -p stable_logs/release-manifest
+          cp -f "$json_file" stable_logs/release-manifest/build.json
+
+          if [ -n "$tag" ]; then
+            release_title="Build No. ${tag} (Stable)"
+            notes_arg=("--notes" "")
+            [ -s "$md_file" ] && notes_arg=("--notes-file" "$md_file")
+            [ -s "$md_file" ] && mkdir -p changelogs && cp -f  $md_file changelogs/$tag.md
+            if gh release view "$tag" >/dev/null 2>&1; then
+              [ -s "$md_file" ] && gh release edit "$tag" --notes-file "$md_file" || true
+            else
+              gh release create "$tag" --title "$release_title" "${notes_arg[@]}" || true
+            fi
+          fi
+
+      - name: Upload stable release manifest artifact
+        uses: actions/upload-artifact@v7
+        with:
+          name: stable-release-manifest
+          path: stable_logs/release-manifest/build.json
+          if-no-files-found: error
+
+      - name: Merge and upload archive manifest (Stable)
+        env:
+          GH_TOKEN: ${{ secrets.PERSONAL_ACCESS_TOKEN || secrets.GITHUB_TOKEN }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          BUILD_TAG: ${{ needs.resolve_stable_version.outputs.next_ver_code_stable }}
+          ARCHIVE_TAG: stable
+          BUILT_FILES_FILE: stable_logs/aggregated_out/built_files.txt
+          NEW_MANIFEST: stable_logs/aggregated_out/build.json
+        run: bash .github/scripts/merge_archive_branch.sh
+
+      - name: Collect update branch files (Stable)
+        id: collect_update
+        run: |
+          set -euo pipefail
+          tag="${{ needs.resolve_stable_version.outputs.next_ver_code_stable }}"
+          json_file="stable_logs/aggregated_out/build.json"
+          changelog_file="stable_logs/aggregated_out/build.md"
+          mkdir -p changelogs stable beta
+          if [ -n "$tag" ] && [ -s "$changelog_file" ]; then
+            cp -f "$changelog_file" "changelogs/${tag}.md"
+          fi
+          # Collect stable and beta module update files aggregated from parts
+          [ -d stable_logs/aggregated_out/stable ] && cp -f stable_logs/aggregated_out/stable/*.json stable/ 2>/dev/null || true
+          [ -d stable_logs/aggregated_out/beta ] && cp -f stable_logs/aggregated_out/beta/*.json beta/ 2>/dev/null || true
+          [ -d stable_logs/aggregated_out/changelogs ] && cp -f stable_logs/aggregated_out/changelogs/*.md changelogs/ 2>/dev/null || true
+          # Clean up transient directories to prevent polluting the update branch
+          rm -rf logs_artifacts stable_logs
+          if [ -n "$(find stable beta -name "*.json" -print -quit 2>/dev/null)" ]; then
+            echo "has_modules=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "has_modules=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Commit update branch files (Stable)
+        if: steps.collect_update.outputs.has_modules == 'true'
+        run: bash .github/scripts/commit_update_branch.sh "${{ needs.resolve_stable_version.outputs.next_ver_code_stable }}"
+
+  resolve_latest_version:
+    needs: [check_patch, build_stable_1, build_stable_2, build_stable_3, build_stable_4, build_stable_5, aggregate_stable_logs]
+    if: ${{ !cancelled() && needs.check_patch.result == 'success' && needs.check_patch.outputs.trigger_latest == '1' }}
+    runs-on: ubuntu-latest
+    outputs:
+      next_ver_code_latest: ${{ steps.version_latest.outputs.NEXT_VER_CODE }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Resolve next version code (Latest)
+        id: version_latest
+        env:
+          GH_TOKEN: ${{ secrets.PERSONAL_ACCESS_TOKEN || secrets.GITHUB_TOKEN }}
+        run: bash .github/scripts/build_resolve_version.sh
+
+  build_latest_1:
+    needs: [check_patch, resolve_latest_version]
+    if: ${{ !cancelled() && needs.check_patch.result == 'success' && needs.check_patch.outputs.trigger_latest == '1' && needs.check_patch.outputs.has_latest_1 == '1' }}
+    uses: ./.github/workflows/build.yml
+    with:
+      config_file: "configs/both/config.part1.json"
+      patches_version: "both"
+      release_version_code: ${{ needs.resolve_latest_version.outputs.next_ver_code_latest }}
+      upload_release_metadata: false
+      aggregate_flavor: "latest"
+    secrets: inherit
+
+  build_latest_2:
+    needs: [check_patch, resolve_latest_version]
+    if: ${{ !cancelled() && needs.check_patch.result == 'success' && needs.check_patch.outputs.trigger_latest == '1' && needs.check_patch.outputs.has_latest_2 == '1' }}
+    uses: ./.github/workflows/build.yml
+    with:
+      config_file: "configs/both/config.part2.json"
+      patches_version: "both"
+      release_version_code: ${{ needs.resolve_latest_version.outputs.next_ver_code_latest }}
+      upload_release_metadata: false
+      aggregate_flavor: "latest"
+    secrets: inherit
+
+  build_latest_3:
+    needs: [check_patch, resolve_latest_version]
+    if: ${{ !cancelled() && needs.check_patch.result == 'success' && needs.check_patch.outputs.trigger_latest == '1' && needs.check_patch.outputs.has_latest_3 == '1' }}
+    uses: ./.github/workflows/build.yml
+    with:
+      config_file: "configs/both/config.part3.json"
+      patches_version: "both"
+      release_version_code: ${{ needs.resolve_latest_version.outputs.next_ver_code_latest }}
+      upload_release_metadata: false
+      aggregate_flavor: "latest"
+    secrets: inherit
+
+  build_latest_4:
+    needs: [check_patch, resolve_latest_version]
+    if: ${{ !cancelled() && needs.check_patch.result == 'success' && needs.check_patch.outputs.trigger_latest == '1' && needs.check_patch.outputs.has_latest_4 == '1' }}
+    uses: ./.github/workflows/build.yml
+    with:
+      config_file: "configs/both/config.part4.json"
+      patches_version: "both"
+      release_version_code: ${{ needs.resolve_latest_version.outputs.next_ver_code_latest }}
+      upload_release_metadata: false
+      aggregate_flavor: "latest"
+    secrets: inherit
+
+  build_latest_5:
+    needs: [check_patch, resolve_latest_version]
+    if: ${{ !cancelled() && needs.check_patch.result == 'success' && needs.check_patch.outputs.trigger_latest == '1' && needs.check_patch.outputs.has_latest_5 == '1' }}
+    uses: ./.github/workflows/build.yml
+    with:
+      config_file: "configs/both/config.part5.json"
+      patches_version: "both"
+      release_version_code: ${{ needs.resolve_latest_version.outputs.next_ver_code_latest }}
+      upload_release_metadata: false
+      aggregate_flavor: "latest"
+    secrets: inherit
+
+  aggregate_latest_logs:
+    needs: [check_patch, resolve_latest_version, build_latest_1, build_latest_2, build_latest_3, build_latest_4, build_latest_5]
+    if: ${{ !cancelled() && needs.check_patch.result == 'success' && needs.check_patch.outputs.trigger_latest == '1' && (needs.build_latest_1.result == 'success' || needs.build_latest_2.result == 'success' || needs.build_latest_3.result == 'success' || needs.build_latest_4.result == 'success' || needs.build_latest_5.result == 'success') }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Download latest part-logs artifacts
+        uses: actions/download-artifact@v8
+        with:
+          pattern: part-logs-latest-*
+          path: logs_artifacts
+          merge-multiple: false
+
+      - name: Aggregate logs for Absolute Latest
+        run: |
+          mkdir -p latest_logs
+          cp -r logs_artifacts/* latest_logs/ 2>/dev/null || true
+          cd latest_logs && bash ../.github/scripts/build_aggregate_logs.sh latest && cd ..
+
+      - name: Upload aggregated latest logs artifact
+        uses: actions/upload-artifact@v7
+        with:
+          name: aggregated-latest-build-logs
+          path: latest_logs/aggregated_out/*
+          if-no-files-found: ignore
+
+      - name: Upload latest build.json to numbered release via GitHub CLI
+        env:
+          GH_TOKEN: ${{ secrets.PERSONAL_ACCESS_TOKEN || secrets.GITHUB_TOKEN }}
+        run: |
+          tag="${{ needs.resolve_latest_version.outputs.next_ver_code_latest }}"
+          json_file="latest_logs/aggregated_out/build.json"
+          md_file="latest_logs/aggregated_out/build.md"
+
+          if [ ! -s "$json_file" ]; then
+            echo "::error::Latest build.json was not found"
+            exit 1
+          fi
+
+          cp -f "$json_file" build.json
+          [ -s "$md_file" ] && cp -f "$md_file" release_notes.md
+
+          mkdir -p latest_logs/release-manifest
+          cp -f "$json_file" latest_logs/release-manifest/build.json
+
+          if [ -n "$tag" ]; then
+            release_title="Build No. ${tag} (Latest)"
+            notes_arg=("--notes" "")
+            [ -s "$md_file" ] && notes_arg=("--notes-file" "$md_file")
+            [ -s "$md_file" ] && mkdir -p changelogs && cp -f  $md_file changelogs/$tag.md
+            if gh release view "$tag" >/dev/null 2>&1; then
+              [ -s "$md_file" ] && gh release edit "$tag" --notes-file "$md_file" || true
+            else
+              gh release create "$tag" --title "$release_title" --prerelease "${notes_arg[@]}" || true
+            fi
+          fi
+
+      - name: Upload latest release manifest artifact
+        uses: actions/upload-artifact@v7
+        with:
+          name: latest-release-manifest
+          path: latest_logs/release-manifest/build.json
+          if-no-files-found: error
+
+      - name: Merge and upload archive manifest (Latest)
+        env:
+          GH_TOKEN: ${{ secrets.PERSONAL_ACCESS_TOKEN || secrets.GITHUB_TOKEN }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          BUILD_TAG: ${{ needs.resolve_latest_version.outputs.next_ver_code_latest }}
+          ARCHIVE_TAG: beta
+          BUILT_FILES_FILE: latest_logs/aggregated_out/built_files.txt
+          NEW_MANIFEST: latest_logs/aggregated_out/build.json
+        run: bash .github/scripts/merge_archive_branch.sh
+
+      - name: Collect update branch files (Latest)
+        id: collect_update
+        run: |
+          set -euo pipefail
+          tag="${{ needs.resolve_latest_version.outputs.next_ver_code_latest }}"
+          json_file="latest_logs/aggregated_out/build.json"
+          changelog_file="latest_logs/aggregated_out/build.md"
+          mkdir -p changelogs stable beta
+          if [ -n "$tag" ] && [ -s "$changelog_file" ]; then
+            cp -f "$changelog_file" "changelogs/${tag}.md"
+          fi
+          # Collect stable and beta module update files aggregated from parts
+          [ -d latest_logs/aggregated_out/stable ] && cp -f latest_logs/aggregated_out/stable/*.json stable/ 2>/dev/null || true
+          [ -d latest_logs/aggregated_out/beta ] && cp -f latest_logs/aggregated_out/beta/*.json beta/ 2>/dev/null || true
+          [ -d latest_logs/aggregated_out/changelogs ] && cp -f latest_logs/aggregated_out/changelogs/*.md changelogs/ 2>/dev/null || true
+          # Clean up transient directories to prevent polluting the update branch
+          rm -rf logs_artifacts latest_logs
+          if [ -n "$(find stable beta -name "*.json" -print -quit 2>/dev/null)" ]; then
+            echo "has_modules=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "has_modules=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Commit update branch files (Latest)
+        if: steps.collect_update.outputs.has_modules == 'true'
+        run: bash .github/scripts/commit_update_branch.sh "${{ needs.resolve_latest_version.outputs.next_ver_code_latest }}"
+
+  resolve_batch_version:
+    needs: check_patch
+    if: ${{ !cancelled() && needs.check_patch.result == 'success' && (inputs.mode == 'Batch Build (Stable)' || inputs.mode == 'Batch Build (Both)') }}
+    runs-on: ubuntu-latest
+    outputs:
+      next_ver_code_batch: ${{ steps.version_batch.outputs.NEXT_VER_CODE }}
+      patches_version: ${{ inputs.mode == 'Batch Build (Both)' && 'both' || 'stable' }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Resolve next version code (Batch)
+        id: version_batch
+        env:
+          GH_TOKEN: ${{ secrets.PERSONAL_ACCESS_TOKEN || secrets.GITHUB_TOKEN }}
+        run: bash .github/scripts/build_resolve_version.sh
+
+  build_batch:
+    needs: [check_patch, resolve_batch_version]
+    if: ${{ !cancelled() && needs.check_patch.result == 'success' && needs.resolve_batch_version.result == 'success' }}
+    strategy:
+      fail-fast: false
+      matrix:
+        config_file: ["configs/batch/config.part1.json", "configs/batch/config.part2.json", "configs/batch/config.part3.json", "configs/batch/config.part4.json", "configs/batch/config.part5.json", "configs/batch/config.part6.json", "configs/batch/config.part7.json", "configs/batch/config.part8.json", "configs/batch/config.part9.json", "configs/batch/config.part10.json", "configs/batch/config.part11.json", "configs/batch/config.part12.json", "configs/batch/config.part13.json", "configs/batch/config.part14.json", "configs/batch/config.part15.json", "configs/batch/config.part16.json"]
+    uses: ./.github/workflows/build.yml
+    with:
+      config_file: ${{ matrix.config_file }}
+      patches_version: ${{ needs.resolve_batch_version.outputs.patches_version }}
+      release_version_code: ${{ needs.resolve_batch_version.outputs.next_ver_code_batch }}
+      upload_release_metadata: false
+      aggregate_flavor: "batch"
+    secrets: inherit
+
+  aggregate_batch_logs:
+    needs: [check_patch, resolve_batch_version, build_batch]
+    if: ${{ !cancelled() && needs.build_batch.result != 'skipped' }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Download all part-logs artifacts
+        uses: actions/download-artifact@v8
+        with:
+          pattern: part-logs-batch-*
+          path: logs_artifacts
+          merge-multiple: false
+
+      - name: Aggregate logs
+        run: |
+          mkdir -p batch_logs
+          cp -r logs_artifacts/* batch_logs/ 2>/dev/null || true
+          cd batch_logs
+          FLAVOR="batch"
+          bash ../.github/scripts/build_aggregate_logs.sh "$FLAVOR"
+          cd ..
+
+      - name: Upload aggregated logs artifact
+        uses: actions/upload-artifact@v7
+        with:
+          name: aggregated-build-logs
+          path: batch_logs/aggregated_out/*
+          if-no-files-found: ignore
+
+      - name: Upload build.json to numbered release via GitHub CLI
+        env:
+          GH_TOKEN: ${{ secrets.PERSONAL_ACCESS_TOKEN || secrets.GITHUB_TOKEN }}
+        run: |
+          tag="${{ needs.resolve_batch_version.outputs.next_ver_code_batch }}"
+          json_file="batch_logs/aggregated_out/build.json"
+          md_file="batch_logs/aggregated_out/build.md"
+
+          if [ ! -s "$json_file" ]; then
+            echo "::error::Batch build.json was not found"
+            exit 1
+          fi
+
+          cp -f "$json_file" build.json
+          [ -s "$md_file" ] && cp -f "$md_file" release_notes.md
+
+          mkdir -p batch_logs/release-manifest
+          cp -f "$json_file" batch_logs/release-manifest/build.json
+
+          if [ -n "$tag" ]; then
+            release_title="Build No. ${tag} (${{ inputs.mode == 'Batch Build (Both)' && 'Beta' || 'Stable' }})"
+            notes_arg=("--notes" "")
+            [ -s "$md_file" ] && notes_arg=("--notes-file" "$md_file")
+            [ -s "$md_file" ] && mkdir -p changelogs && cp -f $md_file changelogs/$tag.md
+            prerelease_opt=()
+            [ "${{ inputs.mode }}" = "Batch Build (Both)" ] && prerelease_opt=("--prerelease")
+            if gh release view "$tag" >/dev/null 2>&1; then
+              [ -s "$md_file" ] && gh release edit "$tag" --notes-file "$md_file" || true
+            else
+              gh release create "$tag" --title "$release_title" "${prerelease_opt[@]}" "${notes_arg[@]}" || true
+            fi
+          fi
+
+      - name: Merge and upload archive manifest (Batch)
+        env:
+          GH_TOKEN: ${{ secrets.PERSONAL_ACCESS_TOKEN || secrets.GITHUB_TOKEN }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          BUILD_TAG: ${{ needs.resolve_batch_version.outputs.next_ver_code_batch }}
+          ARCHIVE_TAG: ${{ inputs.mode == 'Batch Build (Both)' && 'beta' || 'stable' }}
+          BUILT_FILES_FILE: batch_logs/aggregated_out/built_files.txt
+          NEW_MANIFEST: batch_logs/aggregated_out/build.json
+        run: bash .github/scripts/merge_archive_branch.sh
+
+      - name: Collect update branch files (Batch)
+        id: collect_update
+        run: |
+          set -euo pipefail
+          tag="${{ needs.resolve_batch_version.outputs.next_ver_code_batch }}"
+          json_file="batch_logs/aggregated_out/build.json"
+          changelog_file="batch_logs/aggregated_out/build.md"
+          mkdir -p changelogs stable beta
+          if [ -n "$tag" ] && [ -s "$changelog_file" ]; then
+            cp -f "$changelog_file" "changelogs/${tag}.md"
+          fi
+          # Collect stable and beta module update files aggregated from parts
+          [ -d batch_logs/aggregated_out/stable ] && cp -f batch_logs/aggregated_out/stable/*.json stable/ 2>/dev/null || true
+          [ -d batch_logs/aggregated_out/beta ] && cp -f batch_logs/aggregated_out/beta/*.json beta/ 2>/dev/null || true
+          [ -d batch_logs/aggregated_out/changelogs ] && cp -f batch_logs/aggregated_out/changelogs/*.md changelogs/ 2>/dev/null || true
+          # Clean up transient directories to prevent polluting the update branch
+          rm -rf logs_artifacts batch_logs
+          if [ -n "$(find stable beta -name "*.json" -print -quit 2>/dev/null)" ]; then
+            echo "has_modules=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "has_modules=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Commit update branch files (Batch)
+        if: steps.collect_update.outputs.has_modules == 'true'
+        run: bash .github/scripts/commit_update_branch.sh "${{ needs.resolve_batch_version.outputs.next_ver_code_batch }}"
+
+  resolve_manual_config:
+    needs: check_patch
+    if: ${{ inputs.mode == 'Manual Config' }}
+    runs-on: ubuntu-latest
+    outputs:
+      config_file: ${{ steps.config.outputs.config_file }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Fetch configs & state
+        run: bash .github/scripts/fetch_data_branch.sh "${{ inputs.config_branch || 'main' }}"
+
+      - name: Resolve config file
+        id: config
+        env:
+          SELECTED_CONFIG: ${{ inputs.config_file }}
+          MANUAL_CONFIG: ${{ inputs.manual_config_file }}
+        run: |
+          set -euo pipefail
+          config_file="${SELECTED_CONFIG:-configs/config.manual.generated.toml}"
+          if [ -n "$MANUAL_CONFIG" ]; then
+            if [ -f "$MANUAL_CONFIG" ]; then
+              config_file="$MANUAL_CONFIG"
+            elif [ -f "configs/patches/$MANUAL_CONFIG.toml" ]; then
+              config_file="configs/patches/$MANUAL_CONFIG.toml"
+            elif [ -f "configs/$MANUAL_CONFIG" ]; then
+              config_file="configs/$MANUAL_CONFIG"
+            else
+              echo "Config file '$MANUAL_CONFIG' not found" >&2
+              exit 1
+            fi
+          fi
+          echo "CONFIG_FILE=$config_file" >> "$GITHUB_OUTPUT"
+
+  build_manual:
+    needs: resolve_manual_config
+    if: ${{ inputs.mode == 'Manual Config' }}
+    uses: ./.github/workflows/build.yml
+    with:
+      config_branch: ${{ inputs.config_branch || 'main' }}
+      config_file: ${{ needs.resolve_manual_config.outputs.config_file }}
+      exclusive_apps: ${{ inputs.exclusive_apps || '' }}
+      remove_apks: ${{ inputs.remove_apks || '' }}
+      patches_version: ${{ inputs.patches_version || '' }}
+      do_not_release: ${{ inputs.do_not_release || false }}
     secrets: inherit
 
   trigger_cleanup:
-    needs: [build_beta, build_stable]
-    if: ${{ always() && (needs.build_beta.result == 'success' || needs.build_stable.result == 'success') }}
+    needs: [build_stable_1, build_stable_2, build_stable_3, build_stable_4, build_stable_5, build_dev_1, build_dev_2, build_dev_3, build_dev_4, build_dev_5, build_latest_1, build_latest_2, build_latest_3, build_latest_4, build_latest_5, aggregate_dev_logs, aggregate_stable_logs, aggregate_latest_logs, build_batch, aggregate_batch_logs, build_manual]
+    if: ${{ !cancelled() && inputs.do_not_release != true }}
     uses: ./.github/workflows/cleanup.yml
     secrets: inherit
 
-  trigger_notify_failure:
-    needs: [check_patch, build_beta, build_stable]
-    # `always()` is required, not stylistic: GitHub skips a job whose needed job was
-    # SKIPPED unless the condition begins with always(). A check_patch failure leaves
-    # both build jobs skipped, so a bare `failure()` never reached this job — the one
-    # failure that gates every build was the one that announced nothing (run
-    # 39261459573, killed by a typo'd config key in "Compile Base Configs").
-    #
-    # Each result is named explicitly rather than via contains(needs.*.result,
-    # 'failure'): at JOB level the wildcard is a long-standing runner bug
-    # (actions/runner#1540, open since 2021) — the job-level condition does not see the
-    # same values the identical expression shows at step level, so it can decide either
-    # way depending on the dependency graph. Run 39261459573 skipped this job with a bare
-    # failure(); 39263204435 skipped it with the wildcard while check_patch was in
-    # 'failure'. Naming every need is also the form this workflow already proves works:
-    # trigger_cleanup below uses always() && named results and runs on nights where one
-    # build is skipped and the other succeeded.
-    #
-    # Matching 'failure' rather than '!= success' keeps the ordinary quiet night
-    # silent: with nothing to build, build_beta ends 'skipped', which is not a failure,
-    # and a cancelled run is not news either.
-    if: ${{ always() && (needs.check_patch.result == 'failure' || needs.build_beta.result == 'failure' || needs.build_stable.result == 'failure') }}
-    uses: ./.github/workflows/notify.yml
-    with:
-      workflow_name: "CI"
-      already_reported: ${{ needs.build_beta.outputs.reported_failures == 'true' || needs.build_stable.outputs.reported_failures == 'true' }}
+  trigger_website_update:
+    needs: [build_stable_1, build_stable_2, build_stable_3, build_stable_4, build_stable_5, build_dev_1, build_dev_2, build_dev_3, build_dev_4, build_dev_5, build_latest_1, build_latest_2, build_latest_3, build_latest_4, build_latest_5, aggregate_dev_logs, aggregate_stable_logs, aggregate_latest_logs, build_batch, aggregate_batch_logs, build_manual, trigger_cleanup]
+    if: ${{ !cancelled() && inputs.do_not_release != true }}
+    uses: ./.github/workflows/update-website.yml
     secrets: inherit
+
+  workflow_summary:
+    needs: [build_stable_1, build_stable_2, build_stable_3, build_stable_4, build_stable_5, build_dev_1, build_dev_2, build_dev_3, build_dev_4, build_dev_5, build_latest_1, build_latest_2, build_latest_3, build_latest_4, build_latest_5, aggregate_dev_logs, aggregate_stable_logs, aggregate_latest_logs, build_batch, aggregate_batch_logs, build_manual, trigger_cleanup, trigger_website_update]
+    if: ${{ always() }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Download all build and error artifacts
+        uses: actions/download-artifact@v8
+        continue-on-error: true
+        with:
+          path: logs_artifacts
+          merge-multiple: false
+
+      - name: Generate Final Workflow Summary & Aggregate Markdown
+        run: |
+          python3 .github/scripts/aggregate_all_workflow_logs.py workflow_summary.md
+
+      - name: Upload Final Workflow Summary
+        uses: actions/upload-artifact@v7
+        if: ${{ hashFiles('workflow_summary.md') != '' }}
+        with:
+          name: workflow-summary
+          path: workflow_summary.md
+          if-no-files-found: ignore

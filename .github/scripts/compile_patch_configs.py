@@ -6,26 +6,19 @@ and generates config.stable.json and config.beta.json with dynamic pool routing:
 - apps with patches-version = "stable" go to stable pool only
 - apps with patches-version = "beta" go to beta pool only
 - apps with patches-version = "both" go to both pools
-- apps with no patches-version inherit the file-level default, which is itself
-  "stable" unless the filename carries .beta. — so such an app lands in
-  one pool, not both. "both" is what opts an app into both.
+- apps with no patches-version inherit the file-level default ("both" by default, or "beta" if filename contains .beta.)
 - apps with enabled = false are omitted
 
 Which release a channel keyword means is not resolved here: the generated config
 keeps the keyword and the build looks the tag up in state/patch_sources.json. A
-concrete patches-version (a tag instead of a channel) is copied verbatim, and the
-pool it joins is decided by the pre-release markers in that tag (channels.py), the
-same list the watcher and the release picker read.
+concrete patches-version (a tag instead of a channel) is copied verbatim.
 """
 
 import os
 import sys
 import glob
 import json
-
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import jsonfmt  # isort:skip  # noqa: E402
-import channels  # isort:skip  # noqa: E402
+import re
 
 try:
     import tomllib
@@ -35,61 +28,6 @@ except ImportError:
     except ImportError:
         print("Error: neither tomllib nor tomli is available.", file=sys.stderr)
         sys.exit(1)
-
-# Every config key the builder and the watcher understand. The list was taken from
-# what the code actually reads (`toml_get "$t"` / `toml_get "$main_config_t"` in
-# scripts/build.sh, plus `patch-folder` in ci_check_app_patches.py), not from what
-# upstream ReVanced Manager documents — that distinction matters: mount-*,
-# compress-module-files, override-version-code, use-prebuilt-apks and fdroid-index are
-# all real upstream names or real temp-file names here, and none of them is a key this
-# builder reads, so accepting them would have let a typo pass as valid.
-#
-# An unrecognised key is a hard error rather than something silently carried into the
-# published pool, because a misspelled key is otherwise invisible forever:
-# `folder-name = "terabox"` sat in a live config for months while the real bypass is
-# named `patch-folder`, and nothing — not the build, not the failure report, not the
-# notification — had any way to say so.
-#
-# The authoritative list of the keys that DECIDE a rebuild lives in
-# `.github/scripts/retry_lib.sh` (`retry_tracked_keys` / `retry_ignored_keys`). This
-# mirrors it so the shell stays stdlib-only and the compiler needs no subprocess, and
-# `.github/traces/test_config_rearm.sh` fails if the two ever disagree.
-TRACKED_KEYS = frozenset({
-    "patches-source", "patches-source-host", "patches-version",
-    "cli-source", "cli-source-host", "cli-version",
-    "brand", "variant", "sub-variant", "app-name", "pkg-name", "patched-pkg-name",
-    "included-patches", "excluded-patches", "exclusive-patches", "inclusive-patches",
-    "patcher-args", "arch", "build-mode", "version", "version-code", "dpi",
-    "include-stock", "compression-level", "remove-rv-integrations-checks",
-    "github-release-regex", "github-regex", "module-prop-name",
-    "enable-module-update",
-})
-# Read by the builder or the watcher, but never a reason to rebuild (see
-# retry_ignored_keys). `patch-folder` is the interesting one: ci_check_app_patches.py
-# uses it to attribute bundle files to an app, the engine never reads it, so a rebuild
-# over a change there reproduces identical bytes and the content hash suppresses them.
-# `preferred-format` joins it because the same suppression wins before the pickers even
-# run: a cached stock APK skips the download stage the key steers entirely.
-UNTRACKED_KEYS = frozenset(
-    {"enabled", "author", "author-page", "patch-folder", "preferred-format"})
-
-
-def unknown_key(key):
-    """Return None when `key` is recognised, else why it is not.
-
-    Download URLs are accepted by suffix rather than by name, so a newly added store
-    cannot arrive as an unclassified key. The suggestion is a prefix match, never a
-    guess at what the author meant: a misspelled value must still fail, and the
-    near-miss exists only to save a lookup of the docs.
-    """
-    if key in TRACKED_KEYS or key in UNTRACKED_KEYS:
-        return None
-    if key.endswith("-dlurl"):
-        return None
-    near = sorted({k for group in (TRACKED_KEYS, UNTRACKED_KEYS) for k in group
-                   if k[:3] == key[:3]})
-    return ("not a config key the builder reads"
-            + ("; did you mean one of: " + ", ".join(near[:4]) if near else ""))
 
 
 def normalize_channel(val):
@@ -119,13 +57,10 @@ def compile_configs(patches_dir="configs/patches"):
     if not toml_files:
         print(
             f"Warning: No TOML files found in {patches_dir}", file=sys.stderr)
-        return stable_pool, beta_pool, []
+        return stable_pool, beta_pool
 
     seen_stable = {}
     seen_beta = {}
-    # Collected, not raised on the spot: one run should report every bad key in every
-    # file, not make the maintainer fix one, re-run, and find the next.
-    problems = []
 
     for filepath in toml_files:
         filename = os.path.basename(filepath)
@@ -140,29 +75,14 @@ def compile_configs(patches_dir="configs/patches"):
         file_defaults = {k: v for k,
                          v in data.items() if not isinstance(v, dict)}
 
-        for key in file_defaults:
-            why = unknown_key(key)
-            if why:
-                problems.append(
-                    f"{filename}: file-level key '{key}' is {why}")
-
-        # Resolve file-level channel default (default is "stable" if omitted)
+        # The only non-tag selector is both; omitted keys inherit both.
         file_pv = normalize_channel(file_defaults.get("patches-version"))
         if not file_pv:
-            # A .beta. filename is the only file-name signal; "dev" is not a channel
-            # spelling any more, and matching on a bare substring would pull in a
-            # source named like devanced.toml.
-            file_pv = "beta" if ".beta." in filename else "stable"
+            file_pv = "beta" if ".beta." in filename else "both"
 
         for app_key, app_table in data.items():
             if not isinstance(app_table, dict):
                 continue
-
-            for key in app_table:
-                why = unknown_key(key)
-                if why:
-                    problems.append(
-                        f"{filename}: [{app_key}] key '{key}' is {why}")
 
             merged = dict(file_defaults)
             merged.update(app_table)
@@ -182,10 +102,8 @@ def compile_configs(patches_dir="configs/patches"):
             is_pinned = channel not in ("stable", "beta", "both")
             is_beta_pin = False
             if is_pinned:
-                # Same marker list the watcher and the release picker read the tag
-                # with, so a pin routes to the pool its tag would resolve from.
-                is_beta_pin = channels.is_pre_release_tag(
-                    channel) or (file_pv == "beta")
+                is_beta_pin = bool(re.search(
+                    r"[-._](beta|dev|alpha|rc|pre)", channel, re.IGNORECASE)) or (file_pv == "beta")
 
             # Route to stable pool
             if channel in ("stable", "both") or (is_pinned and not is_beta_pin):
@@ -224,23 +142,62 @@ def compile_configs(patches_dir="configs/patches"):
                     entry.pop("patches-version", None)
                 beta_pool[app_key] = entry
 
-    return stable_pool, beta_pool, problems
+    return stable_pool, beta_pool
+
+
+def compile_batch_pool(patches_dir="configs/patches"):
+    batch_pool = {}
+    toml_files = sorted(glob.glob(os.path.join(patches_dir, "*.toml")))
+    for filepath in toml_files:
+        try:
+            with open(filepath, "rb") as f:
+                data = tomllib.load(f)
+        except Exception:
+            continue
+        file_defaults = {k: v for k, v in data.items() if not isinstance(v, dict)}
+        for app_key, app_table in data.items():
+            if not isinstance(app_table, dict):
+                continue
+            merged = dict(file_defaults)
+            merged.update(app_table)
+            enabled = merged.get("enabled", True)
+            if isinstance(enabled, str):
+                enabled = enabled.lower() == "true"
+            if not enabled:
+                continue
+            entry = dict(merged)
+            entry.pop("patches-version", None)
+            batch_pool[app_key] = entry
+    return batch_pool
+
+
+def compile_both_pool(patches_dir="configs/patches"):
+    """Return every enabled app, preserving explicit stable/beta selectors."""
+    pool = {}
+    toml_files = sorted(glob.glob(os.path.join(patches_dir, "*.toml")))
+    for filepath in toml_files:
+        try:
+            with open(filepath, "rb") as f:
+                data = tomllib.load(f)
+        except Exception:
+            continue
+        file_defaults = {k: v for k, v in data.items() if not isinstance(v, dict)}
+        for app_key, app_table in data.items():
+            if not isinstance(app_table, dict):
+                continue
+            merged = dict(file_defaults)
+            merged.update(app_table)
+            if str(merged.get("enabled", True)).lower() == "false":
+                continue
+            pool[app_key] = merged
+    return pool
 
 
 def main():
     patches_dir = sys.argv[1] if len(sys.argv) > 1 else "configs/patches"
-    stable_pool, beta_pool, problems = compile_configs(patches_dir)
-
-    # Before anything is written: an invalid config must leave the previous pools
-    # standing rather than publishing a pool built from keys nobody reads.
-    if problems:
-        print(f"Error: {len(problems)} unrecognised config key(s):",
-              file=sys.stderr)
-        for p in problems:
-            print(f"  {p}", file=sys.stderr)
-        print("Fix the key or remove it; a config key that no code reads is silently "
-              "ignored today and would be a silent no-op forever.", file=sys.stderr)
-        sys.exit(1)
+    stable_pool, beta_pool = compile_configs(patches_dir)
+    batch_pool = compile_batch_pool(patches_dir)
+    both_pool = compile_both_pool(patches_dir)
 
     stable_out = {"patches-version": "stable"}
     stable_out.update(stable_pool)
@@ -248,13 +205,41 @@ def main():
     beta_out = {"patches-version": "beta"}
     beta_out.update(beta_pool)
 
-    jsonfmt.write("config.stable.json", stable_out)
+    batch_out = {"patches-version": "both"}
+    batch_out.update(batch_pool)
+    both_out = {"patches-version": "both"}
+    both_out.update(both_pool)
 
-    jsonfmt.write("config.beta.json", beta_out)
+    with open("config.stable.json", "w", encoding="utf-8") as f:
+        json.dump(stable_out, f, indent=2)
+
+    with open("config.beta.json", "w", encoding="utf-8") as f:
+        json.dump(beta_out, f, indent=2)
+
+    cfg_dir = "configs"
+    os.makedirs(cfg_dir, exist_ok=True)
+    with open(f"{cfg_dir}/config.latest.json", "w", encoding="utf-8") as f:
+        json.dump(both_out, f, indent=2)
+    with open(f"{cfg_dir}/config.both.json", "w", encoding="utf-8") as f:
+        json.dump(both_out, f, indent=2)
+
+    import math
+    batch_app_keys = list(batch_pool.keys())
+    num_parts = 5
+    chunk_size = math.ceil(len(batch_app_keys) / num_parts)
+    for i in range(num_parts):
+        part_num = i + 1
+        part_keys = batch_app_keys[i * chunk_size : (i + 1) * chunk_size]
+        part_data = {"patches-version": "both"}
+        for k in part_keys:
+            part_data[k] = batch_pool[k]
+        with open(f"{cfg_dir}/config.latest.part{part_num}.json", "w", encoding="utf-8") as pf:
+            json.dump(part_data, pf, indent=2)
 
     print("Base patch configurations compiled successfully.")
     print(f"Stable pool apps: {len(stable_pool)}")
     print(f"Beta pool apps:   {len(beta_pool)}")
+    print(f"Batch pool apps:  {len(batch_pool)} (split into 5 parts)")
 
 
 if __name__ == "__main__":

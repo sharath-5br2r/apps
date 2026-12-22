@@ -1,13 +1,41 @@
 #!/usr/bin/env bash
 
+# Resolve Python binary once; all callers use $PYTHON instead of hardcoding
+# python3 so that environments that only ship "python" still work.
+if command -v python3 >/dev/null 2>&1; then
+	PYTHON="python3"
+elif command -v python >/dev/null 2>&1; then
+	PYTHON="python"
+else
+	PYTHON=""
+fi
+
+# Cloudflare fallback dependency. Keep this local to the runtime so direct
+# builds and CI use the same behavior; do not fail builds when Python/pip is
+# unavailable because curl/trawl fallbacks remain supported.
+if [ -n "$PYTHON" ] && ! "$PYTHON" -c 'import curl_cffi' >/dev/null 2>&1; then
+	"$PYTHON" -m pip install --user --quiet curl_cffi >/dev/null 2>&1 || \
+	"$PYTHON" -m pip install --quiet curl_cffi >/dev/null 2>&1 || true
+fi
+
 MODULE_TEMPLATE_DIR="module"
 CWD=$(pwd)
 TEMP_DIR="temp"
 BIN_DIR="bin"
 BUILD_DIR="build"
-DL_SRCS=("cache_repo" "direct" "github" "fdroid" "archive" "apkmirror" "uptodown" "apkpure" "apkcombo")
+DL_SRCS=("local" "cache_repo" "direct" "github" "gitlab" "forgejo" "fdroid" "archive" "apkmirror" "uptodown" "apkpure" "apkcombo")
 BUILD_JSON_FILE="build.json"
 PATCH_OUTPUT=""
+RVB_ERROR_LOG="${RVB_ERROR_LOG:-error.log}"
+RVB_LOG_JSON="${RVB_LOG_JSON:-build_log.jsonl}"
+
+# Cross-platform advisory lock for shared downloads and generated metadata.
+# Uses fcntl on Unix and msvcrt on Windows through the same Python helper.
+run_locked() {
+	local lock_path=$1
+	shift
+	"$PYTHON" "${CWD}/.github/scripts/build_json_lock.py" "$lock_path" "$@"
+}
 
 if [ -z "${GITHUB_TOKEN-}" ] && command -v gh >/dev/null 2>&1; then
 	GITHUB_TOKEN=$(gh auth token 2>/dev/null || true)
@@ -15,37 +43,24 @@ fi
 if [ "${GITHUB_TOKEN-}" ]; then GH_HEADER="Authorization: token ${GITHUB_TOKEN}"; else GH_HEADER=; fi
 NEXT_VER_CODE=${NEXT_VER_CODE:-$(date +'%Y%m%d')}
 OS=$(uname -o)
+[[ $(uname -s) == *"NT"* ]] && javapathsep=";" || javapathsep=":"
 DEFAULT_UA="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/154.0.0.0 Safari/537.36"
 
-# Signing identity. There is deliberately no default here. CI supplies it: build.yml
-# passes the KEYSTORE_* secrets to install_keystore.sh, which writes the two store
-# files and exports RVB_KEYSTORE_PASS / RVB_KEY_ALIAS. A local build must set all
-# four itself (see require_signing_identity below and the table in
-# docs/build-engine.md#signing-and-identity).
-#
-# Two stores because the consumers read different keystore formats, one key pair:
-#   RVB_KEYSTORE (BKS)     - ReVanced CLI calls KeyStore.getInstance("BKS", "BC")
-#                            and loads the file as BKS, so this store has to be BKS
-#                            for it. Morphe would also take JKS/PKCS12 (it sniffs
-#                            the format and converts), but the CLI flows share this
-#                            variable, so the stricter consumer decides.
-#   RVB_KEYSTORE_P12 (P12)  - apksigner (--ks) and LSPatch, which load through
-#                            KeyStore.getDefaultType(), i.e. PKCS12 on a modern JDK.
-# NPatch also reads BKS - and it is the only consumer that asks the *JVM* for the
-# BKS type (single-argument getInstance("BKS")), which is why the runner-level
-# BouncyCastle install is gated on NPatch alone. ReVanced and Morphe ship their own
-# BC provider and need nothing installed.
-# One alias, and the engine has a single RVB_KEYSTORE_PASS it passes as both store
-# and key password, so the two files must be built that way.
-#
-# A third store, RVB_KEYSTORE_RESEAM_P12, exists because the Reseam CLI signs only
-# with an ECDSA P-256 key (its PKCS#8 decoder rejects every other algorithm), so it
-# cannot use the RSA pair above. It is its own identity with its own password and
-# alias, held in a different key pair under the same RVB_KEYSTORE_RESEAM_PASS /
-# RVB_KEYSTORE_RESEAM_ALIAS variables. Only the reseam-cli flow and the merge_splits
-# call it makes read it. It is optional: configs that do not name Reseam never open
-# it, so it is not in require_signing_identity's required list - patch_apk names it
-# when it is missing. See docs/decisions/0020-reseam-signs-with-its-own-ec-key.md.
+# On Windows (MSYS2/Git Bash) System32 tools (find.exe, sort.exe) shadow the
+# GNU equivalents. Prepend /usr/bin so MSYS2 wins for the lifetime of this script.
+[[ $(uname -s) == *"NT"* ]] && PATH="/usr/bin:$PATH"
+
+# unzip is required for zip-integrity checks; warn early so the cause is obvious.
+if ! command -v unzip >/dev/null 2>&1; then
+	echo "WARNING: unzip not found — ZIP/JAR integrity checks will fall back to jar(1) only." >&2
+fi
+
+if [ -f .env ]; then
+	echo "Using .env file for keystore and signing."
+	# shellcheck disable=SC1091
+	source .env
+fi
+
 RVB_KEYSTORE="${RVB_KEYSTORE-}"
 RVB_KEYSTORE_P12="${RVB_KEYSTORE_P12-}"
 RVB_KEYSTORE_RESEAM_P12="${RVB_KEYSTORE_RESEAM_P12-}"
@@ -57,13 +72,92 @@ RVB_KEY_ALIAS="${RVB_KEY_ALIAS-}"
 # so write_build_info can publish human-readable names instead of bundle ids.
 __RESEAM_PATCH_NAMES_JSON=""
 
-# Refuse before the first download instead of after patching: every build path
-# signs (the CLI --keystore flags, apksigner on merged bundles, -k for the xposed
-# flows), so a missing identity is a whole-run problem, not a per-app one. It used
-# to fall back to the keystore committed by the repo template, whose private key is
-# public - any fork could then produce signature-compatible "updates" for builds
-# published here. Signing with someone else's key is not a default to keep.
+# Keystore file resolution (file path or base64 decoding)
+if [ -z "${KEYSTORE-}" ]; then
+	if [ -n "${KEYSTORE_FILE:-}" ]; then
+		if [ ! -f "$KEYSTORE_FILE" ]; then
+			echo "ERROR: KEYSTORE_FILE does not exist: $KEYSTORE_FILE" >&2
+			exit 1
+		fi
+		KEYSTORE="$KEYSTORE_FILE"
+	elif [ -n "${KEYSTORE_BASE64:-}" ]; then
+		mkdir -p "$TEMP_DIR"
+		printf '%s' "$KEYSTORE_BASE64" | base64 -d > "$TEMP_DIR/ks.keystore"
+		KEYSTORE="$TEMP_DIR/ks.keystore"
+	elif [ -z "$RVB_KEYSTORE" ] && [ -z "$RVB_KEYSTORE_P12" ] && [ -f "ks.keystore" ]; then
+		KEYSTORE="ks.keystore"
+	fi
+fi
+
+# Helper to escape $, `, \, and " so variables safely interpolate inside double-quoted eval strings
+_escape_eval_arg() {
+	local val="$1"
+	val="${val//\\/\\\\}"
+	val="${val//\$/\\\$}"
+	val="${val//\`/\\\`}"
+	val="${val//\"/\\\"}"
+	printf "%s" "$val"
+}
+
 require_signing_identity() {
+	# Support generic KEYSTORE* variables as fallbacks for RVB_KEYSTORE*.
+	RVB_KEYSTORE_PASS="${RVB_KEYSTORE_PASS:-${KEYSTORE_PASSWORD-}}"
+	RVB_KEY_ALIAS="${RVB_KEY_ALIAS:-${KEYSTORE_ALIAS-}}"
+	if [ -n "${KEYSTORE-}" ]; then
+		if [ ! -f "$KEYSTORE" ]; then
+			epr "keystore not found: $KEYSTORE"
+			return 1
+		elif [ -z "${RVB_KEYSTORE-}" ] && [ -z "${RVB_KEYSTORE_P12-}" ]; then
+			local _ks_type
+			_ks_type=$(keytool -list -keystore "$KEYSTORE" -storepass "${RVB_KEYSTORE_PASS-}" 2>/dev/null | grep -oi 'Keystore type:.*' | head -1 | tr '[:upper:]' '[:lower:]') || true
+			if [[ "$_ks_type" == *"pkcs12"* ]]; then
+				RVB_KEYSTORE_P12="$KEYSTORE"
+			else
+				RVB_KEYSTORE="$KEYSTORE"
+			fi
+		fi
+	fi
+
+	# Automatically convert between BKS and PKCS12 when only one format is supplied.
+	local key_pass="${KEYSTORE_KEY_PASSWORD:-${RVB_KEYSTORE_PASS-}}"
+	if [ -n "${RVB_KEYSTORE-}" ] && [ -f "$RVB_KEYSTORE" ] && [ -z "${RVB_KEYSTORE_P12-}" ]; then
+		local p12_ks="${TEMP_DIR}/ks-p12.keystore"
+		if [ ! -f "$p12_ks" ]; then
+			get_bcprov || return 1
+			pr "Converting BKS keystore to PKCS12 at '$p12_ks'"
+			if ! keytool -importkeystore \
+				-srckeystore "$RVB_KEYSTORE" -srcstoretype BKS \
+				-srcstorepass "$RVB_KEYSTORE_PASS" -srckeypass "$key_pass" -srcalias "$RVB_KEY_ALIAS" \
+				-destkeystore "$p12_ks" -deststoretype PKCS12 \
+				-deststorepass "$RVB_KEYSTORE_PASS" -destkeypass "$key_pass" -destalias "$RVB_KEY_ALIAS" \
+				-noprompt -J-cp -J"${TEMP_DIR}/bcprov.jar" \
+				-J-Djava.security.properties="${TEMP_DIR}/bc.security" 2>&1; then
+				epr "keytool: BKS -> PKCS12 conversion failed"
+				rm -f "$p12_ks"
+				return 1
+			fi
+		fi
+		RVB_KEYSTORE_P12="$p12_ks"
+	elif [ -n "${RVB_KEYSTORE_P12-}" ] && [ -f "$RVB_KEYSTORE_P12" ] && [ -z "${RVB_KEYSTORE-}" ]; then
+		local bks_ks="${TEMP_DIR}/ks-bks.keystore"
+		if [ ! -f "$bks_ks" ]; then
+			get_bcprov || return 1
+			pr "Converting PKCS12 keystore to BKS at '$bks_ks'"
+			if ! keytool -importkeystore \
+				-srckeystore "$RVB_KEYSTORE_P12" -srcstoretype PKCS12 \
+				-srcstorepass "$RVB_KEYSTORE_PASS" -srckeypass "$key_pass" -srcalias "$RVB_KEY_ALIAS" \
+				-destkeystore "$bks_ks" -deststoretype BKS \
+				-deststorepass "$RVB_KEYSTORE_PASS" -destkeypass "$key_pass" -destalias "$RVB_KEY_ALIAS" \
+				-noprompt -J-cp -J"${TEMP_DIR}/bcprov.jar" \
+				-J-Djava.security.properties="${TEMP_DIR}/bc.security" 2>&1; then
+				epr "keytool: PKCS12 -> BKS conversion failed"
+				rm -f "$bks_ks"
+				return 1
+			fi
+		fi
+		RVB_KEYSTORE="$bks_ks"
+	fi
+
 	local bad=0 v
 	for v in RVB_KEYSTORE RVB_KEYSTORE_P12 RVB_KEYSTORE_PASS RVB_KEY_ALIAS; do
 		if [ -z "${!v-}" ]; then epr "$v is not set"; bad=1; fi
@@ -77,28 +171,7 @@ require_signing_identity() {
 		epr "Reseam keystore not found: $RVB_KEYSTORE_RESEAM_P12"
 		bad=1
 	fi
-	# The password is interpolated into an eval'd command line (and into single
-	# quotes for the -k arguments), so anything outside [0-9A-Za-z] would either
-	# split the argument or terminate it early.
-	if [ -n "${RVB_KEYSTORE_RESEAM_PASS-}" ] && [[ "$RVB_KEYSTORE_RESEAM_PASS" =~ [^0-9A-Za-z] ]]; then
-		epr "RVB_KEYSTORE_RESEAM_PASS must be alphanumeric: it is embedded in eval'd CLI arguments"
-		bad=1
-	fi
-	if [ -n "${RVB_KEYSTORE_RESEAM_ALIAS-}" ] && [[ "$RVB_KEYSTORE_RESEAM_ALIAS" =~ [^0-9A-Za-z_.-] ]]; then
-		epr "RVB_KEYSTORE_RESEAM_ALIAS must not contain characters that break eval'd CLI arguments"
-		bad=1
-	fi
-	# The password is interpolated into an eval'd command line (and into single
-	# quotes for the -k arguments), so anything outside [0-9A-Za-z] would either
-	# split the argument or terminate it early.
-	if [ -n "${RVB_KEYSTORE_PASS-}" ] && [[ "$RVB_KEYSTORE_PASS" =~ [^0-9A-Za-z] ]]; then
-		epr "RVB_KEYSTORE_PASS must be alphanumeric: it is embedded in eval'd CLI arguments"
-		bad=1
-	fi
-	if [ -n "${RVB_KEY_ALIAS-}" ] && [[ "$RVB_KEY_ALIAS" =~ [^0-9A-Za-z_.-] ]]; then
-		epr "RVB_KEY_ALIAS must not contain characters that break eval'd CLI arguments"
-		bad=1
-	fi
+	# Passwords and aliases are escaped via _escape_eval_arg when interpolated into eval'd CLI arguments.
 	if [ "$bad" -ne 0 ]; then
 		epr "no usable signing identity - in CI set KEYSTORE_B64, KEYSTORE_P12_B64, KEYSTORE_PASSWORD and KEY_ALIAS; locally export RVB_KEYSTORE, RVB_KEYSTORE_P12, RVB_KEYSTORE_PASS and RVB_KEY_ALIAS (plus RVB_KEYSTORE_RESEAM_P12 for configs whose cli-source is Reseam)"
 		return 1
@@ -148,8 +221,7 @@ declare -gA __EFF_PATCH_VER_CACHE__
 declare -gA __RESEAM_JSON_CACHE__
 
 # Patcher tool registry: resolve_patcher() + PATCHER_* flags.
-# RVB_PATCHERS_SH lets the trace harness point at it when utils.sh is sourced
-# from a process substitution (same trick as scripts/cf_get.py lookup below).
+# RVB_PATCHERS_SH allows callers to override the patcher registry path.
 _RVB_PATCHERS_SH="${RVB_PATCHERS_SH:-${CWD}/.github/scripts/patchers.sh}"
 [ ! -f "$_RVB_PATCHERS_SH" ] && [ -n "${BASH_SOURCE[0]:-}" ] && _RVB_PATCHERS_SH="$(dirname "$(dirname "${BASH_SOURCE[0]}")")/.github/scripts/patchers.sh"
 if [ -f "$_RVB_PATCHERS_SH" ]; then
@@ -165,16 +237,8 @@ toml_file_to_json() {
 	if [ ! -f "$f" ]; then return 1; fi
 	if [[ "$f" == *.toml ]]; then
 		local res=""
-		if [ -n "${TOML-}" ] && [ -x "$TOML" ] 2>/dev/null; then
-			if res=$("$TOML" --output json --file "$f" . 2>/dev/null) && [ -n "$res" ]; then
-				echo "$res"
-				return 0
-			fi
-		fi
 		if command -v python3 >/dev/null 2>&1 || command -v python >/dev/null 2>&1; then
-			local py_bin="python3"
-			command -v python3 >/dev/null 2>&1 || py_bin="python"
-			if res=$("$py_bin" -c "
+			if res=$("$PYTHON" -c "
 try:
     import tomllib
 except ImportError:
@@ -251,23 +315,47 @@ toml_get() {
 	else return 1; fi
 }
 
-pr() { echo >&2 -e "\033[0;32m[+] ${1}\033[0m"; }
+log_build_event() {
+	local level="$1" msg="$2"
+	local app="${CURRENT_APP_NAME:-}"
+	local part="${CURRENT_BUILD_PART:-}"
+	if [ -f "${CWD}/.github/scripts/append_build_log.py" ]; then
+		"$PYTHON" "${CWD}/.github/scripts/append_build_log.py" "$RVB_LOG_JSON" "$level" "$msg" "$app" "$part" 2>/dev/null || true
+	fi
+}
+
+pr() {
+	local app="${CURRENT_APP_NAME:-}"
+	local part="${CURRENT_BUILD_PART:-}"
+	local pfx="[+]"
+	[ -n "$app" ] && pfx="$pfx [$app]"
+	[ -n "$part" ] && pfx="$pfx [$part]"
+	echo >&2 -e "\033[0;32m${pfx} ${1}\033[0m"
+}
 epr() {
-	echo >&2 -e "\033[0;31m[-] ${1}\033[0m"
-	if [ "${GITHUB_REPOSITORY-}" ]; then echo >&2 -e "::error::utils.sh [-] ${1}\n"; fi
+	local app="${CURRENT_APP_NAME:-}"
+	local part="${CURRENT_BUILD_PART:-}"
+	local pfx="[-]"
+	[ -n "$app" ] && pfx="$pfx [$app]"
+	[ -n "$part" ] && pfx="$pfx [$part]"
+	echo >&2 -e "\033[0;31m${pfx} ${1}\033[0m"
+	printf '%s\n' "${pfx} ${1}" >> "$RVB_ERROR_LOG"
+	log_build_event "error" "${1}"
+	if [ "${GITHUB_REPOSITORY-}" ]; then echo >&2 -e "::error::utils.sh ${pfx} ${1}\n"; fi
 }
 wpr() {
-	echo >&2 -e "\033[0;33m[!] ${1}\033[0m"
-	if [ "${GITHUB_REPOSITORY-}" ]; then echo >&2 -e "::warning::utils.sh [!] ${1}\n"; fi
+	local app="${CURRENT_APP_NAME:-}"
+	local part="${CURRENT_BUILD_PART:-}"
+	local pfx="[!]"
+	[ -n "$app" ] && pfx="$pfx [$app]"
+	[ -n "$part" ] && pfx="$pfx [$part]"
+	echo >&2 -e "\033[0;33m${pfx} ${1}\033[0m"
+	printf '%s\n' "${pfx} ${1}" >> "$RVB_ERROR_LOG"
+	log_build_event "warning" "${1}"
+	if [ "${GITHUB_REPOSITORY-}" ]; then echo >&2 -e "::warning::utils.sh ${pfx} ${1}\n"; fi
 }
 abort() {
 	epr "ABORT: ${1-}"
-	# In a pooled child (build.sh parallel-jobs) the parent owns the shared
-	# tmp-file sweep — deleting temp/*tmp.* here would kill sibling downloads.
-	if [ "${RVB_CHILD-}" = 1 ]; then
-		trap - SIGTERM SIGINT EXIT
-		exit 1
-	fi
 	rm -rf ./${TEMP_DIR}/*tmp.* ./${TEMP_DIR}/*/*tmp.* ./${TEMP_DIR}/*-temporary-files ./${TEMP_DIR}/*.apk-temporary-files ./*-temporary-files
 	trap - SIGTERM SIGINT EXIT
 	exit 1
@@ -463,25 +551,154 @@ _valid_source_host() {
 	esac
 }
 
-# Per-forge release API endpoints. $2 is always "owner/repo" (gitlab URL-encodes
-# it because its API keys projects by numeric/encoded path).
-# codeberg.org runs Forgejo, whose REST API is the Gitea one: paths hang off
-# /api/v1/repos/<owner>/<repo>, releases carry prerelease/published_at like GitHub,
-# but pagination uses limit (per_page is ignored) and an asset's API url is null -
-# only browser_download_url is populated. Hence the dedicated helpers below rather
-# than reusing github's case arms wholesale.
-source_release_api_base() {
-	local host=${1,,} src=$2 encoded
+parse_host_spec() {
+	local spec="${1,,}" raw_spec="$1" host_var_name="${2:-host}" instance_var_name="${3:-host_instance}"
+	local host_type=github host_inst=""
+	if [[ "$spec" == *"|"* ]]; then
+		host_inst="${raw_spec%%|*}"; host_type="${spec##*|}"
+		if [[ "$host_type" == forgejo || "$host_type" == gitea ]] && [ -z "$host_inst" ]; then return 1; fi
+		if [[ -n "$host_inst" && "$host_inst" != http://* && "$host_inst" != https://* ]]; then host_inst="https://${host_inst}"; fi
+	else
+		host_type="$spec"
+		case "$host_type" in
+			github) host_inst=https://github.com;; gitlab) host_inst=https://gitlab.com;;
+			codeberg) host_inst=https://codeberg.org;;
+			forgejo|gitea) return 1;; none) host_inst=none;;
+			http://*|https://*|*.*) host_inst="$raw_spec"; [[ "$host_inst" != http://* && "$host_inst" != https://* ]] && host_inst="https://${host_inst}"; host_type=forgejo;;
+			*) return 1;;
+		esac
+	fi
+	eval "$host_var_name='$host_type'"; eval "$instance_var_name='$host_inst'"
+}
+
+cf_req() {
+	local url=$1 output=$2
+	if [ "$output" != "-" ]; then
+		if curl -L -c "$TEMP_DIR/cookie.txt" -b "$TEMP_DIR/cookie.txt" --connect-timeout 15 --retry 2 -s -f "$url" \
+			-H "User-Agent: $DEFAULT_UA" -o "$output"; then
+			if is_valid_zip_or_jar "$output"; then return 0; fi
+			rm -f "$output"
+		fi
+		return 1
+	fi
+	# API metadata normally does not need a solver. Fetch it directly first;
+	# this also avoids treating valid JSON as a downloadable archive. Only
+	# challenge responses are handed to the verified CFFI/CFB/Trawl path.
+	local direct_body
+	if direct_body=$(curl -L -c "$TEMP_DIR/cookie.txt" -b "$TEMP_DIR/cookie.txt" \
+		--connect-timeout 15 --retry 2 -s -f "$url" -H "User-Agent: $DEFAULT_UA"); then
+		if [[ "$direct_body" != *"Just a moment..."* && "$direct_body" != *"Attention Required!"* && \
+			"$direct_body" != *"Verify you are human"* && "$direct_body" != *"challenges.cloudflare.com"* ]]; then
+			printf '%s\n' "$direct_body"
+			return 0
+		fi
+		wpr "Cloudflare page detected for $url; switching to solver methods."
+	fi
+	if _cf_get "$url"; then
+		printf '%s\n' "$html"
+		return 0
+	fi
+	return 1
+}
+
+# Look up an API token from the TOKENS JSON env var (mapping source/host -> api key).
+_token_for_source() {
+	local host=${1,,} url=${2:-}
+	[ -z "${TOKENS:-}" ] && return 1
+	local url_host=""
+	if [[ "$url" =~ ^https?://([^/]+) ]]; then
+		url_host="${BASH_REMATCH[1],,}"
+	fi
+	local tok
+	tok=$(printf '%s' "$TOKENS" | jq -r --arg h "$host" --arg uh "$url_host" '
+		.[$h] // .[$uh] // empty
+	' 2>/dev/null || true)
+	[ -n "$tok" ] || return 1
+	printf '%s' "$tok"
+}
+
+source_req() {
+	local host=${1,,} url=$2 output=$3; shift 3
 	case "$host" in
-		github) echo "https://api.github.com/repos/${src}/releases" ;;
-		codeberg) echo "https://codeberg.org/api/v1/repos/${src}/releases" ;;
-		# A full http(s) URL is an opt-in Forgejo/Gitea instance: it is both the
-		# host value and its own base URL, so no new config key or hidden map.
-		http://* | https://*) echo "${host%/}/api/v1/repos/${src}/releases" ;;
+		github) gh_req "$url" "$output" "$@" ;;
+		gitlab|forgejo|codeberg|gitea|giteam|http://*|https://*)
+			local tok="" auth_args=()
+			if tok=$(_token_for_source "$host" "$url"); then
+				auth_args=(-H "Authorization: token ${tok}")
+			fi
+			cf_req "$url" "$output" || req "$url" "$output" "${auth_args[@]}" "$@"
+			;;
+		*) req "$url" "$output" "$@" ;;
+	esac
+}
+
+source_dl() {
+	local host=${1,,} output=$2 url=$3
+	case "$host" in
+		github) gh_dl "$output" "$url" ;;
+		gitlab|forgejo|codeberg|gitea|giteam|http://*|https://*)
+			# Release assets from these hosts can be served through challenge or
+			# HTML error pages; use cf_get's verified download path.
+			_cf_cffi_download "$url" "$output" ;;
+		*) req "$url" "$output" ;;
+	esac
+}
+
+filter_releases_by_regex() {
+	local tag_pattern="${1:-}" name_pattern="${2:-}"
+	[ -z "$tag_pattern" ] && [ -z "$name_pattern" ] && { cat; return 0; }
+	tag_pattern="${tag_pattern#regex:}"; name_pattern="${name_pattern#regex:}"
+	jq -c --arg tf "$tag_pattern" --arg nf "$name_pattern" '
+		(if type == "array" then . else [.] end) | map(select(
+			($tf == "" or ((.tag_name // "") | if ($tf | startswith("!")) then test($tf[1:]; "i") | not else test($tf; "i") end)) and
+			($nf == "" or ((.name // "") | if ($nf | startswith("!")) then test($nf[1:]; "i") | not else test($nf; "i") end))
+		))' 2>/dev/null || cat
+}
+
+filter_releases_by_tag_regex() { filter_releases_by_regex "$1" ""; }
+
+is_cf_challenge_page() {
+	local content="$1"
+	[[ "$content" == *"_cf_chl_opt"* || "$content" == *"challenges.cloudflare.com"* || "$content" == *"__cf_chl_"* || "$content" == *"/cdn-cgi/challenge-platform/"* ]]
+}
+
+is_valid_zip_or_jar() {
+	local f="$1"
+	[ -f "$f" ] && [ -s "$f" ] || return 1
+	local header
+	header=$(head -c 2000 "$f" 2>/dev/null | tr -d '\0' || true)
+	if is_cf_challenge_page "$header"; then
+		wpr "Cloudflare block detected in downloaded file '$f'!"
+		return 1
+	fi
+	if command -v unzip >/dev/null 2>&1; then
+		unzip -t "$f" >/dev/null 2>&1
+	elif command -v jar >/dev/null 2>&1; then
+		jar tf "$f" >/dev/null 2>&1
+	else
+		return 0
+	fi
+}
+
+source_release_api_base() {
+	local host=${1,,} src=$2 instance=${3:-} encoded
+	instance="${instance%/}"
+	case "$host" in
+		github)
+			# Accept both API and website host overrides. Release API requests
+			# must never be sent to github.com/repos directly.
+			case "${instance,,}" in
+				https://github.com|http://github.com|github.com|www.github.com|https://www.github.com)
+				instance="https://api.github.com" ;;
+			esac
+			echo "${instance:-https://api.github.com}/repos/${src}/releases"
+			;;
+		codeberg) echo "${instance:-https://codeberg.org}/api/v1/repos/${src}/releases" ;;
 		gitlab)
 			encoded=$(jq -nr --arg v "$src" '$v | @uri')
-			echo "https://gitlab.com/api/v4/projects/${encoded}/releases"
+			echo "${instance:-https://gitlab.com}/api/v4/projects/${encoded}/releases"
 			;;
+		forgejo|gitea) echo "${instance}/api/v1/repos/${src}/releases" ;;
 		*) return 1 ;;
 	esac
 }
@@ -515,14 +732,15 @@ source_release_web_url() {
 }
 
 source_release_tag_api() {
-	local host=${1,,} src=$2 tag=$3 base
-	base=$(source_release_api_base "$host" "$src") || return 1
+	local host=${1,,} src=$2 tag=$3 instance=${4:-} base
+	base=$(source_release_api_base "$host" "$src" "$instance") || return 1
 	case "$host" in
 		# This is the path a resolved tag takes (a concrete pin, or a channel keyword
 		# answered from state/patch_sources.json), so every supported forge needs an
 		# arm here - Forgejo keeps GitHub's /releases/tags/<tag> layout.
 		github | codeberg | http://* | https://*) echo "${base}/tags/${tag}" ;;
 		gitlab) echo "${base}/${tag}" ;;
+		forgejo|gitea) echo "${base}/tags/${tag}" ;;
 		*) return 1 ;;
 	esac
 }
@@ -535,6 +753,7 @@ source_release_assets_json() {
 		# apk, so the same .json/.asc filter matters.
 		github | codeberg | http://* | https://*) jq -e '[.assets[]? | select(.name | (endswith("asc") or endswith("json")) | not)]' ;;
 		gitlab) jq -e '[.assets.links[]? | select(.name | (endswith("asc") or endswith("json")) | not)]' ;;
+		forgejo|gitea) jq -e '[.assets[]? | select(.name | (endswith("asc") or endswith("json")) | not)]' ;;
 		*) return 1 ;;
 	esac
 }
@@ -547,6 +766,18 @@ source_release_asset_url() {
 		# only usable link (and needs no auth header for public repos).
 		codeberg | http://* | https://*) jq -r '.browser_download_url // .url' ;;
 		gitlab) jq -r '.direct_asset_url // .url' ;;
+		forgejo|gitea) jq -r '.browser_download_url // .download_url // .url' ;;
+		*) return 1 ;;
+	esac
+}
+
+source_release_web_url() {
+	local host=${1,,} src=$2 tag=$3 instance="${4:-}"
+	instance="${instance%/}"
+	case "$host" in
+		github) echo "${instance:-https://github.com}/${src}/releases/tag/${tag}" ;;
+		gitlab) echo "${instance:-https://gitlab.com}/${src}/-/releases/${tag}" ;;
+		forgejo|gitea) echo "${instance}/${src}/releases/tag/${tag}" ;;
 		*) return 1 ;;
 	esac
 }
@@ -570,13 +801,15 @@ source_release_pick_from_list() {
 	# contain it (v1.2.3-dev.4) - that is matched by the gitlab pattern below.
 	local host=${1,,} mode=$2
 	case "$host" in
-		github | codeberg | http://* | https://*)
+		github | forgejo | codeberg | gitea | giteam | http://* | https://*)
 			# .draft is always false for GitHub (its API omits drafts entirely) but
 			# Forgejo lists them, and an unpublished release is nobody's channel entry.
 			# Both forges carry a per-release pre-release flag, so the flag alone
 			# decides here: a tag name must not override what the publisher ticked.
-			if [ "$mode" = beta ]; then
+			if [ "$mode" = beta ] || [ "$mode" = dev ]; then
 				jq -e -c 'map(select(.prerelease == true and .draft != true and .tag_name != null and .tag_name != "")) | sort_by(.published_at // .created_at // "") | reverse | .[0] // empty'
+			elif [ "$mode" = both ]; then
+				jq -e -c 'map(select(.draft != true and .tag_name != null and .tag_name != "")) | sort_by(.published_at // .created_at // "") | reverse | .[0] // empty'
 			else
 				jq -e -c 'map(select(.prerelease != true and .draft != true and .tag_name != null and .tag_name != "")) | sort_by(.published_at // .created_at // "") | reverse | .[0] // empty'
 			fi
@@ -586,14 +819,74 @@ source_release_pick_from_list() {
 			# signal there. channel_beta_re is the shell copy of channels.py.
 			local marker_re
 			marker_re=$(channel_beta_re)
-			if [ "$mode" = beta ]; then
+			if [ "$mode" = beta ] || [ "$mode" = dev ]; then
 				jq -e -c --arg re "$marker_re" 'map(select(.tag_name != null and .tag_name != "" and (.tag_name | test($re; "i")))) | sort_by(.released_at // .created_at // "") | reverse | .[0] // empty'
+			elif [ "$mode" = both ]; then
+				jq -e -c 'map(select(.tag_name != null and .tag_name != "")) | sort_by(.released_at // .created_at // "") | reverse | .[0] // empty'
 			else
 				jq -e -c --arg re "$marker_re" 'map(select(.tag_name != null and .tag_name != "" and (.tag_name | test($re; "i") | not))) | sort_by(.released_at // .created_at // "") | reverse | .[0] // empty'
 			fi
 			;;
 		*) return 1 ;;
 	esac
+}
+
+get_bcprov() {
+	if [ -f "$TEMP_DIR/bcprov.jar" ] && [ -f "$TEMP_DIR/bc.security" ]; then return 0; fi
+	mkdir -p "$TEMP_DIR"
+	local bcversion last_provider
+	bcversion=$(curl -fsSL https://repo1.maven.org/maven2/org/bouncycastle/bcprov-jdk18on/maven-metadata.xml | grep -oPm1 '(?<=<release>)[^<]+') || return 1
+	pr "Downloading Bouncy Castle Provider"
+	wget -qO "$TEMP_DIR/bcprov.jar" "https://repo1.maven.org/maven2/org/bouncycastle/bcprov-jdk18on/$bcversion/bcprov-jdk18on-$bcversion.jar" || return 1
+	last_provider=$(grep '^security.provider\.' "${JAVA_HOME:-}/conf/security/java.security" 2>/dev/null | grep -oP '(?<=security\.provider\.)\d+' | sort -n | tail -1)
+	last_provider=${last_provider:-0}
+	echo "security.provider.$((last_provider + 1))=org.bouncycastle.jce.provider.BouncyCastleProvider" > "$TEMP_DIR/bc.security"
+}
+
+# Convert the active BKS keystore to PKCS12 and store the path in
+# RVB_KEYSTORE_P12 (does NOT overwrite RVB_KEYSTORE). The converted file is
+# cached at $TEMP_DIR/ks-p12.keystore so this is a no-op on subsequent calls
+# within the same run. Uses keytool + Bouncy Castle (via get_bcprov).
+require_p12() {
+	local p12_ks="${TEMP_DIR}/ks-p12.keystore"
+	# Already converted this run — nothing to do.
+	if [ -f "$p12_ks" ]; then
+		RVB_KEYSTORE_P12="$p12_ks"
+		return 0
+	fi
+	# Already a PKCS12 — just copy and record the path.
+	local ks_type
+	ks_type=$(keytool -list -keystore "$RVB_KEYSTORE" \
+		-storepass "$RVB_KEYSTORE_PASS" 2>/dev/null | grep -oi 'Keystore type:.*' | head -1 | tr '[:upper:]' '[:lower:]') || true
+	if [[ "$ks_type" == *"pkcs12"* ]]; then
+		cp -f "$RVB_KEYSTORE" "$p12_ks"
+		RVB_KEYSTORE_P12="$p12_ks"
+		return 0
+	fi
+	# Need Bouncy Castle on the classpath to read BKS.
+	get_bcprov || return 1
+	pr "Converting BKS keystore to PKCS12 at '$p12_ks'"
+	local key_pass="${KEYSTORE_KEY_PASSWORD:-${RVB_KEYSTORE_PASS}}"
+	if ! keytool \
+		-importkeystore \
+		-srckeystore    "$RVB_KEYSTORE" \
+		-srcstoretype   BKS \
+		-srcstorepass   "$RVB_KEYSTORE_PASS" \
+		-srckeypass     "$key_pass" \
+		-srcalias       "$RVB_KEY_ALIAS" \
+		-destkeystore   "$p12_ks" \
+		-deststoretype  PKCS12 \
+		-deststorepass  "$RVB_KEYSTORE_PASS" \
+		-destkeypass    "$key_pass" \
+		-destalias      "$RVB_KEY_ALIAS" \
+		-noprompt \
+		-J-cp -J"${TEMP_DIR}/bcprov.jar" \
+		-J-Djava.security.properties="${TEMP_DIR}/bc.security" 2>&1; then
+		epr "keytool: BKS → PKCS12 conversion failed"
+		rm -f "$p12_ks"
+		return 1
+	fi
+	RVB_KEYSTORE_P12="$p12_ks"
 }
 
 get_apkeditor() {
@@ -614,10 +907,21 @@ get_apkeditor() {
 # API. Printing to a global keeps both the cache write and the read in the main
 # shell so repeated apps sharing a source set are served from memory.
 get_prebuilts() {
-	local cache_key="${1}_${2}_${3}_${4}_${5}_${6}"
+	local cache_key="${1}_${2}_${3}_${4}_${5}_${6}_${7:-}_${8:-}_${9:-}_${10:-}_${11:-}_${12:-}_${13:-}"
 	if [ -n "${__PREBUILTS_CACHE__["$cache_key"]:-}" ]; then
-		__PREBUILTS_RESULT="${__PREBUILTS_CACHE__["$cache_key"]}"
-		return 0
+		local cached_files="${__PREBUILTS_CACHE__["$cache_key"]}"
+		local cf valid=true
+		for cf in $cached_files; do
+			if [ "$cf" != "none" ] && ! is_valid_zip_or_jar "$cf"; then
+				valid=false
+				break
+			fi
+		done
+		if [ "$valid" = true ]; then
+			__PREBUILTS_RESULT="$cached_files"
+			return 0
+		fi
+		unset '__PREBUILTS_CACHE__["$cache_key"]'
 	fi
 	local result
 	if ! result=$(_get_prebuilts "$@"); then return 1; fi
@@ -737,32 +1041,41 @@ _get_prebuilts() {
 	dir=$(rv_release_dir "$host" "$src")
 	[ -d "$dir" ] || mkdir "$dir"
 
-	local rv_rel release resp tag_name matches asset name url channel
-	rv_rel=$(source_release_list_url "$host" "$src") || return 1
-	# The CLI is not in the watcher snapshot (that file tracks patch sources only),
-	# so its channel keyword still resolves through the live listing below.
-	channel=$(_release_channel_of "$ver")
-	if [ "$channel" = beta ]; then
-		resp=$(source_release_req "$host" "$rv_rel" -) || return 1
-		release=$(source_release_pick_from_list "$host" beta <<<"$resp") || true
+	local rv_rel release resp tag_name matches asset name url
+	if [ -n "${host_instance:-}" ]; then
+		rv_rel=$(source_release_api_base "$host" "$src" "$host_instance") || return 1
+		rv_rel="${rv_rel}?per_page=100"
+	else
+		rv_rel=$(source_release_list_url "$host" "$src") || return 1
+	fi
+	if [ "$ver" = "beta" ] || [ "$ver" = "dev" ] || [ "$ver" = "both" ]; then
+		resp=$(source_req "$host" "$rv_rel" -) || return 1
+		resp=$(filter_releases_by_regex "${cli_tag_filter:-$cli_filter}" "$cli_name_filter" <<<"$resp")
+		release=$(source_release_pick_from_list "$host" "$ver" <<<"$resp") || true
 		ver=$(jq -r '.tag_name' <<<"$release") || true
 		if [ -z "$ver" ] || [ "$ver" = "null" ]; then
 			ver=$(jq -e -r '.[].tag_name' <<<"$resp" | get_highest_ver) || return 1
 			release="" # Clear release if we had to fallback to get_highest_ver
 		fi
 	fi
-	if [ "$channel" = stable ]; then
-		resp=$(source_release_req "$host" "$rv_rel" -) || return 1
+	if [ "$ver" = "stable" ] || [ "$ver" = "latest" ]; then
+		resp=$(source_req "$host" "$rv_rel" -) || return 1
+		resp=$(filter_releases_by_regex "${cli_tag_filter:-$cli_filter}" "$cli_name_filter" <<<"$resp")
 		release=$(source_release_pick_from_list "$host" stable <<<"$resp") || return 1
 	elif [ -z "${release:-}" ]; then
-		rv_rel=$(source_release_tag_api "$host" "$src" "$ver") || return 1
-		release=$(source_release_req "$host" "$rv_rel" -) || return 1
+		rv_rel=$(source_release_tag_api "$host" "$src" "$ver" "$host_instance") || return 1
+		release=$(source_req "$host" "$rv_rel" -) || return 1
 	fi
 	tag_name=$(jq -r '.tag_name' <<<"$release") || return 1
 	name_ver=$tag_name
 
 	local file
 	file=$(find "$dir" -name "*${fprefix}-${name_ver#v}.*" -type f 2>/dev/null | head -1)
+	if [ -n "$file" ] && ! is_valid_zip_or_jar "$file"; then
+		wpr "Found corrupted cached prebuilt CLI '$file'; removing and re-fetching"
+		rm -f "$file"
+		file=""
+	fi
 	if [ -z "$file" ]; then
 		matches=$(source_release_assets_json "$host" <<<"$release") || return 1
 		if [ "${PATCHER_BINARY:-false}" = true ]; then
@@ -834,6 +1147,11 @@ _get_prebuilts() {
 			pr "Getting '$file' from '$url'"
 			_req "$url" "$file" -H "Accept: application/octet-stream" >&2 || return 1
 		fi
+		if ! is_valid_zip_or_jar "$file"; then
+			epr "Downloaded CLI '$file' is corrupt or incomplete"
+			rm -f "$file"
+			return 1
+		fi
 		echo "$tag: $(cut -d/ -f1 <<<"$src")/${name}  " >>"${cl_dir}/changelog.md"
 	else
 		grab_cl=false
@@ -860,7 +1178,7 @@ _get_prebuilts() {
 	local p_vers=($(list_args "$patches_ver_list" | tr -d \"\'))
 	unset IFS
 	for i in "${!p_srcs[@]}"; do
-		local host="${p_hosts[$i]:-${p_hosts[0]}}"
+		local host="${p_hosts[$i]:-${p_hosts[0]}}" host_instance=""
 		local src="${p_srcs[$i]}"
 		local ver="${p_vers[$i]:-${p_vers[0]}}"
 
@@ -903,27 +1221,34 @@ _get_prebuilts() {
 				channel=""
 			fi
 		fi
-		if [ "$channel" = beta ]; then
-			resp=$(source_release_req "$host" "$rv_rel" -) || return 1
-			release=$(source_release_pick_from_list "$host" beta <<<"$resp") || true
+		if [ "$channel" = beta ] || [ "$ver" = "beta" ] || [ "$ver" = "dev" ] || [ "$ver" = "both" ]; then
+			resp=$(source_req "$host" "$rv_rel" -) || return 1
+			resp=$(filter_releases_by_regex "${patches_tag_filter_list:-$patches_filter_list}" "$patches_name_filter_list" <<<"$resp")
+			release=$(source_release_pick_from_list "$host" "${channel:-$ver}" <<<"$resp") || true
 			ver=$(jq -r '.tag_name' <<<"$release") || true
 			if [ -z "$ver" ] || [ "$ver" = "null" ]; then
 				ver=$(jq -e -r '.[].tag_name' <<<"$resp" | get_highest_ver) || return 1
 				release="" # Clear release if we had to fallback to get_highest_ver
 			fi
 		fi
-		if [ "$channel" = stable ]; then
-			resp=$(source_release_req "$host" "$rv_rel" -) || return 1
+		if [ "$channel" = stable ] || [ "$ver" = "stable" ] || [ "$ver" = "latest" ]; then
+			resp=$(source_req "$host" "$rv_rel" -) || return 1
+			resp=$(filter_releases_by_regex "${patches_tag_filter_list:-$patches_filter_list}" "$patches_name_filter_list" <<<"$resp")
 			release=$(source_release_pick_from_list "$host" stable <<<"$resp") || return 1
 		elif [ -z "${release:-}" ]; then
-			rv_rel=$(source_release_tag_api "$host" "$src" "$ver") || return 1
-			release=$(source_release_req "$host" "$rv_rel" -) || return 1
+			rv_rel=$(source_release_tag_api "$host" "$src" "$ver" "$host_instance") || return 1
+			release=$(source_req "$host" "$rv_rel" -) || return 1
 		fi
 		tag_name=$(jq -r '.tag_name' <<<"$release") || return 1
 		name_ver=$tag_name
 
 		local file
 		file=$(find "$dir" -name "*${fprefix}-${name_ver#v}.*" -type f 2>/dev/null | head -1)
+		if [ -n "$file" ] && ! is_valid_zip_or_jar "$file"; then
+			wpr "Found corrupted cached patch bundle '$file'; removing and re-fetching"
+			rm -f "$file"
+			file=""
+		fi
 		if [ -z "$file" ]; then
 			matches=$(source_release_assets_json "$host" <<<"$release") || return 1
 			if [ "$(jq 'length' <<<"$matches")" -gt 1 ]; then
@@ -971,6 +1296,11 @@ _get_prebuilts() {
 				pr "Getting '$file' from '$url'"
 				_req "$url" "$file" -H "Accept: application/octet-stream" >&2 || return 1
 			fi
+			if ! is_valid_zip_or_jar "$file"; then
+				epr "Downloaded patch bundle '$file' is corrupt or incomplete"
+				rm -f "$file"
+				return 1
+			fi
 			echo "$tag: $(cut -d/ -f1 <<<"$src")/${name}  " >>"${cl_dir}/changelog.md"
 		else
 			grab_cl=false
@@ -985,10 +1315,8 @@ _get_prebuilts() {
 		echo "$tag_name" > "${file}.tag"
 
 		if [ "$grab_cl" = true ]; then
-			local cl_url
-			if cl_url=$(source_release_web_url "$host" "$src" "$tag_name"); then
-				echo -e "[Changelog](${cl_url})\n" >>"${cl_dir}/changelog.md"
-			fi
+			changelog_url=$(source_release_web_url "$host" "$src" "$tag_name" "$host_instance") || changelog_url=""
+			[ -n "$changelog_url" ] && printf '[Changelog](%s)\n\n' "$changelog_url" >>"${cl_dir}/changelog.md"
 		fi
 		if [ "$REMOVE_RV_INTEGRATIONS_CHECKS" = true ]; then
 			local extensions_ext
@@ -996,7 +1324,7 @@ _get_prebuilts() {
 			if ! (
 				mkdir -p "${file}-zip" || return 1
 				unzip -qo "${file}" -d "${file}-zip" || return 1
-				java -cp "${BIN_DIR}/paccer.jar:${BIN_DIR}/dexlib2.jar" com.jhc.Main "${file}-zip/extensions/shared.${extensions_ext}" "${file}-zip/extensions/shared-patched.${extensions_ext}" || return 1
+				java -cp "${BIN_DIR}/paccer.jar${javapathsep}${BIN_DIR}/dexlib2.jar" com.jhc.Main "${file}-zip/extensions/shared.${extensions_ext}" "${file}-zip/extensions/shared-patched.${extensions_ext}" || return 1
 				mv -f "${file}-zip/extensions/shared-patched.${extensions_ext}" "${file}-zip/extensions/shared.${extensions_ext}" || return 1
 				rm "${file}" || return 1
 				cd "${file}-zip" || abort
@@ -1014,46 +1342,49 @@ _get_prebuilts() {
 
 set_prebuilts() {
 	APKSIGNER="${BIN_DIR}/apksigner.jar"
-	local arch
+	local arch kernel ext
 	arch=$(uname -m)
+	kernel=$(uname -s)
+	[ "$kernel" = Linux ] && kernel=linux
+	if [[ "$kernel" == *NT* ]]; then kernel=windows; ext=.exe; else ext=; fi
 	if [ "$arch" = aarch64 ]; then arch=arm64; elif [ "${arch:0:5}" = "armv7" ]; then arch=arm; fi
-	HTMLQ="${BIN_DIR}/htmlq/htmlq-${arch}"
+	HTMLQ="${BIN_DIR}/htmlq/htmlq-${kernel}-${arch}${ext}"
+	[ -f "$HTMLQ" ] || HTMLQ="${BIN_DIR}/htmlq/htmlq-${arch}"
 	if [ ! -x "$HTMLQ" ] && command -v htmlq >/dev/null 2>&1; then HTMLQ="htmlq"; fi
-	AAPT2="${BIN_DIR}/aapt2/aapt2-${arch}"
-	if [ ! -x "$AAPT2" ] && command -v aapt2 >/dev/null 2>&1; then AAPT2="aapt2"; fi
-	TOML="${BIN_DIR}/toml/tq-${arch}"
-	if [ ! -x "$TOML" ] && command -v tq >/dev/null 2>&1; then TOML="tq"; fi
-
-	local sdk_root="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-}}"
-	if [ -n "$sdk_root" ] && [ -d "$sdk_root/build-tools" ]; then
-		local latest_bt
-		latest_bt=$(ls -1d "$sdk_root"/build-tools/* 2>/dev/null | sort -V | tail -1)
-		if [ -n "$latest_bt" ] && [ -f "$latest_bt/lib/apksigner.jar" ]; then
-			APKSIGNER="$latest_bt/lib/apksigner.jar"
-		fi
-		if [ ! -x "$AAPT2" ] && [ -n "$latest_bt" ] && [ -x "$latest_bt/aapt2" ]; then
-			AAPT2="$latest_bt/aapt2"
-		fi
+	if command -v aapt2 >/dev/null 2>&1; then
+		AAPT2=$(command -v aapt2)
+	elif command -v aapt >/dev/null 2>&1; then
+		AAPT2=$(command -v aapt)
+	elif [ -n "${ANDROID_HOME:-${ANDROID_SDK_ROOT:-}}" ]; then
+		local sdk_root="${ANDROID_HOME:-$ANDROID_SDK_ROOT}"
+		AAPT2=$(find "$sdk_root/build-tools" -name aapt2 -type f 2>/dev/null | sort -V | tail -1 || true)
+		[ -z "$AAPT2" ] && AAPT2=$(find "$sdk_root/build-tools" -name aapt -type f 2>/dev/null | sort -V | tail -1 || true)
 	fi
+	if [ -z "${AAPT2:-}" ] || [ ! -x "${AAPT2:-}" ]; then
+		AAPT2="${BIN_DIR}/aapt2/aapt2-${kernel}-${arch}${ext}"
+		[ -f "$AAPT2" ] || AAPT2="${BIN_DIR}/aapt2/aapt2-${arch}"
+	fi
+	export AAPT2
+
+  local sdk_root="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-}}}"
+  if [ -n "$sdk_root" ] && [ -d "$sdk_root/build-tools" ]; then          
+    local latest_bt
+    latest_bt=$(ls -1d "$sdk_root"/build-tools/* 2>/dev/null | sort -V | tail -1)
+    if [ -n "$latest_bt" ] && [ -f "$latest_bt/lib/apksigner.jar" ]; then
+      APKSIGNER="$latest_bt/lib/apksigner.jar"
+    fi
+    if [ -n "$latest_bt" ] && [ -z "$AAPT2"]&& [ -x "$latest_bt/aapt2" ] && ! command -v aapt2 >/dev/null 2>&1; then
+    AAPT2="$latest_bt/aapt2"
+    fi
+  fi
 }
 
 _req() {
 	local ip="$1" op="$2"
 	shift 2
 	local dlp="$op"
-	local _req_lock=""
 	if [ "$op" != - ]; then
 		if [ -f "$op" ]; then return; fi
-		# Serialize fetches per destination: parallel siblings used to download
-		# the same jar/mpp twice because the exists-check and the write were not
-		# atomic. Re-check under the lock; a waiter finds the file already there.
-		if command -v flock >/dev/null 2>&1; then
-			mkdir -p "${TEMP_DIR}/dllocks"
-			exec 204>"${TEMP_DIR}/dllocks/$(tr -cs 'a-zA-Z0-9._-' '_' <<<"$op").lock"
-			flock -x 204
-			_req_lock=1
-			if [ -f "$op" ]; then exec 204>&-; return 0; fi
-		fi
 		dlp="$(dirname "$op")/tmp.$(basename "$op")"
 		if [ -f "$dlp" ]; then
 			local wait_c=0
@@ -1064,6 +1395,8 @@ _req() {
 			if [ -f "$op" ]; then return 0; fi
 		fi
 	fi
+	local req_lock="${TEMP_DIR}/locks/$(tr -cs 'a-zA-Z0-9._-' '_' <<<"$op").lock"
+	mkdir -p "${TEMP_DIR}/locks"
 	# Ceilings for the transfer itself: --connect-timeout only bounds setup, so a
 	# mirror that connects and then trickles could occupy its build slot
 	# indefinitely. 30 min is far above any legitimate APK/bundle fetch on a
@@ -1071,19 +1404,17 @@ _req() {
 	# 2 min so the caller can fall through to the next download source instead of
 	# burning the whole job timeout.
 	# Placed before "$@" so a caller can still override them with its own flags.
-	if ! curl -L -c "$TEMP_DIR/cookie.txt" -b "$TEMP_DIR/cookie.txt" \
+	if ! run_locked "$req_lock" curl -L -c "$TEMP_DIR/cookie.txt" -b "$TEMP_DIR/cookie.txt" \
 		--connect-timeout 10 --retry 1 --max-time "${RVB_DL_MAX_TIME:-1800}" \
 		--speed-limit 1024 --speed-time 120 \
 		--fail -s -S "$@" "$ip" -o "$dlp"; then
 		epr "Request failed: $ip"
 		if [ "$dlp" != - ]; then rm -f "$dlp"; fi
-		if [ -n "$_req_lock" ]; then exec 204>&-; fi
 		return 1
 	fi
 	if [ "$dlp" != - ]; then
 		mv -f "$dlp" "$op"
 	fi
-	if [ -n "$_req_lock" ]; then exec 204>&-; fi
 }
 req() { _req "$1" "$2" -H "User-Agent: ${DEFAULT_UA}"; }
 gh_req() { _req "$1" "$2" -H "$GH_HEADER"; }
@@ -1136,6 +1467,21 @@ source_release_req() {
 	esac
 }
 gh_dl() {
+	if [ -f "$1" ]; then
+		case "$1" in
+			*.jar|*.zip|*.apk|*.mpp)
+				if ! is_valid_zip_or_jar "$1"; then
+					wpr "Existing '$1' is corrupt or incomplete; re-downloading"
+					rm -f "$1"
+				fi
+				;;
+			*)
+				if [ ! -s "$1" ]; then
+					rm -f "$1"
+				fi
+				;;
+		esac
+	fi
 	if [ ! -f "$1" ]; then
 		pr "Getting '$1' from '$2'"
 		_req "$2" "$1" -H "$GH_HEADER" -H "Accept: application/octet-stream"
@@ -1351,6 +1697,10 @@ _cache_all_archs_present() {
 		check_apk="$_CACHE_CHECK_APK"
 		if [ -z "$check_apk" ]; then
 			return 1
+		elif [ "$arch_f" != all ] && [ "$arch_f" != universal ] && ! has_native_arch "$check_apk" "$arch_f"; then
+			# Presence alone is not enough: an all-ABI cache entry may contain
+			# only arm64/x86 and must not satisfy an armeabi-v7a (or other ABI) job.
+			return 1
 		elif [ "$validate" = validate ] && [ -n "$_CACHE_VC" ]; then
 			local cached_vc
 			cached_vc=$(_meta_field_of "$check_apk" versionCode) || cached_vc=""
@@ -1410,19 +1760,29 @@ _cache_target_vc() {
 _cache_probe_apk() {
 	local ver=$1 arch=$2 raw_ver=${3:-$1}
 	local vc check_apk=""
+	_CACHE_ARCH_MISSING=false
 	vc=$(_cache_target_vc "$raw_ver" "$arch")
 	local vc_infix="${vc:+-$vc}"
 	local stock_apk="${apk_cache_dir}/${pkg_name}-${ver}${vc_infix}-${arch}.apk"
-	local all_apk="${apk_cache_dir}/${pkg_name}-${ver}${vc_infix}-all.apk"
+	local all_apk=""
+	[ "$arch" = all ] || [ "$arch" = universal ] && all_apk="${apk_cache_dir}/${pkg_name}-${ver}${vc_infix}-all.apk"
 	[ -f "$stock_apk" ] && check_apk="$stock_apk"
-	[ -z "$check_apk" ] && [ -f "$all_apk" ] && check_apk="$all_apk"
+	[ -z "$check_apk" ] && [ -n "$all_apk" ] && [ -f "$all_apk" ] && check_apk="$all_apk"
 	if [ -z "$check_apk" ] && [ "${_CACHE_BUNDLE_OK:-false}" = true ]; then
 		local bx bpath
 		for bx in xapk apkm apks; do
 			bpath="${apk_cache_dir}/${pkg_name}-${ver}${vc_infix}-${arch}.${bx}"
-			[ -f "$bpath" ] || bpath="${apk_cache_dir}/${pkg_name}-${ver}${vc_infix}-all.${bx}"
+			if [ ! -f "$bpath" ] && { [ "$arch" = all ] || [ "$arch" = universal ]; }; then
+				bpath="${apk_cache_dir}/${pkg_name}-${ver}${vc_infix}-all.${bx}"
+			fi
 			if [ -f "$bpath" ]; then check_apk="$bpath"; all_apk="$bpath"; break; fi
 		done
+	fi
+	# A universal cache entry is only reusable when it actually contains the
+	# requested ABI. Otherwise force a fresh source download for that ABI.
+	if [ -n "$check_apk" ] && [ "$arch" != all ] && [ "$arch" != universal ] && ! has_native_arch "$check_apk" "$arch"; then
+		check_apk=""
+		_CACHE_ARCH_MISSING=true
 	fi
 	_CACHE_VC="$vc"
 	_CACHE_CHECK_APK="$check_apk"
@@ -1437,14 +1797,21 @@ _cache_touch_apks() {
 	local vc; vc=$(_cache_target_vc "$ver" "$arch")
 	local vc_infix="${vc:+-$vc}"
 	local f
-	for f in "${apk_cache_dir}/${pkg_name}-${ver}${vc_infix}-${arch}.apk" \
-		"${apk_cache_dir}/${pkg_name}-${ver}${vc_infix}-all.apk" \
-		"${apk_cache_dir}/${pkg_name}-${ver}${vc_infix}-${arch}.xapk" \
-		"${apk_cache_dir}/${pkg_name}-${ver}${vc_infix}-${arch}.apkm" \
-		"${apk_cache_dir}/${pkg_name}-${ver}${vc_infix}-${arch}.apks" \
-		"${apk_cache_dir}/${pkg_name}-${ver}${vc_infix}-all.xapk" \
-		"${apk_cache_dir}/${pkg_name}-${ver}${vc_infix}-all.apkm" \
-		"${apk_cache_dir}/${pkg_name}-${ver}${vc_infix}-all.apks"; do
+	local candidates=(
+		"${apk_cache_dir}/${pkg_name}-${ver}${vc_infix}-${arch}.apk"
+		"${apk_cache_dir}/${pkg_name}-${ver}${vc_infix}-${arch}.xapk"
+		"${apk_cache_dir}/${pkg_name}-${ver}${vc_infix}-${arch}.apkm"
+		"${apk_cache_dir}/${pkg_name}-${ver}${vc_infix}-${arch}.apks"
+	)
+	if [ "$arch" = all ] || [ "$arch" = universal ]; then
+		candidates+=(
+			"${apk_cache_dir}/${pkg_name}-${ver}${vc_infix}-all.apk"
+			"${apk_cache_dir}/${pkg_name}-${ver}${vc_infix}-all.xapk"
+			"${apk_cache_dir}/${pkg_name}-${ver}${vc_infix}-all.apkm"
+			"${apk_cache_dir}/${pkg_name}-${ver}${vc_infix}-all.apks"
+		)
+	fi
+	for f in "${candidates[@]}"; do
 		[ -f "$f" ] && touch "$f" 2>/dev/null || true
 	done
 }
@@ -1557,6 +1924,10 @@ patches_list_versions() {
 
 _patches_list_versions() {
 	local cli_jar=$1 patches_jar=$2 pkg_name=$3 cli_source=$4 extra_args=${5:-} op
+	if [ -z "$cli_jar" ] || [ "$cli_jar" = "none" ]; then
+		echo ""
+		return 0
+	fi
 	resolve_patcher "$cli_source"
 	if [ "$PATCHER_KIND" = reseam ]; then
 		local reseam_json
@@ -1776,7 +2147,7 @@ _striplibs_keep_of_arch() { # $1=build arch
 		arm-v7a | armeabi-v7a | arm) echo "armeabi-v7a" ;;
 		x86_64) echo "x86_64" ;;
 		x86) echo "x86" ;;
-		*) echo "arm64-v8a,armeabi-v7a" ;;
+		*) echo "arm64-v8a,armeabi-v7a,x86_64,x86" ;;
 	esac
 }
 
@@ -2004,6 +2375,9 @@ _candidate_arch_verdict() {
 has_compatible_patches() {
 	local cli_jar=$1 patches_jar=$2 pkg_name=$3 version=$4 cli_source=$5
 	local inc_patches=${6:-}
+	if [ "${args[skip_patch_app_check]:-false}" = true ]; then
+		return 0
+	fi
 	resolve_patcher "$cli_source"
 	if [ "$PATCHER_ANY_VERSION" = true ]; then
 		return 0
@@ -2122,7 +2496,7 @@ _bundle_ext_of() { # $1=path -> echoes extension without dot if it is a bundle
 _bundle_keep_regex_for_arch() {
 	case "$1" in
 		arm64-v8a) echo 'arm64_v8a' ;;
-		arm-v7a) echo 'armeabi' ;;
+		armeabi-v7a|arm-v7a) echo 'armeabi' ;;
 		x86_64) echo 'x86_64' ;;
 		x86) echo 'x86(?!_)' ;;
 		*) echo '' ;; # all/universal: keep everything
@@ -2268,19 +2642,17 @@ _meta_field_of() {
 		probe="$tmp"
 	fi
 	local v="" _tool
-	# Tool preference: AAPT2 first. Legacy `aapt` (V1) `dump badging` silently
-	# prints nothing for manifests compiled against recent SDKs (e.g. apps that
-	# target Android 15/16), which used to make download verification reject
-	# perfectly valid modern APKs. Only fall back to legacy aapt when AAPT2 is
-	# unavailable or yields no value for the field.
-	for _tool in "${AAPT2:-}" aapt2 aapt; do
+	# Only use aapt2 — legacy aapt (V1) dump badging silently prints nothing
+	# for manifests compiled against recent SDKs (Android 15/16+), which causes
+	# download verification to reject perfectly valid modern APKs.
+	for _tool in "${AAPT2:-}" aapt2; do
 		[ -z "$_tool" ] && continue
 		if ! command -v "$_tool" >/dev/null 2>&1 && [ ! -x "$_tool" ]; then
 			continue
 		fi
 		case "$field" in
 			package)
-				[[ "$_tool" == *"aapt2"* ]] && v=$("$_tool" dump packagename "$probe" 2>/dev/null | tr -d '\r\n')
+				v=$("$_tool" dump packagename "$probe" 2>/dev/null | tr -d '\r\n')
 				[ -z "$v" ] && v=$("$_tool" dump badging "$probe" 2>/dev/null | grep -oP "package: name='\K[^']+" | head -1)
 				;;
 			versionCode) v=$("$_tool" dump badging "$probe" 2>/dev/null | grep -oP "versionCode='\K[^']+" | head -1) ;;
@@ -2290,6 +2662,21 @@ _meta_field_of() {
 	done
 	[ -n "$tmp" ] && rm -f "$tmp"
 	[ -n "$v" ] && echo "$v"
+}
+
+sign_apk() {
+	[ -z "${APKSIGNER:-}" ] && APKSIGNER="${BIN_DIR:-bin}/apksigner.jar"
+	local input=$1 output=$2 verbose=${3:-none}
+	local key_pass="${KEYSTORE_KEY_PASSWORD:-${RVB_KEYSTORE_PASS}}"
+	if ! OP=$(java -jar "$APKSIGNER" sign \
+		--ks "$RVB_KEYSTORE_P12" \
+		--ks-pass "pass:$RVB_KEYSTORE_PASS" --key-pass "pass:$key_pass" \
+		--ks-key-alias "$RVB_KEY_ALIAS" --out="$output" "$input" 2>&1); then
+		epr "apksigner error: $OP"
+		return 1
+	fi
+	rm -f "${output}.idsig" "${output}-unsigned"
+	[ "$verbose" = verbose ] && echo "$OP"
 }
 
 merge_splits() {
@@ -2304,15 +2691,35 @@ merge_splits() {
 	# cache path concurrently when parallel-jobs > 1. Lock name is flattened
 	# from the target path — no mkdir needed.
 	local _ms_lock="${TEMP_DIR}/mergesplits.$(tr -c 'a-zA-Z0-9._-' '_' <<<"$output").lock"
-	if command -v flock >/dev/null 2>&1; then
+	local _ms_lock_pid="" _ms_lock_ready=""
+	local _universal_lock="${CWD}/.github/scripts/universal_lock.py"
+	[ ! -f "$_universal_lock" ] && [ -n "${BASH_SOURCE[0]:-}" ] && _universal_lock="$(dirname "$(dirname "${BASH_SOURCE[0]}")")/.github/scripts/universal_lock.py"
+
+	if [ -f "$_universal_lock" ] && [ -n "$PYTHON" ]; then
+		mkdir -p "${TEMP_DIR}/mergesplits_locks"
+		_ms_lock_ready="${TEMP_DIR}/mergesplits_locks/.ready-$$-${RANDOM}"
+		"$PYTHON" "$_universal_lock" "$_ms_lock" "$_ms_lock_ready" &
+		_ms_lock_pid=$!
+		for _lock_wait in $(seq 1 100); do
+			[ -f "$_ms_lock_ready" ] && break
+			sleep 0.1
+		done
+		if [ ! -f "$_ms_lock_ready" ]; then
+			kill "$_ms_lock_pid" 2>/dev/null || true
+			wpr "Could not acquire merge_splits lock for $output"
+			_ms_lock_pid=""
+		fi
+	elif command -v flock >/dev/null 2>&1; then
+		exec 201>&- 2>/dev/null || true
 		exec 201>"$_ms_lock"
 		flock -x 201
 	fi
 	_merge_splits_locked "$bundle" "$output" "$pkcs12" "$pass" "$alias"
 	local _ms_ret=$?
-	exec 201>&-
+	exec 201>&- 2>/dev/null || true
 	return $_ms_ret
 }
+
 _merge_splits_locked() {
 	local bundle=$1 output=$2 pkcs12="${3:-$RVB_KEYSTORE_P12}"
 	local pass="${4:-$RVB_KEYSTORE_PASS}" alias="${5:-$RVB_KEY_ALIAS}"
@@ -2346,18 +2753,13 @@ _merge_splits_locked() {
 		return 1
 	fi
 	mv -f "${output}-merge-tmp" "$output" || return 1
-	rm "${output}.idsig" "${output}-merge-tmp.unsigned" 2>/dev/null || :
+	rm -f "${output}.idsig" "${output}-merge-tmp.unsigned" 2>/dev/null || :
 	return 0
 }
 
 _cf_cffi_download() {
 	local url=$1 dest=$2 referer=${3:-}
-	local py_cmd=""
-	if command -v python3 >/dev/null 2>&1; then
-		py_cmd="python3"
-	elif command -v python >/dev/null 2>&1; then
-		py_cmd="python"
-	fi
+	local py_cmd="$PYTHON"
 	[ -z "$py_cmd" ] && return 2
 	local py_script="${CWD}/scripts/cf_get.py"
 	[ ! -f "$py_script" ] && [ -n "${BASH_SOURCE[0]:-}" ] && py_script="$(dirname "${BASH_SOURCE[0]}")/cf_get.py"
@@ -2366,51 +2768,21 @@ _cf_cffi_download() {
 	"$py_cmd" "$py_script" download "$url" "$dest" "$referer" "$TEMP_DIR/cookie.txt"
 }
 
-_fallback_get(){
+_cf_get_python() {
 	local url=$1
-	html=$(curl -L -c "$TEMP_DIR/cookie.txt" -b "$TEMP_DIR/cookie.txt" --connect-timeout 10 --retry 1 -s -f "$url" -H "User-Agent: ${DEFAULT_UA}") || return 1
-	if [[ "$html" == *"Attention Required!"* || "$html" == *"Just a moment..."* || "$html" == *"Please Wait... | Cloudflare"* || "$html" == *"Verify you are human"* ]]; then
-		return 1
-	fi
-	__CF_GET_VIA__="curl"
-	CF_COOKIES=""
-	user_agent="${DEFAULT_UA}"
-}
-
-_cf_cffi_get() {
-	local url=$1
-	local py_cmd=""
-	if command -v python3 >/dev/null 2>&1; then
-		py_cmd="python3"
-	elif command -v python >/dev/null 2>&1; then
-		py_cmd="python"
-	fi
+	local referer=${2:-}
+	local py_cmd="$PYTHON"
 	[ -z "$py_cmd" ] && return 2
 	local py_script="${CWD}/scripts/cf_get.py"
 	[ ! -f "$py_script" ] && [ -n "${BASH_SOURCE[0]:-}" ] && py_script="$(dirname "${BASH_SOURCE[0]}")/cf_get.py"
 	[ ! -f "$py_script" ] && return 2
 
-	local cffi_res
-	# Which path produced $html matters to the scrapers: curl_cffi returns the raw page
-	# while the solver returns a JS-rendered DOM that is not the same document. Clear the
-	# note first, so a failed call cannot report the previous page's provenance.
 	__CF_GET_VIA__=""
-	rm -f "$TEMP_DIR/cf_source.txt" 2> /dev/null
-	if cffi_res=$("$py_cmd" "$py_script" "$url" "$TEMP_DIR/cookie.txt" 2> /dev/null); then
-		html="$cffi_res"
-		if [ -f "$TEMP_DIR/cf_source.txt" ]; then
-			__CF_GET_VIA__="$(head -1 "$TEMP_DIR/cf_source.txt" 2> /dev/null || true)"
-		fi
-		if [ -f "$TEMP_DIR/cf_ua.txt" ]; then
-			user_agent="$(cat "$TEMP_DIR/cf_ua.txt" 2>/dev/null || echo "${DEFAULT_UA}")"
-		else
-			user_agent="${DEFAULT_UA}"
-		fi
-		if [ -f "$TEMP_DIR/cf_cookies.txt" ]; then
-			export CF_COOKIES="$(cat "$TEMP_DIR/cf_cookies.txt" 2>/dev/null || echo "")"
-		else
-			CF_COOKIES=""
-		fi
+	local cffi_res
+	if cffi_res=$("$py_cmd" "$py_script" "$url" "$TEMP_DIR/cookie.txt" "$TEMP_DIR/cf_get.lock" "$referer"); then
+		html=$(jq -r '.html // empty' <<<"$cffi_res") || return 1
+		CF_COOKIES=$(jq -r '.cf_cookies // empty' <<<"$cffi_res") || CF_COOKIES=""
+		user_agent=$(jq -r '.user_agent // empty' <<<"$cffi_res") || user_agent="${DEFAULT_UA}"
 		return 0
 	else
 		return 1
@@ -2418,8 +2790,7 @@ _cf_cffi_get() {
 }
 
 _unqueued_cf_get() {
-	_cf_cffi_get "$@" && return 0
-	_fallback_get "$@" && return 0
+	_cf_get_python "$@" && return 0
 
 	if [[ "${__SILENT_CF_GET__:-false}" != true ]]; then
 		epr "All methods failed for: $1"
@@ -2428,28 +2799,31 @@ _unqueued_cf_get() {
 }
 _cf_get() {
 	mkdir -p "$TEMP_DIR"
-	local lock=$TEMP_DIR/cf_get.lock
-	exec 200>"$lock"
-	if command -v flock >/dev/null 2>&1; then
-		flock -x 200
-	fi
-	trap 'exec 200>&-' RETURN EXIT INT TERM
 	_unqueued_cf_get "$@"
 }
 
 # -------------------- apkmirror --------------------
 get_apkmirror_resp() {
 	local url="${1}"
+	local clean_url="${url%/}"
+	__APKMIRROR_CAT__="${clean_url##*/}"
+	__APKMIRROR_RESP__=""
+	set +u
+	if declare -p args &>/dev/null 2>&1; then
+		__APKMIRROR_EXAMPLE_URL__="${args[apkmirror_example_url]:-${apkmirror_example_url:-}}"
+		__APKMIRROR_RELEASE_FILTER__="${args[apkmirror_release_filter]:-${apkmirror_release_filter:-}}"
+	else
+		__APKMIRROR_EXAMPLE_URL__="${apkmirror_example_url:-}"
+		__APKMIRROR_RELEASE_FILTER__="${apkmirror_release_filter:-}"
+	fi
+	set -u
 	if [ -n "${__DL_RESP_CACHE__["apkmirror_resp_$url"]:-}" ]; then
 		__APKMIRROR_RESP__="${__DL_RESP_CACHE__["apkmirror_resp_$url"]}"
-		__APKMIRROR_CAT__="${__DL_RESP_CACHE__["apkmirror_cat_$url"]}"
 		return 0
 	fi
 	local html=""
 	_cf_get "${url}" || return 1
 	__APKMIRROR_RESP__="$html"
-	local clean_url="${url%/}"
-	__APKMIRROR_CAT__="${clean_url##*/}"
 	__DL_RESP_CACHE__["apkmirror_resp_$url"]="$__APKMIRROR_RESP__"
 	__DL_RESP_CACHE__["apkmirror_cat_$url"]="$__APKMIRROR_CAT__"
 	set +u
@@ -2462,12 +2836,7 @@ get_apkmirror_vers() {
 	_cf_get "https://www.apkmirror.com/uploads/?appcategory=${__APKMIRROR_CAT__}" || return 1
 	apkm_resp="$html"
 
-	local py_cmd=""
-	if command -v python3 >/dev/null 2>&1; then
-		py_cmd="python3"
-	elif command -v python >/dev/null 2>&1; then
-		py_cmd="python"
-	fi
+	local py_cmd="$PYTHON"
 
 	local py_script="${CWD}/scripts/apkmirror_search.py"
 	[ ! -f "$py_script" ] && [ -n "${BASH_SOURCE[0]:-}" ] && py_script="$(dirname "${BASH_SOURCE[0]}")/apkmirror_search.py"
@@ -2508,12 +2877,7 @@ get_apkmirror_vers() {
 # as the config's category page.
 _apkmirror_html_pkg_name() {
 	local resp="$1"
-	local py_cmd=""
-	if command -v python3 >/dev/null 2>&1; then
-		py_cmd="python3"
-	elif command -v python >/dev/null 2>&1; then
-		py_cmd="python"
-	fi
+	local py_cmd="$PYTHON"
 
 	local py_script="${CWD}/scripts/apkmirror_search.py"
 	[ ! -f "$py_script" ] && [ -n "${BASH_SOURCE[0]:-}" ] && py_script="$(dirname "${BASH_SOURCE[0]}")/apkmirror_search.py"
@@ -2604,20 +2968,18 @@ _amk_arch_class() { # $1=Architecture column  $2=requested arch token
 
 apkmirror_search() {
 	local resp="$1" dpi="$2" arch="$3" apk_bundle="$4" clean_search_version="$5" search_version="$6" target_vc="${7:-}"
+	set +u
+	local rel_filter="${args[apkmirror_release_filter]:-${__APKMIRROR_RELEASE_FILTER__:-${apkmirror_release_filter:-}}}"
+	set -u
 
-	local py_cmd=""
-	if command -v python3 >/dev/null 2>&1; then
-		py_cmd="python3"
-	elif command -v python >/dev/null 2>&1; then
-		py_cmd="python"
-	fi
+	local py_cmd="$PYTHON"
 
 	local py_script="${CWD}/scripts/apkmirror_search.py"
 	[ ! -f "$py_script" ] && [ -n "${BASH_SOURCE[0]:-}" ] && py_script="$(dirname "${BASH_SOURCE[0]}")/apkmirror_search.py"
 
 	if [ -n "$py_cmd" ] && [ -f "$py_script" ]; then
 		local py_res
-		if py_res=$("$py_cmd" "$py_script" "$dpi" "$arch" "$apk_bundle" "$clean_search_version" "$search_version" "$target_vc" <<<"$resp") && [ -n "$py_res" ]; then
+		if py_res=$("$py_cmd" "$py_script" "$dpi" "$arch" "$apk_bundle" "$clean_search_version" "$search_version" "$target_vc" "$rel_filter" <<<"$resp") && [ -n "$py_res" ]; then
 			echo "$py_res"
 			return 0
 		fi
@@ -2643,6 +3005,17 @@ apkmirror_search() {
 
 		dlurl=$($HTMLQ --base https://www.apkmirror.com --attribute href "div.table-cell:nth-child(1) > a:nth-child(1)" <<<"$node")
 		if [ -z "$dlurl" ]; then continue; fi
+
+		if [ -n "$rel_filter" ]; then
+			local filter_text
+			filter_text=$($HTMLQ "a.accent_color" --text <<<"$node" 2>/dev/null | xargs || true)
+			[ -z "$filter_text" ] && filter_text=$($HTMLQ --text <<<"$node" 2>/dev/null | xargs || true)
+			if [[ "$rel_filter" == !* ]]; then
+				if grep -iE "${rel_filter#!}" <<<"$dlurl $filter_text" >/dev/null 2>&1; then continue; fi
+			elif ! grep -iE "$rel_filter" <<<"$dlurl $filter_text" >/dev/null 2>&1; then
+				continue
+			fi
+		fi
 
 		local node_apk_bundle node_arch node_min_ver node_dpi node_vc
 		node_apk_bundle=$($HTMLQ "div.table-cell:nth-child(1) span.apkm-badge:first-of-type" --text <<<"$node" | xargs)
@@ -2969,7 +3342,6 @@ dl_apkmirror() {
 		return 0
 	fi
 
-	if [ "$arch" = "arm-v7a" ]; then arch="armeabi-v7a"; fi
 
 	local clean_version="${version//[^0-9.]/}"
 	local clean_search_version="${clean_version//./-}"
@@ -2986,17 +3358,35 @@ dl_apkmirror() {
 
 	local resp release_url=""
 
-	if [ -n "${__APKMIRROR_EXAMPLE_URL__:-}" ]; then
-		local example_path="${__APKMIRROR_EXAMPLE_URL__#$base_url}"
+	set +u
+	local example_url="${__APKMIRROR_EXAMPLE_URL__:-${args[apkmirror_example_url]:-}}"
+	local rel_filter="${args[apkmirror_release_filter]:-${__APKMIRROR_RELEASE_FILTER__:-${apkmirror_release_filter:-}}}"
+	set -u
+	if [ -n "$example_url" ]; then
+		local example_path="${example_url#$base_url}"
+		example_path="/${example_path#/}"
 		local slug_ver target_ver
 		slug_ver=$(echo "$example_path" | grep -oP '\d+(-\d+)+' | tail -1)
-		target_ver=$(echo "$version" | tr '.' '-' | grep -oP '\d+(-\d+)+')
+		target_ver=$(echo "$version" | sed -E 's/-release.*//' | tr '.' '-' | grep -oP '\d+(-\d+)+')
 		if [ -n "$slug_ver" ] && [ -n "$target_ver" ]; then
-			release_url="${base_url}${example_path/$slug_ver/$target_ver}"
+			local candidate_url="${base_url}${example_path/$slug_ver/$target_ver}"
+			local pass_filter=true
+			if [ -n "$rel_filter" ]; then
+				if [[ "$rel_filter" == !* ]]; then
+					grep -iE "${rel_filter#!}" <<<"$candidate_url" >/dev/null 2>&1 && pass_filter=false
+				elif ! grep -iE "$rel_filter" <<<"$candidate_url" >/dev/null 2>&1; then
+					pass_filter=false
+				fi
+			fi
+			[ "$pass_filter" = true ] && release_url="$candidate_url"
+			if [ -n "$release_url" ]; then
 				__SILENT_CF_GET__=true _cf_get "$release_url" || true
-			resp="$html"
-			if [[ "$resp" == *"Page Not Found"* ]] || [[ "$resp" == *"404 Whoops"* ]] || [ -z "$resp" ]; then
+				resp="$html"
+				if [[ "$resp" == *"Page Not Found"* ]] || [[ "$resp" == *"404 Whoops"* ]] || [ -z "$resp" ]; then
 					release_url=""
+				else
+					__APKMIRROR_RESP__="$resp"
+				fi
 			fi
 		fi
 	fi
@@ -3234,6 +3624,17 @@ dl_apkmirror() {
 			"${cookie_args[@]}" \
 			--timeout=300 \
 			"$final_url" || return 1
+	fi
+	# wget can receive a HTTP-200 Cloudflare challenge page. Reject it before
+	# any APK/bundle parsing or metadata checks.
+	if [ -f "$target_dl_dest" ]; then
+		local downloaded_header
+		downloaded_header=$(head -c 65536 "$target_dl_dest" 2>/dev/null | tr -d '\0' || true)
+		if is_cf_challenge_page "$downloaded_header" || grep -qiE '<!doctype[[:space:]]+html|<html|cloudflare|turnstile|just a moment' <<<"$downloaded_header" >/dev/null; then
+			epr "Cloudflare challenge page received instead of an artifact: $final_url"
+			rm -f "$target_dl_dest"
+			return 1
+		fi
 	fi
 
 	if [ "$is_bundle" = true ]; then
@@ -3953,12 +4354,7 @@ get_uptodown_resp() {
 }
 
 get_uptodown_vers() {
-	local py_cmd=""
-	if command -v python3 >/dev/null 2>&1; then
-		py_cmd="python3"
-	elif command -v python >/dev/null 2>&1; then
-		py_cmd="python"
-	fi
+	local py_cmd="$PYTHON"
 
 	local py_script="${CWD}/scripts/uptodown.py"
 	[ ! -f "$py_script" ] && [ -n "${BASH_SOURCE[0]:-}" ] && py_script="$(dirname "${BASH_SOURCE[0]}")/uptodown.py"
@@ -3985,12 +4381,7 @@ get_uptodown_vers() {
 }
 
 get_uptodown_pkg_name() {
-	local py_cmd=""
-	if command -v python3 >/dev/null 2>&1; then
-		py_cmd="python3"
-	elif command -v python >/dev/null 2>&1; then
-		py_cmd="python"
-	fi
+	local py_cmd="$PYTHON"
 
 	local py_script="${CWD}/scripts/uptodown.py"
 	[ ! -f "$py_script" ] && [ -n "${BASH_SOURCE[0]:-}" ] && py_script="$(dirname "${BASH_SOURCE[0]}")/uptodown.py"
@@ -4016,12 +4407,7 @@ dl_uptodown() {
 	local _arch_f="$arch"
 	if [ "$arch" = "arm-v7a" ]; then arch="armeabi-v7a"; fi
 
-	local py_cmd=""
-	if command -v python3 >/dev/null 2>&1; then
-		py_cmd="python3"
-	elif command -v python >/dev/null 2>&1; then
-		py_cmd="python"
-	fi
+	local py_cmd="$PYTHON"
 
 	local py_script="${CWD}/scripts/uptodown.py"
 	[ ! -f "$py_script" ] && [ -n "${BASH_SOURCE[0]:-}" ] && py_script="$(dirname "${BASH_SOURCE[0]}")/uptodown.py"
@@ -4195,7 +4581,7 @@ get_fdroid_resp() { # $1=url
 			return 1
 		fi
 		rows=$(jq -r --arg pkg "$__FDROID_PKG__" '
-			def abis: (.nativecode // []) | map(({"armeabi-v7a": "arm-v7a"}[.]) // .) | join(" ");
+			def abis: (.nativecode // []) | map(({"arm-v7a": "armeabi-v7a"}[.]) // .) | join(" ");
 			(.packages[$pkg] // [])[]
 			| select(.apkName != null and .versionCode != null)
 			| [ ((.versionName // "") | tostring), (.versionCode | tostring), .apkName, abis ]
@@ -4349,19 +4735,17 @@ get_archive_resp() {
 	__DL_RESP_CACHE__["archive_pkg_$url"]="$__ARCHIVE_PKG_NAME__"
 }
 get_archive_vers() {
-	if command -v python3 >/dev/null 2>&1 || command -v python >/dev/null 2>&1; then
-		local py_bin="python3"
-		command -v python3 >/dev/null 2>&1 || py_bin="python"
-		"$py_bin" -c "
+	if [ -n "$PYTHON" ]; then
+		"$PYTHON" -c "
 import sys, re
-pat = re.compile(r'^[^-]*-|(-[0-9]+)?-(all|arm64-v8a|arm-v7a|x86|x86_64)\.(apk|apkm|xapk|apks)$')
+pat = re.compile(r'^[^-]*-|(-[0-9]+)?-(all|arm64-v8a|armeabi-v7a|x86|x86_64)\.(apk|apkm|xapk|apks)$')
 for line in sys.stdin:
     l = line.strip()
     if l:
         print(pat.sub('', l))
 " <<<"$__ARCHIVE_RESP__"
 	else
-		sed -E 's/^[^-]*-//;s/(-[0-9]+)?-(all|arm64-v8a|arm-v7a|x86|x86_64)\.(apk|apkm|xapk|apks)$//g' <<<"$__ARCHIVE_RESP__"
+		sed -E 's/^[^-]*-//;s/(-[0-9]+)?-(all|arm64-v8a|armeabi-v7a|x86|x86_64)\.(apk|apkm|xapk|apks)$//g' <<<"$__ARCHIVE_RESP__"
 	fi
 }
 get_archive_pkg_name() { echo "$__ARCHIVE_PKG_NAME__"; }
@@ -4389,31 +4773,42 @@ dl_github() {
             exact_tag="v${version_f#v}"
         fi
     fi
-    local base_url="https://github.com/${repo}/releases/download/${exact_tag}"
-
-local regex=""
-    if [ -n "${args[github_regex]:-}" ]; then
-        if [[ "${args[github_regex]}" == *":"* ]]; then
-            regex=$(echo "${args[github_regex]}" | awk -F'|' -v a="$arch" '{
-                for(i=1;i<=NF;i++) {
-                    split($i, kv, ":")
-                    gsub(/^[ \t'\''"]+|[ \t'\''"]+$/, "", kv[1])
-                    if(kv[1] == a) {
-                        gsub(/^[ \t'\''"]+|[ \t'\''"]+$/, "", kv[2])
-                        print kv[2]
-                        exit
-                    }
-                }
-            }')
+	local base_url="${__GITHUB_URL__:-https://github.com/${repo}/releases/download/${exact_tag}}"
+	# A release-list response can leave __GITHUB_URL__ at the generic download
+	# endpoint even when the requested version has an exact matching tag. Never
+	# construct /releases/download/<asset>; bind the asset to that tag.
+	if [[ "$base_url" == */releases/download ]] && [ -n "$exact_tag" ]; then
+		base_url="${base_url}/${exact_tag}"
+	fi
+    
+    local regex=""
+    local _gh_regex="${args[github_regex]:-${args[github_dlurl_regex]:-}}"
+    if [ -n "$_gh_regex" ]; then
+        if [[ "$_gh_regex" == *":"* ]]; then
+            # A mapping is written as `arch: regex | arch: regex`, but each
+            # regex may itself contain alternation pipes. Split only at a pipe
+            # that starts the next architecture key.
+            if [ -n "$PYTHON" ]; then
+                regex=$(printf '%s\n' "$_gh_regex" | "$PYTHON" -c '
+import re, sys
+mapping, wanted = sys.stdin.read().rstrip("\n"), sys.argv[1]
+for key, value in re.findall(r"(?:^|\|)\s*([A-Za-z0-9_-]+)\s*:\s*(.*?)(?=\s*\|\s*[A-Za-z0-9_-]+\s*:|$)", mapping):
+    if key == wanted:
+        print(value.strip())
+        break
+' "$arch")
+            else
+                regex=$(echo "$_gh_regex" | sed -n -E "s/.*(^|\\|)[[:space:]]*${arch}[[:space:]]*:[[:space:]]*([^|]*(\\|[^[:alnum:]_-]+.*)?)([[:space:]]*\\|[[:space:]]*[[:alnum:]_-]+[[:space:]]*:.*)?$/\\2/p")
+            fi
         else
-            regex="${args[github_regex]}"
+            regex="$_gh_regex"
         fi
     fi
 
-    if [ -n "$regex" ] && [ "$dl_p" != "cache_repo" ]; then
+	if [ -n "$regex" ]; then
         regex="${regex//\{version\}/${version_f#v}}"
         regex="${regex//\{arch\}/${arch}}"
-        path=$(grep -iE "$regex" <<<"$__GITHUB_RESP__" | head -1)
+			path=$(grep -iE "$regex" <<<"$__GITHUB_RESP__" | head -1)
     else
         # Matches the exact file selection logic from dl_archive
         local norm_resp="${__GITHUB_RESP__//$'\r'/}"
@@ -4470,7 +4865,11 @@ get_github_resp() {
 	repo=$(cut -d/ -f4-5 <<<"$url")
 	tag=${url%/}
 	tag=${tag##*/}
-
+	# A repository releases page has no tag; treat it as the latest-release
+	# endpoint instead of constructing /releases/tags/releases.
+	if [[ "$url" == */releases ]] || [[ "$url" == */releases/ ]]; then
+		tag="${repo##*/}"
+	fi
 	if [ "$tag" = "${repo##*/}" ]; then
 		if [ -n "${resolved_version:-}" ]; then
 			tag="v${resolved_version#v}"
@@ -4501,10 +4900,12 @@ get_github_resp() {
 
 	if [ "$tag" = "latest" ]; then
 		local jq_filter=""
-		if [ -n "${args[github_release_regex]:-}" ]; then
+		if [ -n "${args[github_release_name_regex]:-}" ]; then
+			jq_filter="[.[] | select((.name // \"\") | test(\"${args[github_release_name_regex]}\"; \"i\"))]"
+		elif [ -n "${args[github_release_regex]:-}" ]; then
 			jq_filter="[.[] | select((.name // \"\") | test(\"${args[github_release_regex]}\"; \"i\"))]"
 		else
-			local variant_l="${table,,} ${args[variant]:-} ${args[brand]:-}"
+				local variant_l="${table:-${args[app_name]:-}} ${args[variant]:-} ${args[brand]:-}"
 			if [[ "$variant_l" == *"beta"* ]]; then
 				jq_filter='[.[] | select((.name // "") | test("(^|[^a-zA-Z])Beta([^a-zA-Z]|$)"; "i"))]'
 			elif [[ "$variant_l" == *"nightly"* ]]; then
@@ -4792,8 +5193,47 @@ get_direct_pkg_name() {
 }
 # --------------------------------------------------
 
+# Deduplicate boolean flags like -f/--force and --continue-on-error from patcher arguments
+dedup_patcher_args() {
+	local raw_args="${1:-}"
+	[ -z "$raw_args" ] && return 0
+	local -a words=()
+	eval "words=($raw_args)" 2>/dev/null || { printf "%s\n" "$raw_args"; return 0; }
+	local -a result=()
+	local seen_force=false seen_continue=false
+	for w in "${words[@]}"; do
+		case "$w" in
+			-f|--force)
+				if [ "$seen_force" = false ]; then
+					result+=("$w")
+					seen_force=true
+				fi
+				;;
+			--continue-on-error)
+				if [ "$seen_continue" = false ]; then
+					result+=("$w")
+					seen_continue=true
+				fi
+				;;
+			*)
+				result+=("$w")
+				;;
+		esac
+	done
+	local out=""
+	for r in "${result[@]}"; do
+		if [[ "$r" =~ [[:space:]] ]]; then
+			out+="${out:+ }'$r'"
+		else
+			out+="${out:+ }$r"
+		fi
+	done
+	printf "%s\n" "$out"
+}
+
 patch_apk() {
 	local stock_input=$1 patched_apk=$2 patcher_args=$3 cli_jar=$4 patches_jar=$5 cli_source=$6
+	patcher_args=$(dedup_patcher_args "$patcher_args")
 	local per_bundle_ed="${7:-}" arch_token="${8:-}"
 	local tmp_dir="${CWD}/${patched_apk}-temporary-files"
 	local IFS=$'\n'
@@ -4915,6 +5355,17 @@ patch_apk() {
 		rm -f "$patch_output" "$patched_apk" 2>/dev/null || :
 		return 1
 	fi
+	if [ "$PATCHER_KIND" = apksigner ]; then
+		# apksigner is a normal APK flow: bundle downloads have already gone
+		# through APKEditor merge_splits and only the resulting APK is signed.
+		PATCH_OUTPUT=$(sign_apk "$stock_input" "$patched_apk" verbose 2>&1)
+		return $?
+	fi
+	if [ "$PATCHER_FLOW" = passthrough ]; then
+		cp -f "$stock_input" "$patched_apk"
+		PATCH_OUTPUT="none passthrough"
+		return 0
+	fi
 	if [ "$PATCHER_FLOW" = xposed-module ]; then
 		local p_args_modules=""
 		for j in "${p_jars[@]}"; do
@@ -4926,6 +5377,9 @@ patch_apk() {
 		# NPatch asks JCA for a BKS type, LSPatch for the JDK default (PKCS12) - so the
 		# registry names it. Placed before $patcher_args so a config can still override.
 		local ks_args="" ks_file="$RVB_KEYSTORE_P12"
+		local esc_ks_pass esc_key_alias esc_ks_file
+		esc_ks_pass=$(_escape_eval_arg "$RVB_KEYSTORE_PASS")
+		esc_key_alias=$(_escape_eval_arg "$RVB_KEY_ALIAS")
 		if [ "${PATCHER_SIGNING:-false}" = true ]; then
 			if [ "${PATCHER_KEYSTORE_FORMAT:-pkcs12}" = bks ]; then
 				ks_file="$RVB_KEYSTORE"
@@ -4934,10 +5388,19 @@ patch_apk() {
 				epr "No signing keystore for '$cli_source' (want a $PATCHER_KEYSTORE_FORMAT store; have RVB_KEYSTORE='$RVB_KEYSTORE' RVB_KEYSTORE_P12='$RVB_KEYSTORE_P12')"
 				return 1
 			fi
-			ks_args=" -k '$ks_file' '$RVB_KEYSTORE_PASS' '$RVB_KEY_ALIAS' '$RVB_KEYSTORE_PASS'"
+			esc_ks_file=$(_escape_eval_arg "$ks_file")
+			ks_args=" -k \"$esc_ks_file\" \"$esc_ks_pass\" \"$esc_key_alias\" \"$esc_ks_pass\""
 		fi
 		mkdir -p "$tmp_dir"
-		local cmd="java -jar '$cli_jar' -o '$tmp_dir'$p_args_modules$ks_args $patcher_args '$stock_input'"
+		local cmd
+		if [ "$PATCHER_KIND" = npatch ]; then
+			get_bcprov || return 1
+			esc_ks_file=$(_escape_eval_arg "$RVB_KEYSTORE")
+			cmd="java -cp 'temp/bcprov.jar${javapathsep:-:}$cli_jar' -Djava.security.properties=temp/bc.security top.nkbe.npatch.patch.NPatch -k \"$esc_ks_file\" \"$esc_ks_pass\" \"$esc_key_alias\" \"$esc_ks_pass\" '$stock_input' -o '$tmp_dir' $p_args_modules $patcher_args"
+		else
+			esc_ks_file=$(_escape_eval_arg "$RVB_KEYSTORE_P12")
+			cmd="java -jar '$cli_jar' -k \"$esc_ks_file\" \"$esc_ks_pass\" \"$esc_key_alias\" \"$esc_ks_pass\" -o '$tmp_dir' $p_args_modules $patcher_args '$stock_input'"
+		fi
 		pr "$cmd"
 		PATCH_OUTPUT=$(eval "$cmd" 2>&1)
 		local ret=$?
@@ -5039,10 +5502,8 @@ patch_apk() {
 		fi
 	fi
 
-	# Morphe keeps a writable data root *next to its JAR* (morphe-data/). With
-	# parallel builds, siblings sharing the cached JAR would share — and purge —
-	# that directory, so each patch run executes from a private JAR copy in its
-	# own stage dir, removed right after patching. The cached JAR stays read-only.
+	# Morphe keeps writable morphe-data beside its JAR. Give each queued patch
+	# run a private JAR copy so sibling builds cannot share or purge that state.
 	local stage_jar="$cli_jar" stage_dir=""
 	if [ "${PATCHER_KIND:-}" = morphe ]; then
 		local sbase
@@ -5056,20 +5517,16 @@ patch_apk() {
 		fi
 	fi
 
-	# Morphe 2.x merges a bundle by first staging the input into its own patching dir with a
-	# symlink created from the path it was handed, and a symlink target resolves against the
-	# link's directory rather than the process CWD - so a relative input yields a dangling
-	# link, ApkMerger finds something that is neither file nor directory, and reAndroid aborts
-	# with "No such directory: .../patching-<ts>/<name>.stripped.apkm" (run 41830380958 lost all
-	# 15 bundle builds that way; 1.20.0 merged from the original path and never staged). A plain
-	# APK does not go through that step, which is why only the bundles broke. -t below is made
-	# absolute the same way, so hand the input over in the same shape.
 	if [ "${PATCHER_KIND:-}" = morphe ] && [[ "$stock_input" != /* ]]; then
 		stock_input="${CWD}/${stock_input}"
 	fi
 
-	local base_cmd="java -jar '$stage_jar' patch '$stock_input' -t '$tmp_dir' -o '$patched_apk' --keystore=$RVB_KEYSTORE \
---keystore-entry-password=$RVB_KEYSTORE_PASS --keystore-password=$RVB_KEYSTORE_PASS --signer=$RVB_KEY_ALIAS --keystore-entry-alias=$RVB_KEY_ALIAS"
+	local esc_ks_file esc_ks_pass esc_key_alias
+	esc_ks_file=$(_escape_eval_arg "$RVB_KEYSTORE")
+	esc_ks_pass=$(_escape_eval_arg "$RVB_KEYSTORE_PASS")
+	esc_key_alias=$(_escape_eval_arg "$RVB_KEY_ALIAS")
+	local base_cmd="java -jar '$stage_jar' patch '$stock_input' -t '$tmp_dir' -o '$patched_apk' --keystore=\"$esc_ks_file\" \
+--keystore-entry-password=\"$esc_ks_pass\" --keystore-password=\"$esc_ks_pass\" --signer=\"$esc_key_alias\" --keystore-entry-alias=\"$esc_key_alias\""
 
 	# Morphe writes a machine-readable summary of the run (-r): which patches applied,
 	# which failed, and per-step success. Other tools have no equivalent, so the
@@ -5121,7 +5578,7 @@ patch_apk() {
 		cmd_short+=" -b"
 	fi
 
-	if [ "$OS" = Android ]; then
+	if [ "$OS" = Android ] && [ "${PATCHER_KIND:-}" = revanced ]; then
 		cmd_long+=" --custom-aapt2-binary='${AAPT2}'"
 		cmd_short+=" --custom-aapt2-binary='${AAPT2}'"
 	fi
@@ -5138,10 +5595,19 @@ patch_apk() {
 		ret=$?
 	fi
 
-	if [ -n "$stage_dir" ]; then rm -rf "$stage_dir"; fi
-
+	[ -n "$stage_dir" ] && rm -rf "$stage_dir"
 	echo "$PATCH_OUTPUT"
 	if [ $ret -eq 0 ] && [ -f "$patched_apk" ]; then
+		# For morphe, revanced, and generic cli-patch flows, ensure at least one patch was applied
+		if [ "${PATCHER_KIND:-}" = morphe ] || [ "${PATCHER_KIND:-}" = revanced ] || [ "${PATCHER_FLOW:-}" = cli-patch ]; then
+			local applied_count
+			applied_count=$(printf '%s\n' "$PATCH_OUTPUT" | grep -cP '(?<=INFO: ")[^"\n]+(?=" succeeded)|(?<=INFO: Applied: ).*|(?<=I: Patch \x27)[^\x27]+(?=\x27 loaded)' || true)
+			if [ "${applied_count:-0}" -eq 0 ]; then
+				epr "Rejecting built APK: 0 patches applied for ${PATCHER_KIND:-cli-patch} flow."
+				rm -f "$patched_apk" 2>/dev/null || :
+				return 1
+			fi
+		fi
 		return 0
 	else
 		rm "$patched_apk" 2>/dev/null || :
@@ -5152,6 +5618,13 @@ patch_apk() {
 
 check_sig() {
 	local file=$1 pkg_name=$2
+	# Signature verification is opt-in. Keep a global override for CI/local
+	# runs, while allowing each app's check-sig config key to enable it.
+	local verify_sig="${RVB_CHECK_SIG:-${args[check_sig]:-false}}"
+	case "${verify_sig,,}" in
+		true|1|yes|on) ;;
+		*) return 0 ;;
+	esac
 	local sig
 	if grep -q "$pkg_name" sig.txt; then
 		sig=$(java -jar "$APKSIGNER" verify --print-certs "$file" | grep ^Signer | grep SHA-256 | tail -1 | awk '{print $NF}')
@@ -5172,10 +5645,17 @@ write_build_info() {
 	local key=$1 arch=$2 ext=$3 name=$4 version=$5 patches=$6 changelog=$7
 	local pkg_name=${8:-${pkg_name:-}}
 	local display_name=${9:-${app_name:-${key}}}
-	local patches_source=${10:-${args[patches_src]:-}}
-	local brand=${11:-${args[brand]:-}}
-	local variant=${12:-${args[variant]:-}}
-	local sub_variant=${13:-${args[sub_variant]:-}}
+	local patches_source=${10:-${args[patches_src]:-${args[patches_sources_all]:-}}}
+	local engine_brand=${11:-${args[engine_brand]:-}}
+	local patch_brand=${12:-${args[patch_brand]:-${args[brand]:-}}}
+	local brand="${patch_brand:-${args[brand]:-}}"
+	local variant=${13:-${args[variant]:-}}
+	local sub_variant=${14:-${args[sub_variant]:-}}
+	local target_file=${15:-}
+	local inspect_apk_override=${16:-}
+	local cli_ref=${17:-${cli_ref:-${args[cli_source]:-${args[cli]:-}}}}
+	local dpi_val=${18:-${args[dpi]:-}}
+	local removed_patches=${19:-}
 	# Raw filename arch token (e.g. arm64-v8a) and raw file-type suffix (apk/zip) —
 	# captured before `arch` is folded into `ext` below. The merge keys its
 	# per-arch version map by the token and its per-arch applied-patch map by
@@ -5218,7 +5698,7 @@ write_build_info() {
 		# "patch skipped"/"patch failed" and are deliberately not matched.
 		local stripped_output
 		stripped_output=$(printf '%s\n' "$PATCH_OUTPUT" | sed 's/\x1b\[[0-9;]*m//g')
-		applied_json=$(printf '%s\n' "$stripped_output" | grep -oP '(?<=INFO: ")[^"\n]+(?=" succeeded)|(?<=INFO: Applied: ).*|(?<=I: Patch \x27)[^\x27]+(?=\x27 loaded)|(?<=patch ?applied patch=)[^\s]+' | jq -R -s -c 'split("\n") | map(select(length > 0))' 2>/dev/null || true)
+		applied_json=$(printf '%s\n' "$stripped_output" | grep -oP '(?<=INFO: ")[^"\n]+(?=" succeeded)|(?<=INFO: Applied: ).*|(?<=I: Patch \x27)[^\x27]+(?=\x27 loaded)|(?<=patch ?applied patch=)[^\s]+' | sed 's/[[:space:]]*$//' | jq -R -s -c 'split("\n") | map(select(length > 0)) | unique' 2>/dev/null || true)
 	fi
 	[[ "$applied_json" != \[* ]] && applied_json='[]'
 
@@ -5253,14 +5733,19 @@ write_build_info() {
 		[ -n "$missing_inc" ] && wpr "Requested but not reported as applied for '$key':$missing_inc"
 	fi
 
-	# Warn (don't fail) when a tool that reports applied patches yields none —
-	# previously this degraded silently into an empty catalog field. xposed
-	# modules and instafel are excluded: xposed reports none by design, and
+	# extract skipped patches
+	local skipped_json
+	skipped_json=$(printf '%s\n' "$PATCH_OUTPUT" | grep -oP '(?<=INFO: Skipping disabled: ).*|(?<=INFO: Skipping incompatible patch \x27)[^\x27]+|(?<=WARN: Skipping patch \x27)[^\x27]+' | sed 's/[[:space:]]*$//' | jq -R -s -c 'split("\n") | map(select(length > 0))' 2>/dev/null || true)
+	[[ "$skipped_json" != \[* ]] && skipped_json='[]'
+
+	# Fail when a tool that reports applied patches yields none for morphe/revanced/cli-patch.
+	# xposed modules and instafel are excluded: xposed reports none by design, and
 	# instafel prints its names before the -o build step whose captured
-	# PATCH_OUTPUT we parse here (its run/build split makes the empty case
-	# legitimately common).
+	# PATCH_OUTPUT we parse here.
 	if [ "$applied_json" = "[]" ] && [ -n "$PATCH_OUTPUT" ] && [ "${PATCHER_FLOW:-}" = cli-patch ]; then
-		wpr "No applied patches parsed from ${PATCHER_KIND:-cli-patch} CLI output for '$key' — catalog may show an empty patch list."
+		epr "Rejecting build: No applied patches parsed from ${PATCHER_KIND:-cli-patch} CLI output for '$key'."
+		rm -f "$target_file" "$apk_output" "$patched_apk" 2>/dev/null || :
+		return 1
 	fi
 	# One fragment per write (key+arch+ext suffixed, pid-guarded): concurrent
 	# build processes never touch the same file; merge_build_info folds them
@@ -5269,22 +5754,50 @@ write_build_info() {
 	mkdir -p "$frag_dir"
 	fid=$(tr -cs 'a-zA-Z0-9._-' '-' <<<"${key}|${arch}|${ext}")
 	fid="${fid%%-}"; fid="${fid##-}"
+	local native_libs_json="[]"
+	local _nl_apk="${inspect_apk_override:-${target_file:-}}"
+	if [ -n "$_nl_apk" ] && [ -f "$_nl_apk" ]; then
+		local _unzip_libs
+		_unzip_libs=$(unzip -l "$_nl_apk" 2>/dev/null | grep -oP 'lib/\K[^/]+' | sort -u | tr '\n' ' ' || true)
+		[ -n "$_unzip_libs" ] && native_libs_json=$(jq -n --arg n "$_unzip_libs" '$n | split(" ") | map(select(length > 0))' 2>/dev/null || echo '[]')
+	fi
+
+	local asset_name
+	if [ -n "${target_file:-}" ]; then
+		asset_name=$(basename "${target_file}")
+	else
+		asset_name="${name}-${version}${ext}"
+	fi
+
+	local min_sdk="${min_sdk:-}" version_code="${version_code:-}"
+	local densities_json="${densities_json:-[]}" failed_json="${failed_json:-[]}" skipped_json="${skipped_json:-[]}"
+
 	jq -n --arg key "$key" \
+		--arg asset_name "$asset_name" \
 		--arg ext "$ext" \
 		--arg arch "$arch" \
 		--arg arch_token "$arch_token" \
 		--arg file_kind "$file_kind" \
 		--arg name "$name" \
 		--arg version "$version" \
+		--arg min_sdk "$min_sdk" \
+		--arg version_code "$version_code" \
+		--arg cli "${cli_ref:-${cli_name_ver:-}}" \
 		--arg patches "$patches" \
 		--arg changelog "$changelog" \
+		--arg changelogs "${args[changelogs]:-}" \
 		--arg pkg_name "$pkg_name" \
 		--arg display_name "$display_name" \
 		--arg patches_source "$patches_source" \
-		--arg brand "$brand" \
+		--arg engine_brand "$engine_brand" \
+		--arg patch_brand "$patch_brand" \
 		--arg variant "$variant" \
 		--arg sub_variant "$sub_variant" \
 		--argjson applied "$applied_json" \
+		--argjson failed "$failed_json" \
+		--argjson skipped "$skipped_json" \
+		--argjson densities "$densities_json" \
+		--argjson native_libs "$native_libs_json" \
 		'{ ($key): {
 			exts: [$ext],
 			name: $name,
@@ -5292,15 +5805,36 @@ write_build_info() {
 			arch_token: $arch_token,
 			file_kind: $file_kind,
 			version: $version,
+			cli: (if $cli != "" then $cli else null end),
 			patches: $patches,
 			changelog: $changelog,
+			changelog_urls: ($changelog | split(" ") | map(select(length > 0))),
+			changelogs: (if $changelogs != "" then [$changelogs] else [] end),
 			package_name: $pkg_name,
+			pkgname: $pkg_name,
 			display_name: $display_name,
 			patches_source: $patches_source,
-			brand: $brand,
+			engine_brand: (if $engine_brand != "" then $engine_brand else null end),
+			patch_brand: (if $patch_brand != "" then $patch_brand else null end),
 			variant: $variant,
 			sub_variant: $sub_variant,
-			applied_patches: $applied
+			applied_patches: $applied,
+			assets: [
+				{
+					name: $asset_name, arch: $arch, ext: $ext, os: "Android",
+					version_code: $version_code,
+					densities: $densities, native_libraries: $native_libs, min_sdk: $min_sdk,
+					appliedPatches: $applied, skippedPatches: $skipped, failedPatches: $failed
+				}
+				| if $arch != "" then . else del(.arch) end
+				| if ($densities | length) > 0 then . else del(.densities) end
+				| if ($native_libs | length) > 0 then . else del(.native_libraries) end
+				| if $min_sdk != "" then . else del(.min_sdk) end
+				| if $version_code != "" then . else del(.version_code) end
+				| if ($applied | length) > 0 then . else del(.appliedPatches) end
+				| if ($skipped | length) > 0 then . else del(.skippedPatches) end
+				| if ($failed | length) > 0 then . else del(.failedPatches) end
+			]
 		} }' >"${frag_dir}/${fid}.$$.json"
 }
 
@@ -5496,11 +6030,16 @@ merge_build_info() {
 			(if .[$e.key] == null then .[$e.key] = $e.value
 			else
 				.[$e.key].exts = ((.[$e.key].exts + $e.value.exts) | unique) |
-				reduce (["name","arch","version","patches","changelog","package_name","display_name","patches_source","brand","variant","sub_variant"][]) as $k (.;
+				reduce (["name","arch","version","cli","patches","changelog","package_name","pkgname","display_name","patches_source","engine_brand","patch_brand","variant","sub_variant"][]) as $k (.;
 					if ((.[$e.key][$k] // "") == "") and (($e.value[$k] // "") != "")
 					then .[$e.key][$k] = $e.value[$k] else . end) |
+				if ((.[$e.key].changelog_urls | length) == 0) and (($e.value.changelog_urls | length) > 0)
+				then .[$e.key].changelog_urls = $e.value.changelog_urls else . end |
+				if ((.[$e.key].changelogs | length) == 0) and (($e.value.changelogs | length) > 0)
+				then .[$e.key].changelogs = $e.value.changelogs else . end |
 				if ((.[$e.key].applied_patches | length) == 0) and (($e.value.applied_patches | length) > 0)
-				then .[$e.key].applied_patches = $e.value.applied_patches else . end
+				then .[$e.key].applied_patches = $e.value.applied_patches else . end |
+				.[$e.key].assets = (((.[$e.key].assets // []) + ($e.value.assets // [])) | unique_by(.name))
 			end)
 			# Per-arch truth (additive): a single build can resolve different
 			# versions/patch-sets per arch (an arch falling back to an older build),
@@ -5517,6 +6056,89 @@ merge_build_info() {
 	' "${files[@]}" >"${BUILD_JSON_FILE}.merge-tmp" && mv -f "${BUILD_JSON_FILE}.merge-tmp" "$BUILD_JSON_FILE"
 	rm -rf "$frag_dir"
 }
+
+# Generic release download support for GitLab, Forgejo, and Gitea.  These
+# providers expose different release JSON shapes, but all are normalized to
+# the same asset list used by the downloader.
+get_git_repo_resp() {
+	local provider="$1" url="${2%/}" host_instance="" src api response
+	local filter="${args[${provider}_dlurl_regex]:-\\.(apk|apkm|xapk|apks)$}"
+	local release_filter="${args[${provider}_release_regex]:-}"
+	local name_filter="${args[${provider}_release_name_regex]:-}"
+	if [[ "$url" =~ ^https?://([^/]+) ]]; then host_instance="https://${BASH_REMATCH[1]}"; fi
+	local bare="${url#https://}"; bare="${bare#http://}"
+	bare="${bare%%/-/releases*}"; bare="${bare%%/releases/tag/*}"
+	bare="${bare%%/releases/*}"
+	case "$provider" in
+		gitlab) src="${bare#*/}" ;;
+		forgejo|gitea) src="${bare#*/}" ;;
+		*) src=$(sed -E 's|^[^/]+/([^/]+/[^/]+).*|\1|' <<<"$bare") ;;
+	esac
+	src="${src%.git}"; src="${src%/}"
+	if [ -z "$src" ]; then return 1; fi
+	local api_base
+	case "$provider" in
+		gitlab) api_base="${host_instance:-https://gitlab.com}/api/v4/projects/$(jq -nr --arg v "$src" '$v|@uri')/releases" ;;
+		forgejo|gitea) api_base="${host_instance}/api/v1/repos/${src}/releases" ;;
+		*) return 1 ;;
+	esac
+	local tag=""
+	if [[ "$url" == *"/-/releases/"* ]]; then tag="${url##*/-/releases/}"; fi
+	if [[ "$url" == *"/releases/tag/"* ]]; then tag="${url##*/releases/tag/}"; fi
+	if [ -n "$tag" ]; then
+		case "$provider" in
+			gitlab) api_base="${api_base}/${tag}" ;;
+			*) api_base="${api_base}/tags/${tag}" ;;
+		esac
+	fi
+	response=$(cf_req "$api_base${tag:+?}" - 2>/dev/null) || return 1
+	[ -n "$tag" ] && response="[$response]"
+	local assets
+	assets=$(jq -c --arg f "$filter" --arg rf "$release_filter" --arg nf "$name_filter" '
+		map(select((($rf == "") or ((.tag_name // .name // "") | test($rf; "i"))) and
+			(($nf == "") or ((.name // .tag_name // "") | test($nf; "i"))))) |
+		map(. as $r | (((if (.assets|type) == "object" then .assets.links else .assets end) // .assets_links // [])) |
+			map(. as $a | ($a.name // "") as $n | select($n | test("\\.(sha256|txt|asc|sig|md5)$"; "i") | not) |
+			select(if ($f|startswith("!")) then ($n|test($f[1:];"i")|not) else ($n|test($f;"i")) end) |
+			{name:$n, browser_download_url:($a.direct_asset_url // $a.browser_download_url // $a.download_url // $a.url // ""), tag_name:($r.tag_name // $r.name // "latest"), published_at:($r.released_at // $r.published_at // $r.created_at // "")}) ) |
+		flatten | sort_by(.published_at) | reverse' <<<"$response" 2>/dev/null) || return 1
+	[ -n "$assets" ] && [ "$assets" != "[]" ] || return 1
+	__GIT_RESP_JSON__="$assets"
+	__DL_RESP_CACHE__["git_${provider}"]="$assets"
+}
+
+get_git_repo_vers() { jq -r '.[].tag_name // empty' <<<"${__DL_RESP_CACHE__["git_$1"]:-${__GIT_RESP_JSON__:-[]}}" | sed 's/^v//i' | sort -u; }
+get_git_repo_pkg_name() { jq -r '.[0].name // empty' <<<"${__DL_RESP_CACHE__["git_$1"]:-${__GIT_RESP_JSON__:-[]}}" | sed 's/-.*//' ; }
+dl_git_repo() {
+	local provider="$1" url="$2" version="$3" output="$4" assets="${__DL_RESP_CACHE__["git_$1"]:-${__GIT_RESP_JSON__:-[]}}" regex="${args[github_asset_regex]:-${args[${provider}_dlurl_regex]:-}}" asset download
+	local ver="${version#v}"
+	if [ -n "$ver" ] && ! isoneof "${ver,,}" auto latest beta dev both stable exp; then
+		local version_assets
+		version_assets=$(jq -c --arg v "$ver" 'map(select((.tag_name // "") == $v or (.tag_name // "") == ("v" + $v) or ((.name // "") | contains($v))))' <<<"$assets" 2>/dev/null || echo '[]')
+		[ "$version_assets" != "[]" ] && assets="$version_assets"
+	fi
+	if [ -n "$regex" ]; then
+		regex=$(parse_git_regex "$regex" "${arch:-}"); regex="${regex//\{version\}/$ver}"; regex="${regex//\{arch\}/${arch:-}}"
+		asset=$(jq -c --arg r "$regex" 'map(select(.name|test($r;"i")))[0] // empty' <<<"$assets")
+	else asset=$(jq -c '.[0] // empty' <<<"$assets"); fi
+	download=$(jq -r '.browser_download_url // empty' <<<"$asset"); [ -n "$download" ] || return 1
+	local name ext bundle
+	name=$(jq -r '.name // empty' <<<"$asset"); ext="${name##*.}"
+	case "$ext" in
+		apkm|xapk|apks) bundle="${output}.${ext}"; source_dl "$provider" "$bundle" "$download" || return 1; mv -f "$bundle" "${output%.apk}.${ext}" ;;
+		*) source_dl "$provider" "$output" "$download" ;;
+	esac
+}
+
+dl_gitlab() { dl_git_repo gitlab "$@"; }
+get_gitlab_resp() { get_git_repo_resp gitlab "$@"; }
+get_gitlab_vers() { get_git_repo_vers gitlab; }
+get_gitlab_pkg_name() { get_git_repo_pkg_name gitlab; }
+dl_forgejo() { dl_git_repo forgejo "$@"; }
+get_forgejo_resp() { get_git_repo_resp forgejo "$@"; }
+get_forgejo_vers() { get_git_repo_vers forgejo; }
+get_forgejo_pkg_name() { get_git_repo_pkg_name forgejo; }
+
 verify_downloaded_apk() {
 	local stock_apk=$1
 	local pkg_name=$2
@@ -5690,11 +6312,11 @@ _abis_of_listing() { # $1=apk or bundle
 		while IFS= read -r n; do
 			case "$n" in
 				lib/arm64-v8a/*) echo arm64-v8a ;;
-				lib/armeabi-v7a/*) echo arm-v7a ;;
+				lib/armeabi-v7a/* | lib/armeabi/*) echo armeabi-v7a ;;
 				lib/x86_64/*) echo x86_64 ;;
 				lib/x86/*) echo x86 ;;
 				*config.arm64_v8a.apk) echo arm64-v8a ;;
-				*config.armeabi_v7a.apk | *config.armeabi-v7a.apk | *config.armeabi.apk) echo arm-v7a ;;
+				*config.armeabi_v7a.apk | *config.armeabi-v7a.apk | *config.armeabi.apk) echo armeabi-v7a ;;
 				*config.x86_64.apk) echo x86_64 ;;
 				*config.x86.apk) echo x86 ;;
 			esac
@@ -5739,12 +6361,13 @@ _artifact_abis() { # $1=apk or bundle
 }
 
 # True when the artifact may be cached under the shared "-all" key: it carries no
-# ABI-specific content at all, or it carries both arm ABIs (the rule as it was, kept).
+# ABI-specific content at all, or it carries at least 2 architectures.
 check_is_universal() { # $1=apk or bundle
-	local abis
+	local abis n
 	abis=$(_artifact_abis "$1") || return 1
 	[ -z "$abis" ] && return 0
-	printf '%s\n' "$abis" | grep -qx arm64-v8a && printf '%s\n' "$abis" | grep -qx arm-v7a
+	n=$(printf '%s\n' "$abis" | grep -c .)
+	[ "$n" -ge 2 ]
 }
 
 # The arch token an artifact belongs under in a cache file name.
@@ -5768,15 +6391,18 @@ _cache_arch_key() { # $1=artifact  $2=arch_f this build asked for
 # Does a list of ABIs satisfy a build arch? $1=ABI tokens (space or newline
 # separated), $2=build arch token. An arch-agnostic artifact (empty list) and the
 # catch-all arches (all/universal/auto) satisfy everything; otherwise the list has
-# to name $2 exactly. Deliberately NOT a downward-compat test: arm-v7a bytes do run
+# to name $2 exactly. Deliberately NOT a downward-compat test: 32-bit ARM bytes do run
 # on arm64 devices, but shipping them under an arm64-v8a name would be the mislabel
 # this gate exists to remove (docs/decisions/0007). IFS-independent on purpose -
 # build_rv runs with IFS=$'\n'.
 _abis_satisfies() { # $1=abi list  $2=arch
 	local arch=${2:-}; arch=${arch// /}
+	[ "$arch" = "arm-v7a" ] && arch="armeabi-v7a"
 	case "$arch" in all | universal | auto | "") return 0 ;; esac
 	[ -z "${1// /}" ] && return 0
-	tr ' \n' '\n\n' <<<"$1" | grep -qxF -- "$arch"
+	local list_norm
+	list_norm=$(printf '%s\n' "$1" | sed -e 's/arm-v7a/armeabi-v7a/g')
+	tr ' \n' '\n\n' <<<"$list_norm" | grep -qxF -- "$arch"
 }
 
 # Same predicate, read straight off an artifact's bytes. Unreadable is treated as a
@@ -5900,8 +6526,36 @@ _app_versions_json_ver() {
 	local app_versions_file="state/app_versions.json"
 	[ -f "$app_versions_file" ] || return 0
 	local t_pure="${1% (arm64-v8a)}"
+	t_pure="${t_pure% (armeabi-v7a)}"
 	t_pure="${t_pure% (arm-v7a)}"
 	jq -r --arg t "$t_pure" 'to_entries | map(select(.key | startswith("_") | not)) | map(select(.value.keys != null and (.value.keys | index($t)))) | .[0].value.version // empty' "$app_versions_file"
+}
+
+# Verify that a downloaded APK contains native code for the requested target.
+# `all` and `universal` accept a valid APK even when it has no native code.
+has_native_arch() {
+	local apk=$1 arch=$2 listing wanted
+	listing=$(unzip -l "$apk" 2>/dev/null || true)
+	wanted=""
+	[ -n "$listing" ] || return 1
+	# Java-only/universal APKs legitimately have no lib/ directory and can be
+	# used for every requested ABI.
+	if ! printf '%s\n' "$listing" | grep -E 'lib/[^/]+/' >/dev/null 2>&1; then
+		return 0
+	fi
+	case "$arch" in
+		all|universal) return 0 ;;
+		arm64-v8a) wanted='lib/arm64-v8a/' ;;
+		armeabi-v7a) wanted='lib/armeabi-v7a/' ;;
+		x86) wanted='lib/x86/' ;;
+		x86_64) wanted='lib/x86_64/' ;;
+		*) return 1 ;;
+	esac
+	if [ "$wanted" = 'lib/' ]; then
+		printf '%s\n' "$listing" | grep -E 'lib/[^/]+/' >/dev/null 2>&1
+	else
+		printf '%s\n' "$listing" | grep -F "$wanted" >/dev/null 2>&1
+	fi
 }
 
 # Shared version-resolution pre-pass used by build_rv's two call sites
@@ -5916,6 +6570,12 @@ _app_versions_json_ver() {
 # Returns: 0 continue | 1 hard failure (caller `return 1`) | 2 skip app (caller `return 0`)
 _resolve_list_and_version() {
 	local cli_jar=$1 patches_jar=$2 pkg_name=$3 table=$4 say_pkg=${5:-false}
+	# Keep version discovery active for patchers with a patch list. The bypass
+	# is for the final compatibility rejection; returning here makes `auto`
+	# select the download source's newest release instead of the supported one.
+	if [ "${args[skip_patch_app_check]:-false}" = true ] && [ "${PATCHER_HAS_PATCH_LIST:-false}" != true ]; then
+		return 0
+	fi
 	if [ -z "$list_patches" ]; then
 		[ "$say_pkg" = true ] && pr "Package name of '${table}' is '$pkg_name'"
 		if ! list_patches=$(patches_list "$cli_jar" "$patches_jar" "$pkg_name" "${args[cli_source]}"); then
@@ -5928,7 +6588,7 @@ _resolve_list_and_version() {
 			return 1
 		fi
 	fi
-	if [ "$PATCHER_HAS_PATCH_LIST" = true ]; then
+	if [ "$PATCHER_HAS_PATCH_LIST" = true ] && [ "${args[skip_patch_app_check]:-false}" != true ]; then
 		if ! grep -Fq "$pkg_name" <<<"$list_patches"; then
 			epr "No app-specific patches found for '$pkg_name'. Skipping completely."
 			return 2
@@ -5965,11 +6625,19 @@ _resolve_list_and_version() {
 				epr "No exp version found for '$pkg_name', skipping."
 				return 2
 			fi
-		elif isoneof "$version_mode" latest beta; then
+		elif isoneof "$version_mode" latest both beta; then
 			: # Needs latest
 		else
 			resolved_version=$version_mode
 		fi
+	fi
+	# Gboard patch listings can suffix the app version with the ABI (for
+	# example `17.8.7-arm64-v8a`). The download sources expose the unsuffixed
+	# release, so remove that listing-only suffix before version matching and
+	# source lookup. Keep this compatibility rule scoped to Gboard.
+	local gboard_key="${table,,}${app_name,,}${pkg_name,,}"
+	if [[ "$gboard_key" == *gboard* || "$gboard_key" == *inputmethod.latin* ]]; then
+		resolved_version=$(sed -E 's/-(arm64-v8a|armeabi-v7a|x86_64|x86)$//I' <<<"$resolved_version")
 	fi
 	return 0
 }
@@ -6006,11 +6674,15 @@ build_rv() {
 	app_name_l=$(resolve_slug "$app_name")
 	[ -z "$app_name_l" ] && { app_name_l=${app_name,,}; app_name_l=${app_name_l// /-}; }
 	local table=${args[table]}
+	local CURRENT_APP_NAME="${table}"
+	export CURRENT_BUILD_PART="check_version"
 	local dl_from=${args[dl_from]}
 	local arch=${args[arch]}
 	local arch_f="${arch// /}"
-	local arch_list=("$arch_f")
-	[ "$arch_f" = "auto" ] && arch_list=("all" "arm64-v8a" "arm-v7a")
+	local arch_list=()
+	read -r -a arch_list <<< "$arch"
+	[ "${#arch_list[@]}" -eq 0 ] && arch_list=(all arm64-v8a x86_64 armeabi-v7a x86)
+	[ "${arch_list[0]}" = "auto" ] && arch_list=(all arm64-v8a x86_64 armeabi-v7a x86)
 
 	local IFS=$'\n'
 	local p_jars_arr=($(echo "${args[ptjar]}" | tr ' ' '\n' | grep -v '^$'))
@@ -6176,7 +6848,7 @@ build_rv() {
 	local get_latest_ver=false
 	local cli_source_l="${args[cli_source]:-}"
 	cli_source_l="${cli_source_l,,}"
-	resolve_patcher "${args[cli_source]:-}"
+	resolve_patcher "${args[cli_source]:-}" "${args[cli_type]:-}"
 	local cli_lv_extra="$PATCHER_LIST_X"
 	# Bundle passthrough: keep vendor bundles (.xapk/.apkm/.apks) as the cache
 	# artifact and hand them to a tool that merges them natively (morphe, reseam)
@@ -6192,6 +6864,18 @@ build_rv() {
 
 	# 1. Resolve pkg_name early if possible and check cache
 	if [ -n "$pkg_name" ]; then
+		# Check app_versions.json for exact version
+		local app_versions_file="state/app_versions.json"
+		if [ -f "$app_versions_file" ]; then
+			local t_pure="${table% (arm64-v8a)}"
+			t_pure="${t_pure% (armeabi-v7a)}"
+			t_pure="${t_pure% (arm-v7a)}"
+			local json_ver=$(jq -r --arg t "$t_pure" 'to_entries | map(select(.key | startswith("_") | not)) | map(select(.value.keys != null and (.value.keys | index($t)))) | .[0].value.version // empty' "$app_versions_file")
+			if [ -n "$json_ver" ]; then
+				resolved_version="$json_ver"
+			fi
+		fi
+
 		# Re-resolve fresh at this site (matches original unconditional call);
 		# list_patches may be cached from an earlier pkg attempt.
 		list_patches=""
@@ -6204,6 +6888,23 @@ build_rv() {
 	local all_resolved_versions=()
 	if [ -n "$resolved_version" ]; then
 		mapfile -t all_resolved_versions <<<"$resolved_version"
+		# A config-level `latest` may select an APK that is unavailable for one
+		# ABI. Keep the selected version first, then try at most three older
+		# compatible versions before giving up.
+		if [ "$version_mode" = latest ] && [ -n "$pkg_name" ] && [ -n "$cli_jar" ] && [ -n "$patches_jar" ]; then
+			local fallback_versions fallback_raw fallback_count=0
+			fallback_raw=$(patches_list_versions "$cli_jar" "$patches_jar" "$pkg_name" "${args[cli_source]:-}" "$cli_lv_extra" 2>/dev/null || true)
+			fallback_versions=$(sed -n '/Most common compatible versions:/,$p' <<<"$fallback_raw" | sed '1d' | awk '{print $1}' | sort_vers | head -4 || true)
+			while IFS= read -r fallback_version; do
+				[ -n "$fallback_version" ] || continue
+				[ "$fallback_count" -lt 3 ] || break
+				case $'\n'"${all_resolved_versions[*]}"$'\n' in
+					*$'\n'"$fallback_version"$'\n'*) continue ;;
+				esac
+				all_resolved_versions+=("$fallback_version")
+				fallback_count=$((fallback_count + 1))
+			done <<<"$fallback_versions"
+		fi
 	else
 		all_resolved_versions=("")
 	fi
@@ -6237,7 +6938,7 @@ build_rv() {
 				if [ -n "$resolved_version" ]; then
 					local version_f=${resolved_version// /}
 					version_f=${version_f#v}
-					if _cache_all_archs_present "$version_f" validate "$resolved_version"; then
+					if [ "${arch_cache_incomplete:-false}" = false ] && _cache_all_archs_present "$version_f" validate "$resolved_version"; then
 						pr "Found all required architectures for '$pkg_name' (v$version_f) in cache. Skipping download!"
 						skip_dl_source_check=true
 						version="$resolved_version"
@@ -6253,7 +6954,7 @@ build_rv() {
 							local v=${bname#${pkg_name}-}
 							v=${v%.apk}
 							v=${v%-arm64-v8a}
-							v=${v%-arm-v7a}
+							v=${v%-armeabi-v7a}
 							v=${v%-x86_64}
 							v=${v%-x86}
 							v=${v%-all}
@@ -6345,7 +7046,7 @@ build_rv() {
 			version="$resolved_version"
 			[ -z "$version" ] && get_latest_ver=true
 			if [ $get_latest_ver = true ]; then
-				if [ "$version_mode" = beta ]; then __AAV__="true"; else __AAV__="false"; fi
+				if [ "$version_mode" = beta ] || [ "$version_mode" = both ]; then __AAV__="true"; else __AAV__="false"; fi
 				local vers_cache_key="${dl_from}_${args[${dl_from}_dlurl]}_${pkg_name:-default}_${__AAV__}"
 				if [ -n "${__PKG_VERS_CACHE__["$vers_cache_key"]:-}" ]; then
 					pkgvers="${__PKG_VERS_CACHE__["$vers_cache_key"]}"
@@ -6376,6 +7077,13 @@ build_rv() {
 			build_mode_arr=(apk module)
 		fi
 
+		# APKMirror/Uptodown may return a product title followed by its real
+		# numeric version (for example, WARP's "1.1.1.1 + WARP: Safer Internet
+		# 6.38.9"). Downloaders require only the trailing version component.
+		if [[ "$version" == *" + "* && "$version" =~ ([0-9]+(\.[0-9]+)+([.-][A-Za-z0-9]+)*)$ ]]; then
+			version="${BASH_REMATCH[1]}"
+		fi
+		[ -n "$dl_from" ] && CURRENT_BUILD_PART="check_version_${dl_from}"
 		pr "Choosing version '${version}' for ${table}"
 		# One canonical label for filenames, gates and cache keys. Deriving it through
 		# _ver_key also keeps a config-supplied full version string from leaking a
@@ -6383,7 +7091,7 @@ build_rv() {
 		local version_f
 		version_f=$(_ver_key "$version")
 
-		if ! has_compatible_patches "$cli_jar" "$patches_jar" "$pkg_name" "$version_f" "${args[cli_source]:-}" "${args[included_patches]:-}"; then
+		if [ "${args[skip_patch_app_check]:-false}" != true ] && ! has_compatible_patches "$cli_jar" "$patches_jar" "$pkg_name" "$version_f" "${args[cli_source]:-}" "${args[included_patches]:-}"; then
 			wpr "No compatible patches found in '${args[patches_src]:-${args[cli_source]:-}}' for '$pkg_name' v${version_f}. Skipping ${table}."
 			_no_patch_versions+=" ${version_f}"
 			continue
@@ -6445,6 +7153,7 @@ build_rv() {
 				pr "Target version code for '$pkg_name' (v${version}, arch: ${arch_f}): $target_version_code"
 			fi
 
+			CURRENT_BUILD_PART="download"
 			local vc_infix="${target_version_code:+-${target_version_code}}"
 			# Serialize the cache-check → download → upload sequence per pkg+version.
 			# Sibling processes (parallel builds) then hit the local cache path or the
@@ -6459,43 +7168,117 @@ build_rv() {
 			# can compute different names here and run unserialized. That is what let one
 			# universal Telegram APK be uploaded twice in run 39985777497 (arm64-v8a locked on
 			# the declared code, arm-v7a on the name without it).
-			local _apk_lock_held=""
-			if command -v flock >/dev/null 2>&1; then
-				mkdir -p "${TEMP_DIR}/apkslocks"
-				exec 203>"${TEMP_DIR}/apkslocks/${pkg_name}-${version_f}.lock"
+			local _apk_lock_held="" _apk_lock_pid="" _apk_lock_ready=""
+			local _universal_lock="${CWD}/.github/scripts/universal_lock.py"
+			mkdir -p "${TEMP_DIR}/apkslocks"
+			local _apk_lock_file="${TEMP_DIR}/apkslocks/${pkg_name}-${version_f}.lock"
+			if [ -f "$_universal_lock" ] && [ -n "${PYTHON:-}" ]; then
+				_apk_lock_ready="${_apk_lock_file}.ready.$$"
+				rm -f "$_apk_lock_ready"
+				"$PYTHON" "$_universal_lock" "$_apk_lock_file" "$_apk_lock_ready" &
+				_apk_lock_pid=$!
+				local _apk_wait=0
+				while [ ! -f "$_apk_lock_ready" ] && kill -0 "$_apk_lock_pid" 2>/dev/null && [ $_apk_wait -lt 300 ]; do
+					_apk_wait=$((_apk_wait + 1))
+					sleep 0.1
+				done
+				if [ ! -f "$_apk_lock_ready" ]; then
+					kill "$_apk_lock_pid" 2>/dev/null || true
+					wait "$_apk_lock_pid" 2>/dev/null || true
+					_apk_lock_pid=""
+					rm -f "$_apk_lock_ready"
+				fi
+			elif command -v flock >/dev/null 2>&1; then
+				exec 203>&- 2>/dev/null || true
+				exec 203>"$_apk_lock_file"
 				flock -x 203
 				_apk_lock_held=1
 			fi
+			release_apk_lock() {
+				if [ -n "${_apk_lock_pid:-}" ]; then
+					kill "$_apk_lock_pid" 2>/dev/null || true
+					wait "$_apk_lock_pid" 2>/dev/null || true
+					_apk_lock_pid=""
+				fi
+				if [ -n "${_apk_lock_ready:-}" ]; then
+					rm -f "$_apk_lock_ready"
+					_apk_lock_ready=""
+				fi
+				if [ "${_apk_lock_held:-}" = 1 ]; then
+					exec 203>&- 2>/dev/null || true
+					_apk_lock_held=""
+				fi
+			}
 			local cached_stock_apk="${apk_cache_dir}/${pkg_name}-${version_f}${vc_infix}-${arch_f}.apk"
-			local cached_all_apk="${apk_cache_dir}/${pkg_name}-${version_f}${vc_infix}-all.apk"
+			local cached_all_apk=""
+			if [ "$arch_f" = all ] || [ "$arch_f" = universal ]; then
+				cached_all_apk="${apk_cache_dir}/${pkg_name}-${version_f}${vc_infix}-all.apk"
+			fi
 			local stock_apk="$cached_stock_apk"
 			local all_apk="$cached_all_apk"
-			# No pre-versionCode name is tried here (see _cache_probe_apk for why): if
-			# the modern names miss, this arch re-downloads and lands under the key that
-			# states the code it was checked against.
-			# Bundle lookup: this arch's own key first, then the shared "-all" key, which
-			# now only ever holds a bundle verified to carry every ABI (or none). Nothing here
-			# re-derives the arch from the file to decide whether the name was honest, because
-			# the name is written from the file in the first place (_cache_arch_key).
-			#
-			# Before that, an arm64 bundle sat in <pkg>-<ver>-<vc>-all.xapk, this arm-v7a build
-			# adopted it, the merge dropped the arm64 split as not the target arch, and the
-			# patcher failed on the resulting library-less APK.
+			if [ "${skip_version_code_check:-false}" = true ] && [ ! -f "$stock_apk" ]; then
+				local versioned_cached
+				versioned_cached=$(find "$apk_cache_dir" -maxdepth 1 -type f \
+					-name "${pkg_name}-${version_f}-*-${arch_f}.apk" | sort | head -1)
+				[ -n "$versioned_cached" ] && stock_apk="$versioned_cached"
+			fi
+			# Never send a truncated cache artifact to APKEditor/Morphe. A failed
+			# parallel download can leave a file with an invalid central directory.
+			for cached_candidate in "$stock_apk" ${all_apk:+"$all_apk"}; do
+				if [ -f "$cached_candidate" ] && ! unzip -tq "$cached_candidate" >/dev/null 2>&1; then
+					wpr "Removing corrupt cached archive: $cached_candidate"
+					rm -f "$cached_candidate"
+				fi
+			done
+			if [ ! -f "$stock_apk" ] && [ -n "$all_apk" ] && [ ! -f "$all_apk" ] && [ -n "$target_version_code" ]; then
+				local legacy_stock="${apk_cache_dir}/${pkg_name}-${version_f}-${arch_f}.apk"
+				local legacy_all="${apk_cache_dir}/${pkg_name}-${version_f}-all.apk"
+				if [ -f "$legacy_stock" ]; then
+					stock_apk="$legacy_stock"
+				elif [ "$arch_f" = all ] || [ "$arch_f" = universal ]; then
+					if [ -f "$legacy_all" ]; then
+						stock_apk="$legacy_all"
+						all_apk="$legacy_all"
+					fi
+				fi
+			fi
 			local cached_bundle_apk=""
 			if [ "$_CACHE_BUNDLE_OK" = true ]; then
 				local bx _bp
 				for bx in xapk apkm apks; do
 					_bp="${apk_cache_dir}/${pkg_name}-${version_f}${vc_infix}-${arch_f}.${bx}"
-					[ -f "$_bp" ] || _bp="${apk_cache_dir}/${pkg_name}-${version_f}${vc_infix}-all.${bx}"
+					if [ ! -f "$_bp" ] && { [ "$arch_f" = all ] || [ "$arch_f" = universal ]; }; then
+						_bp="${apk_cache_dir}/${pkg_name}-${version_f}${vc_infix}-all.${bx}"
+					fi
 					if [ -f "$_bp" ]; then cached_bundle_apk="$_bp"; break; fi
 				done
 			fi
 			if [ -n "$cached_bundle_apk" ]; then
 				stock_apk="$cached_bundle_apk"
 				all_apk="$cached_bundle_apk"
-			elif [ -f "$all_apk" ]; then
-				stock_apk="$all_apk"
+			elif [ -n "$all_apk" ] && [ -f "$all_apk" ]; then
+				local missing_arch=false
+				if [ "$arch_f" = "arm64-v8a" ] && ! unzip -l "$all_apk" 2>/dev/null | grep -q "lib/arm64-v8a/"; then
+					unzip -l "$all_apk" 2>/dev/null | grep -q "lib/" && missing_arch=true
+				elif [ "$arch_f" = "armeabi-v7a" ] && ! unzip -l "$all_apk" 2>/dev/null | grep -q "lib/armeabi-v7a/"; then
+					unzip -l "$all_apk" 2>/dev/null | grep -q "lib/" && missing_arch=true
+				fi
+				if [ "$missing_arch" = false ]; then
+					stock_apk="$all_apk"
+				fi
 			fi
+
+			# Re-check after legacy/bundle cache selection as well. A sibling may
+			# have populated this path after the first cache probe, and a partial
+			# archive must never reach the patcher.
+			for selected_candidate in "$stock_apk" "$all_apk"; do
+				if [ -f "$selected_candidate" ] && ! unzip -tq "$selected_candidate" >/dev/null 2>&1; then
+					wpr "Removing corrupt cached archive: $selected_candidate"
+					rm -f "$selected_candidate"
+					[ "$stock_apk" = "$selected_candidate" ] && stock_apk=""
+					[ "$all_apk" = "$selected_candidate" ] && all_apk=""
+				fi
+			done
 
 			local check_apk=""
 			[ -f "$stock_apk" ] && check_apk="$stock_apk"
@@ -6533,6 +7316,7 @@ build_rv() {
 					if ! isoneof $dl_p "${tried_dl[@]}"; then
 						if ! get_${dl_p}_resp "${args[${dl_p}_dlurl]}"; then
 							epr "ERROR: Could not get '${table}' from '${dl_p}'"
+							release_apk_lock
 							continue
 						fi
 					fi
@@ -6540,14 +7324,21 @@ build_rv() {
 					if ! dl_${dl_p} "${args[${dl_p}_dlurl]}" "$version" "$stock_apk" "$arch" "${args[dpi]}" "$get_latest_ver" "$target_version_code"; then
 						pr "ERROR: Could not download '${table}' from '${dl_p}' with version '${version}', arch '${arch}', dpi '${args[dpi]}'"
 						rm -f "$stock_apk" "${stock_apk%.apk}".* "${stock_apk}".*
+						release_apk_lock
 						continue
 					fi
 					if ! unzip -l "$stock_apk" >/dev/null 2>&1; then
 						epr "ERROR: Downloaded file from ${dl_p} is not a valid zip archive (Cloudflare block or bad file)!"
 						rm -f "$stock_apk" "${stock_apk%.apk}".* "${stock_apk}".*
+						release_apk_lock
 						continue
 					fi
-					if ! unzip -l "$stock_apk" 2>/dev/null | grep -q '^[[:space:]]*[0-9].*AndroidManifest\.xml$'; then
+					if ! unzip -tq "$stock_apk" >/dev/null 2>&1; then
+						epr "ERROR: Downloaded archive is corrupt or incomplete; retrying ${dl_p}"
+						rm -f "$stock_apk" "${stock_apk%.apk}".* "${stock_apk}".*
+						continue
+					fi
+					if ! unzip -l "$stock_apk" | grep '^[[:space:]]*[0-9].*AndroidManifest\.xml$' >/dev/null; then
 						pr "WARNING: ${stock_apk} does not contain AndroidManifest.xml at root. Attempting to extract as bundle (XAPK/APKS/APKM)..."
 						mv "$stock_apk" "${stock_apk}.bundle"
 						if [ "${MORPHE_PASSTHROUGH_ACTIVE:-false}" = true ]; then
@@ -6559,21 +7350,14 @@ build_rv() {
 							if ! merge_splits "${stock_apk}.bundle" "$stock_apk"; then
 								epr "ERROR: Failed to extract/merge bundle"
 								rm -f "${stock_apk}.bundle" "$stock_apk"
+								release_apk_lock
 								continue
 							fi
 							rm -f "${stock_apk}.bundle"
 						fi
 					fi
 
-					local aapt_cmd="aapt"
-					if ! command -v aapt >/dev/null 2>&1; then
-						if [ -n "${ANDROID_SDK_ROOT:-}" ]; then
-							aapt_cmd=$(ls -1 $ANDROID_SDK_ROOT/build-tools/*/aapt 2>/dev/null | tail -1) || true
-						fi
-						if [ ! -x "$aapt_cmd" ] && [ -n "${AAPT2:-}" ] && [ -x "$AAPT2" ]; then
-							aapt_cmd="$AAPT2"
-						fi
-					fi
+					local aapt_cmd="${AAPT2:-}"
 					if [ -n "$aapt_cmd" ] && [ -x "$aapt_cmd" ]; then
 						local downloaded_pkg downloaded_ver downloaded_vc
 						downloaded_pkg=$(_meta_field_of "$stock_apk" package) || true
@@ -6589,12 +7373,14 @@ build_rv() {
 						if [ -z "$downloaded_pkg" ]; then
 							epr "ERROR: Downloaded file is not a valid APK or aapt failed to parse it. Rejecting..."
 							rm -f "$stock_apk" "${stock_apk%.apk}".* "${stock_apk}".*
+							release_apk_lock
 							continue
 						fi
 
 						if [ "$downloaded_pkg" != "$pkg_name" ] && [[ "$pkg_name" == *.* ]]; then
 							epr "ERROR: Downloaded APK package name ($downloaded_pkg) does not match expected ($pkg_name). Rejecting..."
 							rm -f "$stock_apk" "${stock_apk%.apk}".* "${stock_apk}".*
+							release_apk_lock
 							continue
 						fi
 
@@ -6615,6 +7401,7 @@ build_rv() {
 							if [ -z "$downloaded_vc" ]; then
 								epr "ERROR: Expected version code $target_version_code for '$pkg_name' but aapt read none from the downloaded file (dump badging produced nothing). Rejecting..."
 								rm -f "$stock_apk" "${stock_apk%.apk}".* "${stock_apk}".*
+								release_apk_lock
 								continue
 							elif [ "$downloaded_vc" != "$target_version_code" ]; then
 								if [ "${DL_VC_ARCH_FALLBACK:-}" = 1 ] && [ "$dl_p" = apkmirror ]; then
@@ -6664,6 +7451,7 @@ build_rv() {
 					local _vapk="$stock_apk"
 					if ! verify_downloaded_apk "$_vapk" "$pkg_name" "$dl_p"; then
 						rm -f "$stock_apk" "${stock_apk%.apk}".* "${stock_apk}".*
+						release_apk_lock
 						continue
 					fi
 
@@ -6777,11 +7565,18 @@ build_rv() {
 			else
 				pr "Found APK in cache: ${stock_apk}. Skipping download!"
 			fi
-			if [ -n "$_apk_lock_held" ]; then exec 203>&-; fi
 			if [ -f "$stock_apk" ]; then break; fi
+			release_apk_lock
 		done
+		release_apk_lock
 		if [ ! -f "$stock_apk" ]; then
 			epr "ERROR: Could not download '${table}' for version ${version:-$resolved_version}"
+			continue
+		fi
+		if ! has_native_arch "$stock_apk" "$arch_f"; then
+			wpr "Rejecting downloaded APK for ${table}: missing native libraries for '${arch_f}'"
+			rm -f "$stock_apk" "$all_apk"
+			arch_cache_incomplete=true
 			continue
 		fi
 
@@ -6892,11 +7687,28 @@ build_rv() {
 
 	local microg_patches=()
 	local microg_default_enabled=()
-	while IFS=$'\t' read -r p_name p_enabled; do
-		[ -z "$p_name" ] && continue
-		microg_patches+=("$p_name")
-		microg_default_enabled+=("$p_enabled")
-	done < <(awk '
+	local custom_mg_raw="${args[custom_microg_patches]:-}"
+	local custom_mg_clean
+	custom_mg_clean=$(echo "$custom_mg_raw" | sed -e 's/^[[:space:]]*//' -e 's/[[:space:]]*$//' -e "s/^['\"]//" -e "s/['\"]$//")
+	if [ -n "$custom_mg_raw" ] && {
+		[ "${custom_mg_clean,,}" = none ] || [ "${custom_mg_clean,,}" = null ] ||
+		[ "${custom_mg_clean,,}" = false ] || [ "$custom_mg_clean" = "[]" ];
+	}; then
+		:
+	elif [ -n "$custom_mg_raw" ]; then
+		while IFS= read -r p_name; do
+			p_name=$(echo "$p_name" | sed -e 's/^[[:space:]]*//' -e 's/[[:space:]]*$//' -e "s/^['\"]//" -e "s/['\"]$//")
+			if [ -n "$p_name" ] && ! isoneof "${p_name,,}" none null false; then
+				microg_patches+=("$p_name")
+				microg_default_enabled+=(true)
+			fi
+		done <<<"$(list_args "$custom_mg_raw")"
+	else
+		while IFS=$'\t' read -r p_name p_enabled; do
+			[ -z "$p_name" ] && continue
+			microg_patches+=("$p_name")
+			microg_default_enabled+=("$p_enabled")
+		done < <(awk '
 		BEGIN { RS=""; FS="\n" }
 		{
 			pname = ""
@@ -6916,11 +7728,16 @@ build_rv() {
 			}
 		}
 	' <<<"$list_patches")
+	fi
 
 	local patcher_args patched_apk build_mode
-	local brand_val="${args[brand]:-}"
-	local brand_slug=""
-	[ -n "$brand_val" ] && brand_slug=$(resolve_slug "$brand_val")
+	local engine_brand_val="${args[engine_brand]:-}"
+	local engine_brand_slug=""
+	[ -n "$engine_brand_val" ] && engine_brand_slug=$(resolve_slug "$engine_brand_val")
+  
+  local patch_brand_val="${args[patch_brand]:-}"
+  local patch_brand_slug=""
+  [ -n "$patch_brand_val" ] && patch_brand_slug=$(resolve_slug "$patch_brand_val")
 
 	local variant_val="${args[variant]:-}"
 	local variant_slug=""
@@ -6931,13 +7748,65 @@ build_rv() {
 	[ -n "$sub_variant_val" ] && sub_variant_slug=$(resolve_slug "$sub_variant_val")
 
 	local file_prefix="${app_name_l}"
-	[ -n "$brand_slug" ] && file_prefix+="-${brand_slug}"
+	[ -n "$patch_brand_slug" ] && file_prefix+="-${patch_brand_slug}"
 	[ -n "$variant_slug" ] && [ "$variant_slug" != "default" ] && file_prefix+="-${variant_slug}"
 	[ -n "$sub_variant_slug" ] && file_prefix+="-${sub_variant_slug}"
 
 	local patches_ref="${args[patches_ref]}"
 	local changelog_url="${args[changelog_url]}"
-	if [ "${args[patcher_args]}" ]; then p_patcher_args+=("${args[patcher_args]}"); fi
+	if [ "${args[patcher_args]}" ]; then
+		# If user/table explicitly provided -f/--force in patcher_args, remove auto -f
+		if [[ "${args[patcher_args]}" =~ (^|[[:space:]])(-f|--force)($|[[:space:]]) ]]; then
+			local -a _p_filt=()
+			for _pa in "${p_patcher_args[@]}"; do
+				[ "$_pa" != "-f" ] && [ "$_pa" != "--force" ] && _p_filt+=("$_pa")
+			done
+			p_patcher_args=("${_p_filt[@]}")
+		fi
+		p_patcher_args+=("${args[patcher_args]}")
+	fi
+	for arch in "${arch_list[@]}"; do
+		arch_f="${arch// /}"
+		local prepared_stock_apk="${final_stock_apk:-}"
+		local build_vc build_vc_infix
+		build_vc=$(parse_arch_mapping "${args[version_code]:-}" "$arch_f")
+		build_vc_infix="${build_vc:+-${build_vc}}"
+		if { [ "$arch_f" = all ] || [ "$arch_f" = universal ]; } && [ -f "${apk_cache_dir}/${pkg_name}-${version_f}${build_vc_infix}-all.apk" ]; then
+			stock_apk="${apk_cache_dir}/${pkg_name}-${version_f}${build_vc_infix}-all.apk"
+			all_apk="$stock_apk"
+		elif [ -f "${apk_cache_dir}/${pkg_name}-${version_f}${build_vc_infix}-${arch_f}.apk" ]; then
+			stock_apk="${apk_cache_dir}/${pkg_name}-${version_f}${build_vc_infix}-${arch_f}.apk"
+			all_apk="${apk_cache_dir}/${pkg_name}-${version_f}${build_vc_infix}-all.apk"
+		else
+			stock_apk="${apk_cache_dir}/${pkg_name}-${version_f}-${arch_f}.apk"
+			all_apk="${apk_cache_dir}/${pkg_name}-${version_f}-all.apk"
+			# Cache entries selected by an automatically resolved versionCode are
+			# versionCode-qualified even when config has no explicit mapping.  An
+			# all-ABI APK is valid input for every requested ABI, so find it before
+			# looking for a missing arch-specific filename.
+			if [ ! -f "$stock_apk" ]; then
+				local versioned_all
+				versioned_all=""
+				if [ "$arch_f" = all ] || [ "$arch_f" = universal ]; then
+					versioned_all=$(find "$apk_cache_dir" -maxdepth 1 -type f \
+						-name "${pkg_name}-${version_f}-*-all.apk" | sort | head -1)
+				fi
+				if [ -n "$versioned_all" ]; then
+					stock_apk="$versioned_all"
+					all_apk="$versioned_all"
+				elif [ "$arch_f" != all ] && [ "$arch_f" != universal ]; then
+					stock_apk=$(find "$apk_cache_dir" -maxdepth 1 -type f \
+						-name "${pkg_name}-${version_f}-*-${arch_f}.apk" | sort | head -1)
+				fi
+			fi
+		fi
+		# The download phase may have produced a valid ABI-specific cache path
+		# with a version-code or bundle suffix. Do not replace it with an
+		# unqualified reconstructed name during the patch phase.
+		if [ ! -f "$stock_apk" ] && [ -f "$prepared_stock_apk" ]; then
+			stock_apk="$prepared_stock_apk"
+		fi
+	CURRENT_BUILD_PART="patch"
 	for build_mode in "${build_mode_arr[@]}"; do
 		patcher_args=("${p_patcher_args[@]}")
 		local -a cur_per_bundle_ed_args=("${per_bundle_ed_args[@]}")
@@ -7044,7 +7913,13 @@ build_rv() {
 			per_bundle_ed_joined+="${cur_per_bundle_ed_args[$bi]}"
 		done
 
-		local apk_output="${BUILD_DIR}/${file_prefix}-v${version_f}-${arch_f}.apk"
+		local output_ext=".apk"
+		if [ "${MORPHE_PASSTHROUGH_ACTIVE:-false}" = true ]; then
+			local passthrough_ext=""
+			passthrough_ext=$(_bundle_ext_of "$stock_apk_to_patch" 2>/dev/null || true)
+			[ -n "$passthrough_ext" ] && output_ext=".$passthrough_ext"
+		fi
+		local apk_output="${BUILD_DIR}/${file_prefix}-v${version_f}-${arch_f}${output_ext}"
 		if [ "${NORB:-}" != true ] || { [ ! -f "$patched_apk" ] && [ ! -f "$apk_output" ]; }; then
 			if ! patch_apk "$stock_apk_to_patch" "$patched_apk" "${patcher_args[*]}" "${args[cli]}" "${args[ptjar]}" "${args[cli_source]}" "$per_bundle_ed_joined" "$arch_f"; then
 				epr "Building '${table}' failed!"
@@ -7115,10 +7990,6 @@ build_rv() {
 				local aapt_tool=""
 				if [ -n "${AAPT2:-}" ] && { [ -x "$AAPT2" ] || command -v "$AAPT2" >/dev/null 2>&1; }; then
 					aapt_tool="$AAPT2"
-				elif command -v aapt2 >/dev/null 2>&1; then
-					aapt_tool="aapt2"
-				elif command -v aapt >/dev/null 2>&1; then
-					aapt_tool="aapt"
 				fi
 
 				if [ -n "$aapt_tool" ]; then
@@ -7145,9 +8016,11 @@ build_rv() {
 				cp -f "$patched_apk" "$apk_output"
 			fi
 			pr "Built ${table} (non-root): '${apk_output}'"
-			write_build_info "${table% (*}" "${arch_f}" ".apk" "${file_prefix}" "$version_f" "$patches_ref" "$changelog_url" "$final_pkg_name" "${app_name}" "${args[patches_src]}" "${brand_val}" "${variant_val}" "${sub_variant_val}"
+			log_build_event "success" "Built ${table} (non-root): '${apk_output}'"
+			write_build_info "${table% (*)}" "${arch_f}" "$output_ext" "${file_prefix}" "$version_f" "$patches_ref" "$changelog_url" "$final_pkg_name" "${app_name}" "${args[patches_src]}" "${engine_brand_val}" "${patch_brand_val}" "${variant_val}" "${sub_variant_val}" "$apk_output" "$apk_output" 
 			continue
 		fi
+		CURRENT_BUILD_PART="build_module"
 		local base_template
 		base_template=$(mktemp -d -p "$TEMP_DIR")
 		cp -a $MODULE_TEMPLATE_DIR/. "$base_template"
@@ -7162,17 +8035,7 @@ build_rv() {
 		[ -n "${args[variant]:-}" ] && [ "${args[variant]}" != "Default" ] && brand_display+=" ${args[variant]}"
 		[ -n "${args[sub_variant]:-}" ] && brand_display+=" ${args[sub_variant]}"
 		brand_display="${brand_display#" "}"
-		module_prop \
-			"${args[module_prop_name]}" \
-			"${app_name} ${brand_display}" \
-			"${version_f} (patches ${patches_ver})" \
-			"${DEF_AUTHOR_NAME:-nullcpy}" \
-			"${app_name} ${brand_display} module" \
-			"https://raw.githubusercontent.com/${GITHUB_REPOSITORY-}/update/${upj}" \
-			"$base_template"
 
-		local module_output="${file_prefix}-module-v${version_f}-${arch_f}.zip"
-		pr "Packing module ${table}"
 		cp -f "$patched_apk" "${base_template}/base.apk"
 
 		if [ "${args[include_stock]}" != "disable" ]; then
@@ -7204,24 +8067,88 @@ build_rv() {
 					return 0
 				fi
 				if [ "$arch" = "arm64-v8a" ]; then
-					unzip -j "$_split_src" '*.apk' -x '*x86_64.apk' -x '*x86.apk' -x '*armeabi_v7a.apk' -d "${base_template}/stock/" >/dev/null 2>&1
-				elif [ "$arch" = "arm-v7a" ]; then
+					unzip -j "$_split_src" '*.apk' -x '*x86_64.apk' -x '*x86.apk' -x '*armeabi_v7a.apk' -x '*armeabi-v7a.apk' -x '*armeabi.apk' -d "${base_template}/stock/" >/dev/null 2>&1
+				elif [ "$arch" = "armeabi-v7a" ] || [ "$arch" = "arm-v7a" ]; then
 					unzip -j "$_split_src" '*.apk' -x '*x86_64.apk' -x '*x86.apk' -x '*arm64_v8a.apk' -d "${base_template}/stock/" >/dev/null 2>&1
 				elif [ "$arch" = "x86" ]; then
 					unzip -j "$_split_src" '*.apk' -x '*x86_64.apk' -x '*arm64_v8a.apk' -x '*armeabi_v7a.apk' -d "${base_template}/stock/" >/dev/null 2>&1
 				elif [ "$arch" = "x86_64" ]; then
 					unzip -j "$_split_src" '*.apk' -x '*x86.apk' -x '*arm64_v8a.apk' -x '*armeabi_v7a.apk' -d "${base_template}/stock/" >/dev/null 2>&1
 				else
-					unzip -j "$_split_src" '*.apk' -x '*x86_64.apk' -x '*x86.apk' -d "${base_template}/stock/" >/dev/null 2>&1
+					unzip -j "$_split_src" '*.apk' -d "${base_template}/stock/" >/dev/null 2>&1
 				fi
 			fi
 		fi
 
+		# Normalize base prop ID (strips any existing -stable / -beta suffix)
+		local base_mod_id="${args[module_prop_name]:-${file_prefix}}"
+		base_mod_id="${base_mod_id%-stable}"
+		base_mod_id="${base_mod_id%-beta}"
+		local stable_module_id="${base_mod_id}-stable"
+		local beta_module_id="${base_mod_id}-beta"
+
+		# Determine whether this build belongs to the beta channel
+		local is_beta=false
+		local module_channel_input="${patches_ver} ${args[patches_version]:-} ${DEF_PATCHES_VER:-} ${version_mode:-} ${args[variant]:-} ${args[sub_variant]:-}"
+		if grep -iqE 'dev|beta|rc|alpha|canary|nightly' <<<"$module_channel_input" || [[ "${args[module_prop_name]}" == *-beta ]]; then
+			is_beta=true
+		fi
+
+		# 1. Stable build: generate the -stable module
+		if [ "$is_beta" = false ]; then
+			local stable_upj
+			stable_upj=$(update_json_path "${stable_module_id}" "${DEF_AUTHOR_NAME:-nullcpy}")
+			module_prop \
+				"${stable_module_id}" \
+				"${app_name} ${brand_display}" \
+				"${version_f} (patches ${patches_ver})" \
+				"${DEF_AUTHOR_NAME:-nullcpy}" \
+				"${app_name} ${brand_display} module" \
+				"https://raw.githubusercontent.com/${GITHUB_REPOSITORY-}/update/${stable_upj}" \
+				"$base_template"
+
+			local module_output="${file_prefix}-module-v${version_f}-${arch_f}.zip"
+			pr "Packing module ${table} (root stable)"
+			log_build_event "info" "Packing module ${table} (root stable)"
+			pushd >/dev/null "$base_template" || abort "Module template dir not found"
+			if ! zip -"$COMPRESSION_LEVEL" -FSqr "${CWD}/${BUILD_DIR}/${module_output}" .; then
+				popd >/dev/null || :
+				epr "Failed to pack module ${table} (root stable)"
+				return 0
+			fi
+			popd >/dev/null || :
+			pr "Built ${table} (root stable): '${BUILD_DIR}/${module_output}'"
+			log_build_event "success" "Built ${table} (root stable): '${BUILD_DIR}/${module_output}'"
+			write_build_info "${table% (*}" "${arch_f}" ".zip" "${file_prefix}" "$version_f" "$patches_ref" "$changelog_url" "$final_pkg_name" "${app_name}" "${args[patches_src]}" "${engine_brand_val}" "${patch_brand_val}" "${variant_val}" "${sub_variant_val}" "$module_output" "$module_output"
+		fi
+
+		# 2. Generate the -beta module
+		# Built for both Stable (as a companion) and Beta builds
+		local beta_upj
+		beta_upj=$(update_json_path "${beta_module_id}" "${DEF_AUTHOR_NAME:-nullcpy}")
+		module_prop \
+			"${beta_module_id}" \
+			"${app_name} ${brand_display} beta" \
+			"${version_f} (patches ${patches_ver})" \
+			"${DEF_AUTHOR_NAME:-nullcpy}" \
+			"${app_name} ${brand_display} beta module" \
+			"https://raw.githubusercontent.com/${GITHUB_REPOSITORY-}/update/${beta_upj}" \
+			"$base_template"
+
+		local beta_module_output="${file_prefix}-module-beta-v${version_f}-${arch_f}.zip"
+		pr "Packing module ${table} (root beta)"
+		log_build_event "info" "Packing module ${table} (root beta)"
 		pushd >/dev/null "$base_template" || abort "Module template dir not found"
-		zip -"$COMPRESSION_LEVEL" -FSqr "${CWD}/${BUILD_DIR}/${module_output}" .
+		if ! zip -"$COMPRESSION_LEVEL" -FSqr "${CWD}/${BUILD_DIR}/${beta_module_output}" .; then
+			popd >/dev/null || :
+			epr "Failed to pack module ${table} (root beta)"
+			return 0
+		fi
 		popd >/dev/null || :
-		pr "Built ${table} (root): '${BUILD_DIR}/${module_output}'"
-		write_build_info "${table% (*}" "${arch_f}" ".zip" "${file_prefix}" "$version_f" "$patches_ref" "$changelog_url" "$final_pkg_name" "${app_name}" "${args[patches_src]}" "${brand_val}" "${variant_val}" "${sub_variant_val}"
+		pr "Built ${table} (root beta): '${BUILD_DIR}/${beta_module_output}'"
+		log_build_event "success" "Built ${table} (root beta): '${BUILD_DIR}/${beta_module_output}'"
+		write_build_info "${table% (*}" "${arch_f}" ".zip" "${file_prefix}-module-beta" "$version_f" "$patches_ref" "$changelog_url" "$final_pkg_name" "${app_name}" "${args[patches_src]}" "${engine_brand_val}" "${patch_brand_val}"  "${variant_val}" "${sub_variant_val}" "$beta_module_output" "$beta_module_output"
+		done
 	done
 }
 
@@ -7265,7 +8192,7 @@ module_config() {
 	local ma=""
 	if [ "$4" = "arm64-v8a" ]; then
 		ma="arm64"
-	elif [ "$4" = "arm-v7a" ]; then
+	elif [ "$4" = "armeabi-v7a" ]; then
 		ma="arm"
 	fi
 	echo "PKG_NAME=$2
@@ -7290,8 +8217,18 @@ update_json_path() {
 	if [[ $mpn == *-beta ]]; then
 		chan="beta"
 		mpn=${mpn%-beta}
+	elif [[ $mpn == *-stable ]]; then
+		chan="stable"
+		mpn=${mpn%-stable}
 	fi
 	[ -n "$author" ] && mpn=${mpn%-$author}
+	if [[ $mpn == *-beta ]]; then
+		chan="beta"
+		mpn=${mpn%-beta}
+	elif [[ $mpn == *-stable ]]; then
+		chan="stable"
+		mpn=${mpn%-stable}
+	fi
 	echo "$chan/${mpn}${arch}.json"
 }
 

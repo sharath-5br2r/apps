@@ -3,6 +3,14 @@ name: Cleanup
 on:
   workflow_call:
   workflow_dispatch:
+   inputs:
+     cleanup_all_releases:
+      type: boolean
+      description: "Whether to Delete All Releases"
+      required: true
+      default: false
+        
+        
 
 concurrency:
   group: clean
@@ -21,18 +29,29 @@ jobs:
 
       - name: Delete Older Releases and Workflows
         uses: ophub/delete-releases-workflows@main
+        if: ${{ inputs.cleanup_all_releases == false }}
         with:
           delete_releases: true
           delete_tags: true
-          releases_keep_latest: 98
+          releases_keep_latest: 200
           delete_workflows: false
-          workflows_keep_day: 30
           releases_keep_keyword: stable/beta
+          gh_token: ${{ secrets.GITHUB_TOKEN }}
+          
+      - name: Delete All Releases and Older Workflows
+        uses: ophub/delete-releases-workflows@main
+        if: ${{ inputs.cleanup_all_releases == true }}
+        with:
+          delete_releases: true
+          delete_tags: true
+          releases_keep_latest: 0
+          delete_workflows: false
           gh_token: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Cleanup Archive Release Assets
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          CLEANUP_ALL_RELEASES: ${{ inputs.cleanup_all_releases || false }}
         run: python3 .github/scripts/cleanup-archive-assets.py
 
       - name: Cleanup Update Branch Changelogs
@@ -40,66 +59,14 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: bash .github/scripts/cleanup_update_branch.sh
 
-      - name: Cleanup Website Branch Manifests
+      - name: Cleanup gh-pages Branch Manifests
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: bash .github/scripts/cleanup_website_branch.sh
 
-      - name: Prune stale artifact hashes
-        # AFTER the asset deleters on purpose: entries whose files were
-        # legitimately pruned this pass lose their suppression guard in the
-        # same run, so a pinned rebuild can never be skipped against a file
-        # that no longer exists anywhere. state/ is gitignored on main, so
-        # the current data-branch copy must be materialised first.
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          GITHUB_REPOSITORY: ${{ github.repository }}
-        run: |
-          git fetch -q origin data
-          git checkout -q FETCH_HEAD -- state/
-          git reset -q -- state/
-          bash .github/scripts/cleanup_artifact_hashes.sh
-
-      - name: Commit pruned hashes to data branch
-        # The prune script records whether it actually changed the file.
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          if [ ! -f temp/gh_outputs/cleanup_hashes.env ]; then echo "nothing to commit"; exit 0; fi
-          . temp/gh_outputs/cleanup_hashes.env
-          if [ "${STATE_PRUNED:-false}" != "true" ]; then
-            echo "No stale hashes pruned; skipping the data push."
-            exit 0
-          fi
-          DATA_COMMIT_MSG="chore: prune stale artifact hashes (cleanup)" \
-            bash .github/scripts/commit_data_branch.sh || \
-            echo "::warning::Could not push pruned hashes to data (next run converges)"
-
-      - name: Notify website catalog rebuild
+      - name: Trigger catalog rebuild
         continue-on-error: true
         env:
-          DISPATCH_TOKEN: ${{ secrets.WEBSITE_DISPATCH_TOKEN || secrets.APKS_REPO_TOKEN }}
-          WEBSITE_REPO: "${{ vars.WEBSITE_REPO || 'nullcpy/nullcpy.github.io' }}"
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          curl -fsS -X POST "https://api.github.com/repos/${WEBSITE_REPO}/dispatches" \
-            -H "Accept: application/vnd.github+json" \
-            -H "Authorization: Bearer $DISPATCH_TOKEN" \
-            -d '{"event_type": "catalog-updated"}' \
-            || echo "::warning::Website catalog dispatch failed; the scheduled rebuild will converge."
-
-      - name: Notify archive pages rebuild
-        continue-on-error: true
-        # One knock per run for the mirror's pages, beside the website one above. Why it
-        # lives here and why it is ungated: docs/ci-pipelines.md, Cleanup step 5.
-        env:
-          GH_TOKEN: ${{ secrets.ARCHIVE_REPO_TOKEN }}
-          ARCHIVE_REPO: ${{ vars.ARCHIVE_REPO }}
-        run: |
-          if [ -z "$ARCHIVE_REPO" ]; then
-            echo "ARCHIVE_REPO is not set; no mirror to notify."
-            exit 0
-          fi
-          gh api -X POST "repos/$ARCHIVE_REPO/actions/workflows/pages.yml/dispatches" \
-            -f ref=main \
-            || echo "::warning::Archive pages dispatch failed; the scheduled rebuild will converge."
-
+          gh workflow run rebuild-catalog.yml || echo "::warning::Catalog rebuild trigger failed; the scheduled rebuild will converge."

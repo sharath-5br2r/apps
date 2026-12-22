@@ -20,7 +20,10 @@ import sys
 # Mirrors patchers.sh resolve_patcher(); keep both in sync.
 _SUBSTR_KINDS = [
     # (lowercase substring patterns -> kind); first match wins, same order as shell case
-    (("npatch", "lspatch"), "xposed"),
+    (("apksigner",), "apksigner"),
+    (("none",), "none"),
+    (("npatch",), "npatch"),
+    (("lspatch",), "lspatch"),
     (("instafel",), "instafel"),
     (("reseam",), "reseam"),
     (("morphe-desktop",), "morphe"),
@@ -28,12 +31,15 @@ _SUBSTR_KINDS = [
 ]
 
 BUNDLE_GLOBS = {
-    "xposed": ["*.apk"],
+    "npatch": ["*.apk"],
+    "lspatch": ["*.apk"],
     "instafel": ["*.mpp", "*.rvp", "*.jar"],   # instafel core ships as *.jar
     "morphe": ["*.mpp", "*.rvp", "*.jar"],
     "revanced": ["*.mpp", "*.rvp", "*.jar"],
     "reseam": ["*.reseam"],
     "generic": ["*.mpp", "*.rvp", "*.jar"],
+    "apksigner": [],
+    "none": [],
 }
 
 # Needs BouncyCastle (BKS keystores) in the runner — matches patchers.sh

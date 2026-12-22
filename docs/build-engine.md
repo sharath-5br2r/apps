@@ -7,8 +7,8 @@ Magisk module zip.
 ## Entry point and invariants
 
 ```bash
-bash scripts/build.sh configs/stable_build.json   # CWD must be the repo root
-bash scripts/build.sh clean                       # remove temp/, build/, build.md
+bash scripts/build.sh configs/stable/config.part1.json   # or merged TOML: configs/patches/merged/anddea.toml
+bash scripts/build.sh clean                             # remove temp/, build/, build.md
 ```
 
 - `build.sh` sources its sibling `utils.sh` explicitly and exports `RVB_UTILS_SH`
@@ -555,7 +555,7 @@ Supporting machinery:
 | Layer | Location | Keyed by | Written by |
 |---|---|---|---|
 | Actions cache | `temp/apks` on the runner | `apks-<hash of size+name manifest>` | `build.yml` restore/save |
-| Shared APK cache | `nullcpy/apks` releases | tag = package name | the engine, after a successful fresh download (`UPLOAD_APKS_REPO`, `GH_TOKEN=APKS_REPO_TOKEN`) |
+| Shared APK cache | `sharath-5br2r-apps/apks-dump` releases | tag = package name | the engine, after a successful fresh download (`UPLOAD_APKS_REPO`, `GH_TOKEN=APKS_REPO_TOKEN`) |
 | Prebuilt tools | `temp/<host>__<owner>__<repo>-rv` | patch source / CLI release | `get_prebuilts` |
 | In-process | `__PREBUILTS_CACHE__`, `__PATCH_VER_CACHE__`, `__PKG_VERS_CACHE__`, `__DL_RESP_CACHE__` | per job | memoised lookups |
 
@@ -571,20 +571,14 @@ see [cache-repo.md](cache-repo.md).
 `.github/scripts/patchers.sh` (sourced by the engine, overridable with
 `RVB_PATCHERS_SH` for tests) owns `resolve_patcher` and the `PATCHER_*` flags:
 which tool kind this is, whether it lists patches, whether it needs a mount arg,
-how its output is recovered. `.github/scripts/patchers.py` answers the CI-side
-question `needs-bks` (does this config contain an app whose patcher needs the
-**JVM** to provide a BKS keystore?). Only NPatch does: it calls the single-argument
-`KeyStore.getInstance("BKS")`, which is a global provider lookup, and ships its
-built-in stores as BKS files — so a stock Temurin answers `KeyStoreException: BKS
-not found` and the run must install the provider first. ReVanced CLI and Morphe use
-BKS too, but call `KeyStore.getInstance("BKS", "BC")` against a provider bundled in
-their own jar, and LSPatch reads a bundled JKS through `KeyStore.getDefaultType()`;
-none of those three needs anything installed, which is why the flag is set for the
-npatch flavour of the xposed flow alone.
+and how its output is recovered. Bouncy Castle provider setup (`bcprov.jar`) is
+managed on-demand by `scripts/utils.sh` (via `get_bcprov`) whenever BKS keystores
+or APK signing require it (Morphe provides its own bundle; other tools like NPatch,
+apksigner, and keytool BKS-to-PKCS12 conversions leverage `get_bcprov`).
 
-The same split decides `PATCHER_KEYSTORE_FORMAT`: the xposed tools sign their own
+The registry also declares `PATCHER_KEYSTORE_FORMAT`: the xposed tools sign their own
 output, so the identity reaches them as `-k <store> <pass> <alias> <pass>` (same
-argument order in both) and the flag names which of the two stores that tool can
+argument order in both) and the flag names which store format that tool can
 read. Adding a tool means editing the registry, not `build_rv`.
 
 `PATCHER_BINARY=true` marks a native CLI (currently Reseam only): `get_prebuilts`
@@ -665,10 +659,12 @@ One key pair, two store formats, because the consumers are not equally tolerant:
 | LSPatch | `KeyStore.getInstance(KeyStore.getDefaultType())` | no — it wants the PKCS12 copy |
 | apksigner | `--ks`, auto-detects | no — it wants the PKCS12 copy |
 
-So `RVB_KEYSTORE` stays BKS as long as any `ReVanced/revanced-cli` app is
-configured; collapsing to a single PKCS12 store would mean dropping one secret and
+So `KEYSTORE` stays BKS as long as any `ReVanced/revanced-cli` app is
+configured; collapsing to a single PKCS12 store would mean dropping one store format and
 breaking those builds, and was checked rather than assumed (verified against the
 `revanced-cli-6.0.0-all.jar` and `morphe-desktop.jar` bytecode, not documentation).
+In this fork, `require_p12` automatically generates the PKCS12 representation from the
+BKS store whenever a PKCS12 consumer runs.
 
 ## Guardrails
 

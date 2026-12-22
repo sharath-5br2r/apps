@@ -1,75 +1,67 @@
 name: Build
+run-name: "Build [Config: ${{ inputs.config_file }} , Patch Ver:${{ inputs.patches_version || 'Default' }}]"
 
 on:
   workflow_call:
     inputs:
+      config_branch:
+        required: false
+        type: string
+        default: "data"
       config_file:
         required: true
+        type: string
+      exclusive_apps:
+        required: false
         type: string
       remove_apks:
         required: false
         type: string
         default: ""
-      disable_dedup:
+      patches_version:
+        required: false
+        type: string
+        default: ""
+      release_version_code:
+        required: false
+        type: string
+        default: ""
+      upload_release_metadata:
+        description: "Upload build metadata directly to the release"
+        required: false
+        type: boolean
+        default: true
+      do_not_release:
+        description: "Do not upload to releases or commit update files/manifests; upload artifacts only"
         required: false
         type: boolean
         default: false
-    outputs:
-      reported_failures:
-        value: ${{ jobs.build.outputs.reported_failures }}
-  workflow_dispatch:
-    inputs:
-      config_file:
-        description: "Select the config file to use"
-        required: true
-        type: choice
-        default: "configs/config.manual.toml"
-        options:
-          - "configs/config.manual.toml"
-          - "configs/beta_build.json"
-          - "configs/stable_build.json"
-      remove_apks:
-        description: "Optional: APKs to remove from cache (space-separated, e.g., com.brave.browser-1.93.138-*.apk)"
+      aggregate_flavor:
         required: false
         type: string
         default: ""
 
 concurrency:
-  group: build
+  group: build-${{ inputs.config_file }}
   cancel-in-progress: false
 
 jobs:
   build:
-    outputs:
-      reported_failures: ${{ steps.failure_report.outputs.reported_failures }}
     permissions:
       contents: write
-      # Additive GitHub build log: one discussion per build, failures in the
-      # body and full logs in a comment. Telegram/Discord keep their own paths.
-      discussions: write
     runs-on: ubuntu-latest
     timeout-minutes: 120
-    # Performance tuning knobs — version-controlled here instead of repo
-    # variables (visible in PRs, survive forks, git history for the values).
+    outputs:
+      next_ver_code: ${{ steps.version.outputs.NEXT_VER_CODE }}
+      archive_tag: ${{ steps.context.outputs.ARCHIVE_TAG }}
+      flavor_tag: ${{ steps.context.outputs.FLAVOR_TAG }}
+    # Performance tuning knobs
     env:
       # How many app builds run at the same time. 1 = one at a time (normal).
       # Set to 2-4 to speed up builds (runner has 4 cores).
-      PARALLEL_JOBS: "3"
+      PARALLEL_JOBS: "6"
       # How many files upload at the same time.
       UPLOAD_CONCURRENCY: "12"
-      # Per-JVM heap ceiling handed to every engine java call as -Xmx; 0 or unset
-      # leaves the JVM default. Why 3 x 3g: docs/ci-pipelines.md item 1b.
-      RVB_JVM_MAX_HEAP: "3g"
-      # Duplicate-build suppression: log measures and still publishes every
-      # artifact; enforce withholds an unchanged rebuild from the release and
-      # lets an all-unchanged run skip the publish chain (never an empty
-      # release - see docs/ci-pipelines.md). Flipped to enforce after the
-      # 1388-1391 log runs: one true duplicate detected (proton-mail), zero
-      # false matches, zero hash-unavailable warnings, state fully backed by
-      # live release assets. Manual CI can demote it to `log` for one run
-      # (checkbox `disable_dedup`): a match is still reported but nothing is
-      # withheld, so an app the hash says is unchanged gets published anyway.
-      RVB_DEDUP_MODE: ${{ inputs.disable_dedup && 'log' || 'enforce' }}
     services:
       cf_solver:
         image: ghcr.io/sarperavci/cloudflarebypassforscraping:latest
@@ -89,144 +81,88 @@ jobs:
           fetch-depth: 0
           submodules: true
 
-      - name: Fetch configs & state (data branch)
-        # Materializes configs/ (human TOMLs + generated *_build.json) and
-        # state/ (watcher JSONs) — the data branch is their canonical home.
-        run: bash .github/scripts/fetch_data_branch.sh
+      - name: Setup Android build tools
+        run: |
+          sdk_dir="${ANDROID_HOME:-$ANDROID_SDK_ROOT}"
+          if [ -d "$sdk_dir/build-tools" ]; then
+            latest_bt=$(ls -d "$sdk_dir/build-tools"/* 2>/dev/null | sort -V | tail -1 || true)
+            if [ -n "$latest_bt" ] && [ -d "$latest_bt" ]; then
+              echo "$latest_bt" >> "$GITHUB_PATH"
+            fi
+          fi
+
+      - name: Fetch configs & state
+        run: bash .github/scripts/fetch_data_branch.sh "${{ inputs.config_branch || 'data' }}"
 
       - name: Resolve build context
         id: context
-        env:
-          TG_THREAD_STABLE: ${{ vars.TG_THREAD_STABLE }}
-          TG_THREAD_BETA: ${{ vars.TG_THREAD_BETA }}
-        run: bash .github/scripts/build_resolve_context.sh "${{ inputs.config_file }}"
-
-      - name: Install Bouncy Castle for BKS Keystore
         run: |
-          CFG="${{ steps.context.outputs.CONFIG_FILE }}"
-          if [[ "$CFG" == *.json ]]; then
-            RESOLVED="$CFG"
-          else
-            mkdir -p temp
-            yq -o=json eval . "$CFG" > temp/resolved_config.json
-            RESOLVED=temp/resolved_config.json
-          fi
-          if python3 .github/scripts/patchers.py needs-bks "$RESOLVED"; then
-            bash .github/scripts/build_install_bouncy_castle.sh
-          else
-            echo "Skipping Bouncy Castle installation (no BKS-needing Xposed modules found in config)."
-          fi
+          cfg="${{ inputs.config_file }}"
+          bash .github/scripts/build_resolve_context.sh "$cfg" "${{ inputs.patches_version }}"
 
-      - name: Install signing keystore
-        env:
-          KEYSTORE_B64: ${{ secrets.KEYSTORE_B64 }}
-          KEYSTORE_P12_B64: ${{ secrets.KEYSTORE_P12_B64 }}
-          KEYSTORE_RESEAM_P12_B64: ${{ secrets.KEYSTORE_RESEAM_P12_B64 }}
-          KEYSTORE_RESEAM_PASSWORD: ${{ secrets.KEYSTORE_RESEAM_PASSWORD }}
-          KEYSTORE_RESEAM_ALIAS: ${{ secrets.KEYSTORE_RESEAM_ALIAS }}
-          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
-          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
-        run: bash .github/scripts/install_keystore.sh
 
       - name: Resolve version code
         id: version
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: bash .github/scripts/build_resolve_version.sh
+          PASSED_VER_CODE: ${{ inputs.release_version_code }}
+        run: |
+          if [ -n "$PASSED_VER_CODE" ]; then
+            echo "NEXT_VER_CODE=$PASSED_VER_CODE" >> "$GITHUB_OUTPUT"
+          else
+            bash .github/scripts/build_resolve_version.sh
+          fi
 
       - name: Restore APKs Cache
         uses: actions/cache/restore@v6
         with:
           path: temp/apks
-          key: apks-${{ github.run_id }}
+          key: apks-v4-${{ hashFiles(inputs.config_file, 'configs/app_versions.json', 'state/app_versions.json') }}
           restore-keys: |
-            apks-
+            apks-v4-
 
       - name: Remove specific APKs from cache
         if: ${{ inputs.remove_apks != '' }}
         run: |
           if [ -d "temp/apks" ]; then
             cd temp/apks
-            for apk in ${{ inputs.remove_apks }}; do
-              echo "Removing $apk from cache..."
-              rm -f $apk || true
-            done
+            find . -maxdepth 1 -type f -regextype posix-extended -regex ".*/(${{ inputs.remove_apks }})" -exec rm -f {} +
           fi
-
-      - name: Setup Python dependencies
-        run: |
-          pip install --no-cache-dir curl_cffi || true
 
       - name: Build modules and apks
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          GH_TOKEN: ${{ secrets.APKS_REPO_TOKEN }}
-          UPLOAD_APKS_REPO: "${{ vars.APKS_REPO || 'nullcpy/apks' }}"
+          PERSONAL_ACCESS_TOKEN: ${{ secrets.PERSONAL_ACCESS_TOKEN || secrets.GITHUB_TOKEN }}
+          GH_TOKEN: ${{ secrets.APKS_REPO_TOKEN || secrets.PERSONAL_ACCESS_TOKEN || secrets.GH_TOKEN || secrets.GITHUB_TOKEN }}
+          APKS_REPO_TOKEN: ${{ secrets.APKS_REPO_TOKEN || secrets.PERSONAL_ACCESS_TOKEN || secrets.GH_TOKEN || secrets.GITHUB_TOKEN }}
+          APKS_REPO: ${{ vars.APKS_REPO }}
+          UPLOAD_APKS_REPO: "${{ vars.APKS_REPO }}"
+          APKS_REPO_URL: "${{ vars.APKS_REPO_URL || vars.APKS_REPO }}"
           GITHUB_REPOSITORY: ${{ github.repository }}
           NEXT_VER_CODE: ${{ steps.version.outputs.NEXT_VER_CODE }}
-          CF_SOLVER_URL: "http://localhost:8000"
+          CFB_URL: "http://localhost:8000"
           RVB_BUNDLE_PASSTHROUGH: "${{ vars.RVB_BUNDLE_PASSTHROUGH || 'true' }}"
           RVB_MORPHE_STRIPLIBS: "${{ vars.RVB_MORPHE_STRIPLIBS || 'true' }}"
-          RVB_DEDUP_MODE: ${{ env.RVB_DEDUP_MODE }}
-          RELEASE_NOTES_DISCORD_LINK: ${{ vars.RELEASE_NOTES_DISCORD_LINK }}
-          RELEASE_NOTES_DONATE_LINK: ${{ vars.RELEASE_NOTES_DONATE_LINK }}
-          RELEASE_NOTES_WEBSITE_LINK: ${{ vars.RELEASE_NOTES_WEBSITE_LINK }}
-          ARCHIVE_REPO: ${{ vars.ARCHIVE_REPO }}
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+          KEYSTORE_FILE: ${{ secrets.KEYSTORE_FILE }}
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEYSTORE_KEY_PASSWORD: ${{ secrets.KEYSTORE_KEY_PASSWORD || secrets.KEYSTORE_PASSWORD }}
+          KEYSTORE_ALIAS: ${{ vars.KEYSTORE_ALIAS || 'jhc' }}
+          KEYSTORE_RESEAM_P12_B64: ${{ secrets.KEYSTORE_RESEAM_P12_B64 }}
+          KEYSTORE_RESEAM_PASSWORD: ${{ secrets.KEYSTORE_RESEAM_PASSWORD }}
+          KEYSTORE_RESEAM_ALIAS: ${{ secrets.KEYSTORE_RESEAM_ALIAS }}
+          RELEASE_NOTES_WEBSITE_LINK: "${{ vars.RELEASE_NOTES_WEBSITE_LINK || 'https://sharath-5br2r.github.io/catalog' }}"
         run: |
           set -euo pipefail
-          bash scripts/build.sh "${{ steps.context.outputs.CONFIG_FILE }}"
-
-      - name: Report build failures
-        id: failure_report
-        if: always()
-        continue-on-error: true
-        env:
-          TG_TOKEN: ${{ secrets.TG_TOKEN }}
-          TG_CHAT_ID: ${{ vars.TG_CHAT_ID }}
-          TG_THREAD_NOTIFY: ${{ vars.TG_THREAD_NOTIFY }}
-          DISCORD_WEBHOOK_GITHUB_LOG: ${{ secrets.DISCORD_WEBHOOK_GITHUB_LOG }}
-          APKS_REPO: "${{ vars.APKS_REPO || 'nullcpy/apks' }}"
-          GITHUB_REPOSITORY: ${{ github.repository }}
-          GITHUB_SERVER_URL: ${{ github.server_url }}
-          GITHUB_RUN_ID: ${{ github.run_id }}
-        run: bash .github/scripts/build_report_failures.sh
-
-      # Reconcile the pending-build state (ADR 0010) from the same temp/failures
-      # records the report used: successes move into built_shape and clear their
-      # pending entry, failures re-queue as a retry (parked at the cap). Skipped on
-      # an explicit cancellation so a half-finished run cannot mark unattempted apps
-      # as built.
-      - name: Reconcile pending-build retry state
-        id: retry_state
-        if: ${{ !cancelled() }}
-        env:
-          CONFIG_FILE: ${{ steps.context.outputs.CONFIG_FILE }}
-          RVB_RETRY_MAX: "3"
-          GITHUB_RUN_ID: ${{ github.run_id }}
-        run: bash .github/scripts/build_update_retry_list.sh
-
-      - name: Commit retry state to data branch
-        # Plumbing writer for state/built_shape.json + state/pending_builds.json.
-        # Separate from the artifact-hash commit below so neither gating changes; a
-        # failed push is non-fatal because the next run's fetch converges.
-        if: ${{ !cancelled() && steps.retry_state.outputs.RETRY_STATE_UPDATED == 'true' }}
-        run: |
-          DATA_COMMIT_MSG="chore: update pending-build retry state" \
-            bash .github/scripts/commit_data_branch.sh || \
-            echo "::warning::Could not push retry state to data (next run converges)"
-
-      - name: Check whether anything needs publishing
-        id: no_change
-        env:
-          RVB_DEDUP_MODE: ${{ env.RVB_DEDUP_MODE }}
-        run: bash .github/scripts/build_check_no_change.sh
+          bash scripts/build.sh --config="${{ steps.context.outputs.CONFIG_FILE }}" --allowed-apps="${{ inputs.exclusive_apps }}" --patches-version="${{ inputs.patches_version }}"
 
       - name: Update Usage Tracker
         env:
-          APKS_REPO_TOKEN: ${{ secrets.APKS_REPO_TOKEN }}
-          APKS_REPO: "${{ vars.APKS_REPO || 'nullcpy/apks' }}"
+          APKS_REPO_TOKEN: ${{ secrets.APKS_REPO_TOKEN || secrets.PERSONAL_ACCESS_TOKEN || secrets.GH_TOKEN || secrets.GITHUB_TOKEN }}
+          APKS_REPO: "${{ vars.APKS_REPO }}"
+          APKS_REPO_URL: "${{ vars.APKS_REPO_URL || vars.APKS_REPO }}"
         run: python3 .github/scripts/update_usage_tracker.py || true
-
+        
       - name: Cleanup old cached APKs
         run: bash .github/scripts/build_cache_cleanup.sh
 
@@ -239,6 +175,7 @@ jobs:
 
       - name: Save APKs Cache
         uses: actions/cache/save@v6
+        continue-on-error: true
         if: always() && hashFiles('temp/cache_manifest.txt') != ''
         with:
           path: temp/apks
@@ -246,66 +183,48 @@ jobs:
 
       - name: Get output
         id: get_output
-        if: steps.no_change.outputs.HAS_NEW_FILES == 'true'
         run: bash .github/scripts/build_get_output.sh
 
       - name: Generate release manifest
-        if: steps.no_change.outputs.HAS_NEW_FILES == 'true'
         env:
           NEXT_VER_CODE: ${{ steps.version.outputs.NEXT_VER_CODE }}
           IS_PRERELEASE: ${{ steps.context.outputs.IS_PRERELEASE }}
-        run: python3 .github/scripts/build_make_manifest.py
+        run: | 
+          cat build.json
+          python3 .github/scripts/build_make_manifest.py
+          cp -f temp/manifest/build.json build.json
 
       - name: Upload to release
-        if: steps.no_change.outputs.HAS_NEW_FILES == 'true'
+        if: ${{ inputs.do_not_release == false }}
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           RELEASE_TAG: ${{ steps.version.outputs.NEXT_VER_CODE }}
-          RELEASE_TITLE: "Build No. ${{ steps.version.outputs.NEXT_VER_CODE }}"
+          RELEASE_TITLE: "Build No. ${{ steps.version.outputs.NEXT_VER_CODE }}${{ steps.context.outputs.IS_PRERELEASE == 'true' && ' (Beta)' || ' (Stable)' }}"
           RELEASE_BODY_FILE: build.md
           IS_PRERELEASE: ${{ steps.context.outputs.IS_PRERELEASE }}
           UPLOAD_FILES: "./build/*"
           GITHUB_REPOSITORY: ${{ github.repository }}
+          UPLOAD_CONCURRENCY: "${{ vars.UPLOAD_CONCURRENCY || '4' }}"
         run: bash .github/scripts/build_upload_release.sh
 
-      - name: Upload to archive repo (per-build mirror)
-        id: archive_mirror
-        if: steps.no_change.outputs.HAS_NEW_FILES == 'true' && vars.ARCHIVE_REPO != ''
-        continue-on-error: true
-        # Mirror the exact numbered set into the permanent archive repo while
-        # ./build/* is still whole (before the exclude step trims it below). The
-        # body is the archive-linked note, so files and their links agree. The
-        # target is named via RELEASE_REPO — a step `env:` cannot shadow the
-        # runner's built-in GITHUB_REPOSITORY, so overriding that would silently
-        # re-upload onto rvb. Gated on the opt-in var and continue-on-error: a
-        # mirror miss must never lose the rvb release (repo rule 9).
-        env:
-          GH_TOKEN: ${{ secrets.ARCHIVE_REPO_TOKEN }}
-          RELEASE_REPO: ${{ vars.ARCHIVE_REPO }}
-          RELEASE_TAG: ${{ steps.version.outputs.NEXT_VER_CODE }}
-          RELEASE_TITLE: "Build No. ${{ steps.version.outputs.NEXT_VER_CODE }}"
-          RELEASE_BODY_FILE: build.archive.md
-          IS_PRERELEASE: ${{ steps.context.outputs.IS_PRERELEASE }}
-          UPLOAD_FILES: "./build/*"
-        run: bash .github/scripts/build_upload_release.sh
+      - name: Upload build log
+        if: ${{ inputs.aggregate_flavor == '' && (hashFiles('error.log') != '' || hashFiles('build_log.jsonl') != '' || hashFiles('build_log.md') != '') }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: error_log
+          path: |
+            error.log
+            build_log.jsonl
+            build_log.md
+          if-no-files-found: ignore
 
-      - name: Publish archive manifest
-        id: archive_manifest
-        if: steps.no_change.outputs.HAS_NEW_FILES == 'true' && steps.archive_mirror.outcome == 'success'
-        continue-on-error: true
-        # Push this build's immutable manifest to nullcpy/archive's website branch,
-        # the data its browsable markdown pages are rendered from. Runs only after the
-        # mirror landed; a metadata push that fails warns rather than reddening a run
-        # whose files are already live (repo rule 9).
-        env:
-          GH_TOKEN: ${{ secrets.ARCHIVE_REPO_TOKEN }}
-          ARCHIVE_REPO: ${{ vars.ARCHIVE_REPO }}
-          BUILD_TAG: ${{ steps.version.outputs.NEXT_VER_CODE }}
-        run: bash .github/scripts/push_archive_manifest.sh
+      - name: Display Build & Error Summary
+        if: ${{ inputs.aggregate_flavor == '' && hashFiles('build_log.md') != '' }}
+        run: |
+          cat build_log.md >> "$GITHUB_STEP_SUMMARY"
 
-      - name: Update changelog and module update files
+      - name: Generate module update files
         id: update_changelog
-        if: steps.no_change.outputs.HAS_NEW_FILES == 'true'
         env:
           NEXT_VER_CODE: ${{ steps.version.outputs.NEXT_VER_CODE }}
           ARCHIVE_TAG: ${{ steps.context.outputs.ARCHIVE_TAG }}
@@ -313,32 +232,48 @@ jobs:
           GITHUB_REPOSITORY: ${{ github.repository }}
         run: bash .github/scripts/build_update_changelog.sh
 
-      - name: Commit updated build and module update files
-        if: steps.no_change.outputs.HAS_NEW_FILES == 'true' && steps.update_changelog.outputs.has_modules == 'true'
-        # Explicit staging (the auto-commit action's default would sweep in
-        # unrelated dirt): pointers listed by build_update_changelog.sh plus
-        # this build's changelog. Branch already checked out by that script.
+      # Copy staged update-files to the working tree so they can be:
+      #  - picked up by the part-logs artifact upload (parallel builds), or
+      #  - committed directly by the standalone commit step (single-job builds).
+      - name: Stage module update files
+        if: ${{ steps.update_changelog.outputs.has_modules == 'true' }}
         run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add --pathspec-from-file=.updated_pointers
-          git add changelogs
-          if git diff --cached --quiet; then
-            echo "No update-branch changes to commit."
-          else
-            git commit -m "Bump version ${{ steps.version.outputs.NEXT_VER_CODE }}"
-            git push origin update
+          if [ -d temp/update-files ]; then
+            cp -r temp/update-files/* . 2>/dev/null || true
           fi
 
+      # Standalone (non-partitioned) builds have only one job so there is no
+      # push race. Commit update files and changelog directly to the update branch.
+      - name: Commit module update files (standalone)
+        if: ${{ inputs.do_not_release == false && inputs.aggregate_flavor == '' && steps.update_changelog.outputs.has_modules == 'true' }}
+        env:
+          NEXT_VER_CODE: ${{ steps.version.outputs.NEXT_VER_CODE }}
+        run: |
+          set -euo pipefail
+          mkdir -p changelogs
+          src_md="build.md"
+          [ -f build.tmp ] && src_md="build.tmp"
+          [ -f "$src_md" ] && cp -f "$src_md" "changelogs/${NEXT_VER_CODE}.md"
+          bash .github/scripts/commit_update_branch.sh "$NEXT_VER_CODE"
+
       - name: Remove frequently updated apps
-        if: steps.no_change.outputs.HAS_NEW_FILES == 'true'
+        if: ${{ inputs.do_not_release == false }}
         run: |
           git checkout -f main
           bash .github/scripts/build_exclude_from_archive.sh
 
+      - name: Dump built file names
+        run: |
+          if [ -d "build" ]; then
+            find build -maxdepth 1 -type f -exec basename {} \; | sort -u > built_files.txt
+          else
+            > built_files.txt
+          fi
+          echo "Dumped $(wc -l < built_files.txt) built file names into built_files.txt"
+
       - name: Upload to release (Archive)
         id: archive_upload
-        if: steps.no_change.outputs.HAS_NEW_FILES == 'true'
+        if: ${{ inputs.do_not_release == false }}
         continue-on-error: true
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -349,10 +284,11 @@ jobs:
           RELEASE_TARGET: main
           UPLOAD_FILES: "./build/*"
           GITHUB_REPOSITORY: ${{ github.repository }}
+          UPLOAD_CONCURRENCY: "${{ vars.UPLOAD_CONCURRENCY || '4' }}"
         run: bash .github/scripts/build_upload_release.sh
 
-      - name: Merge archive manifest into website branch
-        if: steps.no_change.outputs.HAS_NEW_FILES == 'true'
+      - name: Merge manifest into gh-pages branch
+        if: ${{ inputs.do_not_release == false && inputs.aggregate_flavor == '' }}
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           ARCHIVE_TAG: ${{ steps.context.outputs.ARCHIVE_TAG }}
@@ -360,56 +296,42 @@ jobs:
           GITHUB_REPOSITORY: ${{ github.repository }}
         run: bash .github/scripts/merge_archive_branch.sh
 
-      - name: Merge published content hashes into state
-        id: merge_hashes
-        # Runs only when the upload chain got through: a fingerprint becomes
-        # authoritative precisely when its artifact is live. archive_upload is
-        # continue-on-error, so gate on its outcome too - a run whose assets
-        # never landed must not record hashes it did not publish.
-        if: steps.no_change.outputs.HAS_NEW_FILES == 'true' && steps.archive_upload.outcome != 'failure'
-        env:
-          GITHUB_REPOSITORY: ${{ github.repository }}
-        run: bash .github/scripts/build_merge_hashes.sh
+      - name: Upload build artifacts (when do_not_release is active)
+        if: ${{ inputs.do_not_release == true }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: build-artifacts-${{ steps.version.outputs.NEXT_VER_CODE || 'manual' }}
+          path: |
+            build/
+            build.json
+            build.md
+            build_log.jsonl
+            build_log.md
+            built_files.txt
+            stable/
+            beta/
+          if-no-files-found: ignore
 
-      - name: Commit artifact hashes to data branch
-        # Plumbing writer for state/build_content_hashes.json (and any other
-        # generated JSON this run legitimately touched). Runs only when the
-        # merge step actually changed the file. A failed data push is not
-        # fatal: the next run's fetch converges, the worst case is one
-        # redundant republish - never a wrong skip.
-        if: always() && steps.merge_hashes.outputs.STATE_UPDATED == 'true'
-        id: commit_hashes
-        run: |
-          DATA_COMMIT_MSG="chore: record artifact hashes for build ${{ steps.version.outputs.NEXT_VER_CODE }}" \
-            bash .github/scripts/commit_data_branch.sh || \
-            echo "::warning::Could not push artifact hashes to data (next run converges)"
+      - name: Upload part build metadata
+        if: ${{ inputs.do_not_release == false && inputs.upload_release_metadata == false }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: part-logs-${{ inputs.aggregate_flavor || steps.context.outputs.FLAVOR_TAG || 'logs' }}-${{ steps.context.outputs.CONFIG_TAG || 'part' }}
+          path: |
+            build.json
+            build.md
+            error.log
+            build_log.jsonl
+            build_log.md
+            built_files.txt
+            stable/
+            beta/
+            *-update.json
+            ${{ inputs.config_file }}
+          if-no-files-found: ignore
 
-      - name: Notify telegram
-        if: steps.no_change.outputs.HAS_NEW_FILES == 'true'
-        # Last step, after everything is published: a missing chat or topic is a
-        # configuration error, so the scripts name no fallback chat and fail loudly
-        # - but they must not mark a run that already released its files as failed.
-        continue-on-error: true
-        env:
-          TG_TOKEN: ${{ secrets.TG_TOKEN }}
-          TG_CHAT_ID: ${{ vars.TG_CHAT_ID }}
-          TG_CHAT_ID_BROADCAST: ${{ vars.TG_CHAT_ID_BROADCAST }}
-          TG_THREAD_ID: ${{ steps.context.outputs.TG_THREAD_ID }}
-          # The release text has one Discord home (#builder-log) whatever Telegram
-          # topic and channel it also went to, so stable and beta land together.
-          DISCORD_WEBHOOK_BUILDER_LOG: ${{ secrets.DISCORD_WEBHOOK_BUILDER_LOG }}
-          TITLE_SUFFIX: ${{ steps.context.outputs.TITLE_SUFFIX }}
-          NEXT_VER_CODE: ${{ steps.version.outputs.NEXT_VER_CODE }}
-          GITHUB_SERVER_URL: ${{ github.server_url }}
-          GITHUB_REPOSITORY: ${{ github.repository }}
-          NOTES_FILE: ${{ steps.archive_mirror.outcome == 'success' && 'build.archive.md' || 'build.md' }}
-        run: bash .github/scripts/build_notify_telegram.sh
-
-      - name: Publish build log to GitHub Discussions
-        if: ${{ !cancelled() && steps.version.outputs.NEXT_VER_CODE != '' }}
-        # Last step: the failure report has written its machine-readable rows and
-        # the publish chain has produced build.archive.md. Additive and fail-soft:
-        # a Discussions outage must never redden a run whose files already shipped.
+      - name: Notify GitHub Discussions
+        if: ${{ !cancelled() && inputs.do_not_release == false }}
         continue-on-error: true
         env:
           GH_TOKEN: ${{ github.token }}
@@ -423,3 +345,11 @@ jobs:
           GITHUB_REPOSITORY: ${{ github.repository }}
           GITHUB_RUN_ID: ${{ github.run_id }}
         run: bash .github/scripts/build_notify_gh.sh
+
+      - name: Trigger catalog rebuild
+        if: ${{ inputs.do_not_release == false && inputs.upload_release_metadata != false }}
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh workflow run rebuild-catalog.yml || echo "::warning::Catalog rebuild trigger failed; the scheduled rebuild will converge."

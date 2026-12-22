@@ -1,6 +1,6 @@
 # Normalize line endings: shell/python/workflow/data files are LF everywhere
 # (Windows checkouts with core.autocrlf=true otherwise inject CRLF and break
-# WSL/Linux execution + byte-comparison of trace goldens).
+# WSL/Linux execution.
 * text=auto
 
 *.sh text eol=lf

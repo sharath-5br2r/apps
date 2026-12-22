@@ -35,6 +35,11 @@ def extract_versions(html_content: str, allow_all: bool = False) -> list[str]:
         if not allow_all and any(kw in lower for kw in ("beta", "alpha", "secondary")):
             continue
 
+        # WARP's product name starts with 1.1.1.1, which is not its app
+        # version. Remove only that known product prefix, then retain the
+        # original extraction behavior for version suffixes such as
+        # "2.76.0 Build 0".
+        clean_text = re.sub(r'^1\.1\.1\.1\s*\+\s*', '', clean_text)
         m_ver = re.search(r'(\d+\.\d+.*)$', clean_text)
         ver = m_ver.group(1).strip() if m_ver else clean_text.split()[-1]
         if ver and ver not in seen:
@@ -132,10 +137,34 @@ def apkmirror_search(html_content, dpi, arch, apk_bundle, clean_search_version, 
     dpi_str = dpi if dpi else "nodpi anydpi auto"
     appdpi = ["nodpi", "anydpi"]
     match_any_dpi = False
-    if dpi_str:
-        appdpi.extend(dpi_str.split())
-        if "auto" in appdpi:
-            match_any_dpi = True
+    
+    dpi_items = []
+    if isinstance(dpi_raw, str):
+        dpi_str = dpi_raw.strip()
+        if (dpi_str.startswith("[") and dpi_str.endswith("]")) or (dpi_str.startswith("{") and dpi_str.endswith("}")):
+            try:
+                import json
+                parsed = json.loads(dpi_str)
+                if isinstance(parsed, list):
+                    dpi_items = [str(x) for x in parsed]
+                elif isinstance(parsed, dict):
+                    dpi_items = [str(x) for x in parsed.values()]
+            except Exception:
+                dpi_items = dpi_str.split()
+        else:
+            dpi_items = dpi_str.split()
+    elif isinstance(dpi_raw, list):
+        dpi_items = [str(x) for x in dpi_raw]
+    elif isinstance(dpi_raw, dict):
+        dpi_items = [str(x) for x in dpi_raw.values()]
+    else:
+        dpi_items = str(dpi_raw).split()
+
+    for item in dpi_items:
+        appdpi.extend(str(item).split())
+
+    if "auto" in appdpi:
+        match_any_dpi = True
 
     best_key = None
     best_url = ""
@@ -264,6 +293,7 @@ def main():
     clean_search_version = sys.argv[4]
     search_version = sys.argv[5]
     target_vc = sys.argv[6] if len(sys.argv) > 6 else ""
+    rel_filter = sys.argv[7] if len(sys.argv) > 7 else ""
 
     html_content = sys.stdin.read()
     if not html_content:

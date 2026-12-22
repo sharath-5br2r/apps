@@ -2,14 +2,14 @@
 """Convert the builder's raw build.json into the unified filename-keyed manifest.
 
 The numbered release gets this file uploaded as build.json, and the archive
-releases (stable/beta) get a cumulative merge of it (see merge_archive_manifest.sh).
+releases (stable/beta) get a cumulative merge of it (see merge_archive_branch.sh).
 Schema matches .github/scripts/backfill_manifests.py output (schema version 1).
 
 Env:
     NEXT_VER_CODE   release tag / build number (required)
     IS_PRERELEASE   true -> beta channel, else stable
 Writes:
-    temp/manifest/build.json  (canonical JSON form, see jsonfmt.py)
+    temp/manifest/build.json
 """
 import json
 import os
@@ -18,9 +18,6 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-# Sibling modules, importable only because of the insert above - keep them after
-# it. isort:skip stops the formatter lifting them back over the path setup.
-import jsonfmt  # isort:skip  # noqa: E402
 from naming import extract_arch, extract_version, normalize_arch, normalize_key, parse_patch_info  # noqa: E402
 
 
@@ -35,75 +32,127 @@ def main():
 
     build_json_file = Path("build.json")
     if not build_json_file.exists():
-        print("No build.json found — writing empty manifest.")
+        print("[manifest] ERROR: build.json is missing; writing an empty manifest.", file=sys.stderr)
         build_info = {}
     else:
         with open(build_json_file, encoding="utf-8") as f:
             build_info = json.load(f)
 
     build_dir = Path("build")
-    built_files = [f for f in build_dir.iterdir() if f.is_file()
-                   ] if build_dir.exists() else []
+    built_files_env = os.environ.get("BUILT_FILES_FILE", "").strip() or os.environ.get("BUILD_FILES_FILE", "").strip()
+    built_files_path = Path(built_files_env) if built_files_env else None
+    if not built_files_path or not built_files_path.is_file():
+        if Path("aggregated_out/built_files.txt").is_file():
+            built_files_path = Path("aggregated_out/built_files.txt")
+        elif Path("built_files.txt").is_file():
+            built_files_path = Path("built_files.txt")
+        elif Path("build_files.txt").is_file():
+            built_files_path = Path("build_files.txt")
+
+    if built_files_path and built_files_path.is_file():
+        with open(built_files_path, encoding="utf-8") as f:
+            built_files = [Path(line.strip()) for line in f if line.strip()]
+    elif build_dir.exists():
+        built_files = [f for f in build_dir.iterdir() if f.is_file()]
+    else:
+        built_files = []
+    manifest_only = os.environ.get("MANIFEST_ONLY", "false").lower() == "true"
 
     files = {}
+    skipped_targets = 0
     for target_key, info in build_info.items():
+        if not isinstance(info, dict):
+            print(f"[manifest] WARNING: skipping {target_key}: entry is not an object.", file=sys.stderr)
+            continue
         file_prefix = info.get("name") or target_key
-        prefix_lower = file_prefix.lower()
-        matching_files = [
-            f for f in built_files
-            if f.name.lower().startswith(prefix_lower + "-v") or f.name.lower().startswith(prefix_lower + "-module-")
-        ]
+        assets = info.get("assets") or []
+        assets_by_name = {
+            asset.get("name"): asset
+            for asset in assets
+            if isinstance(asset, dict) and asset.get("name")
+        }
+        if assets_by_name:
+            if built_files:
+                matching_files = [f for f in built_files if f.name in assets_by_name]
+            elif manifest_only:
+                # Aggregate jobs do not download the APKs. Use the exact asset
+                # names recorded by the regular build.json from each build job.
+                matching_files = [Path(name) for name in assets_by_name]
+            else:
+                matching_files = []
+        else:
+            matching_files = []
+
+        if not matching_files and built_files:
+            # Fallback to filename prefix matching if asset entries didn't match or were absent.
+            prefix_lower = file_prefix.lower()
+            matching_files = [
+                f for f in built_files
+                if f.name.lower().startswith(prefix_lower + "-v")
+                or f.name.lower().startswith(prefix_lower + "-module-")
+            ]
         if not matching_files:
+            skipped_targets += 1
+            print(
+                f"[manifest] WARNING: no built file matched {target_key}; "
+                f"expected assets: {', '.join(assets_by_name) or '(prefix fallback)'}",
+                file=sys.stderr,
+            )
             continue
 
         app_name = (info.get("display_name") or target_key).strip()
         app_key = normalize_key(app_name) or normalize_key(target_key)
 
-        brand_cfg = (info.get("brand") or "").strip()
+        brand_cfg = (info.get("patch_brand") or "").strip()
         if brand_cfg:
             brand_key, brand_name = normalize_key(brand_cfg), brand_cfg
         else:
-            brand_key, brand_name = parse_patch_info(
-                info.get("patches_source"), info.get("patches"))
+            brand_key, brand_name = parse_patch_info(info.get("patches_source"), info.get("patches"))
 
         variant_cfg = (info.get("variant") or "").strip()
-        variant_val = variant_cfg if (
-            variant_cfg and variant_cfg.lower() != "default") else None
+        variant_val = variant_cfg if (variant_cfg and variant_cfg.lower() != "default") else None
         sub_variant_cfg = (info.get("sub_variant") or "").strip()
         sub_variant_val = sub_variant_cfg if sub_variant_cfg else None
         version = info.get("version", "")
         # Per-arch truth (additive keys from merge_build_info). A single build can
         # publish arm64 at one version and arm at a fallback version, and their
         # applied-patch sets can differ, so each file takes its own arch's values
-        # rather than the collapsed scalar the entry still carries. Applied patches
-        # are additionally keyed by file kind (apk vs module zip): under build-mode
-        # "both" one arch ships both artifacts and their patch sets differ (module
-        # mode disables the microG/GmsCore patches), so the kind is part of the key.
+        # rather than the collapsed scalar the entry still carries.
         arch_version_map = info.get("archVersion") or {}
         arch_applied_map = info.get("archApplied") or {}
         patches_ref = (info.get("patches") or "").strip()
         changelog_url = (info.get("changelog") or "").strip()
+        changelog_urls = info.get("changelog_urls") or (changelog_url.split() if changelog_url else [])
+        raw_changelogs = info.get("changelogs") or []
 
         for f in matching_files:
             fname = f.name
+            asset = assets_by_name.get(fname)
+            if not asset:
+                # Try matching by arch and extension from the assets list
+                f_arch = extract_arch(fname, version)
+                for a in assets:
+                    if isinstance(a, dict) and (a.get("arch") == f_arch or (not a.get("arch") and not f_arch)):
+                        asset = a
+                        break
+            asset = asset or {}
             lower = fname.lower()
-            if not (lower.endswith(".apk") or lower.endswith(".zip")):
+            if not any(lower.endswith(ext) for ext in (".apk", ".apkm", ".xapk", ".apks", ".zip")):
+                print(f"[manifest] WARNING: skipping unsupported output {fname}", file=sys.stderr)
                 continue
+            if not asset:
+                print(f"[manifest] WARNING: {fname} matched by prefix fallback; asset metadata is unavailable.", file=sys.stderr)
+
             raw_arch = extract_arch(fname, version)
-            norm_arch = normalize_arch(raw_arch)
-            kind = "apk" if lower.endswith(".apk") else "zip"
+            norm_arch = normalize_arch(asset.get("arch") or raw_arch)
             file_version = (
                 extract_version(fname)
                 or arch_version_map.get(raw_arch)
                 or arch_version_map.get(norm_arch)
                 or version
             )
-            # "arch/kind" key from merge_build_info (kind is the bare extension,
-            # apk/zip), falling back to the bare-arch key (single-mode or older
-            # fragments) then the collapsed scalar.
             file_applied = (
-                arch_applied_map.get(f"{raw_arch}/{kind}")
-                or arch_applied_map.get(f"{norm_arch}/{kind}")
+                asset.get("appliedPatches")
                 or arch_applied_map.get(raw_arch)
                 or arch_applied_map.get(norm_arch)
                 or (info.get("applied_patches") or [])
@@ -114,15 +163,29 @@ def main():
                 "appKey": app_key,
                 "appName": app_name,
                 "arch": norm_arch,
-                "fileType": "APK" if lower.endswith(".apk") else "Module",
+                "fileType": "APK" if any(lower.endswith(ext) for ext in (".apk", ".apkm", ".xapk", ".apks")) else "Module",
                 "brandKey": brand_key,
                 "brandName": brand_name,
                 "variant": variant_val,
                 "subVariant": sub_variant_val,
-                "packageName": (info.get("package_name") or "").strip() or None,
+                "packageName": (info.get("package_name") or info.get("pkgname") or "").strip() or None,
+                "cli": info.get("cli") or None,
+                "patches": patches_ref or None,
+                "patchesSource": info.get("patches_source") or None,
+                "engineBrand": info.get("engine_brand") or None,
+                "patchBrand": info.get("patch_brand") or None,
+                "densities": asset.get("densities") or [],
+                "nativeLibraries": asset.get("native_libraries") or [],
+                "minSdk": asset.get("min_sdk") or None,
+                "versionCode": asset.get("version_code") or None,
                 "patchSources": patches_ref.split() if patches_ref else [],
-                "changelogs": changelog_url.split() if changelog_url else [],
-                "appliedPatches": file_applied,
+                "changelogUrls": changelog_urls,
+                "changelogs": raw_changelogs if raw_changelogs else (changelog_url.split() if changelog_url else []),
+                # Patch/build inspection data belongs to the matching asset;
+                # falls back to file_applied if asset didn't record appliedPatches.
+                "appliedPatches": file_applied or [],
+                "skippedPatches": asset.get("skippedPatches") or [],
+                "failedPatches": asset.get("failedPatches") or [],
                 "originBuild": next_ver_code,
                 "publishedAt": now_iso,
             }
@@ -137,9 +200,12 @@ def main():
     out_dir = Path("temp/manifest")
     out_dir.mkdir(parents=True, exist_ok=True)
     out_path = out_dir / "build.json"
-    jsonfmt.write(out_path, manifest)
+    with open(out_path, "w", encoding="utf-8") as f:
+        json.dump(manifest, f, separators=(",", ":"))
     print(
-        f"Wrote {out_path} with {len(files)} file entries (build {next_ver_code}, channel {channel}).")
+        f"Wrote {out_path} with {len(files)} file entries "
+        f"(build {next_ver_code}, channel {channel}, skipped targets {skipped_targets})."
+    )
 
 
 if __name__ == "__main__":

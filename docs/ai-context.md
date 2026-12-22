@@ -6,11 +6,11 @@ line is either a rule you must obey or a fact you cannot infer from a single fil
 
 ## What this is
 
-`nullcpy/rvb` automatically builds patched Android APKs and Magisk/KernelSU
+`sharath-5br2r-apps/rvb` automatically builds patched Android APKs and Magisk/KernelSU
 modules (ReVanced-family, Morphe, and others) whenever an upstream **patch source**
 or an upstream **app** releases something new, publishes the files to GitHub
 Releases, records build metadata on a Git branch, and feeds a static download site
-(`nullcpy.github.io`). Detail: [architecture.md](architecture.md).
+(`gh-pages` branch of this repo). Detail: [architecture.md](architecture.md).
 
 ## Hard rules
 
@@ -18,7 +18,7 @@ Releases, records build metadata on a Git branch, and feeds a static download si
    of the `data` branch. Never commit them, never `git add -A`, never assume an
    edit to a local TOML has been saved anywhere.
 2. Publishing human config is a separate action:
-   `bash .github/scripts/push_data_configs.sh "<msg>"` (TOML only, plumbing index).
+   `bash scripts/push_data_configs.sh "<msg>"` (TOML only, plumbing index).
    CI's writer (`commit_data_branch.sh`) commits **only** `*.json` under
    `configs/`/`state/`. Neither can delete a file — renames need explicit removal.
 3. **`fetch_data_branch.sh` overwrites local `configs/` + `state/`.** Publish first.
@@ -43,7 +43,7 @@ Releases, records build metadata on a Git branch, and feeds a static download si
    exactly one place (`join_args`). Do not add a second quoting site.
 9. **Fail loud where data could be silently lost** (branch fetch, manifest merge,
    archive sanity gate, `data` branch missing). **Fail soft where one app must not
-   stop sixty** (per-app build, archive upload `continue-on-error`, Telegram, usage
+   stop sixty** (per-app build, archive upload `continue-on-error`, usage
    tracker). Adding a new `|| true` to a metadata path is a regression.
 10. Commits: Conventional Commits (`fix(ci):`, `refactor(build):`, `feat(config):`,
     `perf(build):`, `docs:`), **one logical step per commit**, message body explains
@@ -67,8 +67,6 @@ Releases, records build metadata on a Git branch, and feeds a static download si
 | `.github/workflows/ci.yml` | the watcher: detects changes, regenerates pool configs, decides per-channel build triggers |
 | `.github/workflows/build.yml` | reusable build job; owns tuning env (`PARALLEL_JOBS`, `UPLOAD_CONCURRENCY`), keystore, caches, uploads, branch merges |
 | `.github/workflows/cleanup.yml` | release/asset pruning + `catalog-updated` dispatch to the site |
-| `.github/workflows/manual-ci.yml` | human-triggered single build, including `remove_apks` cache eviction |
-| `.github/workflows/trace-verify.yml` | offline regression gate on engine pushes |
 | `.github/scripts/` | CI-side tooling; the [index](../.github/scripts/README.md) describes each script's contract |
 | `.github/scripts/build_notify_gh.sh`, `notify_gh.sh`, `build_gh_download_table.py` | the additive per-build GitHub Discussions log: body = archive-linked downloads + failure report, comment = full failure logs ([decision 0018](decisions/0018-github-discussions-are-an-additive-build-log.md)) |
 | `.github/traces/` | fixtures + `curl`/`java` stubs + golden argv files; the engine's safety net |
@@ -151,8 +149,8 @@ source and the arch goes unbuilt if none supplies it
 |---|---|---|
 | Add/enable/disable an app or patch | `data:configs/patches/*.toml` ([CONFIG.md](../CONFIG.md)) | Manual CI on `configs/config.manual.toml` |
 | Fix a scraper / download source | `scripts/utils.sh` (`dl_<source>`, `get_<source>_resp/vers`) | trace harness + a single-app manual build |
-| Debug a cache miss or a vanished stock APK | `dl_cache_repo`, `usage.json` in `nullcpy/apks` | [cache-repo.md](cache-repo.md) debugging checklist |
-| Change patch invocation/flags | `scripts/utils.sh:patch_apk`, `.github/scripts/patchers.sh` | `trace_runner.sh verify` (goldens will diff — read them) |
+| Debug a cache miss or a vanished stock APK | `dl_cache_repo`, `usage.json` in `sharath-5br2r-apps/apks-dump` | [cache-repo.md](cache-repo.md) debugging checklist |
+| Change patch invocation/flags | `scripts/utils.sh:patch_apk`, `.github/scripts/patchers.sh` | unit tests under `.github/traces/` |
 | Change release upload semantics | `.github/scripts/build_upload_release.sh` | stubbed-`gh` metadata matrix harness |
 | Change the GitHub build log | `.github/scripts/build_notify_gh.sh`, `notify_gh.sh`, `build_gh_download_table.py`, `build.yml` | `bash .github/traces/test_build_log_gh.sh` (stubbed `gh`) |
 | Change what gets built when | `.github/scripts/ci_*.sh` and `.py` | read the previous run's flags; dispatch CI |
@@ -165,12 +163,12 @@ source and the arch goes unbuilt if none supplies it
 
 ```bash
 bash .github/scripts/fetch_data_branch.sh            # materialise configs/ + state/
-bash .github/traces/trace_runner.sh verify           # offline engine regression gate
-bash .github/traces/trace_runner.sh capture          # re-record goldens after intent change
-bash scripts/build.sh configs/config.manual.toml     # real build; needs the 4 RVB_KEYSTORE* vars exported (contributing.md)
+bash .github/traces/test_cache_helpers.sh            # cache helpers regression test
+bash .github/traces/test_bundle_helpers.sh           # bundle helpers regression test
+bash scripts/build.sh configs/config.manual.toml     # real build (network + java + jq; uses universal KEYSTORE vars)
 bash scripts/build.sh clean                          # reset temp/ build/ build.md
-bash .github/scripts/push_data_configs.sh "feat(config): …"   # publish TOML edits
-gh run list --repo nullcpy/rvb                       # what ran and how
+bash scripts/push_data_configs.sh "feat(config): …"   # publish TOML edits
+gh run list --repo sharath-5br2r-apps/rvb            # what ran and how
 ```
 
 ## Glossary

@@ -9,69 +9,40 @@
         │ watcher lists releases, every 4 h       direct URL, shared APK cache
         ▼                                              │
  ┌──────────────────────────────────────┐              ▼
- │ nullcpy/rvb  (this repo)             │      ┌──────────────────┐
- │  main     code, workflows, docs      │      │  nullcpy/apks    │
- │  data     configs/ + state/          │      │  shared APK cache│
- │  website  manifests/ + archive/      │      │  + usage stats   │
- │  update   module update pointers     │      └──────────────────┘
- │  Releases numbered + stable + beta   │
+ │ sharath-5br2r-apps/rvb (this repo)   │      ┌───────────────────────┐
+ │  main     code, workflows, docs      │      │ sharath-5br2r-apps/   │
+ │  data     configs/ + state/          │      │ apks-dump             │
+ │  website  manifests/ + archive/      │      │ shared APK cache      │
+ │  update   module update pointers     │      │ + usage stats         │
+ │  Releases numbered + stable + beta   │      └───────────────────────┘
  └──────────────────────────────────────┘
         │            ▲        │
         │            │        │ clone --branch website (manifest input)
         │            │        ▼
         │            │   ┌────────────────────────────────────────┐
-        │            │   │ nullcpy/nullcpy.github.io              │
+        │            │   │ sharath-5br2r-apps.github.io           │
         │            │   │  rebuild-catalog.yml → data.json       │
         │            │   │  GitHub Pages: index.html + script.js  │
         │            │   └────────────────────────────────────────┘
         │            │                 ▲
         └────────────┼─────────────────┘
           catalog-updated repository_dispatch (from cleanup.yml)
-
-   nullcpy/archive — permanent numbered mirror of every build
-        │  rvb build.yml: mirror upload + manifest push + pages dispatch
-        │  (opt-in via vars.ARCHIVE_REPO, cross-repo via ARCHIVE_REPO_TOKEN)
-        ▼
-      own pages.yml: renders README surface on main + Jekyll surface on site
-
-   nullcpy/nullstore — static SEO gateway page for search engines
-        ▲  nightly read-only fetch of the store's public data.json;
-        │  deployed at nullcpy.github.io/nullstore, never written to from here
-        └─ (details: its own README)
 ```
 
-Patch sources are `github`, `gitlab`, `codeberg`, or an opt-in Forgejo instance
-written as a full `https://…` URL in the host field (the URL is its own base).
-
-Five moving parts: **this repo** builds and publishes, the **`apks` repo** is a
-shared download cache, the **`website` branch** is the build-metadata store,
-**`nullcpy.github.io`** folds that store into the `data.json` the site renders,
-and downstream of the site two read-mostly repos keep the history and the search
-front door: **`nullcpy/archive`**, a permanent numbered mirror of every build
-with pages generated from its own manifests, and **`nullcpy/nullstore`**, the
-static SEO gateway page the catalog feeds.
+Four moving parts: **this repo** builds and publishes, the **`apks-dump` repo** is a
+shared download cache, the **`website` branch** is the build-metadata store, and
+**`gh-pages` branch** folds that store into the `data.json` the site renders.
 
 ## Repositories
 
 | Repo | Role | Written by |
 |---|---|---|
-| `nullcpy/rvb` | The builder: engine, CI, patch configs, artifacts | CI + maintainer |
-| `nullcpy/apks` | Cross-run cache of downloaded stock APKs/bundles plus a usage tracker | CI (`GH_TOKEN`/`APKS_REPO_TOKEN`, `vars.APKS_REPO`) |
-| `nullcpy/nullcpy.github.io` | The download site: catalogue generator + static Pages UI | CI rebuild + maintainer |
-| `nullcpy/archive` | Permanent numbered mirror of every build, with README and Pages surfaces generated from its own manifests | rvb CI (`ARCHIVE_REPO_TOKEN`, opt-in via `vars.ARCHIVE_REPO`) + the archive's own `pages.yml` (`GITHUB_TOKEN`) |
-| `nullcpy/nullstore` | Static SEO gateway page for the catalog; one generated HTML front door that links to the store | its own nightly workflow |
+| `sharath-5br2r-apps/rvb` | The builder: engine, CI, patch configs, artifacts | CI + maintainer |
+| `sharath-5br2r-apps/apks-dump` | Cross-run cache of downloaded stock APKs/bundles plus a usage tracker | CI (`GH_TOKEN`/`APKS_REPO_TOKEN`, `vars.APKS_REPO`) |
+| `gh-pages` branch (this repo) | The download site: catalogue generator + static Pages UI | CI rebuild + maintainer |
 
 The site is a separate repository with its own guide; this folder documents only
-the seam between them → [website-contract.md](website-contract.md). The archive
-repo's wire formats and history live in its own README; what rvb writes to it is
-[storage-and-branches.md](storage-and-branches.md#nullcpyarchive-permanent-build-mirror),
-and the CI steps are 11b–11d of [ci-pipelines.md](ci-pipelines.md). The gateway
-repo reads only the store's public `data.json`; rvb never writes to either. The
-store itself is served on several domains (this GitHub Pages origin plus Vercel,
-Cloudflare Pages and a Cloudflare Worker mirror); rvb and the gateway always link
-the canonical origin, and the mirror set and per-visitor rotation are owned by
-the gateway's
-[`nullcpy/nullstore/README.md`](https://github.com/nullcpy/nullstore/blob/main/README.md).
+the seam between them → [website-contract.md](website-contract.md).
 
 ## Branches of this repo
 
@@ -81,7 +52,7 @@ the gateway's
 | Branch | Contains | Sole writer | Read by |
 |---|---|---|---|
 | `main` | Engine, workflows, scripts, `module/` template, `bin/`, docs | Maintainer (PRs) | every job, checked out first |
-| `data` | `configs/` (human TOMLs + generated `stable_build.json`/`beta_build.json`), `state/` (watcher JSONs) | watcher (`commit_data_branch.sh`) for `*.json`; maintainer (`push_data_configs.sh`) for `*.toml` | watcher and build jobs, via `fetch_data_branch.sh` |
+| `data` | `configs/` (human TOMLs + generated split pool parts `configs/{stable,beta,batch,both}/config.part*.json`), `state/` (watcher JSONs) | watcher (`commit_data_branch.sh`) for `*.json`; maintainer (`push_data_configs.sh`) for `*.toml` | watcher and build jobs, via `fetch_data_branch.sh` |
 | `website` | `manifests/<tag>.json` per build + cumulative `archive/{stable,beta}.json` | `merge_archive_branch.sh` (build), `cleanup_website_branch.sh` (prune) | the site's `rebuild_catalog.py` |
 | `update` | `changelogs/<code>.md` + `<channel>/<module-id>.json` pointers | `build_update_changelog.sh`, `cleanup_update_branch.sh` | KernelSU / Magisk module updaters, at phone-check time |
 
@@ -156,13 +127,13 @@ Cloudflare-bypass sidecar service on `:8000`:
 
 1. Checkout `main` (full history, submodules) → `fetch_data_branch.sh` →
    `build_resolve_context.sh` maps the config file to `ARCHIVE_TAG`,
-   `IS_PRERELEASE`, Telegram thread and title suffix.
+   `IS_PRERELEASE` and title suffix.
 2. Install Bouncy Castle only if a BKS-needing Xposed module is in the config;
    install the signing keystore from secrets.
 3. `build_resolve_version.sh` computes `NEXT_VER_CODE`; the Actions APK cache is
-   restored and the `nullcpy/apks` repo cache is available to the engine as the
+   restored and the `sharath-5br2r-apps/apks-dump` repo cache is available to the engine as the
    highest-priority download source.
-4. `scripts/build.sh configs/<pool>_build.json` runs the engine →
+4. `scripts/build.sh configs/<channel>/config.part*.json` (or manual config) runs the engine →
    [build-engine.md](build-engine.md). Output: `build/` files, `build.json`,
    `build.md`.
 5. `update_usage_tracker.py` records which app versions this run consumed;
@@ -173,19 +144,10 @@ Cloudflare-bypass sidecar service on `:8000`:
 7. `build_update_changelog.sh` + a scoped `git add` publish module pointers and
    this build's changelog to `update`.
 8. `build_exclude_from_archive.sh` drops opted-out apps from `build/`, then the
-   **archive** upload runs — assets only, no metadata named. When the mirror is
-   enabled, the same files are also copied to `nullcpy/archive` under this
-   build's tag, its manifest is published there, and the archive's page rebuild
-   is dispatched (steps 11b–11d of [ci-pipelines.md](ci-pipelines.md); the whole
-   chain is fail-soft).
+   **archive** upload runs — assets only, no metadata named.
 9. `merge_archive_branch.sh` merges this build's manifest into `website`
    (`manifests/<tag>.json` + cumulative `archive/<channel>.json`), live-filtered
    against the archive release's actual files.
-10. Telegram notification for the build, plus an additive GitHub Discussions
-    build log: one discussion per build with the archive-linked download table
-    at the top of the body, the failure report beneath it and the full failure
-    logs in a dedicated comment ([decision
-    0018](decisions/0018-github-discussions-are-an-additive-build-log.md)).
 
 **Cleanup** — `cleanup.yml`, called after a successful build:
 
@@ -211,9 +173,7 @@ only fires on `failure()`.
 | Which app versions are current in the stores | scraped live; `data:state/app_versions.json` only tracks what a CLI cannot report |
 | What went into a build | `website:manifests/<tag>.json` |
 | What is downloadable right now | the GitHub Releases API (existence, size, download counts) |
-| What every build ever contained, permanently | `nullcpy/archive`'s numbered releases and the pages generated from its `website` branch |
-| What the website shows | `nullcpy.github.io:data.json`, derived — never hand-edited except to fix a bad fold |
-| What search engines rank | `nullcpy/nullstore`'s generated `index.html`, folded from the store's public `data.json` each night |
+| What the website shows | `gh-pages:data.json`, derived — never hand-edited except to fix a bad fold |
 | What module id polls for updates | `updateJson` baked into `module.prop`, mirroring `update_json_path()` |
 
 ## Failure policy, and why it is asymmetric
@@ -225,7 +185,7 @@ only fires on `failure()`.
   empty base; the branch redesign made that path unrepresentable.
 - **Per-app and notification paths fail soft.** One broken app must not lose the
   other 60: `build_rv` failures log and continue, `continue-on-error: true` covers
-  the archive upload and Telegram, `update_usage_tracker.py` is `|| true`.
+  the archive upload, `update_usage_tracker.py` is `|| true`.
 - **Re-runs must be idempotent.** Asset uploads use `--clobber` and a 3-attempt
   per-file retry; catalogue pushes rebase and retry; the repair tools are dry-run
   by default.
@@ -237,9 +197,6 @@ only fires on `failure()`.
   (`RVB_NAMING_DIR`) rather than mirroring it, so moving that path breaks the
   catalogue rebuild — loudly. The dependency is one-way and intentional;
   [decisions/0006](decisions/0006-filename-parsing-is-imported-not-mirrored.md).
-- **The archive repo imports rvb's page generator the same way.** Its `pages.yml`
-  sparse-clones `main` for `build_archive_pages.py` (and `naming.py` through it);
-  moving either path breaks the archive's page rebuild — also loudly.
 - **Wire formats that are already in the wild.** `updateJson` paths baked into
   installed modules, `module.prop` shape, `data.json` schema keys, and the
   `manifests/`+`archive/` layout. Renaming any of them orphans existing clients.
