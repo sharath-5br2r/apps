@@ -1,0 +1,22 @@
+[Musicolet-hxreborn]
+enabled = true
+pkg-name = "in.krosbits.musicolet"
+app-name = "Musicolet"
+brand = "hxreborn"
+arch = "all"
+patches-source = "hxreborn/morphe-patches"
+apkmirror-dlurl = "https://www.apkmirror.com/apk/krosbits/musicolet-music-player-free-no-ads"
+uptodown-dlurl = "https://musicolet.en.uptodown.com/android"
+apkpure-dlurl = "https://apkpure.com/musicolet-music-player-app/in.krosbits.musicolet"
+
+[MusicoletCastPlugin-hxreborn]
+enabled = true
+pkg-name = "in.krosbits.castplugin"
+app-name = "Musicolet Cast Plugin"
+brand = "hxreborn"
+arch = "all"
+patch-folder = "musicoletcastplugin"
+patches-source = "hxreborn/morphe-patches"
+apkmirror-dlurl = "https://www.apkmirror.com/apk/krosbits/cast-plug-in-for-musicolet"
+uptodown-dlurl = "https://cast-plug-in-for-musicolet.en.uptodown.com/android"
+apkpure-dlurl = "https://apkpure.com/cast-plug-in-for-musicolet/in.krosbits.castplugin"

@@ -1,0 +1,97 @@
+[GooglePhotos-DeVanced]
+enabled = true
+pkg-name = "com.google.android.apps.photos"
+app-name = "Google Photos"
+brand = "DeVanced"
+build-mode = "both"
+patches-version = "both"
+patches-source = "RookieEnough/De-Vanced"
+apkmirror-dlurl = "https://apkmirror.com/apk/google-inc/photos"
+uptodown-dlurl = "https://google-photos.en.uptodown.com/android"
+apkpure-dlurl = "https://apkpure.com/google-photos/com.google.android.apps.photos"
+apkcombo-dlurl = "https://apkcombo.com/google-photos/com.google.android.apps.photos"
+
+[GooglePhotos-rushiranpise]
+enabled = true
+pkg-name = "com.google.android.apps.photos"
+app-name = "Google Photos"
+brand = "rushiranpise"
+patches-source = "rushiranpise/morphe-patches"
+included-patches = "'AMOLED dark theme' 'Change package name' 'Enable DCIM folders backup control' 'Fix DCIM folder classification'"
+apkmirror-dlurl = "https://apkmirror.com/apk/google-inc/photos"
+uptodown-dlurl = "https://google-photos.en.uptodown.com/android"
+apkpure-dlurl = "https://apkpure.com/google-photos/com.google.android.apps.photos"
+apkcombo-dlurl = "https://apkcombo.com/google-photos/com.google.android.apps.photos"
+
+[GooglePhotos-k4z3x0r]
+enabled = true
+pkg-name = "com.google.android.apps.photos"
+app-name = "Google Photos"
+brand = "k4z3x0r"
+arch = "both"
+patches-source = "k4z3x0r/kazexor-patches"
+apkmirror-dlurl = "https://apkmirror.com/apk/google-inc/photos"
+uptodown-dlurl = "https://google-photos.en.uptodown.com/android"
+apkpure-dlurl = "https://apkpure.com/google-photos/com.google.android.apps.photos"
+apkcombo-dlurl = "https://apkcombo.com/google-photos/com.google.android.apps.photos"
+
+[GooglePhotos-k4z3x0r-Clone]
+enabled = true
+pkg-name = "com.google.android.apps.photos"
+app-name = "Google Photos"
+brand = "k4z3x0r"
+variant = "Clone"
+arch = "both"
+patches-source = "k4z3x0r/kazexor-patches"
+included-patches = "'Install beside stock Photos (Clone)'"
+apkmirror-dlurl = "https://apkmirror.com/apk/google-inc/photos"
+uptodown-dlurl = "https://google-photos.en.uptodown.com/android"
+apkpure-dlurl = "https://apkpure.com/google-photos/com.google.android.apps.photos"
+apkcombo-dlurl = "https://apkcombo.com/google-photos/com.google.android.apps.photos"
+
+[GooglePhotos-kasimeka]
+enabled = true
+pkg-name = "com.google.android.apps.photos"
+app-name = "Google Photos"
+brand = "kasimeka"
+arch = "both"
+patches-source = "kasimeka/morphe-patches"
+included-patches = "'Timeline folder filter'"
+apkmirror-dlurl = "https://apkmirror.com/apk/google-inc/photos"
+uptodown-dlurl = "https://google-photos.en.uptodown.com/android"
+apkpure-dlurl = "https://apkpure.com/google-photos/com.google.android.apps.photos"
+apkcombo-dlurl = "https://apkcombo.com/google-photos/com.google.android.apps.photos"
+
+[GooglePhotos-AkashSriram]
+enabled = true
+pkg-name = "com.google.android.apps.photos"
+app-name = "Google Photos"
+brand = "AkashSriram"
+build-mode = "both"
+preferred-format = "apk"
+patches-version = "both"
+included-patches = "'GmsCore support'"
+patches-source = "Akash-Sriram/morphe-google-photos"
+apkmirror-dlurl = "https://apkmirror.com/apk/google-inc/photos"
+uptodown-dlurl = "https://google-photos.en.uptodown.com/android"
+apkpure-dlurl = "https://apkpure.com/google-photos/com.google.android.apps.photos"
+apkcombo-dlurl = "https://apkcombo.com/google-photos/com.google.android.apps.photos"
+
+[GooglePhotos-AkashSriram-Unclone]
+enabled = true
+pkg-name = "com.google.android.apps.photos"
+app-name = "Google Photos"
+brand = "AkashSriram"
+variant = "Unclone"
+preferred-format = "apk"
+patches-version = "both"
+patcher-args = "-e \"GmsCore support\" -OkeepOfficialPackageName=\"true\""
+patches-source = "Akash-Sriram/morphe-google-photos"
+apkmirror-dlurl = "https://apkmirror.com/apk/google-inc/photos"
+uptodown-dlurl = "https://google-photos.en.uptodown.com/android"
+apkpure-dlurl = "https://apkpure.com/google-photos/com.google.android.apps.photos"
+apkcombo-dlurl = "https://apkcombo.com/google-photos/com.google.android.apps.photos"
+
+
+
+

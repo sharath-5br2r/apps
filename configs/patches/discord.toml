@@ -1,23 +1,37 @@
-cli-type = "lspatch"
-
 [Discord-revenge]
 enabled = true
-patches-source = "revenge-mod/revenge-xposed"
-patches-version = "stable"
-brand = "revenge"
 pkg-name = "com.discord"
 app-name = "Discord"
+brand = "revenge"
+patches-source = "revenge-mod/revenge-xposed"
+cli-source = "JingMatrix/LSPatch"
 apkmirror-dlurl = "https://www.apkmirror.com/apk/discord/discord-chat-for-gamers"
+uptodown-dlurl = "https://discord-chat-for-gamers.en.uptodown.com/android"
 apkcombo-dlurl = "https://apkcombo.com/discord/com.discord"
 
 [Discord-rain]
 enabled = true
-patches-source = "raincord/rainXposed"
-patches-source-host = "codeberg"
-patches-version = "stable"
-brand = "rain"
 pkg-name = "com.discord"
 app-name = "Discord"
+brand = "rain"
+patches-source = "raincord/rainXposed"
+patches-source-host = "codeberg"
+cli-source = "JingMatrix/LSPatch"
 apkmirror-dlurl = "https://www.apkmirror.com/apk/discord/discord-chat-for-gamers"
+uptodown-dlurl = "https://discord-chat-for-gamers.en.uptodown.com/android"
 apkcombo-dlurl = "https://apkcombo.com/discord/com.discord"
+
+[Discord-Venus]
+enabled = true
+pkg-name = "com.discord"
+app-name = "Discord"
+brand = "Venus"
+arch = "all"
+patches-source = "VenusIsJaded/Venus-Patches"
+apkmirror-dlurl = "https://www.apkmirror.com/apk/discord/discord-chat-for-gamers"
+uptodown-dlurl = "https://discord-chat-for-gamers.en.uptodown.com/android"
+apkcombo-dlurl = "https://apkcombo.com/discord/com.discord"
+
+
+
 

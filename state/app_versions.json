@@ -2,9 +2,10 @@
   "_check_only_listed": true,
   "Discord": {
     "keys": [
-      "Discord-NPatch-Revenge"
+      "Discord-revenge",
+      "Discord-rain"
     ],
-    "version": "348.10 - Stable"
+    "version": "358.15 - Stable"
   },
   "Prime Video": {
     "keys": [
@@ -911,5 +912,12 @@
       "TraktTV-IMXEren-Experimental"
     ],
     "version": "3.23.0"
+  },
+  "Instagram": {
+    "keys": [
+      "Instagram-InstaFel",
+      "Instagram-InstaFel-Clone"
+    ],
+    "version": "459.1.0.56.68"
   }
 }
