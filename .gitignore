@@ -1,2 +1,44 @@
 __pycache__/
 .cache/
+.tmp/
+*.apk
+*.zip
+/temp
+/.temp
+/build
+/test*
+/logs
+build.md
+cmpr
+*-temporary-files
+__pycache__/
+build.json*
+/test
+module/maintainer.txt
+config.stable.json
+config.beta.json
+active*.json
+tags_*.json
+changed_sources.json
+error.log
+# Configs & state are NOT tracked on main (pure-code branch): the canonical
+# copies live on the `data` branch — human TOMLs via push_data_configs.sh,
+# generated JSONs via commit_data_branch.sh. Locally they are materialized by
+# .github/scripts/fetch_data_branch.sh and must never be committed here.
+/configs/
+/state/
+configs/patches/merged/
+built_files*.txt
+build_files*.txt
+.updated_pointers
+
+# Local build logs & host-specific tool binaries
+build_log.jsonl*
+build_log.md*
+bin/aapt
+bin/apksigner
+bin/zipalign
+
+# Sensitive files that should never be committed to the repo
+*.keystore*
+.env
