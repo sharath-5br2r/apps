@@ -14,227 +14,134 @@
     "apkmirror-dlurl": "https://www.apkmirror.com/apk/llamalab/automate-llamalab",
     "uptodown-dlurl": "https://automate-beta.en.uptodown.com/android"
   },
-  "DisneyPlus-ajstrick81-AndroidTV": {
-    "patches-source": "ajstrick81/morphe-androidtv-patches",
-    "brand": "ajstrick81",
-    "variant": "Android TV",
-    "arch": "all",
+  "CalcNote-Binarymend-Experimental": {
+    "patches-source": "binarymend/morphe-patches",
+    "brand": "binarymend",
     "enabled": true,
-    "pkg-name": "com.disney.disneyplus",
-    "app-name": "Disney+",
-    "apkmirror-dlurl": "https://www.apkmirror.com/apk/disney/disney-android-tv",
-    "apkpure-dlurl": "https://apkpure.com/disneyplus-app/com.disney.disneyplus",
-    "apkcombo-dlurl": "https://apkcombo.com/disney-plus/com.disney.disneyplus"
-  },
-  "PlutoTV-ajstrick81-AndroidTV-Experimental": {
-    "patches-source": "ajstrick81/morphe-androidtv-patches",
-    "brand": "ajstrick81",
-    "variant": "Android TV",
-    "arch": "all",
-    "enabled": true,
-    "app-name": "PlutoTV",
+    "app-name": "CalcNote",
     "sub-variant": "Experimental",
     "version": "latest",
     "patcher-args": "-f --continue-on-error",
     "skip-patch-app-check": true,
-    "pkg-name": "tv.pluto.android",
-    "apkmirror-dlurl": "https://www.apkmirror.com/apk/pluto-inc/pluto-tv-android-tv",
-    "uptodown-dlurl": "https://pluto-tv.en.uptodown.com/android",
-    "apkpure-dlurl": "https://apkpure.com/pluto-tv-watch-free-movies-tv/tv.pluto.android",
-    "apkcombo-dlurl": "https://apkcombo.com/pluto-tv/tv.pluto.android"
+    "pkg-name": "com.burton999.notecal",
+    "apkmirror-dlurl": "https://www.apkmirror.com/apk/burton999/calcnote-notepad-calculator",
+    "uptodown-dlurl": "https://calcnote-notepad-calculator.en.uptodown.com/android"
   },
-  "Medium-bufferk": {
-    "patches-source": "bufferk/morphe-patches",
-    "brand": "bufferk",
+  "GitHub-Morphe-Hoodles-Stylus-Experimental": {
+    "enable-module-update": true,
+    "cli-type": "morphe",
+    "patch-brand": "Hoodles-Stylus",
+    "patches-source": "'hoo-dles/morphe-patches' 'ch3thanhs/stylus'",
     "enabled": true,
-    "pkg-name": "com.medium.reader",
-    "app-name": "Medium",
-    "apkmirror-dlurl": "https://www.apkmirror.com/apk/a-medium-corporation/medium",
-    "uptodown-dlurl": "https://medium.en.uptodown.com/android",
-    "apkpure-dlurl": "https://apkpure.com/medium/com.medium.reader",
-    "apkcombo-dlurl": "https://apkcombo.com/medium/com.medium.reader"
-  },
-  "GoogleRecorder-DeVanced": {
-    "patches-source": "RookieEnough/De-Vanced",
-    "brand": "DeVanced",
-    "enabled": true,
-    "pkg-name": "com.google.android.apps.recorder",
-    "app-name": "Google Recorder",
-    "build-mode": "both",
-    "arch": "arm64-v8a",
-    "apkmirror-dlurl": "https://www.apkmirror.com/apk/google-inc/google-recorder/",
-    "uptodown-dlurl": "https://opnemer.en.uptodown.com/android",
-    "archive-dlurl": "https://archive.org/download/geologically/apks/com.google.android.apps.recorder"
-  },
-  "GoogleNews-docbt-Experimental": {
-    "patches-source": "docbt/patched-up",
-    "brand": "docbt",
-    "enabled": true,
-    "app-name": "Google News",
+    "app-name": "GitHub",
+    "pkg-name": "com.github.android",
     "sub-variant": "Experimental",
     "version": "latest",
-    "patcher-args": "-f --continue-on-error",
     "skip-patch-app-check": true,
-    "pkg-name": "com.google.android.apps.magazines",
-    "apkmirror-dlurl": "https://www.apkmirror.com/apk/google-inc/google-news/",
-    "uptodown-dlurl": "https://google-play-newsstand.en.uptodown.com/android",
-    "apkpure-dlurl": "https://apkpure.com/google-news-daily-headlines/com.google.android.apps.magazines",
-    "apkcombo-dlurl": "https://apkcombo.com/google-news/com.google.android.apps.magazines"
+    "included-patches": "'AMOLED dark theme' | 'Force system font (including monospace) (GitHub)'",
+    "apkmirror-dlurl": "https://www.apkmirror.com/apk/github/github-2",
+    "apkmirror-example-url": "https://www.apkmirror.com/apk/github/github-2/github-1-202-0-release/"
   },
-  "Wallcraft-Hoodles-Experimental": {
+  "WPSOffice-Hoodles-Experimental": {
     "patches-source": "hoo-dles/morphe-patches",
     "brand": "hoodles",
     "enabled": true,
-    "app-name": "Wallcraft",
+    "app-name": "WPS Office",
     "sub-variant": "Experimental",
     "version": "latest",
     "patcher-args": "-f --continue-on-error",
     "skip-patch-app-check": true,
-    "pkg-name": "com.wallpaperscraft.wallpaper",
-    "uptodown-dlurl": "https://wallpaperscraft.en.uptodown.com/android",
-    "apkmirror-dlurl": "https://www.apkmirror.com/apk/nebuchadnezzar-doo/wallpapers-hd-4k-backgrounds"
+    "arch": "arm64-v8a armeabi-v7a",
+    "pkg-name": "cn.wps.moffice_eng",
+    "uptodown-dlurl": "https://wps-office.en.uptodown.com/android",
+    "apkmirror-dlurl": "https://www.apkmirror.com/apk/wps-software-pte-ltd/wps-office-pdf/"
   },
-  "NovaLauncher-Hoodles-Experimental": {
+  "XRecorder-Hoodles-Experimental": {
     "patches-source": "hoo-dles/morphe-patches",
     "brand": "hoodles",
     "enabled": true,
-    "app-name": "Nova Launcher",
+    "app-name": "XRecorder",
     "sub-variant": "Experimental",
     "version": "latest",
     "patcher-args": "-f --continue-on-error",
     "skip-patch-app-check": true,
     "arch": "all arm64-v8a armeabi-v7a",
-    "pkg-name": "com.teslacoilsw.launcher",
-    "uptodown-dlurl": "https://nova-launcher.en.uptodown.com/android",
-    "apkmirror-dlurl": "https://www.apkmirror.com/apk/instabridge-sweden-ab/nova-launcher"
+    "pkg-name": "videoeditor.videorecorder.screenrecorder",
+    "uptodown-dlurl": "https://videoeditor-videorecorder-screenrecorder.en.uptodown.com/android",
+    "apkmirror-dlurl": "https://www.apkmirror.com/apk/inshot-inc-2/screen-recorder-video-recorder-xrecorder"
   },
-  "AdobeLightroom-Hoodles": {
+  "Goodreads-Hoodles": {
     "patches-source": "hoo-dles/morphe-patches",
     "brand": "hoodles",
     "enabled": true,
-    "app-name": "Adobe Lightroom",
-    "arch": "arm64-v8a",
-    "pkg-name": "com.adobe.lrmobile",
-    "uptodown-dlurl": "https://adobe-lightroom-mobile.en.uptodown.com/android",
-    "apkmirror-dlurl": "https://www.apkmirror.com/apk/adobe/adobe-lightroom/"
+    "app-name": "Goodreads",
+    "pkg-name": "com.goodreads",
+    "uptodown-dlurl": "https://goodreads.en.uptodown.com/android",
+    "apkmirror-dlurl": "https://www.apkmirror.com/apk/goodreads/goodreads"
   },
-  "AdobeAcrobat-Hooman": {
+  "ProjectivyLauncher-hooman-AndroidTV": {
     "patches-source": "arandomhooman/hoomans-morphe-patches",
     "brand": "hooman",
     "enabled": true,
-    "app-name": "Adobe Acrobat",
-    "arch": "all arm64-v8a x86_64",
-    "pkg-name": "com.adobe.reader",
-    "uptodown-dlurl": "https://adobe-reader.en.uptodown.com/android",
-    "apkmirror-dlurl": "https://www.apkmirror.com/apk/adobe/adobe-acrobat/"
+    "pkg-name": "com.spocky.projengmenu",
+    "app-name": "Projectivy Launcher",
+    "variant": "Android TV",
+    "arch": "all arm64-v8a armeabi-v7a",
+    "apkpure-dlurl": "https://apkpure.com/projectivy-launcher/com.spocky.projengmenu",
+    "apkcombo-dlurl": "https://apkcombo.com/projectivy-launcher/com.spocky.projengmenu/"
   },
-  "AdvancedDownloadManager-Hooman": {
+  "Symfonium-Hooman-Experimental": {
     "patches-source": "arandomhooman/hoomans-morphe-patches",
     "brand": "hooman",
     "enabled": true,
-    "app-name": "Advanced Download Manager",
-    "pkg-name": "com.dv.adm",
-    "uptodown-dlurl": "https://advanced-download-manager.en.uptodown.com/android",
-    "apkmirror-dlurl": "https://www.apkmirror.com/apk/admtorrent/advanced-download-manager/"
-  },
-  "Instagram-Piko-Clone": {
-    "enabled": true,
-    "pkg-name": "com.instagram.android",
-    "app-name": "Instagram",
-    "sub-variant": "Clone",
-    "patches-source": "crimera/piko",
-    "patches-version": "both",
-    "brand": "Piko",
-    "build-mode": "apk",
-    "arch": "arm64-v8a x86_64",
-    "included-patches": "'Clone'",
-    "apkmirror-dlurl": "https://www.apkmirror.com/apk/instagram/instagram-instagram",
-    "uptodown-dlurl": "https://instagram.en.uptodown.com/android"
-  },
-  "Letterboxd-mvaishak-Experimental": {
-    "enabled": true,
-    "app-name": "Letterboxd",
+    "app-name": "Symfonium",
     "sub-variant": "Experimental",
     "version": "latest",
     "patcher-args": "-f --continue-on-error",
     "skip-patch-app-check": true,
-    "pkg-name": "com.letterboxd.letterboxd",
-    "patches-source": "mvaishak/letterboxd-morphe-patches",
-    "brand": "mvaishak",
-    "excluded-patches": "'Material You theme'",
-    "apkmirror-dlurl": "https://www.apkmirror.com/apk/letterboxd-limited/letterboxd",
-    "uptodown-dlurl": "https://letterboxd.en.uptodown.com/android",
-    "apkpure-dlurl": "https://apkpure.com/letterboxd/com.letterboxd.letterboxd",
-    "apkcombo-dlurl": "https://apkcombo.com/letterboxd/com.letterboxd.letterboxd"
+    "pkg-name": "app.symfonik.music.player",
+    "uptodown-dlurl": "https://symfonium.en.uptodown.com/android",
+    "apkmirror-dlurl": "https://www.apkmirror.com/apk/tolriq/symfonium-music-player-cast"
   },
-  "BrawlStars-Nulls": {
-    "enable-module-update": true,
-    "patches-source": "none",
-    "patches-source-host": "none",
-    "patch-brand": "Nulls",
-    "cli-type": "none",
-    "cli-source-host": "none",
+  "JioHotstar-Paresh": {
     "enabled": true,
-    "app-name": "Brawl Stars",
+    "pkg-name": "in.startv.hotstar",
+    "app-name": "JioHotstar",
+    "brand": "Paresh",
     "arch": "all",
-    "pkg-name": "daniillnull.nulls.brawlstars",
-    "direct-dlurl": "http://dnull.xyz/latest_bs"
+    "patches-source-host": "gitlab",
+    "patches-source": "Paresh-Maheshwari/paresh-patches",
+    "apkmirror-dlurl": "https://www.apkmirror.com/apk/jiostar-india-private-limited/jiohotstar-4"
   },
-  "LuminaWallpapers-Paresh-Experimental": {
+  "Cricbuzz-Paresh-Experimental": {
     "patches-source": "Paresh-Maheshwari/paresh-patches",
     "patches-source-host": "gitlab",
     "brand": "Paresh",
     "enabled": true,
-    "app-name": "Lumina Wallpapers",
+    "app-name": "Cricbuzz",
     "sub-variant": "Experimental",
     "version": "latest",
     "patcher-args": "-f --continue-on-error",
     "skip-patch-app-check": true,
-    "pkg-name": "com.lumina.wallpapers",
-    "uptodown-dlurl": "https://lumina-walls.en.uptodown.com/android",
-    "apkpure-dlurl": "https://apkpure.com/lumina-wallpapers/com.lumina.wallpapers",
-    "apkcombo-dlurl": "https://apkcombo.com/lumina-wallpapers/com.lumina.wallpapers"
+    "pkg-name": "com.cricbuzz.android",
+    "uptodown-dlurl": "https://cricbuzz-cricket-scores-and-news.en.uptodown.com/android",
+    "apkmirror-dlurl": "https://www.apkmirror.com/apk/cricbuzz-com/cricbuzz-live-cricket-scores-news"
   },
-  "pixiv-Fripe070": {
-    "enabled": true,
-    "pkg-name": "jp.pxv.android",
-    "app-name": "pixiv",
-    "patches-source": "Fripe070/PixivPatches",
-    "brand": "Fripe070",
-    "apkmirror-dlurl": "https://www.apkmirror.com/apk/pixiv-inc/pixiv",
-    "uptodown-dlurl": "https://pixiv.en.uptodown.com/android",
-    "apkpure-dlurl": "https://apkpure.com/pixiv/jp.pxv.android",
-    "apkcombo-dlurl": "https://apkcombo.com/pixiv/jp.pxv.android"
-  },
-  "ProtonVPN-hoodles-Experimental": {
+  "ProtonVPN-Rushiranpise-Experimental": {
     "enabled": true,
     "pkg-name": "ch.protonvpn.android",
     "app-name": "Proton VPN",
-    "patches-source": "hoo-dles/morphe-patches",
-    "brand": "hoodles",
+    "patches-source": "rushiranpise/morphe-patches",
+    "brand": "rushiranpise",
     "sub-variant": "Experimental",
     "version": "latest",
     "skip-patch-app-check": true,
     "patcher-args": "-f --continue-on-error",
     "prefer-dl-mode": "bundle",
     "dpi": "120-640dpi",
-    "apkmirror-dlurl": "https://www.apkmirror.com/apk/proton-technologies-ag/protonvpn-secure-and-free-vpn",
+    "apkmirror-dlurl": "https://www.apkmirror.com/apk/proton-technologies-ag/protonvpn-secure-and-free-vpn/",
     "uptodown-dlurl": "https://protonvpn.en.uptodown.com/android",
     "apkcombo-dlurl": "https://apkcombo.com/proton-vpn/ch.protonvpn.android"
-  },
-  "CapCut-riky-Experimental": {
-    "patches-source": "riky-dev/morphe-patches",
-    "brand": "riky",
-    "enabled": true,
-    "app-name": "CapCut",
-    "sub-variant": "Experimental",
-    "version": "latest",
-    "patcher-args": "-f --continue-on-error",
-    "skip-patch-app-check": true,
-    "pkg-name": "com.lemon.lvoverseas",
-    "apkmirror-dlurl": "https://www.apkmirror.com/apk/bytedance-pte-ltd/capcut",
-    "uptodown-dlurl": "https://viamaker.en.uptodown.com/android",
-    "apkpure-dlurl": "https://apkpure.com/capcut-video-editor/com.lemon.lvoverseas"
   },
   "AmazonShopping-Rushiranpise": {
     "patches-source": "rushiranpise/morphe-patches",
@@ -277,40 +184,17 @@
     "apkmirror-dlurl": "https://www.apkmirror.com/apk/microsoft-corporation/word/",
     "uptodown-dlurl": "https://microsoft-word-preview.en.uptodown.com/android"
   },
-  "Telegram-newuser7171-FOSS": {
-    "enabled": true,
-    "pkg-name": "org.telegram.messenger.web",
-    "app-name": "Telegram",
-    "variant": "FOSS",
-    "patches-source": "newuser7171/telegram-morphe-patches-",
-    "brand": "newuser7171",
-    "uptodown-dlurl": "https://telegram.en.uptodown.com/android",
-    "apkmirror-dlurl": "https://www.apkmirror.com/apk/telegram-fz-llc/telegram-web-version"
-  },
-  "TikTok-Hxreborn": {
-    "enabled": true,
-    "app-name": "TikTok",
-    "pkg-name": "com.zhiliaoapp.musically",
-    "patch-brand": "Hxreborn",
-    "arch": "all arm64-v8a armeabi-v7a",
-    "uptodown-dlurl": "https://tiktok.en.uptodown.com/android",
-    "apkmirror-dlurl": "https://www.apkmirror.com/apk/tiktok-pte-ltd/tik-tok-including-musical-ly",
-    "apkpure-dlurl": "https://apkpure.com/tiktok-app/com.zhiliaoapp.musically",
-    "apkcombo-dlurl": "https://apkcombo.com/tiktok-videos-shop-live/com.zhiliaoapp.musically",
-    "patches-source": "hxreborn/hxreborn-tiktok-patches"
-  },
-  "YouTubeMusic-Morphe": {
+  "YouTubeMusic-Anddea-AMOLED": {
     "enabled": true,
     "pkg-name": "com.google.android.apps.youtube.music",
     "app-name": "YouTube Music",
-    "patches-source": "MorpheApp/morphe-patches",
-    "brand": "Morphe",
-    "patches-version": "both",
+    "patches-source": "anddea/revanced-patches",
+    "brand": "anddea",
+    "variant": "AMOLED",
     "build-mode": "both",
-    "patch-folder": "music",
-    "apkmirror-dlurl": "https://apkmirror.com/apk/google-inc/youtube-music",
+    "arch": "arm64-v8a x86_64 armeabi-v7a x86",
+    "patcher-args": "-e 'Dark theme' -OdarkThemeBackgroundColor=#000000 --continue-on-error",
     "uptodown-dlurl": "https://youtube-music.en.uptodown.com/android",
-    "apkpure-dlurl": "https://apkpure.com/youtube-music/com.google.android.apps.youtube.music",
-    "apkcombo-dlurl": "https://apkcombo.com/youtube-music/com.google.android.apps.youtube.music"
+    "apkmirror-dlurl": "https://apkmirror.com/apk/google-inc/youtube-music"
   }
 }

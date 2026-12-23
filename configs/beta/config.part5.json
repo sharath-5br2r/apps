@@ -1,1 +1,77 @@
-{}
+{
+  "patches-version": "beta",
+  "enable-module-update": true,
+  "Twitter-Piko-MaterialYou": {
+    "enabled": true,
+    "pkg-name": "com.twitter.android",
+    "app-name": "Twitter",
+    "variant": "Material You",
+    "patches-source": "crimera/piko",
+    "patches-version": "both",
+    "build-mode": "both",
+    "brand": "Piko",
+    "included-patches": "'Bring back twitter' 'Dynamic color'",
+    "apkmirror-dlurl": "https://www.apkmirror.com/apk/x-corp/twitter/",
+    "uptodown-dlurl": "https://twitter.en.uptodown.com/android",
+    "apkpure-dlurl": "https://apkpure.com/x-formerly-twitter/com.twitter.android"
+  },
+  "X-Piko-MaterialYou-Experimental": {
+    "enabled": true,
+    "pkg-name": "com.twitter.android",
+    "app-name": "X",
+    "patches-source": "crimera/piko",
+    "brand": "Piko",
+    "variant": "Material You",
+    "sub-variant": "Experimental",
+    "version": "latest",
+    "skip-patch-app-check": true,
+    "included-patches": "'Dynamic Color'",
+    "patcher-args": "-f --continue-on-error",
+    "uptodown-dlurl": "https://twitter.en.uptodown.com/android",
+    "apkmirror-dlurl": "https://www.apkmirror.com/apk/x-corp/twitter/",
+    "apkpure-dlurl": "https://apkpure.com/x-formerly-twitter/com.twitter.android"
+  },
+  "YouTubeMusic-Anddea-AMOLED": {
+    "enabled": true,
+    "pkg-name": "com.google.android.apps.youtube.music",
+    "app-name": "YouTube Music",
+    "patches-source": "anddea/revanced-patches",
+    "brand": "anddea",
+    "variant": "AMOLED",
+    "build-mode": "both",
+    "arch": "arm64-v8a x86_64 armeabi-v7a x86",
+    "patcher-args": "-e 'Dark theme' -OdarkThemeBackgroundColor=#000000 --continue-on-error",
+    "uptodown-dlurl": "https://youtube-music.en.uptodown.com/android",
+    "apkmirror-dlurl": "https://apkmirror.com/apk/google-inc/youtube-music"
+  },
+  "YouTube-Morphe-Experimental": {
+    "enabled": true,
+    "pkg-name": "com.google.android.youtube",
+    "app-name": "YouTube",
+    "patches-source": "MorpheApp/morphe-patches",
+    "brand": "Morphe",
+    "sub-variant": "Experimental",
+    "build-mode": "both",
+    "version": "exp",
+    "included-patches": "'Theme'",
+    "uptodown-dlurl": "https://youtube.en.uptodown.com/android",
+    "apkmirror-dlurl": "https://apkmirror.com/apk/google-inc/youtube",
+    "apkpure-dlurl": "https://apkpure.com/youtube-app/com.google.android.youtube",
+    "apkcombo-dlurl": "https://apkcombo.com/youtube/com.google.android.youtube"
+  },
+  "YouTube-Anddea-AMOLED-Experimental": {
+    "enabled": true,
+    "app-name": "YouTube",
+    "variant": "AMOLED",
+    "sub-variant": "Experimental",
+    "version": "latest",
+    "patcher-args": "-f --continue-on-error",
+    "skip-patch-app-check": true,
+    "pkg-name": "com.google.android.youtube",
+    "patches-source": "anddea/revanced-patches",
+    "brand": "anddea",
+    "included-patches": "'MaterialYou'",
+    "apkmirror-dlurl": "https://apkmirror.com/apk/google-inc/youtube",
+    "uptodown-dlurl": "https://youtube.en.uptodown.com/android"
+  }
+}

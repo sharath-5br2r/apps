@@ -5,27 +5,27 @@
       "Discord-revenge",
       "Discord-rain"
     ],
-    "version": "358.15 - Stable"
+    "version": "352.17 - Stable"
   },
   "Prime Video": {
     "keys": [
       "PrimeVideo-Hoodles-Experimental",
       "PrimeVideo-Hoodles-Shared-Experimental"
     ],
-    "version": "3.0.475"
+    "version": "3.0.485"
   },
   "Amazon Alexa": {
     "keys": [
       "AmazonAlexa-APKSigner-Signed"
     ],
-    "version": "2.2.718227.0"
+    "version": "2.2.739222.0"
   },
   "Adobe Acrobat": {
     "keys": [
       "AdobeAcrobat-Hooman-Experimental",
       "AdobeAcrobat-Rushiranpise-Experimental"
     ],
-    "version": "26.9.1"
+    "version": "26.12.2.52610"
   },
   "Proton VPN": {
     "keys": [
@@ -34,19 +34,19 @@
       "ProtonVPN-Paresh-Experimental",
       "ProtonVPN-Rushiranpise-Experimental"
     ],
-    "version": "5.20.57.0"
+    "version": "5.22.3.0"
   },
   "Speedtest": {
     "keys": [
       "Speedtest-BholeyKaBhakt-Experimental"
     ],
-    "version": "7.1.1"
+    "version": "7.1.6"
   },
   "Bitwarden": {
     "keys": [
       "Bitwarden-Stylus-Experimental"
     ],
-    "version": "2026.9.1-bwpm"
+    "version": "2026.12.0-bwpm"
   },
   "Oxygen Updater": {
     "keys": [
@@ -64,19 +64,19 @@
     "keys": [
       "AmazonIndia-Rushiranpise-Experimental"
     ],
-    "version": "32.18.0.300"
+    "version": "32.21.0.300"
   },
   "GitHub": {
     "keys": [
       "GitHub-Morphe-Hoodles-Stylus-Experimental"
     ],
-    "version": "1.280.0"
+    "version": "1.289.1"
   },
   "Fing": {
     "keys": [
       "Fing-Paresh-Experimental"
     ],
-    "version": "12.13.4"
+    "version": "12.13.7"
   },
   "JioHotstar": {
     "keys": [
@@ -88,7 +88,7 @@
     "keys": [
       "AdvancedDownloadManager-Hooman-Experimental"
     ],
-    "version": "14.0.39"
+    "version": "14.0.45"
   },
   "Flipkart": {
     "keys": [
@@ -101,19 +101,19 @@
       "Gboard-Jasonwu1994-Adobo-Experimental",
       "Gboard-Jasonwu1994-Adobo-Clone-Experimental"
     ],
-    "version": "18.4.1.985164140"
+    "version": "18.8.4.1022711984"
   },
   "Google Maps": {
     "keys": [
       "GoogleMaps-bearinmindcat-Experimental"
     ],
-    "version": "26.40.01.989295350"
+    "version": "26.49.01.1032234246"
   },
   "Google Phone": {
     "keys": [
       "GooglePhone-hooman-Experimental"
     ],
-    "version": "241.0.991235506-go"
+    "version": "250.0.1037633866-pixel2026"
   },
   "Google Photos": {
     "keys": [
@@ -121,53 +121,53 @@
       "GooglePhotos-rushiranpise-Experimental",
       "GooglePhotos-AkashSriram-Experimental"
     ],
-    "version": "7.96.0.996044120"
+    "version": "8.4.0.1038368332"
   },
   "Microsoft Excel": {
     "keys": [
       "MicrosoftExcel-Rushiranpise-Experimental"
     ],
-    "version": "16.0.20527.20034"
+    "version": "16.0.20806.20008"
   },
   "Microsoft Word": {
     "keys": [
       "MicrosoftWord-Rushiranpise-Experimental"
     ],
-    "version": "16.0.20527.20034"
+    "version": "16.0.20806.20008"
   },
   "Moon+ Reader": {
     "keys": [
       "MoonPlusReader-binarymend-Experimental"
     ],
-    "version": "10.5"
+    "version": "10.8"
   },
   "Symfonium": {
     "keys": [
       "Symfonium-binarymend-Experimental",
       "Symfonium-Hooman-Experimental"
     ],
-    "version": "15.1.0"
+    "version": "16.0.0"
   },
   "X": {
     "keys": [
       "X-Piko-Experimental",
       "X-Piko-MaterialYou-Experimental"
     ],
-    "version": "12.33.1-prod.01"
+    "version": "12.54.0-prod.01"
   },
   "YouTube": {
     "keys": [
       "YouTube-Anddea-Experimental",
       "YouTube-Anddea-AMOLED-Experimental"
     ],
-    "version": "21.40.165"
+    "version": "21.51.370"
   },
   "YouTube Music": {
     "keys": [
       "YouTubeMusic-Anddea-Experimental",
       "YouTubeMusic-Anddea-AMOLED-Experimental"
     ],
-    "version": "9.40.51"
+    "version": "9.51.51"
   },
   "Instagram": {
     "keys": [

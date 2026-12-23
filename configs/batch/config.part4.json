@@ -10,213 +10,114 @@
     "uptodown-dlurl": "https://inshorts.en.uptodown.com/android",
     "apkmirror-dlurl": "https://www.apkmirror.com/apk/inshorts-formerly-news-in-shorts/inshorts-news-in-60-words-2/"
   },
-  "AdGuard-rushiranpise-Nightly": {
-    "enabled": true,
-    "pkg-name": "com.adguard.android",
-    "app-name": "AdGuard",
-    "patches-source": "rushiranpise/morphe-patches",
-    "brand": "rushiranpise",
-    "variant": "Nightly",
-    "build-mode": "both",
-    "apkmirror-dlurl": "https://www.apkmirror.com/apk/adguard-software-limited/adguard",
-    "uptodown-dlurl": "https://adguard-for-android.en.uptodown.com/android"
-  },
-  "PrimeVideo-ajstrick81-AndroidTV-Clone-Experimental": {
-    "patches-source": "ajstrick81/morphe-androidtv-patches",
-    "brand": "ajstrick81",
-    "variant": "Android TV",
-    "arch": "armeabi-v7a",
-    "enabled": true,
-    "app-name": "Prime Video",
-    "sub-variant": "Experimental",
-    "version": "latest",
-    "patcher-args": "-f --continue-on-error",
-    "skip-patch-app-check": true,
-    "pkg-name": "com.amazon.amazonvideo.livingroom",
-    "included-patches": "'Clone Prime Video'",
-    "apkmirror-dlurl": "https://www.apkmirror.com/apk/amazon-mobile-llc/prime-video-android-tv-android-tv",
-    "apkpure-dlurl": "https://apkpure.com/prime-video-android-tv/com.amazon.amazonvideo.livingroom",
-    "apkcombo-dlurl": "https://apkcombo.com/prime-video/com.amazon.amazonvideo.livingroom"
-  },
-  "CalcNote-binarymend-Experimental": {
+  "CalcNote-Binarymend": {
     "patches-source": "binarymend/morphe-patches",
     "brand": "binarymend",
     "enabled": true,
     "app-name": "CalcNote",
-    "sub-variant": "Experimental",
-    "version": "latest",
-    "patcher-args": "-f --continue-on-error",
-    "skip-patch-app-check": true,
-    "pkg-name": "com.appumstudios.calcnote",
-    "apkmirror-dlurl": "https://www.apkmirror.com/apk/burton999/calcnote-notepad-calculator",
-    "uptodown-dlurl": "https://calcnote-notepad-calculator.en.uptodown.com/android"
+    "pkg-name": "com.burton999.notecal",
+    "uptodown-dlurl": "https://calcnote-notepad-calculator.en.uptodown.com/android",
+    "apkmirror-dlurl": "https://www.apkmirror.com/apk/burton999/calcnote-notepad-calculator"
   },
-  "JetpackJoyride-Byehi98-Experimental": {
-    "enabled": true,
-    "app-name": "Jetpack Joyride",
-    "sub-variant": "Experimental",
-    "version": "latest",
-    "patcher-args": "-f --continue-on-error",
-    "skip-patch-app-check": true,
-    "pkg-name": "com.halfbrick.jetpackjoyride",
-    "apkmirror-dlurl": "https://www.apkmirror.com/apk/halfbrick-studios/jetpack-joyride/",
-    "uptodown-dlurl": "https://jetpack-joyride.en.uptodown.com/android",
-    "apkmirror-example-url": "https://www.apkmirror.com/apk/halfbrick-studios/jetpack-joyride/jetpack-joyride-1-104-1-release/"
-  },
-  "BraveBrowser-Beta-Dh6k": {
+  "BraveBrowser-Nightly-Dh6k": {
     "patches-source": "dh6k/morphe-patches",
     "brand": "dh6k",
     "enabled": true,
     "app-name": "Brave Browser",
     "patch-brand": "Dh6k",
-    "sub-variant": "Beta",
+    "sub-variant": "Nightly",
     "version": "beta",
     "arch": "arm64-v8a x86_64 armeabi-v7a x86",
-    "pkg-name": "com.brave.browser_beta",
+    "pkg-name": "com.brave.browser_nightly",
     "patcher-args": "--continue-on-error",
     "github-dlurl": "https://github.com/brave/brave-browser/releases",
     "github-asset-regex": "arm64-v8a: BraveMonoarm64\\.apk$ | armeabi-v7a: BraveMonoarm\\.apk$ | x86_64: BraveMonox64\\.apk$ | x86: BraveMonox86\\.apk$",
-    "github-release-name-regex": "^Beta v"
+    "github-release-name-regex": "^Nightly v"
   },
-  "Duolingo-Hoodles": {
+  "GooglePhotos-AkashSriram": {
+    "enabled": true,
+    "pkg-name": "com.google.android.apps.photos",
+    "app-name": "Google Photos",
+    "brand": "AkashSriram",
+    "build-mode": "both",
+    "patches-source": "Akash-Sriram/morphe-google-photos",
+    "apkmirror-dlurl": "https://apkmirror.com/apk/google-inc/photos",
+    "uptodown-dlurl": "https://google-photos.en.uptodown.com/android"
+  },
+  "MerriamWebsterDictionary-Hoodles": {
     "patches-source": "hoo-dles/morphe-patches",
     "brand": "hoodles",
     "enabled": true,
-    "app-name": "Duolingo",
-    "pkg-name": "com.duolingo",
-    "uptodown-dlurl": "https://duolingo.en.uptodown.com/android",
-    "apkmirror-dlurl": "https://www.apkmirror.com/apk/duolingo/duolingo-duolingo"
+    "app-name": "Merriam-Webster Dictionary",
+    "pkg-name": "com.merriamwebster",
+    "uptodown-dlurl": "https://merriam-webster.en.uptodown.com/android",
+    "apkmirror-dlurl": "https://www.apkmirror.com/apk/merriam-webster-inc/dictionary-merriam-webster"
   },
-  "Pandora-Hoodles": {
+  "NiagaraLauncher-Hoodles": {
     "patches-source": "hoo-dles/morphe-patches",
     "brand": "hoodles",
     "enabled": true,
-    "app-name": "Pandora",
-    "pkg-name": "com.pandora.android",
-    "uptodown-dlurl": "https://pandora.en.uptodown.com/android",
-    "apkmirror-dlurl": "https://www.apkmirror.com/apk/pandora/pandora-music-podcasts"
+    "app-name": "Niagara Launcher",
+    "pkg-name": "bitpit.launcher",
+    "uptodown-dlurl": "https://niagara-launcher.en.uptodown.com/android",
+    "apkmirror-dlurl": "https://www.apkmirror.com/apk/mellowdrop-studio/niagara-launcher-%f0%9f%94%b9-fresh-clean"
   },
-  "PrimeVideo-hoodles": {
-    "patches-source": "hoo-dles/morphe-patches",
-    "brand": "hoodles",
-    "enabled": true,
-    "app-name": "Prime Video",
-    "arch": "arm64-v8a armeabi-v7a",
-    "pkg-name": "com.amazon.avod.thirdpartyclient",
-    "apkmirror-dlurl": "https://www.apkmirror.com/apk/amazon-mobile-llc/amazon-prime-video",
-    "uptodown-dlurl": "https://amazon-video.en.uptodown.com/android",
-    "apkpure-dlurl": "https://apkpure.com/prime-video-android-tv/com.amazon.amazonvideo.livingroom",
-    "apkcombo-dlurl": "https://apkcombo.com/prime-video/com.amazon.avod.thirdpartyclient"
-  },
-  "Poweramp-Hooman-Experimental": {
+  "MoneyManager-hooman-Experimental": {
     "patches-source": "arandomhooman/hoomans-morphe-patches",
     "brand": "hooman",
     "enabled": true,
-    "app-name": "Poweramp",
+    "app-name": "Money Manager",
     "sub-variant": "Experimental",
     "version": "latest",
     "patcher-args": "-f --continue-on-error",
     "skip-patch-app-check": true,
-    "arch": "arm64-v8a",
-    "pkg-name": "com.maxmpz.audioplayer",
-    "uptodown-dlurl": "https://poweramp-music-player.en.uptodown.com/android",
-    "apkmirror-dlurl": "https://www.apkmirror.com/apk/max-mp/poweramp/",
-    "apkpure-dlurl": "https://apkpure.com/poweramp-music-player-trial-app/com.maxmpz.audioplayer",
-    "apkcombo-dlurl": "https://apkcombo.com/poweramp/com.maxmpz.audioplayer"
+    "pkg-name": "com.realbyteapps.moneymanagerfree",
+    "apkmirror-dlurl": "https://www.apkmirror.com/apk/realbyte-inc/money-manager-expense-budget",
+    "uptodown-dlurl": "https://money-manager.en.uptodown.com/android"
   },
-  "MicrosoftSwiftKey-Hooman-Experimental": {
+  "MicrosoftSwiftKey-Hooman": {
     "patches-source": "arandomhooman/hoomans-morphe-patches",
     "brand": "hooman",
     "enabled": true,
     "app-name": "Microsoft SwiftKey",
-    "sub-variant": "Experimental",
-    "version": "latest",
-    "patcher-args": "-f --continue-on-error",
-    "skip-patch-app-check": true,
     "pkg-name": "com.touchtype.swiftkey",
+    "skip-patch-app-check": true,
     "uptodown-dlurl": "https://swiftkey-keyboard.en.uptodown.com/android",
     "apkmirror-dlurl": "https://www.apkmirror.com/apk/swiftkey/swiftkey-keyboard"
   },
-  "Instagram-brosssh": {
+  "Instagram-HushGram-Clone": {
     "enabled": true,
     "pkg-name": "com.instagram.android",
     "app-name": "Instagram",
-    "patches-version": "both",
-    "patches-source": "brosssh/morphe-patches",
-    "brand": "brosssh",
+    "patches-source": "SysAdminDoc/HushGram",
+    "brand": "HushGram",
+    "sub-variant": "Clone",
+    "inclusive-patches": true,
     "apkmirror-dlurl": "https://www.apkmirror.com/apk/instagram/instagram-instagram",
     "uptodown-dlurl": "https://instagram.en.uptodown.com/android",
     "archive-dlurl": "https://archive.org/download/geologically/apks/com.instagram.android"
   },
-  "Drofus-Lain": {
-    "patches-source": "kiraio-moe/Lain-Patches",
-    "brand": "Lain",
-    "enabled": true,
-    "app-name": "Drofus",
-    "arch": "arm64-v8a armeabi-v7a",
-    "pkg-name": "com.mixapplications.rufus",
-    "uptodown-dlurl": "https://rufus-unofficial.en.uptodown.com/android",
-    "apkmirror-dlurl": "https://www.apkmirror.com/apk/mixapplications/drofus-iso2usb"
-  },
-  "Messenger-rushiranpise": {
-    "enabled": true,
-    "pkg-name": "com.facebook.orca",
-    "app-name": "Messenger",
-    "patches-source": "rushiranpise/morphe-patches",
-    "brand": "rushiranpise",
-    "excluded-patches": "'Remove Meta AI' 'Hide inbox stories and notes tray' 'Hide inbox subtabs' 'Hide Facebook buttons'",
-    "apkmirror-dlurl": "https://www.apkmirror.com/apk/facebook-2/messenger",
-    "uptodown-dlurl": "https://facebook-messenger.en.uptodown.com/android",
-    "apkpure-dlurl": "https://apkpure.com/facebook-messenger/com.facebook.orca",
-    "apkcombo-dlurl": "https://apkcombo.com/facebook-messenger/com.facebook.orca"
-  },
-  "MXPlayerPro-Paresh": {
+  "Jiohotstar-Paresh": {
     "patches-source": "Paresh-Maheshwari/paresh-patches",
     "patches-source-host": "gitlab",
     "brand": "Paresh",
     "enabled": true,
-    "app-name": "MX Player Pro",
-    "arch": "all arm64-v8a armeabi-v7a",
-    "pkg-name": "com.mxtech.videoplayer.pro",
-    "apkmirror-dlurl": "https://www.apkmirror.com/apk/mx-media-entertainment-pte-ltd/mx-player-pro",
-    "uptodown-dlurl": "https://mx-player.en.uptodown.com/android"
+    "app-name": "JioHotstar",
+    "pkg-name": "in.startv.hotstar",
+    "apkmirror-dlurl": "https://www.apkmirror.com/apk/jiostar-india-private-limited/jiohotstar-4/",
+    "apkmirror-example-url": "https://www.apkmirror.com/apk/jiostar-india-private-limited/jiohotstar-4/jiohotstar-26-08-03-2-release/"
   },
-  "Pinterest-binarymend": {
+  "ProtonVPN-hxreborn": {
     "enabled": true,
-    "pkg-name": "com.pinterest",
-    "app-name": "Pinterest",
-    "patches-source": "binarymend/morphe-patches",
-    "brand": "binarymend",
-    "apkmirror-dlurl": "https://www.apkmirror.com/apk/pinterest/pinterest-one-destination-for-a-world-of-inspiration",
-    "uptodown-dlurl": "https://pinterest.en.uptodown.com/android"
-  },
-  "ProtonMail-dhrubonai": {
-    "enabled": true,
-    "pkg-name": "ch.protonmail.android",
-    "app-name": "Proton Mail",
-    "patches-source": "dhrubonai/morphe-patches",
-    "brand": "dhrubonai",
+    "pkg-name": "ch.protonvpn.android",
+    "app-name": "Proton VPN",
+    "patches-source": "hxreborn/morphe-patches",
+    "brand": "hxreborn",
     "prefer-dl-mode": "bundle",
     "dpi": "120-640dpi",
-    "apkmirror-dlurl": "https://apkmirror.com/apk/proton-technologies-ag/protonmail-encrypted-email",
-    "uptodown-dlurl": "https://protonmail.en.uptodown.com/android",
-    "apkpure-dlurl": "https://apkpure.com/proton-mail-encrypted-email/ch.protonmail.android",
-    "apkcombo-dlurl": "https://apkcombo.com/proton-mail/ch.protonmail.android",
-    "archive-dlurl": "https://archive.org/download/geologically/apks/ch.protonmail.android"
-  },
-  "Reddit-Morphe": {
-    "enabled": true,
-    "pkg-name": "com.reddit.frontpage",
-    "app-name": "Reddit",
-    "patches-source": "MorpheApp/morphe-patches",
-    "brand": "Morphe",
-    "patches-version": "both",
-    "build-mode": "both",
-    "apkmirror-dlurl": "https://apkmirror.com/apk/redditinc/reddit",
-    "uptodown-dlurl": "https://reddit-official-app.en.uptodown.com/android",
-    "apkpure-dlurl": "https://apkpure.com/reddit-app/com.reddit.frontpage",
-    "apkcombo-dlurl": "https://apkcombo.com/reddit/com.reddit.frontpage",
-    "archive-dlurl": "https://archive.org/download/geologically/apks/com.reddit.frontpage"
+    "apkmirror-dlurl": "https://www.apkmirror.com/apk/proton-technologies-ag/protonvpn-secure-and-free-vpn",
+    "uptodown-dlurl": "https://protonvpn.en.uptodown.com/android",
+    "apkcombo-dlurl": "https://apkcombo.com/proton-vpn/ch.protonvpn.android"
   },
   "BluetoothKeyboardAndMouse-Rushiranpise": {
     "patches-source": "rushiranpise/morphe-patches",
@@ -255,57 +156,20 @@
     "apkpure-dlurl": "https://apkpure.com/send-files-to-tv-app/com.yablio.sendfilestotv",
     "apkcombo-dlurl": "https://apkcombo.com/send-files-to-tv/com.yablio.sendfilestotv"
   },
-  "Telegram-Aunali321-FOSS": {
+  "X-Piko-MaterialYou-Experimental": {
     "enabled": true,
-    "pkg-name": "org.telegram.messenger.web",
-    "app-name": "Telegram",
-    "variant": "FOSS",
-    "patches-source": "Aunali321/ReVancedExperiments",
-    "cli-type": "revanced",
-    "brand": "Aunali321",
-    "uptodown-dlurl": "https://telegram.en.uptodown.com/android",
-    "apkmirror-dlurl": "https://www.apkmirror.com/apk/telegram-fz-llc/telegram-web-version"
-  },
-  "Telegram-HushTelegram-FOSS-Experimental": {
-    "enabled": true,
-    "app-name": "Telegram",
-    "variant": "FOSS",
+    "pkg-name": "com.twitter.android",
+    "app-name": "X",
+    "patches-source": "crimera/piko",
+    "brand": "Piko",
+    "variant": "Material You",
     "sub-variant": "Experimental",
     "version": "latest",
-    "patcher-args": "-f --continue-on-error",
     "skip-patch-app-check": true,
-    "pkg-name": "org.telegram.messenger.web",
-    "patches-source": "SysAdminDoc/HushTelegram",
-    "brand": "HushTelegram",
-    "apkmirror-dlurl": "https://www.apkmirror.com/apk/telegram-fz-llc/telegram-web-version",
-    "uptodown-dlurl": "https://telegram.en.uptodown.com/android"
-  },
-  "Twitch-ajstrick81-AndroidTV-Experimental": {
-    "enabled": true,
-    "app-name": "Twitch",
-    "variant": "Android TV",
-    "sub-variant": "Experimental",
-    "version": "latest",
+    "included-patches": "'Dynamic Color'",
     "patcher-args": "-f --continue-on-error",
-    "skip-patch-app-check": true,
-    "arch": "all arm64-v8a armeabi-v7a",
-    "pkg-name": "tv.twitch.android.app",
-    "patches-source": "ajstrick81/morphe-androidtv-patches",
-    "brand": "ajstrick81",
-    "apkmirror-dlurl": "https://www.apkmirror.com/apk/twitch-interactive-inc/twitch-android-tv/",
-    "apkpure-dlurl": "https://apkpure.com/twitch-livestream-multiplayer-games-esports-app/tv.twitch.android.app",
-    "apkcombo-dlurl": "https://apkcombo.com/twitch/tv.twitch.android.app"
-  },
-  "YouTube-Anddea": {
-    "enabled": true,
-    "pkg-name": "com.google.android.youtube",
-    "app-name": "YouTube",
-    "patches-source": "anddea/revanced-patches",
-    "brand": "anddea",
-    "build-mode": "both",
-    "included-patches": "'MaterialYou'",
-    "patcher-args": "-e 'Theme' -OdarkThemeBackgroundColor=@android:color/black --continue-on-error",
-    "uptodown-dlurl": "https://youtube.en.uptodown.com/android",
-    "apkmirror-dlurl": "https://apkmirror.com/apk/google-inc/youtube"
+    "uptodown-dlurl": "https://twitter.en.uptodown.com/android",
+    "apkmirror-dlurl": "https://www.apkmirror.com/apk/x-corp/twitter/",
+    "apkpure-dlurl": "https://apkpure.com/x-formerly-twitter/com.twitter.android"
   }
 }

@@ -1,206 +1,123 @@
 {
   "patches-version": "both",
   "enable-module-update": true,
-  "AppSales-Entree3k": {
-    "patches-source": "Entree3k/Morning-Entree-Patches",
-    "brand": "Entree3k",
+  "AdvancedDownloadManager-oyasumi": {
     "enabled": true,
-    "pkg-name": "net.tsapps.appsales",
-    "app-name": "AppSales",
-    "apkmirror-dlurl": "https://www.apkmirror.com/apk/ts-apps/appsales-best-apps-on-sale",
-    "uptodown-dlurl": "https://appsales.en.uptodown.com/android",
-    "apkpure-dlurl": "https://apkpure.com/appsales/net.tsapps.appsales",
-    "apkcombo-dlurl": "https://apkcombo.com/appsales/net.tsapps.appsales"
-  },
-  "Peacock-ajstrick81-AndroidTV": {
-    "patches-source": "ajstrick81/morphe-androidtv-patches",
-    "brand": "ajstrick81",
-    "variant": "Android TV",
+    "pkg-name": "com.dv.adm",
+    "app-name": "Advanced Download Manager",
+    "brand": "oyasumi",
     "arch": "all",
-    "enabled": true,
-    "pkg-name": "com.peacocktv.peacockandroid",
-    "app-name": "Peacock",
-    "apkmirror-dlurl": "https://www.apkmirror.com/apk/peacock-tv-llc/peacock-tv-android-tv",
-    "apkpure-dlurl": "https://apkpure.com/peacock-tv-stream-tv-movies/com.peacocktv.peacockandroid",
-    "apkcombo-dlurl": "https://apkcombo.com/peacock-tv/com.peacocktv.peacockandroid"
+    "patches-source": "dunecache/oyasumi-patches",
+    "apkmirror-dlurl": "https://www.apkmirror.com/apk/admtorrent/advanced-download-manager",
+    "uptodown-dlurl": "https://advanced-download-manager.en.uptodown.com/android",
+    "apkpure-dlurl": "https://apkpure.com/advanced-download-manager-app/com.dv.adm"
   },
-  "MoonPlusReader-binarymend": {
-    "patches-source": "binarymend/morphe-patches",
-    "brand": "binarymend",
+  "BraveBrowser-heval99": {
     "enabled": true,
-    "pkg-name": "com.flyersoft.moonreader",
-    "app-name": "Moon+ Reader",
-    "apkmirror-dlurl": "https://www.apkmirror.com/apk/moon/moon-reader",
-    "uptodown-dlurl": "https://moon-reader.en.uptodown.com/android"
+    "pkg-name": "com.brave.browser",
+    "app-name": "Brave Browser",
+    "brand": "heval99",
+    "patches-source": "heval99/Heval-Morphe-Patches",
+    "included-patches": "'Disable ads' 'Disable telemetry' 'Hide promotional prompts'",
+    "preferred-format": "apkm",
+    "apkmirror-dlurl": "https://www.apkmirror.com/apk/brave-software/brave-browser",
+    "uptodown-dlurl": "https://brave-software-brave.en.uptodown.com/android",
+    "apkpure-dlurl": "https://apkpure.com/brave-browser-private-ads-block/com.brave.browser",
+    "apkcombo-dlurl": "https://apkcombo.com/brave-browser/com.brave.browser",
+    "github-dlurl": "https://github.com/brave/brave-browser",
+    "github-regex": "arm64-v8a: BraveMonoarm64\\.apk | arm-v7a: BraveMonoarm\\.apk"
   },
-  "Vector-Byehi98": {
+  "GooglePhone-hooman": {
+    "patches-source": "arandomhooman/hoomans-morphe-patches",
+    "brand": "hooman",
     "enabled": true,
-    "app-name": "Vector",
-    "pkg-name": "com.nekki.vector",
-    "uptodown-dlurl": "https://vector.en.uptodown.com/android",
-    "apkmirror-dlurl": "https://www.apkmirror.com/apk/nekki/vector/"
+    "pkg-name": "com.google.android.dialer",
+    "app-name": "Google Phone",
+    "build-mode": "both",
+    "apkmirror-dlurl": "https://www.apkmirror.com/apk/google-inc/google-phone",
+    "uptodown-dlurl": "https://google-phone.en.uptodown.com/android",
+    "apkpure-dlurl": "https://apkpure.com/phone-by-google-app/com.google.android.dialer",
+    "apkcombo-dlurl": "https://apkcombo.com/google-phone/com.google.android.dialer"
   },
-  "Strava-DeVanced": {
-    "patches-source": "RookieEnough/De-Vanced",
-    "brand": "DeVanced",
-    "enabled": true,
-    "pkg-name": "com.strava",
-    "app-name": "Strava",
-    "apkcombo-dlurl": "https://apkcombo.com/it/strava/com.strava"
-  },
-  "Facebook-DeVanced": {
-    "enabled": true,
-    "pkg-name": "com.facebook.katana",
-    "app-name": "Facebook",
-    "patches-source": "RookieEnough/De-Vanced",
-    "brand": "DeVanced",
-    "apkmirror-dlurl": "https://www.apkmirror.com/apk/facebook-2/facebook",
-    "uptodown-dlurl": "https://facebook.en.uptodown.com/android",
-    "apkpure-dlurl": "https://apkpure.com/facebook-app/com.facebook.katana",
-    "apkcombo-dlurl": "https://apkcombo.com/facebook/com.facebook.katana"
-  },
-  "IconPacker-hoodles-Experimental": {
+  "SolidExplorer-Hoodles-Experimental": {
     "patches-source": "hoo-dles/morphe-patches",
     "brand": "hoodles",
     "enabled": true,
-    "app-name": "Icon Packer",
+    "app-name": "Solid Explorer",
     "sub-variant": "Experimental",
     "version": "latest",
     "patcher-args": "-f --continue-on-error",
     "skip-patch-app-check": true,
-    "pkg-name": "cn.ommiao.iconpacker"
+    "pkg-name": "pl.solidexplorer2",
+    "uptodown-dlurl": "https://solid-explorer-file-manager.en.uptodown.com/android",
+    "apkmirror-dlurl": "https://www.apkmirror.com/apk/lmicp/solid-explorer-file-manager"
   },
-  "CamScanner-Hoodles-Experimental": {
+  "Ventusky-Hoodles-Experimental": {
     "patches-source": "hoo-dles/morphe-patches",
     "brand": "hoodles",
     "enabled": true,
-    "app-name": "CamScanner",
+    "app-name": "Ventusky",
     "sub-variant": "Experimental",
     "version": "latest",
     "patcher-args": "-f --continue-on-error",
     "skip-patch-app-check": true,
-    "arch": "all arm64-v8a",
-    "pkg-name": "com.intsig.camscanner",
-    "uptodown-dlurl": "https://camscanner-pdf-creator.en.uptodown.com/android",
-    "apkmirror-dlurl": "https://www.apkmirror.com/apk/intsig-pte/camscanner-phone-pdf-creator",
-    "apkmirror-example-url": "https://www.apkmirror.com/apk/intsig-pte/camscanner-phone-pdf-creator/camscanner-scanner-pdf-maker-7-24-0-2608130000-release/"
+    "pkg-name": "cz.ackee.ventusky",
+    "uptodown-dlurl": "https://ventusky-weather-maps-and-radar.en.uptodown.com/android",
+    "apkmirror-dlurl": "https://www.apkmirror.com/apk/ventusky/ventusky-weather-maps-radar"
   },
-  "Rumble-hooman": {
-    "patches-source": "arandomhooman/hoomans-morphe-patches",
-    "brand": "hooman",
+  "Xodo-Hoodles": {
+    "patches-source": "hoo-dles/morphe-patches",
+    "brand": "hoodles",
     "enabled": true,
-    "pkg-name": "com.rumble.battles",
-    "app-name": "Rumble",
-    "apkmirror-dlurl": "https://www.apkmirror.com/apk/rumble-inc/rumble",
-    "uptodown-dlurl": "https://rumble.en.uptodown.com/android"
-  },
-  "Todoist-hooman": {
-    "patches-source": "arandomhooman/hoomans-morphe-patches",
-    "brand": "hooman",
-    "enabled": true,
-    "pkg-name": "com.todoist",
-    "app-name": "Todoist",
-    "apkmirror-dlurl": "https://www.apkmirror.com/apk/doist/todoist",
-    "apkpure-dlurl": "https://apkpure.com/todoist-to-do-list-planner/com.todoist",
-    "apkcombo-dlurl": "https://apkcombo.com/todoist/com.todoist"
-  },
-  "PocketWhip-hxreborn": {
-    "patches-source": "hxreborn/morphe-patches",
-    "brand": "hxreborn",
-    "enabled": true,
-    "pkg-name": "com.greenstone.pocketwhip",
-    "app-name": "Pocket Whip",
-    "uptodown-dlurl": "https://com-greenstone-pocketwhip.en.uptodown.com/android",
-    "apkpure-dlurl": "https://apkpure.com/pocket-whip-original-whip-app/com.greenstone.pocketwhip",
-    "apkcombo-dlurl": "https://apkcombo.com/pocket-whip-original-whip-app/com.greenstone.pocketwhip"
-  },
-  "Gboard-Jasonwu1994-Adobo-Experimental": {
-    "patches-source": "jasonwu1994/Gboard-patches",
-    "patches-version": "both",
-    "brand": "jasonwu1994",
+    "app-name": "Xodo PDF",
     "arch": "arm64-v8a x86_64 armeabi-v7a x86",
-    "enabled": true,
-    "app-name": "Gboard",
-    "sub-variant": "Experimental",
-    "version": "latest",
-    "patcher-args": "-f --continue-on-error",
-    "skip-patch-app-check": true,
-    "pkg-name": "com.google.android.inputmethod.latin",
-    "included-patches": " | 'Enable clipboard in incognito' 'Enable voice typing in incognito'",
-    "excluded-patches": "'Package Rename' | ",
-    "apkmirror-dlurl": "https://www.apkmirror.com/apk/google-inc/gboard",
-    "apkmirror-example-url": "https://www.apkmirror.com/apk/google-inc/gboard/gboard-the-google-keyboard-17-8-7-939743344-release/"
+    "pkg-name": "com.xodo.pdf.reader",
+    "uptodown-dlurl": "https://xodo-pdf-reader-editor.en.uptodown.com/android",
+    "apkmirror-dlurl": "https://www.apkmirror.com/apk/xodo-technologies-inc/xodo-pdf-reader-editor"
   },
-  "Nuvio-liongalahad-AndroidTV-Experimental": {
-    "patches-source": "liongalahad/nuviotv-morphe-patches",
+  "InShot-hooman": {
+    "patches-source": "arandomhooman/hoomans-morphe-patches",
+    "brand": "hooman",
+    "enabled": true,
+    "pkg-name": "com.camerasideas.instashot",
+    "app-name": "InShot",
+    "apkmirror-dlurl": "https://www.apkmirror.com/apk/inshot-inc/inshot-video-editor-photo-editor",
+    "uptodown-dlurl": "https://inshot-editor.en.uptodown.com/android"
+  },
+  "Instagram-brosssh": {
+    "enabled": true,
+    "pkg-name": "com.instagram.android",
+    "app-name": "Instagram",
     "patches-version": "both",
-    "brand": "liongalahad",
-    "enabled": true,
-    "app-name": "Nuvio",
-    "variant": "Android TV",
-    "sub-variant": "Experimental",
-    "version": "latest",
-    "patcher-args": "-f --continue-on-error",
-    "skip-patch-app-check": true,
-    "pkg-name": "com.nuvio.tv",
-    "included-patches": "'Allow Importing Subs from Local Storage' 'Library Mode Focus Fix' 'Local Downloads' 'Local Media' 'Mark SDH Subtitles' 'Random Episode' 'Remove SDH Annotations' 'Restore Source Selection'",
-    "excluded-patches": "'Side-by-side installation'",
-    "github-dlurl": "https://github.com/NuvioMedia/NuvioTV"
+    "patches-source": "brosssh/morphe-patches",
+    "brand": "brosssh",
+    "apkmirror-dlurl": "https://www.apkmirror.com/apk/instagram/instagram-instagram",
+    "uptodown-dlurl": "https://instagram.en.uptodown.com/android",
+    "archive-dlurl": "https://archive.org/download/geologically/apks/com.instagram.android"
   },
-  "TickTick-Paresh": {
+  "Cricbuzz-Paresh": {
     "patches-source": "Paresh-Maheshwari/paresh-patches",
     "patches-source-host": "gitlab",
     "brand": "Paresh",
     "enabled": true,
-    "pkg-name": "com.ticktick.task",
-    "app-name": "TickTick",
-    "apkmirror-dlurl": "https://www.apkmirror.com/apk/ticktick-limited/ticktick-to-do-list-with-reminder-day-planner",
-    "uptodown-dlurl": "https://ticktick.en.uptodown.com/android",
-    "apkpure-dlurl": "https://apkpure.com/ticktick-to-do-list-calendar/com.ticktick.task",
-    "apkcombo-dlurl": "https://apkcombo.com/ticktick/com.ticktick.task"
+    "app-name": "Cricbuzz",
+    "pkg-name": "com.cricbuzz.android",
+    "uptodown-dlurl": "https://cricbuzz-cricket-scores-and-news.en.uptodown.com/android",
+    "apkmirror-dlurl": "https://www.apkmirror.com/apk/cricbuzz-com/cricbuzz-live-cricket-scores-news"
   },
-  "Fdroid-patchweaver-Experimental": {
-    "enabled": true,
-    "app-name": "F-Droid",
-    "sub-variant": "Experimental",
-    "version": "latest",
-    "patcher-args": "-f --continue-on-error",
-    "skip-patch-app-check": true,
-    "pkg-name": "org.fdroid.fdroid",
-    "patches-source": "ispacecase/patchweaver",
-    "brand": "patchweaver",
-    "apkmirror-dlurl": "https://www.apkmirror.com/apk/f-droid-limited/f-droid",
-    "apkpure-dlurl": "https://apkpure.com/f-droid/org.fdroid.fdroid"
-  },
-  "ChessDotCom-Prathxm-Clone": {
-    "patches-source": "PrathxmOp/Prathxm-Patches",
-    "brand": "Prathxm",
-    "enabled": true,
-    "app-name": "Chess.com",
-    "sub-variant": "Clone",
-    "version": "auto",
-    "pkg-name": "com.chess",
-    "uptodown-dlurl": "https://chess.en.uptodown.com/android",
-    "apkmirror-dlurl": "https://www.apkmirror.com/apk/chess-com/chess-play-learn/",
-    "apkmirror-example-url": "https://www.apkmirror.com/apk/chess-com/chess-play-learn/chess-com-do-you-miss-us-4-10-6-googleplay-release/",
-    "included-patches": "'Clone Chess.com'"
-  },
-  "ProtonVPN-Paresh-Experimental": {
-    "enabled": true,
-    "pkg-name": "ch.protonvpn.android",
-    "app-name": "Proton VPN",
+  "Eyecon-Paresh-Experimental": {
     "patches-source": "Paresh-Maheshwari/paresh-patches",
     "patches-source-host": "gitlab",
     "brand": "Paresh",
+    "enabled": true,
+    "app-name": "Eyecon",
     "sub-variant": "Experimental",
     "version": "latest",
-    "skip-patch-app-check": true,
     "patcher-args": "-f --continue-on-error",
-    "prefer-dl-mode": "bundle",
-    "dpi": "120-640dpi",
-    "apkmirror-dlurl": "https://www.apkmirror.com/apk/proton-technologies-ag/protonvpn-secure-and-free-vpn",
-    "uptodown-dlurl": "https://protonvpn.en.uptodown.com/android",
-    "apkcombo-dlurl": "https://apkcombo.com/proton-vpn/ch.protonvpn.android"
+    "skip-patch-app-check": true,
+    "pkg-name": "com.eyecon.global",
+    "apkmirror-dlurl": "https://www.apkmirror.com/apk/eyecon-phone-dialer-contacts/eyecon-caller-id-spam-block",
+    "uptodown-dlurl": "https://eyecon-phone-dialer-and-cont-eyecon.en.uptodown.com/android"
   },
   "AccuWeather-rushiranpise": {
     "patches-source": "rushiranpise/morphe-patches",
@@ -244,59 +161,31 @@
     "apkpure-dlurl": "https://apkpure.com/ninja-vpn-fast-secure-vpn/app.ninjavpn.android",
     "apkcombo-dlurl": "https://apkcombo.com/ninja-vpn-fast-secure-vpn/app.ninjavpn.android"
   },
-  "AmazonAlexa-APKSigner-Signed": {
-    "enable-module-update": true,
-    "patches-source": "none",
-    "patches-source-host": "none",
-    "patches-version": "dev",
-    "patch-brand": "Signed",
-    "cli-type": "apksigner",
-    "cli-source-host": "none",
+  "Twitter-Piko": {
     "enabled": true,
-    "app-name": "Amazon Alexa",
-    "pkg-name": "com.amazon.dee.app",
-    "prefer-dl-mode": "bundle",
-    "uptodown-dlurl": "https://alexa.en.uptodown.com/android",
-    "apkmirror-dlurl": "https://www.apkmirror.com/apk/amazon-mobile-llc/amazon-alexa/"
-  },
-  "Telegram-Aunali321-FOSS-Experimental": {
-    "enabled": true,
-    "app-name": "Telegram",
-    "variant": "FOSS",
-    "sub-variant": "Experimental",
-    "version": "latest",
-    "patcher-args": "-f --continue-on-error",
-    "skip-patch-app-check": true,
-    "pkg-name": "org.telegram.messenger.web",
-    "cli-type": "revanced",
-    "patches-source": "Aunali321/ReVancedExperiments",
-    "brand": "Aunali321",
-    "apkmirror-dlurl": "https://www.apkmirror.com/apk/telegram-fz-llc/telegram-web-version",
-    "uptodown-dlurl": "https://telegram.en.uptodown.com/android"
-  },
-  "Truecaller-Paresh": {
-    "enabled": true,
-    "pkg-name": "com.truecaller",
-    "app-name": "Truecaller",
-    "patches-source": "Paresh-Maheshwari/paresh-patches",
-    "patches-source-host": "gitlab",
-    "brand": "Paresh",
+    "pkg-name": "com.twitter.android",
+    "app-name": "Twitter",
+    "patches-source": "crimera/piko",
+    "patches-version": "both",
     "build-mode": "both",
-    "apkmirror-dlurl": "https://www.apkmirror.com/apk/true-software-scandinavia-ab/truecaller-caller-id-block",
-    "uptodown-dlurl": "https://truecaller.en.uptodown.com/android",
-    "archive-dlurl": "https://archive.org/download/geologically/apks/com.truecaller"
+    "brand": "Piko",
+    "apkmirror-dlurl": "https://www.apkmirror.com/apk/x-corp/twitter",
+    "uptodown-dlurl": "https://twitter.en.uptodown.com/android",
+    "apkpure-dlurl": "https://apkpure.com/x-formerly-twitter/com.twitter.android"
   },
-  "YouTubeMusic-Anddea-AMOLED": {
+  "YouTube-Morphe-AMOLED": {
     "enabled": true,
-    "pkg-name": "com.google.android.apps.youtube.music",
-    "app-name": "YouTube Music",
-    "patches-source": "anddea/revanced-patches",
-    "brand": "anddea",
+    "pkg-name": "com.google.android.youtube",
+    "app-name": "YouTube",
+    "patches-source": "MorpheApp/morphe-patches",
+    "brand": "Morphe",
     "variant": "AMOLED",
     "build-mode": "both",
-    "arch": "arm64-v8a x86_64 armeabi-v7a x86",
-    "patcher-args": "-e 'Dark theme' -OdarkThemeBackgroundColor=#000000 --continue-on-error",
-    "uptodown-dlurl": "https://youtube-music.en.uptodown.com/android",
-    "apkmirror-dlurl": "https://apkmirror.com/apk/google-inc/youtube-music"
+    "included-patches": "'Theme'",
+    "patcher-args": "-OdarkThemeBackgroundColor=#000000 -OlightThemeBackgroundColor=#FFFFFF",
+    "uptodown-dlurl": "https://youtube.en.uptodown.com/android",
+    "apkmirror-dlurl": "https://apkmirror.com/apk/google-inc/youtube",
+    "apkpure-dlurl": "https://apkpure.com/youtube-app/com.google.android.youtube",
+    "apkcombo-dlurl": "https://apkcombo.com/youtube/com.google.android.youtube"
   }
 }

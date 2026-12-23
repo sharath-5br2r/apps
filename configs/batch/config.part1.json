@@ -10,178 +10,114 @@
     "uptodown-dlurl": "https://automate-beta.en.uptodown.com/android",
     "apkmirror-dlurl": "https://www.apkmirror.com/apk/llamalab/automate-llamalab"
   },
-  "TraktTV-IMXEren": {
-    "patches-source": "IMXEren/mix-patches",
-    "patches-source-host": "gitlab",
-    "brand": "IMXEren",
-    "enabled": true,
-    "pkg-name": "tv.trakt.trakt",
-    "app-name": "trakt.TV",
-    "apkmirror-dlurl": "https://www.apkmirror.com/apk/trakt/trakt",
-    "uptodown-dlurl": "https://trakt.en.uptodown.com/android",
-    "apkpure-dlurl": "https://apkpure.com/trakt-tv-time-to-watch/tv.trakt.trakt",
-    "apkcombo-dlurl": "https://apkcombo.com/trakt-tv-series-et-films/tv.trakt.trakt"
-  },
-  "Netflix-ajstrick81-AndroidTV": {
-    "patches-source": "ajstrick81/morphe-androidtv-patches",
-    "brand": "ajstrick81",
-    "variant": "Android TV",
-    "arch": "armeabi-v7a",
-    "enabled": true,
-    "pkg-name": "com.netflix.ninja",
-    "app-name": "Netflix",
-    "apkmirror-dlurl": "https://www.apkmirror.com/apk/netflix-inc/netflix-android-tv",
-    "uptodown-dlurl": "https://netflix-inc-netflix.en.uptodown.com/android",
-    "apkpure-dlurl": "https://apkpure.com/netflix-android-tv-app/com.netflix.ninja",
-    "apkcombo-dlurl": "https://apkcombo.com/netflix-tv/com.netflix.ninja"
-  },
-  "CalcNote-Binarymend": {
+  "Symfonium-binarymend": {
     "patches-source": "binarymend/morphe-patches",
     "brand": "binarymend",
     "enabled": true,
-    "app-name": "CalcNote",
-    "pkg-name": "com.burton999.notecal",
-    "uptodown-dlurl": "https://calcnote-notepad-calculator.en.uptodown.com/android",
-    "apkmirror-dlurl": "https://www.apkmirror.com/apk/burton999/calcnote-notepad-calculator"
+    "pkg-name": "app.symfonik.music.player",
+    "app-name": "Symfonium",
+    "apkmirror-dlurl": "https://www.apkmirror.com/apk/tolriq/symfonium-music-player-cast",
+    "uptodown-dlurl": "https://symfonium.en.uptodown.com/android",
+    "archive-dlurl": "https://archive.org/download/geologically/apks/app.symfonik.music.player"
   },
-  "SmashHit-Byehi98-Experimental": {
+  "Flipkart-debakarr-Experimental": {
     "enabled": true,
-    "app-name": "Smash Hit",
+    "app-name": "Flipkart",
     "sub-variant": "Experimental",
     "version": "latest",
     "patcher-args": "-f --continue-on-error",
     "skip-patch-app-check": true,
-    "pkg-name": "com.mediocre.smashhit",
-    "apkmirror-dlurl": "https://www.apkmirror.com/apk/mediocre/smash-hit/",
-    "uptodown-dlurl": "https://smash-hit.en.uptodown.com/android"
+    "pkg-name": "com.flipkart.android",
+    "patches-source": "debakarr/morphe-patches",
+    "brand": "debakarr",
+    "included-patches": "'Sort by number of ratings'",
+    "excluded-patches": "'Install alongside original'",
+    "apkmirror-dlurl": "https://www.apkmirror.com/apk/flipkart-inc/flipkart-online-shopping",
+    "apkpure-dlurl": "https://apkpure.com/flipkart-online-shopping-app/com.flipkart.android"
   },
-  "Viber-DeVanced-Experimental": {
-    "patches-source": "RookieEnough/De-Vanced",
-    "brand": "DeVanced",
+  "GooglePhotos-k4z3x0r": {
     "enabled": true,
-    "app-name": "Viber",
-    "sub-variant": "Experimental",
-    "version": "latest",
-    "patcher-args": "-f --continue-on-error",
-    "skip-patch-app-check": true,
-    "pkg-name": "com.viber.voip",
-    "apkmirror-dlurl": "https://www.apkmirror.com/apk/viber-media-s-a-r-l/viber",
-    "archive-dlurl": "https://archive.org/download/geologically/apks/com.viber.voip"
+    "pkg-name": "com.google.android.apps.photos",
+    "app-name": "Google Photos",
+    "brand": "k4z3x0r",
+    "arch": "both",
+    "patches-source": "k4z3x0r/kazexor-patches",
+    "apkmirror-dlurl": "https://apkmirror.com/apk/google-inc/photos",
+    "uptodown-dlurl": "https://google-photos.en.uptodown.com/android",
+    "apkpure-dlurl": "https://apkpure.com/google-photos/com.google.android.apps.photos",
+    "apkcombo-dlurl": "https://apkcombo.com/google-photos/com.google.android.apps.photos"
   },
-  "GitHub-Morphe-Hoodles-Stylus-Experimental": {
-    "enable-module-update": true,
-    "cli-type": "morphe",
-    "patch-brand": "Hoodles-Stylus",
-    "patches-source": "'hoo-dles/morphe-patches' 'ch3thanhs/stylus'",
-    "enabled": true,
-    "app-name": "GitHub",
-    "pkg-name": "com.github.android",
-    "sub-variant": "Experimental",
-    "version": "latest",
-    "skip-patch-app-check": true,
-    "included-patches": "'AMOLED dark theme' | 'Force system font (including monospace) (GitHub)'",
-    "apkmirror-dlurl": "https://www.apkmirror.com/apk/github/github-2",
-    "apkmirror-example-url": "https://www.apkmirror.com/apk/github/github-2/github-1-202-0-release/"
-  },
-  "SmartLauncher6-Hoodles-Experimental": {
+  "PodcastAddict-Hoodles-Experimental": {
     "patches-source": "hoo-dles/morphe-patches",
     "brand": "hoodles",
     "enabled": true,
-    "app-name": "Smart Launcher 6",
+    "app-name": "Podcast Addict",
     "sub-variant": "Experimental",
     "version": "latest",
     "patcher-args": "-f --continue-on-error",
     "skip-patch-app-check": true,
-    "pkg-name": "ginlemon.flowerfree",
-    "uptodown-dlurl": "https://smart-launcher.en.uptodown.com/android",
-    "apkmirror-dlurl": "https://www.apkmirror.com/apk/smart-launcher-team/smart-launcher"
+    "pkg-name": "com.bambuna.podcastaddict",
+    "uptodown-dlurl": "https://podcast-addict.en.uptodown.com/android",
+    "apkmirror-dlurl": "https://www.apkmirror.com/apk/xavier-guillemane/podcast-addict"
   },
-  "MyFitnessPal-Hoodles-Experimental": {
+  "HelloChinese-Hoodles-Experimental": {
     "patches-source": "hoo-dles/morphe-patches",
     "brand": "hoodles",
     "enabled": true,
-    "app-name": "MyFitnessPal",
+    "app-name": "HelloChinese",
     "sub-variant": "Experimental",
     "version": "latest",
     "patcher-args": "-f --continue-on-error",
     "skip-patch-app-check": true,
-    "pkg-name": "com.myfitnesspal.android",
-    "uptodown-dlurl": "https://calorie-counter-myfitnesspal.en.uptodown.com/android",
-    "apkmirror-dlurl": "https://www.apkmirror.com/apk/myfitnesspal-inc/calorie-counter-myfitnesspal"
+    "arch": "arm64-v8a",
+    "pkg-name": "com.hellochinese",
+    "uptodown-dlurl": "https://hellochinese.en.uptodown.com/android",
+    "apkmirror-dlurl": "https://www.apkmirror.com/apk/hellochinese-learn-chinese-mandarin/hellochinese-learn-chinese/"
   },
-  "MoneyManager-hooman": {
+  "BatteryGuru-Hooman": {
     "patches-source": "arandomhooman/hoomans-morphe-patches",
     "brand": "hooman",
     "enabled": true,
-    "pkg-name": "com.realbyteapps.moneymanagerfree",
-    "app-name": "Money Manager",
-    "apkmirror-dlurl": "https://www.apkmirror.com/apk/realbyte-inc/money-manager-expense-budget",
-    "uptodown-dlurl": "https://money-manager.en.uptodown.com/android"
+    "app-name": "Battery Guru",
+    "pkg-name": "com.paget96.batteryguru",
+    "uptodown-dlurl": "https://battery-guru.en.uptodown.com/android",
+    "apkmirror-dlurl": "https://www.apkmirror.com/apk/paget96/battery-guru-health-saver/"
   },
-  "GooglePhone-hooman": {
+  "Tumblr-hooman": {
     "patches-source": "arandomhooman/hoomans-morphe-patches",
     "brand": "hooman",
     "enabled": true,
-    "pkg-name": "com.google.android.dialer",
-    "app-name": "Google Phone",
+    "pkg-name": "com.tumblr",
+    "app-name": "Tumblr",
+    "apkmirror-dlurl": "https://www.apkmirror.com/apk/tumblr-inc/tumblr",
+    "uptodown-dlurl": "https://tumblr.en.uptodown.com/android",
+    "apkpure-dlurl": "https://apkpure.com/tumblr-1-for-android-app/com.tumblr",
+    "apkcombo-dlurl": "https://apkcombo.com/tumblr/com.tumblr"
+  },
+  "Instagram-Piko": {
+    "enabled": true,
+    "pkg-name": "com.instagram.android",
+    "app-name": "Instagram",
+    "patches-source": "crimera/piko",
+    "patches-version": "both",
     "build-mode": "both",
-    "apkmirror-dlurl": "https://www.apkmirror.com/apk/google-inc/google-phone",
-    "uptodown-dlurl": "https://google-phone.en.uptodown.com/android",
-    "apkpure-dlurl": "https://apkpure.com/phone-by-google-app/com.google.android.dialer",
-    "apkcombo-dlurl": "https://apkcombo.com/google-phone/com.google.android.dialer"
+    "brand": "Piko",
+    "arch": "arm64-v8a",
+    "apkmirror-dlurl": "https://www.apkmirror.com/apk/instagram/instagram-instagram",
+    "uptodown-dlurl": "https://instagram.en.uptodown.com/android"
   },
-  "PocketWhip-hxreborn-Experimental": {
-    "patches-source": "hxreborn/morphe-patches",
-    "brand": "hxreborn",
-    "enabled": true,
-    "app-name": "Pocket Whip",
-    "sub-variant": "Experimental",
-    "version": "latest",
-    "patcher-args": "-f --continue-on-error",
-    "skip-patch-app-check": true,
-    "pkg-name": "com.greenstone.pocketwhip",
-    "uptodown-dlurl": "https://com-greenstone-pocketwhip.en.uptodown.com/android",
-    "apkpure-dlurl": "https://apkpure.com/pocket-whip-original-whip-app/com.greenstone.pocketwhip",
-    "apkcombo-dlurl": "https://apkcombo.com/pocket-whip-original-whip-app/com.greenstone.pocketwhip"
-  },
-  "BraveBrowser-Kveld9": {
-    "patches-source": "kveld9/kveld-morphe-patches",
-    "brand": "kveld9",
-    "enabled": true,
-    "app-name": "Brave Browser",
-    "patch-brand": "Kveld9",
-    "arch": "arm64-v8a x86_64 armeabi-v7a x86",
-    "pkg-name": "com.brave.browser",
-    "patcher-args": "--continue-on-error",
-    "github-dlurl": "https://github.com/brave/brave-browser/releases",
-    "github-asset-regex": "arm64-v8a: BraveMonoarm64\\.apk$ | armeabi-v7a: BraveMonoarm\\.apk$ | x86_64: BraveMonox64\\.apk$ | x86: BraveMonox86\\.apk$",
-    "github-release-name-regex": "^Release v"
-  },
-  "MacroDroid-Paresh-Experimental": {
-    "enabled": true,
-    "app-name": "MacroDroid",
-    "sub-variant": "Experimental",
-    "version": "latest",
-    "patcher-args": "-f --continue-on-error",
-    "skip-patch-app-check": true,
-    "pkg-name": "com.arlosoft.macrodroid",
-    "patches-source": "Paresh-Maheshwari/paresh-patches",
-    "patches-source-host": "gitlab",
-    "brand": "Paresh",
-    "apkmirror-dlurl": "https://www.apkmirror.com/apk/arlosoft/macrodroid-device-automation-2",
-    "uptodown-dlurl": "https://macrodroid.en.uptodown.com/android"
-  },
-  "Jiohotstar-Paresh": {
+  "SDMaid-Paresh": {
     "patches-source": "Paresh-Maheshwari/paresh-patches",
     "patches-source-host": "gitlab",
     "brand": "Paresh",
     "enabled": true,
-    "app-name": "JioHotstar",
-    "pkg-name": "in.startv.hotstar",
-    "apkmirror-dlurl": "https://www.apkmirror.com/apk/jiostar-india-private-limited/jiohotstar-4/",
-    "apkmirror-example-url": "https://www.apkmirror.com/apk/jiostar-india-private-limited/jiohotstar-4/jiohotstar-26-08-03-2-release/"
+    "app-name": "SD Maid 2/SE",
+    "pkg-name": "eu.darken.sdmse",
+    "uptodown-dlurl": "https://sd-maid-se.en.uptodown.com/android",
+    "apkmirror-dlurl": "https://www.apkmirror.com/apk/darken/sd-maid-2-se-system-cleaner",
+    "apkmirror-example-url": "https://www.apkmirror.com/apk/darken/sd-maid-2-se-system-cleaner/sd-maid-2-se-system-cleaner-2-0-3-rc0-release"
   },
-  "GooglePhotos-DeVanced-Experimental": {
+  "GooglePhotos-AkashSriram-Experimental": {
     "enabled": true,
     "app-name": "Google Photos",
     "sub-variant": "Experimental",
@@ -189,40 +125,10 @@
     "patcher-args": "-f --continue-on-error",
     "skip-patch-app-check": true,
     "pkg-name": "com.google.android.apps.photos",
-    "patches-source": "RookieEnough/De-Vanced",
-    "brand": "DeVanced",
-    "apkmirror-dlurl": "https://apkmirror.com/apk/google-inc/photos"
-  },
-  "ProtonMail-hxreborn-Experimental": {
-    "enabled": true,
-    "pkg-name": "ch.protonmail.android",
-    "app-name": "Proton Mail",
-    "brand": "hxreborn",
-    "patches-source": "hxreborn/morphe-patches",
-    "sub-variant": "Experimental",
-    "version": "latest",
-    "skip-patch-app-check": true,
-    "patcher-args": "-f --continue-on-error",
-    "prefer-dl-mode": "bundle",
-    "dpi": "120-640dpi",
-    "apkmirror-dlurl": "https://apkmirror.com/apk/proton-technologies-ag/protonmail-encrypted-email",
-    "uptodown-dlurl": "https://protonmail.en.uptodown.com/android",
-    "apkpure-dlurl": "https://apkpure.com/proton-mail-encrypted-email/ch.protonmail.android",
-    "apkcombo-dlurl": "https://apkcombo.com/proton-mail/ch.protonmail.android",
-    "archive-dlurl": "https://archive.org/download/geologically/apks/ch.protonmail.android"
-  },
-  "MicrosoftEdge-quantavil-Experimental": {
-    "patches-source": "quantavil/edge-morphe-patches",
-    "brand": "quantavil",
-    "enabled": true,
-    "app-name": "Microsoft Edge",
-    "sub-variant": "Experimental",
-    "version": "latest",
-    "patcher-args": "-f --continue-on-error",
-    "skip-patch-app-check": true,
-    "pkg-name": "com.microsoft.emmx",
-    "apkmirror-dlurl": "https://www.apkmirror.com/apk/microsoft-corporation/microsoft-edge",
-    "uptodown-dlurl": "https://microsoft-edge.en.uptodown.com/android"
+    "patches-source": "Akash-Sriram/morphe-google-photos",
+    "brand": "AkashSriram",
+    "apkmirror-dlurl": "https://apkmirror.com/apk/google-inc/photos",
+    "uptodown-dlurl": "https://google-photos.en.uptodown.com/android"
   },
   "RAR-rushiranpise": {
     "patches-source": "rushiranpise/morphe-patches",
@@ -260,57 +166,29 @@
     "apkpure-dlurl": "https://apkpure.com/rar-extractor-manager/com.rarlab.rar",
     "apkcombo-dlurl": "https://apkcombo.com/rar/com.rarlab.rar"
   },
-  "SoundCloud-kondratjev-Experimental": {
+  "X-Piko": {
     "enabled": true,
-    "app-name": "SoundCloud",
-    "sub-variant": "Experimental",
-    "version": "latest",
-    "patcher-args": "-f --continue-on-error",
-    "skip-patch-app-check": true,
-    "pkg-name": "com.soundcloud.android",
-    "patches-source": "kondratjev/morphe-patches",
-    "brand": "kondratjev",
-    "apkmirror-dlurl": "https://www.apkmirror.com/apk/soundcloud/soundcloud-soundcloud",
-    "uptodown-dlurl": "https://soundcloud.en.uptodown.com/android",
-    "apkpure-dlurl": "https://apkpure.com/sound-cloud-android-app/com.soundcloud.android",
-    "apkcombo-dlurl": "https://apkcombo.com/soundcloud/com.soundcloud.android"
+    "pkg-name": "com.twitter.android",
+    "app-name": "X",
+    "patches-source": "crimera/piko",
+    "brand": "Piko",
+    "excluded-patches": "'Dynamic Color'",
+    "patcher-args": "--continue-on-error",
+    "uptodown-dlurl": "https://twitter.en.uptodown.com/android",
+    "apkmirror-dlurl": "https://www.apkmirror.com/apk/x-corp/twitter/",
+    "apkpure-dlurl": "https://apkpure.com/x-formerly-twitter/com.twitter.android"
   },
-  "Telegram-newuser7171-GooglePlay-Experimental": {
-    "enabled": true,
-    "app-name": "Telegram",
-    "variant": "Google Play",
-    "sub-variant": "Experimental",
-    "version": "latest",
-    "patcher-args": "-f --continue-on-error",
-    "skip-patch-app-check": true,
-    "pkg-name": "org.telegram.messenger",
-    "patches-source": "newuser7171/telegram-morphe-patches-",
-    "brand": "newuser7171",
-    "apkmirror-dlurl": "https://www.apkmirror.com/apk/telegram-fz-llc/telegram",
-    "uptodown-dlurl": "https://telegram-google-play-version.en.uptodown.com/android"
-  },
-  "Twitch-hooman": {
-    "enabled": true,
-    "pkg-name": "tv.twitch.android.app",
-    "app-name": "Twitch",
-    "patches-source": "arandomhooman/hoomans-morphe-patches",
-    "brand": "hooman",
-    "apkmirror-dlurl": "https://apkmirror.com/apk/twitch-interactive-inc/twitch",
-    "uptodown-dlurl": "https://twitch.en.uptodown.com/android"
-  },
-  "YouTube-Morphe-AMOLED": {
+  "YouTube-Anddea-AMOLED": {
     "enabled": true,
     "pkg-name": "com.google.android.youtube",
     "app-name": "YouTube",
-    "patches-source": "MorpheApp/morphe-patches",
-    "brand": "Morphe",
+    "patches-source": "anddea/revanced-patches",
+    "brand": "anddea",
     "variant": "AMOLED",
     "build-mode": "both",
-    "included-patches": "'Theme'",
-    "patcher-args": "-OdarkThemeBackgroundColor=#000000 -OlightThemeBackgroundColor=#FFFFFF",
+    "included-patches": "'MaterialYou'",
+    "patcher-args": "-e 'Theme' -OdarkThemeBackgroundColor=#000000 -OlightThemeBackgroundColor=#FFFFFF --continue-on-error",
     "uptodown-dlurl": "https://youtube.en.uptodown.com/android",
-    "apkmirror-dlurl": "https://apkmirror.com/apk/google-inc/youtube",
-    "apkpure-dlurl": "https://apkpure.com/youtube-app/com.google.android.youtube",
-    "apkcombo-dlurl": "https://apkcombo.com/youtube/com.google.android.youtube"
+    "apkmirror-dlurl": "https://apkmirror.com/apk/google-inc/youtube"
   }
 }
