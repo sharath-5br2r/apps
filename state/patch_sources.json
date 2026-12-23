@@ -27,8 +27,8 @@
     "stable_date": "2026-12-20T05:26:48Z"
   },
   "MorpheApp/morphe-patches": {
-    "beta": "v2.8.0-dev.1",
-    "beta_date": "2026-12-22T16:42:09Z",
+    "beta": "v2.8.0-dev.2",
+    "beta_date": "2026-12-23T12:46:04Z",
     "blocked": false,
     "host": "github",
     "repo": "MorpheApp/morphe-patches",
@@ -50,8 +50,8 @@
     "blocked": false,
     "host": "github",
     "repo": "RookieEnough/De-Vanced",
-    "stable": "v1.6.7",
-    "stable_date": "2026-12-22T16:49:14Z"
+    "stable": "v1.7.0",
+    "stable_date": "2026-12-23T08:35:48Z"
   },
   "SysAdminDoc/HushGram": {
     "beta": "",
@@ -72,8 +72,8 @@
     "stable_date": "2026-11-03T09:15:56Z"
   },
   "anddea/revanced-patches": {
-    "beta": "v5.0.0-dev.6",
-    "beta_date": "2026-12-22T18:02:10Z",
+    "beta": "v5.0.0-dev.7",
+    "beta_date": "2026-12-23T10:20:50Z",
     "blocked": false,
     "host": "github",
     "repo": "anddea/revanced-patches",
@@ -171,8 +171,8 @@
     "stable_date": "2026-09-30T21:30:22Z"
   },
   "heval99/Heval-Morphe-Patches": {
-    "beta": "v4.0.0-dev.1",
-    "beta_date": "2026-12-22T20:17:48Z",
+    "beta": "v4.0.0-dev.3",
+    "beta_date": "2026-12-23T08:08:48Z",
     "blocked": false,
     "host": "github",
     "repo": "heval99/Heval-Morphe-Patches",
@@ -189,8 +189,8 @@
     "stable_date": "2026-10-04T18:45:44Z"
   },
   "hxreborn/morphe-patches": {
-    "beta": "v1.110.0-dev.7",
-    "beta_date": "2026-12-22T23:00:08Z",
+    "beta": "v1.111.0-dev.1",
+    "beta_date": "2026-12-23T12:57:55Z",
     "blocked": false,
     "host": "github",
     "repo": "hxreborn/morphe-patches",
@@ -216,13 +216,13 @@
     "stable_date": "2026-12-22T01:22:47Z"
   },
   "k4z3x0r/kazexor-patches": {
-    "beta": "v1.160.1-dev.2",
-    "beta_date": "2026-12-22T03:29:47Z",
+    "beta": "v1.163.0-dev.31",
+    "beta_date": "2026-12-23T15:52:14Z",
     "blocked": false,
     "host": "github",
     "repo": "k4z3x0r/kazexor-patches",
-    "stable": "v1.160.0",
-    "stable_date": "2026-12-21T20:23:14Z"
+    "stable": "v1.162.0",
+    "stable_date": "2026-12-23T07:32:33Z"
   },
   "kasimeka/morphe-patches": {
     "beta": "",

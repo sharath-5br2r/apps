@@ -1,72 +1,59 @@
 {
   "patches-version": "beta",
   "enable-module-update": true,
-  "Twitter-Piko": {
+  "MoonPlusReader-hxreborn": {
     "enabled": true,
-    "pkg-name": "com.twitter.android",
-    "app-name": "Twitter",
-    "patches-source": "crimera/piko",
-    "patches-version": "both",
-    "build-mode": "both",
-    "brand": "Piko",
-    "apkmirror-dlurl": "https://www.apkmirror.com/apk/x-corp/twitter",
-    "uptodown-dlurl": "https://twitter.en.uptodown.com/android",
-    "apkpure-dlurl": "https://apkpure.com/x-formerly-twitter/com.twitter.android"
+    "pkg-name": "com.flyersoft.moonreader",
+    "app-name": "Moon+ Reader",
+    "brand": "hxreborn",
+    "arch": "all",
+    "patches-source": "hxreborn/morphe-patches",
+    "apkmirror-dlurl": "https://www.apkmirror.com/apk/moon/moon-reader",
+    "uptodown-dlurl": "https://moon-reader.en.uptodown.com/android",
+    "apkpure-dlurl": "https://apkpure.com/moon-reader/com.flyersoft.moonreader"
   },
-  "X-Piko-Experimental": {
-    "enabled": true,
-    "pkg-name": "com.twitter.android",
-    "app-name": "X",
-    "patches-source": "crimera/piko",
-    "brand": "Piko",
-    "sub-variant": "Experimental",
-    "version": "latest",
-    "skip-patch-app-check": true,
-    "excluded-patches": "'Dynamic Color'",
-    "patcher-args": "-f --continue-on-error",
-    "uptodown-dlurl": "https://twitter.en.uptodown.com/android",
-    "apkmirror-dlurl": "https://www.apkmirror.com/apk/x-corp/twitter/",
-    "apkpure-dlurl": "https://apkpure.com/x-formerly-twitter/com.twitter.android"
-  },
-  "YouTubeMusic-Anddea": {
+  "YouTubeMusic-Morphe-AMOLED-Experimental": {
     "enabled": true,
     "pkg-name": "com.google.android.apps.youtube.music",
     "app-name": "YouTube Music",
-    "patches-source": "anddea/revanced-patches",
-    "brand": "anddea",
+    "patches-source": "MorpheApp/morphe-patches",
+    "brand": "Morphe",
+    "variant": "AMOLED",
+    "sub-variant": "Experimental",
     "build-mode": "both",
     "arch": "arm64-v8a x86_64 armeabi-v7a x86",
-    "patcher-args": "-e 'Dark theme' -OdarkThemeBackgroundColor=@android:color/black --continue-on-error",
+    "version": "exp",
+    "included-patches": "'Theme'",
+    "patcher-args": "-OdarkThemeBackgroundColor=#000000",
     "uptodown-dlurl": "https://youtube-music.en.uptodown.com/android",
-    "apkmirror-dlurl": "https://apkmirror.com/apk/google-inc/youtube-music"
+    "apkmirror-dlurl": "https://apkmirror.com/apk/google-inc/youtube-music",
+    "apkpure-dlurl": "https://apkpure.com/youtube-music/com.google.android.apps.youtube.music",
+    "apkcombo-dlurl": "https://apkcombo.com/youtube-music/com.google.android.apps.youtube.music"
   },
-  "YouTube-Morphe-AMOLED": {
+  "YouTube-Morphe": {
     "enabled": true,
     "pkg-name": "com.google.android.youtube",
     "app-name": "YouTube",
     "patches-source": "MorpheApp/morphe-patches",
     "brand": "Morphe",
-    "variant": "AMOLED",
     "build-mode": "both",
     "included-patches": "'Theme'",
-    "patcher-args": "-OdarkThemeBackgroundColor=#000000 -OlightThemeBackgroundColor=#FFFFFF",
     "uptodown-dlurl": "https://youtube.en.uptodown.com/android",
     "apkmirror-dlurl": "https://apkmirror.com/apk/google-inc/youtube",
     "apkpure-dlurl": "https://apkpure.com/youtube-app/com.google.android.youtube",
     "apkcombo-dlurl": "https://apkcombo.com/youtube/com.google.android.youtube"
   },
-  "YouTube-Anddea-Experimental": {
+  "YouTube-Anddea-AMOLED": {
     "enabled": true,
-    "app-name": "YouTube",
-    "sub-variant": "Experimental",
-    "version": "latest",
-    "patcher-args": "-f --continue-on-error",
-    "skip-patch-app-check": true,
     "pkg-name": "com.google.android.youtube",
+    "app-name": "YouTube",
     "patches-source": "anddea/revanced-patches",
     "brand": "anddea",
+    "variant": "AMOLED",
+    "build-mode": "both",
     "included-patches": "'MaterialYou'",
-    "apkmirror-dlurl": "https://apkmirror.com/apk/google-inc/youtube",
-    "uptodown-dlurl": "https://youtube.en.uptodown.com/android"
+    "patcher-args": "-e 'Theme' -OdarkThemeBackgroundColor=#000000 -OlightThemeBackgroundColor=#FFFFFF --continue-on-error",
+    "uptodown-dlurl": "https://youtube.en.uptodown.com/android",
+    "apkmirror-dlurl": "https://apkmirror.com/apk/google-inc/youtube"
   }
 }
