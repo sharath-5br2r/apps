@@ -66,10 +66,3 @@ jobs:
             tail -n+11 |
             xargs -IID gh api "repos/$GITHUB_REPOSITORY/actions/runs/ID" -X DELETE || :
 
-  trigger_notify_failure:
-    needs: [ deploy ]
-    if: failure()
-    uses: ./.github/workflows/notify.yml
-    with:
-      workflow_name: "Deploy to GitHub Pages"
-    secrets: inherit
