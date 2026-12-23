@@ -1,20 +1,15 @@
 {
   "patches-version": "stable",
   "enable-module-update": true,
-  "ProtonVPN-hoodles-Experimental": {
+  "Instagram-InstaFel": {
     "enabled": true,
-    "pkg-name": "ch.protonvpn.android",
-    "app-name": "Proton VPN",
-    "patches-source": "hoo-dles/morphe-patches",
-    "brand": "hoodles",
-    "sub-variant": "Experimental",
-    "version": "latest",
-    "skip-patch-app-check": true,
-    "patcher-args": "-f --continue-on-error",
-    "prefer-dl-mode": "bundle",
-    "dpi": "120-640dpi",
-    "apkmirror-dlurl": "https://www.apkmirror.com/apk/proton-technologies-ag/protonvpn-secure-and-free-vpn",
-    "uptodown-dlurl": "https://protonvpn.en.uptodown.com/android",
-    "apkcombo-dlurl": "https://apkcombo.com/proton-vpn/ch.protonvpn.android"
+    "pkg-name": "com.instagram.android",
+    "app-name": "Instagram",
+    "patches-source": "instafel/pc-rel",
+    "cli-source": "instafel/p-rel",
+    "brand": "Instafel",
+    "included-patches": "'unlock_developer_options' 'remove_snooze_warning' 'remove_ads' 'amoled_theme' 'instafel'",
+    "dpi": "480dpi nodpi anydpi auto",
+    "apkmirror-dlurl": "https://www.apkmirror.com/apk/instagram/instagram-instagram"
   }
 }

@@ -1,30 +1,31 @@
 {
   "patches-version": "stable",
   "enable-module-update": true,
-  "GooglePhotos-DeVanced": {
+  "Flipkart-debakarr-Experimental": {
     "enabled": true,
-    "pkg-name": "com.google.android.apps.photos",
-    "app-name": "Google Photos",
-    "brand": "DeVanced",
-    "build-mode": "both",
-    "patches-version": "both",
-    "patches-source": "RookieEnough/De-Vanced",
-    "apkmirror-dlurl": "https://apkmirror.com/apk/google-inc/photos"
-  },
-  "ProtonVPN-hxreborn-Experimental": {
-    "enabled": true,
-    "pkg-name": "ch.protonvpn.android",
-    "app-name": "Proton VPN",
-    "patches-source": "hxreborn/morphe-patches",
-    "brand": "hxreborn",
+    "app-name": "Flipkart",
     "sub-variant": "Experimental",
     "version": "latest",
-    "skip-patch-app-check": true,
     "patcher-args": "-f --continue-on-error",
-    "prefer-dl-mode": "bundle",
-    "dpi": "120-640dpi",
-    "apkmirror-dlurl": "https://www.apkmirror.com/apk/proton-technologies-ag/protonvpn-secure-and-free-vpn",
-    "uptodown-dlurl": "https://protonvpn.en.uptodown.com/android",
-    "apkcombo-dlurl": "https://apkcombo.com/proton-vpn/ch.protonvpn.android"
+    "skip-patch-app-check": true,
+    "pkg-name": "com.flipkart.android",
+    "patches-source": "debakarr/morphe-patches",
+    "brand": "debakarr",
+    "included-patches": "'Sort by number of ratings'",
+    "excluded-patches": "'Install alongside original'",
+    "apkmirror-dlurl": "https://www.apkmirror.com/apk/flipkart-inc/flipkart-online-shopping",
+    "apkpure-dlurl": "https://apkpure.com/flipkart-online-shopping-app/com.flipkart.android"
+  },
+  "Instagram-InstaFel-Clone": {
+    "enabled": true,
+    "pkg-name": "com.instagram.android",
+    "app-name": "Instagram",
+    "patches-source": "instafel/pc-rel",
+    "cli-source": "instafel/p-rel",
+    "brand": "Instafel",
+    "variant": "Clone",
+    "included-patches": "'unlock_developer_options' 'remove_snooze_warning' 'remove_ads' 'amoled_theme' 'instafel' 'clone'",
+    "dpi": "480dpi nodpi anydpi auto",
+    "apkmirror-dlurl": "https://www.apkmirror.com/apk/instagram/instagram-instagram"
   }
 }

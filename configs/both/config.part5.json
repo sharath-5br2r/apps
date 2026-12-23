@@ -1,1 +1,15 @@
-{}
+{
+  "patches-version": "both",
+  "enable-module-update": true,
+  "Instagram-InstaFel": {
+    "enabled": true,
+    "pkg-name": "com.instagram.android",
+    "app-name": "Instagram",
+    "patches-source": "instafel/pc-rel",
+    "cli-source": "instafel/p-rel",
+    "brand": "Instafel",
+    "included-patches": "'unlock_developer_options' 'remove_snooze_warning' 'remove_ads' 'amoled_theme' 'instafel'",
+    "dpi": "480dpi nodpi anydpi auto",
+    "apkmirror-dlurl": "https://www.apkmirror.com/apk/instagram/instagram-instagram"
+  }
+}

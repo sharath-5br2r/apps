@@ -1,34 +1,31 @@
 {
   "patches-version": "stable",
   "enable-module-update": true,
-  "GooglePhotos-k4z3x0r-Clone": {
+  "Discord-rain": {
     "enabled": true,
-    "pkg-name": "com.google.android.apps.photos",
-    "app-name": "Google Photos",
-    "brand": "k4z3x0r",
-    "variant": "Clone",
-    "arch": "both",
-    "patches-source": "k4z3x0r/kazexor-patches",
-    "included-patches": "'Install beside stock Photos (Clone)'",
-    "apkmirror-dlurl": "https://apkmirror.com/apk/google-inc/photos",
-    "uptodown-dlurl": "https://google-photos.en.uptodown.com/android",
-    "apkpure-dlurl": "https://apkpure.com/google-photos/com.google.android.apps.photos",
-    "apkcombo-dlurl": "https://apkcombo.com/google-photos/com.google.android.apps.photos"
+    "pkg-name": "com.discord",
+    "app-name": "Discord",
+    "brand": "rain",
+    "patches-source": "raincord/rainXposed",
+    "patches-source-host": "codeberg",
+    "cli-source": "JingMatrix/LSPatch",
+    "apkmirror-dlurl": "https://www.apkmirror.com/apk/discord/discord-chat-for-gamers",
+    "uptodown-dlurl": "https://discord-chat-for-gamers.en.uptodown.com/android",
+    "apkcombo-dlurl": "https://apkcombo.com/discord/com.discord"
   },
-  "ProtonVPN-Rushiranpise-Experimental": {
-    "enabled": true,
-    "pkg-name": "ch.protonvpn.android",
-    "app-name": "Proton VPN",
+  "AdobeAcrobat-Rushiranpise-Experimental": {
     "patches-source": "rushiranpise/morphe-patches",
     "brand": "rushiranpise",
+    "enabled": true,
+    "app-name": "Adobe Acrobat",
     "sub-variant": "Experimental",
     "version": "latest",
-    "skip-patch-app-check": true,
     "patcher-args": "-f --continue-on-error",
-    "prefer-dl-mode": "bundle",
-    "dpi": "120-640dpi",
-    "apkmirror-dlurl": "https://www.apkmirror.com/apk/proton-technologies-ag/protonvpn-secure-and-free-vpn/",
-    "uptodown-dlurl": "https://protonvpn.en.uptodown.com/android",
-    "apkcombo-dlurl": "https://apkcombo.com/proton-vpn/ch.protonvpn.android"
+    "skip-patch-app-check": true,
+    "arch": "all arm64-v8a x86_64",
+    "pkg-name": "com.adobe.reader",
+    "uptodown-dlurl": "https://adobe-reader.en.uptodown.com/android",
+    "apkmirror-dlurl": "https://www.apkmirror.com/apk/adobe/adobe-acrobat",
+    "custom-microg-patches": "'None'"
   }
 }

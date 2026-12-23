@@ -1,16 +1,18 @@
 {
   "patches-version": "stable",
   "enable-module-update": true,
-  "GooglePhotos-DeVanced-Experimental": {
+  "AdobeAcrobat-Hooman-Experimental": {
+    "patches-source": "arandomhooman/hoomans-morphe-patches",
+    "brand": "hooman",
     "enabled": true,
-    "app-name": "Google Photos",
+    "app-name": "Adobe Acrobat",
     "sub-variant": "Experimental",
     "version": "latest",
     "patcher-args": "-f --continue-on-error",
     "skip-patch-app-check": true,
-    "pkg-name": "com.google.android.apps.photos",
-    "patches-source": "RookieEnough/De-Vanced",
-    "brand": "DeVanced",
-    "apkmirror-dlurl": "https://apkmirror.com/apk/google-inc/photos"
+    "arch": "all arm64-v8a x86_64",
+    "pkg-name": "com.adobe.reader",
+    "uptodown-dlurl": "https://adobe-reader.en.uptodown.com/android",
+    "apkmirror-dlurl": "https://www.apkmirror.com/apk/adobe/adobe-acrobat/"
   }
 }
