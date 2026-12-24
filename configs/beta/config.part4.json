@@ -1,20 +1,22 @@
 {
   "patches-version": "beta",
   "enable-module-update": true,
-  "ProtonVPN-hxreborn-Experimental": {
+  "Gboard-Jasonwu1994-Adobo-Clone": {
+    "patches-source": "jasonwu1994/Gboard-patches",
+    "patches-version": "both",
+    "brand": "jasonwu1994",
+    "arch": "arm64-v8a x86_64 armeabi-v7a x86",
     "enabled": true,
-    "pkg-name": "ch.protonvpn.android",
-    "app-name": "Proton VPN",
-    "patches-source": "hxreborn/morphe-patches",
-    "brand": "hxreborn",
-    "sub-variant": "Experimental",
-    "version": "latest",
+    "app-name": "Gboard",
+    "sub-variant": "Clone",
+    "included-patches": " | 'Enable clipboard in incognito' 'Enable voice typing in incognito'",
+    "exclusive-patches": "jkennethcarino/adobo",
+    "excluded-patches": "'Package Rename' | ",
+    "pkg-name": "com.google.android.inputmethod.latin",
     "skip-patch-app-check": true,
     "patcher-args": "-f --continue-on-error",
-    "prefer-dl-mode": "bundle",
-    "dpi": "120-640dpi",
-    "apkmirror-dlurl": "https://www.apkmirror.com/apk/proton-technologies-ag/protonvpn-secure-and-free-vpn",
-    "uptodown-dlurl": "https://protonvpn.en.uptodown.com/android",
-    "apkcombo-dlurl": "https://apkcombo.com/proton-vpn/ch.protonvpn.android"
+    "apkmirror-dlurl": "https://www.apkmirror.com/apk/google-inc/gboard",
+    "apkmirror-example-url": "https://www.apkmirror.com/apk/google-inc/gboard/gboard-the-google-keyboard-17-8-7-939743344-release/",
+    "apkmirror-release-filter": "!(lite|beta)"
   }
 }

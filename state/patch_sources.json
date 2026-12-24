@@ -207,8 +207,8 @@
     "stable_date": "2026-12-06T15:59:27Z"
   },
   "jasonwu1994/Gboard-patches": {
-    "beta": "v5.1.1-dev.1",
-    "beta_date": "2026-12-21T03:03:42Z",
+    "beta": "v5.2.0-dev.1",
+    "beta_date": "2026-12-23T23:59:58Z",
     "blocked": false,
     "host": "github",
     "repo": "jasonwu1994/Gboard-patches",
@@ -216,8 +216,8 @@
     "stable_date": "2026-12-22T01:22:47Z"
   },
   "k4z3x0r/kazexor-patches": {
-    "beta": "v1.163.0-dev.38",
-    "beta_date": "2026-12-23T17:51:28Z",
+    "beta": "v1.163.0-dev.40",
+    "beta_date": "2026-12-23T23:02:13Z",
     "blocked": false,
     "host": "github",
     "repo": "k4z3x0r/kazexor-patches",
