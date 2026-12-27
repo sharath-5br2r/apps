@@ -1,4 +1,6 @@
 [AmazonIndia-Rushiranpise]
+patches-source = "rushiranpise/morphe-patches"
+brand = "rushiranpise"
 enabled = true
 app-name = "Amazon India"
 pkg-name = "in.amazon.mShop.android.shopping"
@@ -11,6 +13,8 @@ custom-microg-patches = "'None'"
 arch = "all arm64-v8a armeabi-v7a"
 
 [AmazonIndia-Rushiranpise-Experimental]
+patches-source = "rushiranpise/morphe-patches"
+brand = "rushiranpise"
 enabled = true
 app-name = "Amazon India"
 sub-variant = "Experimental"

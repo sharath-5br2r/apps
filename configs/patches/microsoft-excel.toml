@@ -1,4 +1,6 @@
 [MicrosoftExcel-Rushiranpise]
+patches-source = "rushiranpise/morphe-patches"
+brand = "rushiranpise"
 enabled = true
 app-name = "Microsoft Excel"
 custom-microg-patches = "'None'"
@@ -9,6 +11,8 @@ uptodown-dlurl = "https://microsoft-excel-preview.en.uptodown.com/android"
 apkmirror-dlurl = "https://www.apkmirror.com/apk/microsoft-corporation/excel/"
 
 [MicrosoftExcel-Rushiranpise-Experimental]
+patches-source = "rushiranpise/morphe-patches"
+brand = "rushiranpise"
 enabled = true
 app-name = "Microsoft Excel"
 sub-variant = "Experimental"

@@ -56,6 +56,7 @@ github-dlurl = "https://github.com/brave/brave-browser"
 github-regex = 'arm64-v8a: BraveMonoarm64\.apk | arm-v7a: BraveMonoarm\.apk'
 
 [BraveBrowser-Beta-Dh6k]
+brand = "dh6k"
 enabled = true
 app-name = "Brave Browser"
 patch-brand = "Dh6k"

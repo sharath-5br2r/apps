@@ -20,6 +20,8 @@ uptodown-dlurl = "https://moon-reader.en.uptodown.com/android"
 apkpure-dlurl = "https://apkpure.com/moon-reader/com.flyersoft.moonreader"
 
 [MoonPlusReader-binarymend-Experimental]
+patches-source = "binarymend/morphe-patches"
+brand = "binarymend"
 enabled = true
 app-name = "Moon+ Reader"
 sub-variant = "Experimental"

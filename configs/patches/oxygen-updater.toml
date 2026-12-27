@@ -1,4 +1,6 @@
 [OxygenUpdater-Rushiranpise]
+patches-source = "rushiranpise/morphe-patches"
+brand = "rushiranpise"
 enabled = true
 app-name = "Oxygen Updater"
 custom-microg-patches = "'None'"
@@ -7,6 +9,8 @@ github-dlurl = "https://github.com/oxygen-updater/os-updater"
 github-asset-regex = "Oxygen\\.Updater\\.{version}\\.apk"
 
 [OxygenUpdater-Rushiranpise-Experimental]
+patches-source = "rushiranpise/morphe-patches"
+brand = "rushiranpise"
 enabled = true
 app-name = "Oxygen Updater"
 sub-variant = "Experimental"

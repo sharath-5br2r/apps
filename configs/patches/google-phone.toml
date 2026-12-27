@@ -23,6 +23,8 @@ apkpure-dlurl = "https://apkpure.com/phone-by-google-app/com.google.android.dial
 apkcombo-dlurl = "https://apkcombo.com/google-phone/com.google.android.dialer"
 
 [GooglePhone-hooman-Experimental]
+patches-source = "arandomhooman/hoomans-morphe-patches"
+brand = "hooman"
 enabled = true
 app-name = "Google Phone"
 sub-variant = "Experimental"

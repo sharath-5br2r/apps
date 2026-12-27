@@ -1,4 +1,7 @@
 [Fing-Paresh]
+patches-source = "Paresh-Maheshwari/paresh-patches"
+patches-source-host = "gitlab"
+brand = "Paresh"
 enabled = true
 app-name = "Fing"
 pkg-name = "com.overlook.android.fing"
@@ -6,6 +9,9 @@ uptodown-dlurl = "https://fing-network-tools.en.uptodown.com/android"
 apkmirror-dlurl = "https://www.apkmirror.com/apk/fing-limited/fing-network-tools"
 
 [Fing-Paresh-Experimental]
+patches-source = "Paresh-Maheshwari/paresh-patches"
+patches-source-host = "gitlab"
+brand = "Paresh"
 enabled = true
 app-name = "Fing"
 sub-variant = "Experimental"

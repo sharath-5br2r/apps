@@ -1,4 +1,6 @@
 [Symfonium-binarymend]
+patches-source = "binarymend/morphe-patches"
+brand = "binarymend"
 enabled = true
 pkg-name = "app.symfonik.music.player"
 app-name = "Symfonium"
@@ -7,6 +9,8 @@ uptodown-dlurl = "https://symfonium.en.uptodown.com/android"
 archive-dlurl = "https://archive.org/download/geologically/apks/app.symfonik.music.player"
 
 [Symfonium-binarymend-Experimental]
+patches-source = "binarymend/morphe-patches"
+brand = "binarymend"
 enabled = true
 app-name = "Symfonium"
 sub-variant = "Experimental"
@@ -19,6 +23,8 @@ uptodown-dlurl = "https://symfonium.en.uptodown.com/android"
 archive-dlurl = "https://archive.org/download/geologically/apks/app.symfonik.music.player"
 
 [Symfonium-Hooman]
+patches-source = "arandomhooman/hoomans-morphe-patches"
+brand = "hooman"
 enabled = true
 app-name = "Symfonium"
 pkg-name = "app.symfonik.music.player"
@@ -26,6 +32,8 @@ uptodown-dlurl = "https://symfonium.en.uptodown.com/android"
 apkmirror-dlurl = "https://www.apkmirror.com/apk/tolriq/symfonium-music-player-cast"
 
 [Symfonium-Hooman-Experimental]
+patches-source = "arandomhooman/hoomans-morphe-patches"
+brand = "hooman"
 enabled = true
 app-name = "Symfonium"
 sub-variant = "Experimental"

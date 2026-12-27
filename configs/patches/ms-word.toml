@@ -21,6 +21,8 @@ uptodown-dlurl = "https://microsoft-word.en.uptodown.com/windows"
 apkpure-dlurl = "https://apkpure.com/microsoft-word-edit-documents/com.microsoft.office.word"
 
 [MicrosoftWord-Rushiranpise]
+patches-source = "rushiranpise/morphe-patches"
+brand = "rushiranpise"
 enabled = true
 app-name = "Microsoft Word"
 custom-microg-patches = "'None'"
@@ -31,6 +33,8 @@ uptodown-dlurl = "https://microsoft-word-preview.en.uptodown.com/android"
 apkmirror-dlurl = "https://www.apkmirror.com/apk/microsoft-corporation/word/"
 
 [MicrosoftWord-Rushiranpise-Experimental]
+patches-source = "rushiranpise/morphe-patches"
+brand = "rushiranpise"
 enabled = true
 app-name = "Microsoft Word"
 sub-variant = "Experimental"

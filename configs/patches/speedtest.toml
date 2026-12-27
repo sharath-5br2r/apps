@@ -1,4 +1,6 @@
 [Speedtest-BholeyKaBhakt]
+patches-source = "BholeyKaBhakt/revanced-patches-xtra"
+brand = "BholeyKaBhakt"
 enabled = true
 app-name = "Speedtest"
 pkg-name = "org.zwanoo.android.speedtest"
@@ -7,6 +9,8 @@ uptodown-dlurl = "https://speedtest-net-mobile.en.uptodown.com/android"
 apkmirror-dlurl = "https://www.apkmirror.com/apk/ookla/speedtest"
 
 [Speedtest-BholeyKaBhakt-Experimental]
+patches-source = "BholeyKaBhakt/revanced-patches-xtra"
+brand = "BholeyKaBhakt"
 enabled = true
 app-name = "Speedtest"
 pkg-name = "org.zwanoo.android.speedtest"

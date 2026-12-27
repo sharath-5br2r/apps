@@ -1,4 +1,7 @@
 [Gboard-Jasonwu1994-Adobo]
+patches-source = "jasonwu1994/Gboard-patches"
+patches-version = "both"
+brand = "jasonwu1994"
 enabled = true
 app-name = "Gboard"
 build-mode = "both"
@@ -14,6 +17,9 @@ apkmirror-example-url = "https://www.apkmirror.com/apk/google-inc/gboard/gboard-
 apkmirror-release-filter = "!(lite|beta)"
 
 [Gboard-Jasonwu1994-Adobo-Clone]
+patches-source = "jasonwu1994/Gboard-patches"
+patches-version = "both"
+brand = "jasonwu1994"
 enabled = true
 app-name = "Gboard"
 sub-variant = "Clone"
@@ -29,6 +35,9 @@ apkmirror-example-url = "https://www.apkmirror.com/apk/google-inc/gboard/gboard-
 apkmirror-release-filter = "!(lite|beta)"
 
 [Gboard-Jasonwu1994-Adobo-Experimental]
+patches-source = "jasonwu1994/Gboard-patches"
+patches-version = "both"
+brand = "jasonwu1994"
 enabled = true
 app-name = "Gboard"
 sub-variant = "Experimental"
@@ -43,6 +52,9 @@ apkmirror-dlurl = "https://www.apkmirror.com/apk/google-inc/gboard"
 apkmirror-example-url = "https://www.apkmirror.com/apk/google-inc/gboard/gboard-the-google-keyboard-17-8-7-939743344-release/"
 
 [Gboard-Jasonwu1994-Adobo-Clone-Experimental]
+patches-source = "jasonwu1994/Gboard-patches"
+patches-version = "both"
+brand = "jasonwu1994"
 enabled = true
 app-name = "Gboard"
 sub-variant = "Experimental"

@@ -10,6 +10,8 @@ uptodown-dlurl = "https://advanced-download-manager.en.uptodown.com/android"
 apkpure-dlurl = "https://apkpure.com/advanced-download-manager-app/com.dv.adm"
 
 [AdvancedDownloadManager-Hooman]
+patches-source = "arandomhooman/hoomans-morphe-patches"
+brand = "hooman"
 enabled = true
 app-name = "Advanced Download Manager"
 pkg-name = "com.dv.adm"
@@ -17,6 +19,8 @@ uptodown-dlurl = "https://advanced-download-manager.en.uptodown.com/android"
 apkmirror-dlurl = "https://www.apkmirror.com/apk/admtorrent/advanced-download-manager/"
 
 [AdvancedDownloadManager-Hooman-Experimental]
+patches-source = "arandomhooman/hoomans-morphe-patches"
+brand = "hooman"
 enabled = true
 app-name = "Advanced Download Manager"
 sub-variant = "Experimental"

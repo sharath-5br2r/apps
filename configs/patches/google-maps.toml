@@ -39,6 +39,8 @@ apkpure-dlurl = "https://apkpure.com/google-maps-app/com.google.android.apps.map
 apkcombo-dlurl = "https://apkcombo.com/google-maps/com.google.android.apps.maps"
 
 [GoogleMaps-bearinmindcat-Experimental]
+patches-source = "bearinmindcat/morphe-patches"
+brand = "bearinmindcat"
 enabled = true
 app-name = "Google Maps"
 sub-variant = "Experimental"

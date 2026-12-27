@@ -1,4 +1,6 @@
 [AdobeAcrobat-Hooman]
+patches-source = "arandomhooman/hoomans-morphe-patches"
+brand = "hooman"
 enabled = true
 app-name = "Adobe Acrobat"
 arch = "all arm64-v8a x86_64"
@@ -7,6 +9,8 @@ uptodown-dlurl = "https://adobe-reader.en.uptodown.com/android"
 apkmirror-dlurl = "https://www.apkmirror.com/apk/adobe/adobe-acrobat/"
 
 [AdobeAcrobat-Hooman-Experimental]
+patches-source = "arandomhooman/hoomans-morphe-patches"
+brand = "hooman"
 enabled = true
 app-name = "Adobe Acrobat"
 sub-variant = "Experimental"
@@ -19,6 +23,8 @@ uptodown-dlurl = "https://adobe-reader.en.uptodown.com/android"
 apkmirror-dlurl = "https://www.apkmirror.com/apk/adobe/adobe-acrobat/"
 
 [AdobeAcrobat-Rushiranpise]
+patches-source = "rushiranpise/morphe-patches"
+brand = "rushiranpise"
 enabled = true
 app-name = "Adobe Acrobat"
 arch = "all arm64-v8a x86_64"
@@ -28,6 +34,8 @@ apkmirror-dlurl = "https://www.apkmirror.com/apk/adobe/adobe-acrobat"
 custom-microg-patches = "'None'"
 
 [AdobeAcrobat-Rushiranpise-Experimental]
+patches-source = "rushiranpise/morphe-patches"
+brand = "rushiranpise"
 enabled = true
 app-name = "Adobe Acrobat"
 sub-variant = "Experimental"

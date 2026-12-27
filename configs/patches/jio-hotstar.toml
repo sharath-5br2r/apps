@@ -9,6 +9,9 @@ patches-source = "Paresh-Maheshwari/paresh-patches"
 apkmirror-dlurl = "https://www.apkmirror.com/apk/jiostar-india-private-limited/jiohotstar-4"
 
 [Jiohotstar-Paresh]
+patches-source = "Paresh-Maheshwari/paresh-patches"
+patches-source-host = "gitlab"
+brand = "Paresh"
 enabled = true
 app-name = "JioHotstar"
 pkg-name = "in.startv.hotstar"
@@ -16,6 +19,9 @@ apkmirror-dlurl = "https://www.apkmirror.com/apk/jiostar-india-private-limited/j
 apkmirror-example-url = "https://www.apkmirror.com/apk/jiostar-india-private-limited/jiohotstar-4/jiohotstar-26-08-03-2-release/"
 
 [Jiohotstar-Paresh-Experimental]
+patches-source = "Paresh-Maheshwari/paresh-patches"
+patches-source-host = "gitlab"
+brand = "Paresh"
 enabled = true
 app-name = "JioHotstar"
 sub-variant = "Experimental"

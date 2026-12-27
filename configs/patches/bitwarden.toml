@@ -1,4 +1,8 @@
 [Bitwarden-Stylus-Experimental]
+enable-module-update = true
+patches-source = "ch3thanhs/stylus"
+patch-brand = "Stylus"
+cli-type = "morphe"
 enabled = true
 app-name = "Bitwarden"
 sub-variant = "Experimental"
