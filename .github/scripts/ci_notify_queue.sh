@@ -383,7 +383,7 @@ for gid in $ordered_gids; do
 			continue
 		fi
 		akey="${gid}|${key}"
-		GROUP_BLOCKS+=("${APP_HEAD_TXT[$akey]}${NL}  ╰ Arch: ${APP_ARCH[$akey]:-arm-v7a, arm64-v8a} · Channel: ${APP_CH[$akey]}")
+		GROUP_BLOCKS+=("${APP_HEAD_TXT[$akey]}${NL}  ╰ Arch: ${APP_ARCH[$akey]:-armeabi-v7a, arm64-v8a} · Channel: ${APP_CH[$akey]}")
 	done <<<"$(printf '%s' "${GROUP_KEYS[$gid]}" | sed '/^$/d' | LC_ALL=C sort -u)"
 
 	# The whole group travels together when it fits: a send must not open mid-group, and

@@ -58,8 +58,11 @@ drop() { grep -qxF -- "$2" <<<"$3" && fail "$1: still carries $2"; }
 [ "$(_striplibs_keep_of_arch arm-v7a)" = "armeabi-v7a" ] || fail "keep arm-v7a spelling"
 [ "$(_striplibs_keep_of_arch x86)" = "x86" ] || fail "keep x86"
 [ "$(_striplibs_keep_of_arch x86_64)" = "x86_64" ] || fail "keep x86_64"
-[ "$(_striplibs_keep_of_arch all)" = "arm64-v8a,armeabi-v7a" ] || fail "keep all = arm pair"
-[ "$(_striplibs_keep_of_arch universal)" = "arm64-v8a,armeabi-v7a" ] || fail "keep universal"
+[ "$(_striplibs_keep_of_arch all)" = "arm64-v8a,armeabi-v7a,x86_64,x86" ] || fail "keep all = all ABIs"
+[ "$(_striplibs_keep_of_arch universal)" = "arm64-v8a,armeabi-v7a,x86_64,x86" ] || fail "keep universal"
+[ "$(_striplibs_keep_of_arch arm_both)" = "arm64-v8a,armeabi-v7a" ] || fail "keep arm_both"
+[ "$(_striplibs_keep_of_arch x86_both)" = "x86_64,x86" ] || fail "keep x86_both"
+[ "$(_striplibs_keep_of_arch 64bit_only)" = "arm64-v8a,x86_64" ] || fail "keep 64bit_only"
 [ "$(_striplibs_keep_of_arch ARM64)" = "arm64-v8a" ] || fail "keep arch alias"
 
 # --- per-arch verdicts, pinned literally ---
@@ -68,7 +71,7 @@ declare -A KEEPS=([arm64-v8a]='lib/arm64-v8a/libso.so ./lib/arm64-v8a/libroot.so
 	[arm-v7a]='lib/armeabi-v7a/libso.so'
 	[x86]='lib/x86/libso.so lib/x86/sub/deep.so'
 	[x86_64]='lib/x86_64/libso.so'
-	[all]='lib/arm64-v8a/libso.so ./lib/arm64-v8a/libroot.so lib/armeabi-v7a/libso.so')
+	[all]='lib/arm64-v8a/libso.so ./lib/arm64-v8a/libroot.so lib/armeabi-v7a/libso.so lib/x86/libso.so lib/x86/sub/deep.so lib/x86_64/libso.so')
 
 for arch in arm64-v8a arm-v7a x86 x86_64 all; do
 	out="out_$arch.apk"

@@ -2151,13 +2151,18 @@ _abi_token_of_arch() { # $1=build arch
 # patcher's own strip can never state different decisions. A concrete arch keeps its own
 # ABI. The catch-all arches mean "arm universal": an all build carries no x86 ABI
 # whichever artifact format the vendor shipped, because publishing x86 is a separate
-# decision, not a side effect of the download source.
+# The catch-all arches keep all four ABIs (arm64-v8a,armeabi-v7a,x86_64,x86);
+# arm_both/x86_both/64bit_only select narrower ABI pairs. arm-v7a is kept only
+# as a compatibility alias for armeabi-v7a.
 _striplibs_keep_of_arch() { # $1=build arch
 	case "${1,,}" in
 		arm64-v8a | arm64) echo "arm64-v8a" ;;
-		arm-v7a | armeabi-v7a | arm) echo "armeabi-v7a" ;;
+		armeabi-v7a | arm-v7a | arm) echo "armeabi-v7a" ;;
 		x86_64) echo "x86_64" ;;
 		x86) echo "x86" ;;
+		arm_both) echo "arm64-v8a,armeabi-v7a" ;;
+		x86_both) echo "x86_64,x86" ;;
+		64bit_only) echo "arm64-v8a,x86_64" ;;
 		*) echo "arm64-v8a,armeabi-v7a,x86_64,x86" ;;
 	esac
 }

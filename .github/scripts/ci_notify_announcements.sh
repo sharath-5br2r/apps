@@ -176,7 +176,7 @@ if [ "${new_count:-0}" -gt 0 ]; then
 		block=$(app_head "$key")
 		if [ -n "$psrc" ]; then block+="${NL}  ╰ Patches: [$(md_clean "$psrc")]($(host_base "$phost")$(md_clean "$psrc"))"; fi
 		if [ -n "$pkg" ]; then block+="${NL}  ╰ Package: \`${pkg}\`"; fi
-		block+="${NL}  ╰ Arch: ${arch:-arm-v7a, arm64-v8a} · Channel: ${ch}"
+		block+="${NL}  ╰ Arch: ${arch:-armeabi-v7a, arm64-v8a} · Channel: ${ch}"
 		new_blocks+="${block}${NL}${NL}"
 	done <<<"$(jqx -r '[.stable[], .beta[]] | unique | .[]' "$NA")"
 fi

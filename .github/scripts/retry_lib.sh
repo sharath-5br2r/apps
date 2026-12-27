@@ -57,7 +57,7 @@ retry_normalize_arch() {
 	local tok=${1:-}
 	tok="${tok,,}"
 	case "$tok" in
-	"" | both) printf 'arm-v7a arm64-v8a\n' ;;
+	"" | both) printf 'armeabi-v7a arm64-v8a\n' ;;
 	all | auto) printf 'all\n' ;;
 	*) printf '%s\n' "$tok" ;;
 	esac
