@@ -146,13 +146,12 @@ jobs:
           RVB_BUNDLE_PASSTHROUGH: "${{ vars.RVB_BUNDLE_PASSTHROUGH || 'true' }}"
           RVB_MORPHE_STRIPLIBS: "${{ vars.RVB_MORPHE_STRIPLIBS || 'true' }}"
           KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
-          KEYSTORE_FILE: ${{ secrets.KEYSTORE_FILE }}
           KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
           KEYSTORE_KEY_PASSWORD: ${{ secrets.KEYSTORE_KEY_PASSWORD || secrets.KEYSTORE_PASSWORD }}
-          KEYSTORE_ALIAS: ${{ vars.KEYSTORE_ALIAS || 'jhc' }}
+          KEYSTORE_ALIAS: ${{ secrets.KEYSTORE_ALIAS || vars.KEYSTORE_ALIAS || 'jhc' }}
           KEYSTORE_RESEAM_P12_B64: ${{ secrets.KEYSTORE_RESEAM_P12_B64 }}
           KEYSTORE_RESEAM_PASSWORD: ${{ secrets.KEYSTORE_RESEAM_PASSWORD }}
-          KEYSTORE_RESEAM_ALIAS: ${{ secrets.KEYSTORE_RESEAM_ALIAS }}
+          KEYSTORE_RESEAM_ALIAS: ${{ secrets.KEYSTORE_RESEAM_ALIAS || vars.KEYSTORE_RESEAM_ALIAS }}
           RELEASE_NOTES_WEBSITE_LINK: "${{ vars.RELEASE_NOTES_WEBSITE_LINK || 'https://sharath-5br2r.github.io/catalog' }}"
         run: |
           set -euo pipefail
