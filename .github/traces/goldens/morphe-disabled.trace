@@ -1,4 +1,4 @@
 === FIXTURE: morphe-disabled ===
-python3: can't open file '<RUN>/.github/scripts/build_json_lock.py': [Errno 2] No such file or directory
+curl-stub: no fixture for repo 'MorpheApp/morphe-desktop'
 [-] Request failed: https://api.github.com/repos/MorpheApp/morphe-desktop/releases?per_page=100
 RESULT: get_prebuilts failed
