@@ -1,0 +1,17 @@
+[OxygenUpdater-Rushiranpise]
+enabled = true
+app-name = "Oxygen Updater"
+custom-microg-patches = "'None'"
+pkg-name = "com.arjanvlek.oxygenupdater"
+github-dlurl = "https://github.com/oxygen-updater/os-updater"
+github-asset-regex = "Oxygen\\.Updater\\.{version}\\.apk"
+
+[OxygenUpdater-Rushiranpise-Experimental]
+enabled = true
+app-name = "Oxygen Updater"
+sub-variant = "Experimental"
+version = "beta"
+custom-microg-patches = "'None'"
+pkg-name = "com.arjanvlek.oxygenupdater"
+github-dlurl = "https://github.com/oxygen-updater/os-updater"
+github-asset-regex = "Oxygen\\.Updater\\.{version}\\.apk"

@@ -22,3 +22,16 @@ uptodown-dlurl = "https://google-phone.en.uptodown.com/android"
 apkpure-dlurl = "https://apkpure.com/phone-by-google-app/com.google.android.dialer"
 apkcombo-dlurl = "https://apkcombo.com/google-phone/com.google.android.dialer"
 
+[GooglePhone-hooman-Experimental]
+enabled = true
+app-name = "Google Phone"
+sub-variant = "Experimental"
+version = "latest"
+patcher-args = "-f --continue-on-error"
+skip-patch-app-check = true
+build-mode = "both"
+pkg-name = "com.google.android.dialer"
+apkmirror-dlurl = "https://www.apkmirror.com/apk/google-inc/google-phone"
+uptodown-dlurl = "https://google-phone.en.uptodown.com/android"
+apkpure-dlurl = "https://apkpure.com/phone-by-google-app/com.google.android.dialer"
+apkcombo-dlurl = "https://apkcombo.com/google-phone/com.google.android.dialer"

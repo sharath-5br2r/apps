@@ -9,6 +9,20 @@ apkmirror-dlurl = "https://www.apkmirror.com/apk/admtorrent/advanced-download-ma
 uptodown-dlurl = "https://advanced-download-manager.en.uptodown.com/android"
 apkpure-dlurl = "https://apkpure.com/advanced-download-manager-app/com.dv.adm"
 
+[AdvancedDownloadManager-Hooman]
+enabled = true
+app-name = "Advanced Download Manager"
+pkg-name = "com.dv.adm"
+uptodown-dlurl = "https://advanced-download-manager.en.uptodown.com/android"
+apkmirror-dlurl = "https://www.apkmirror.com/apk/admtorrent/advanced-download-manager/"
 
-
-
+[AdvancedDownloadManager-Hooman-Experimental]
+enabled = true
+app-name = "Advanced Download Manager"
+sub-variant = "Experimental"
+version = "latest"
+patcher-args = "-f --continue-on-error"
+skip-patch-app-check = true
+pkg-name = "com.dv.adm"
+uptodown-dlurl = "https://advanced-download-manager.en.uptodown.com/android"
+apkmirror-dlurl = "https://www.apkmirror.com/apk/admtorrent/advanced-download-manager/"

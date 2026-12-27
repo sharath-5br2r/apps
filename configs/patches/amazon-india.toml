@@ -1,0 +1,27 @@
+[AmazonIndia-Rushiranpise]
+enabled = true
+app-name = "Amazon India"
+pkg-name = "in.amazon.mShop.android.shopping"
+uptodown-dlurl = "https://amazon-india.en.uptodown.com/android"
+apkmirror-dlurl = "https://www.apkmirror.com/apk/amazon-mobile-llc/amazon-india-shop-pay"
+included-patches = "'Dark Mode' 'Open Links in Browser'"
+excluded-patches = "'Hide Rufus Tab'"
+custom-microg-patches = "'None'"
+
+arch = "all arm64-v8a armeabi-v7a"
+
+[AmazonIndia-Rushiranpise-Experimental]
+enabled = true
+app-name = "Amazon India"
+sub-variant = "Experimental"
+pkg-name = "in.amazon.mShop.android.shopping"
+uptodown-dlurl = "https://amazon-india.en.uptodown.com/android"
+apkmirror-dlurl = "https://www.apkmirror.com/apk/amazon-mobile-llc/amazon-india-shop-pay"
+included-patches = "'Dark Mode' 'Open Links in Browser'"
+excluded-patches = "'Hide Rufus Tab'"
+custom-microg-patches = "'None'"
+version = "latest"
+patcher-args = "-f --continue-on-error"
+skip-patch-app-check = true
+
+arch = "all arm64-v8a armeabi-v7a"

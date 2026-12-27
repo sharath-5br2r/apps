@@ -1,0 +1,37 @@
+[Symfonium-binarymend]
+enabled = true
+pkg-name = "app.symfonik.music.player"
+app-name = "Symfonium"
+apkmirror-dlurl = "https://www.apkmirror.com/apk/tolriq/symfonium-music-player-cast"
+uptodown-dlurl = "https://symfonium.en.uptodown.com/android"
+archive-dlurl = "https://archive.org/download/geologically/apks/app.symfonik.music.player"
+
+[Symfonium-binarymend-Experimental]
+enabled = true
+app-name = "Symfonium"
+sub-variant = "Experimental"
+version = "latest"
+patcher-args = "-f --continue-on-error"
+skip-patch-app-check = true
+pkg-name = "app.symfonik.music.player"
+apkmirror-dlurl = "https://www.apkmirror.com/apk/tolriq/symfonium-music-player-cast"
+uptodown-dlurl = "https://symfonium.en.uptodown.com/android"
+archive-dlurl = "https://archive.org/download/geologically/apks/app.symfonik.music.player"
+
+[Symfonium-Hooman]
+enabled = true
+app-name = "Symfonium"
+pkg-name = "app.symfonik.music.player"
+uptodown-dlurl = "https://symfonium.en.uptodown.com/android"
+apkmirror-dlurl = "https://www.apkmirror.com/apk/tolriq/symfonium-music-player-cast"
+
+[Symfonium-Hooman-Experimental]
+enabled = true
+app-name = "Symfonium"
+sub-variant = "Experimental"
+version = "latest"
+patcher-args = "-f --continue-on-error"
+skip-patch-app-check = true
+pkg-name = "app.symfonik.music.player"
+uptodown-dlurl = "https://symfonium.en.uptodown.com/android"
+apkmirror-dlurl = "https://www.apkmirror.com/apk/tolriq/symfonium-music-player-cast"

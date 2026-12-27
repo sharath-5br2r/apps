@@ -1,0 +1,17 @@
+[Fing-Paresh]
+enabled = true
+app-name = "Fing"
+pkg-name = "com.overlook.android.fing"
+uptodown-dlurl = "https://fing-network-tools.en.uptodown.com/android"
+apkmirror-dlurl = "https://www.apkmirror.com/apk/fing-limited/fing-network-tools"
+
+[Fing-Paresh-Experimental]
+enabled = true
+app-name = "Fing"
+sub-variant = "Experimental"
+version = "latest"
+patcher-args = "-f --continue-on-error"
+skip-patch-app-check = true
+pkg-name = "com.overlook.android.fing"
+uptodown-dlurl = "https://fing-network-tools.en.uptodown.com/android"
+apkmirror-dlurl = "https://www.apkmirror.com/apk/fing-limited/fing-network-tools"

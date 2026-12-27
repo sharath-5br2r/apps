@@ -1,0 +1,21 @@
+[Speedtest-BholeyKaBhakt]
+enabled = true
+app-name = "Speedtest"
+pkg-name = "org.zwanoo.android.speedtest"
+arch = "arm64-v8a x86_64 armeabi-v7a x86"
+uptodown-dlurl = "https://speedtest-net-mobile.en.uptodown.com/android"
+apkmirror-dlurl = "https://www.apkmirror.com/apk/ookla/speedtest"
+
+[Speedtest-BholeyKaBhakt-Experimental]
+enabled = true
+app-name = "Speedtest"
+pkg-name = "org.zwanoo.android.speedtest"
+sub-variant = "Experimental"
+version = "latest"
+patcher-args = "-f --continue-on-error"
+skip-patch-app-check = true
+arch = "arm64-v8a x86_64 armeabi-v7a x86"
+uptodown-dlurl = "https://speedtest-net-mobile.en.uptodown.com/android"
+apkmirror-dlurl = "https://www.apkmirror.com/apk/ookla/speedtest"
+
+# ── Inshorts ──────────────────────────────────────────────────────────────────

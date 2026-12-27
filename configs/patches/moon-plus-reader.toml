@@ -19,7 +19,13 @@ apkmirror-dlurl = "https://www.apkmirror.com/apk/moon/moon-reader"
 uptodown-dlurl = "https://moon-reader.en.uptodown.com/android"
 apkpure-dlurl = "https://apkpure.com/moon-reader/com.flyersoft.moonreader"
 
-
-
-
-
+[MoonPlusReader-binarymend-Experimental]
+enabled = true
+app-name = "Moon+ Reader"
+sub-variant = "Experimental"
+version = "latest"
+patcher-args = "-f --continue-on-error"
+skip-patch-app-check = true
+pkg-name = "com.flyersoft.moonreader"
+apkmirror-dlurl = "https://www.apkmirror.com/apk/moon/moon-reader"
+uptodown-dlurl = "https://moon-reader.en.uptodown.com/android"
