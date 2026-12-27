@@ -141,6 +141,8 @@ jobs:
           GITHUB_REPOSITORY: ${{ github.repository }}
           NEXT_VER_CODE: ${{ steps.version.outputs.NEXT_VER_CODE }}
           CFB_URL: "http://localhost:8000"
+          CFB_TIMEOUT: "15"
+          CURL_CFFI_TIMEOUT: "15"
           RVB_BUNDLE_PASSTHROUGH: "${{ vars.RVB_BUNDLE_PASSTHROUGH || 'true' }}"
           RVB_MORPHE_STRIPLIBS: "${{ vars.RVB_MORPHE_STRIPLIBS || 'true' }}"
           KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}

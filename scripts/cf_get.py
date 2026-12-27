@@ -28,7 +28,23 @@ except ImportError:
     cffi_requests = None
     _HAS_CFFI = False
 
+def _env_int(name: str, default: int) -> int:
+    raw = os.environ.get(name, "").strip()
+    if not raw:
+        return default
+    try:
+        val = int(raw)
+        return val if val > 0 else default
+    except ValueError:
+        sys.stderr.write(f"[cf_get] Invalid {name}={raw!r}; using default {default}\n")
+        return default
+
+
 MAX_RETRIES = 5
+CFB_TIMEOUT = _env_int("CFB_TIMEOUT", 60)
+TRAWL_TIMEOUT = _env_int("TRAWL_TIMEOUT", 60)
+FS_TIMEOUT = _env_int("FS_TIMEOUT", 60)
+CURL_CFFI_TIMEOUT = _env_int("CURL_CFFI_TIMEOUT", 60)
 _TRAWL_READY: set = set()
 DEFAULT_UA = (
     "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
@@ -282,7 +298,7 @@ def cfb_get(url: str, referer: str = "") -> None:
     for attempt in range(1, MAX_RETRIES + 1):
         try:
             req = urllib.request.Request(full_url, headers={"User-Agent": DEFAULT_UA})
-            with urllib.request.urlopen(req, timeout=30) as resp:
+            with urllib.request.urlopen(req, timeout=CFB_TIMEOUT) as resp:
                 html = resp.read().decode("utf-8", errors="replace")
                 headers = {k.lower(): v for k, v in resp.headers.items()}
             if resp.status == 200 and html:
@@ -335,7 +351,7 @@ def trawl_get(url: str, referer: str = "") -> None:
         _TRAWL_READY.add(trawl_base)
 
     solver_url = trawl_base + "/scrape"
-    payload: dict = {"url": url, "maxTimeout": 60000, "skipHttp": True}
+    payload: dict = {"url": url, "maxTimeout": TRAWL_TIMEOUT * 1000, "skipHttp": True}
     if referer:
         payload["headers"] = {"Referer": referer}
 
@@ -347,7 +363,7 @@ def trawl_get(url: str, referer: str = "") -> None:
                 headers={"Content-Type": "application/json"},
                 method="POST",
             )
-            with urllib.request.urlopen(req, timeout=70) as resp:
+            with urllib.request.urlopen(req, timeout=TRAWL_TIMEOUT) as resp:
                 body = resp.read().decode("utf-8", errors="replace")
             result = json.loads(body)
             status = result.get("statusCode", 0)
@@ -395,7 +411,7 @@ def fs_get(url: str, referer: str = "") -> None:
         return
 
     solver_url = fs_base + "/v1"
-    payload: dict = {"cmd": "request.get", "url": url, "maxTimeout": 60000}
+    payload: dict = {"cmd": "request.get", "url": url, "maxTimeout": FS_TIMEOUT * 1000}
     if referer:
         payload["headers"] = {"Referer": referer}
 
@@ -407,7 +423,7 @@ def fs_get(url: str, referer: str = "") -> None:
                 headers={"Content-Type": "application/json"},
                 method="POST",
             )
-            with urllib.request.urlopen(req, timeout=70) as resp:
+            with urllib.request.urlopen(req, timeout=FS_TIMEOUT) as resp:
                 body = resp.read().decode("utf-8", errors="replace")
             result = json.loads(body)
             if result.get("status") == "ok":
@@ -455,7 +471,7 @@ def curl_cffi_get(url: str, cookie_file: str) -> None:
         try:
             s = cffi_requests.Session(impersonate=imp)
             load_cookies(s, cookie_file)
-            resp = s.get(url, timeout=15, allow_redirects=True)
+            resp = s.get(url, timeout=CURL_CFFI_TIMEOUT, allow_redirects=True)
             if is_challenge(resp.status_code, resp.text,
                             dict(getattr(resp, "headers", {}))):
                 sys.stderr.write(

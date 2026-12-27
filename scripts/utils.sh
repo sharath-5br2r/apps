@@ -176,6 +176,8 @@ require_signing_identity() {
 		epr "no usable signing identity - in CI set KEYSTORE_B64, KEYSTORE_P12_B64, KEYSTORE_PASSWORD and KEY_ALIAS; locally export RVB_KEYSTORE, RVB_KEYSTORE_P12, RVB_KEYSTORE_PASS and RVB_KEY_ALIAS (plus RVB_KEYSTORE_RESEAM_P12 for configs whose cli-source is Reseam)"
 		return 1
 	fi
+	export RVB_KEYSTORE RVB_KEYSTORE_P12 RVB_KEYSTORE_PASS RVB_KEY_ALIAS
+	export KEYSTORE RVB_KEYSTORE_RESEAM_P12 RVB_KEYSTORE_RESEAM_PASS RVB_KEYSTORE_RESEAM_ALIAS
 	return 0
 }
 
@@ -545,8 +547,17 @@ java() {
 # Accepted source-host values. A full http(s) URL opts into a Forgejo/Gitea
 # instance at that address; the three named forges keep their existing meaning.
 _valid_source_host() {
-	case "${1,,}" in
-	github | gitlab | codeberg | http://* | https://*) return 0 ;;
+	local val="${1,,}"
+	if [[ "$val" == *"|"* ]]; then
+		local inst="${val%%|*}" type="${val##*|}"
+		[[ "$inst" == https://* ]] || return 1
+		case "$type" in
+		gitlab | forgejo | gitea) return 0 ;;
+		*) return 1 ;;
+		esac
+	fi
+	case "$val" in
+	github | gitlab | codeberg | none) return 0 ;;
 	*) return 1 ;;
 	esac
 }

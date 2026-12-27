@@ -182,7 +182,7 @@ DEF_DPI=$(toml_get "$main_config_t" dpi) || DEF_DPI="nodpi anydpi auto"
 # Download-format preference (see _pref_class_order in utils.sh). Unset asserts
 # nothing: every source keeps its own built-in variant order.
 DEF_PREFERRED_FORMAT=$(toml_get "$main_config_t" preferred-format) || DEF_PREFERRED_FORMAT=""
-DEF_ARCH=$(toml_get "$main_config_t" arch) || DEF_ARCH="all arm64-v8a armeabi-v7a x86_64 x86"
+DEF_ARCH=$(toml_get "$main_config_t" arch) || DEF_ARCH="arm64-v8a armeabi-v7a x86_64"
 DEF_BUILD_MODE=$(toml_get "$main_config_t" build-mode) || DEF_BUILD_MODE="apk"
 DEF_AUTHOR_NAME=$(toml_get "$main_config_t" author) || DEF_AUTHOR_NAME="sharath-5br2r"
 DEF_AUTHOR_PAGE=$(toml_get "$main_config_t" author-page) || DEF_AUTHOR_PAGE="github.com/sharath-5br2r-apps/revanced-morphe-xposed-builder"
@@ -405,7 +405,7 @@ for table_name in $(toml_get_table_names); do
 	cli_src=$(toml_get "$t" cli-source) || cli_src=$DEF_CLI_SRC
 	cli_src_host=$(toml_get "$t" cli-source-host) || cli_src_host=$DEF_CLI_SRC_HOST
 	cli_ver=$(toml_get "$t" cli-version) || cli_ver=$DEF_CLI_VER
-	if ! _valid_source_host "$cli_src_host"; then abort "ERROR: cli-source-host '$cli_src_host' is not a valid option for '$table_name': only 'github', 'gitlab', 'codeberg' or a Forgejo http(s) URL is allowed"; fi
+	if ! _valid_source_host "$cli_src_host"; then abort "ERROR: cli-source-host '$cli_src_host' is not a valid option for '$table_name': only 'github', '[url|]gitlab', 'codeberg', 'none', or '[url|]forgejo|gitea' is allowed"; fi
 	resolve_patcher "$cli_src"
 
 	# Parse patch sources: may be a single string or multiline (quoted list)
@@ -415,7 +415,7 @@ for table_name in $(toml_get_table_names); do
 	p_vers=($(list_args "$patches_ver" | tr -d \"\')); [ ${#p_vers[@]} -eq 0 ] && p_vers=("$patches_ver")
 	unset IFS
 	for h in "${p_hosts[@]}"; do
-		if ! _valid_source_host "$h"; then abort "ERROR: patches-source-host '$h' is not a valid option for '$table_name': only 'github', 'gitlab', 'codeberg' or a Forgejo http(s) URL is allowed"; fi
+		if ! _valid_source_host "$h"; then abort "ERROR: patches-source-host '$h' is not a valid option for '$table_name': only 'github', '[url|]gitlab', 'codeberg', 'none', or '[url|]forgejo|gitea' is allowed"; fi
 	done
 
 	cli_filter=$(toml_get "$t" cli-source-filter) || cli_filter=""

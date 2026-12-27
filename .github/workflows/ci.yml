@@ -110,6 +110,8 @@ jobs:
       - name: Fetch App Versions (Shard ${{ matrix.shard }}/6)
         env:
           CFB_URL: "http://localhost:8000"
+          CFB_TIMEOUT: "15"
+          CURL_CFFI_TIMEOUT: "15"
           FETCHED_APP_VERSIONS_FILE: "fetched_app_versions_${{ matrix.shard }}.json"
         run: bash .github/scripts/ci_fetch_app_versions.sh --parallel="${{ matrix.shard }}:6"
 

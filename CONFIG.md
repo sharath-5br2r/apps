@@ -94,7 +94,7 @@ patched-pkg-name = "com.some.app.clone" # optional override for the resulting in
 patch-folder = "someapp" # explicit patch folder name override. forces the CI to strictly match patches inside this exact folder name, bypassing fallback heuristics (useful for resolving collisions like youtube vs youtube-music). Supports multiple folders space-separated (e.g. "ad backup geo"), or a wildcard "*" to force mapping every single patch folder in the repo.
 enabled = true       # whether to build the app. default: true
 build-mode = "both"  # 'both', 'apk' or 'module'. default: apk
-arch = "both"        # 'both', 'auto', 'all', 'arm64-v8a', 'arm-v7a', 'x86_64', or 'x86'. default: both
+arch = "arm64-v8a armeabi-v7a x86_64" # 'auto', 'all', 'arm64-v8a', 'armeabi-v7a', 'x86_64', or 'x86' (space-separated allowed). default: "arm64-v8a armeabi-v7a x86_64"
 # A requested arch is a hard requirement: a build is produced only when a download
 # actually carries that ABI (or is universal / has no native code at all). A wrong
 # single ABI is rejected and the next source tried; if none supplies the arch, that
