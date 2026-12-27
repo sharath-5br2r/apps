@@ -2,7 +2,7 @@ name: Deploy to GitHub Pages
 
 on:
   push:
-    branches: [main]
+    branches: [gh-pages]
     # Skip pushes that can't change the deployed site:
     # - data.json: catalog rebuilds (dispatched explicitly by rebuild-catalog.yml)
     # - .github/, .gitignore, README/LICENSE/CONFIG: repo maintenance, not site content
