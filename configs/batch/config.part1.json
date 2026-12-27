@@ -1,98 +1,43 @@
 {
   "patches-version": "both",
   "enable-module-update": true,
-  "Automate-BholeyKaBhakt": {
-    "patches-source": "BholeyKaBhakt/revanced-patches-xtra",
-    "brand": "BholeyKaBhakt",
+  "AdvancedDownloadManager-oyasumi": {
     "enabled": true,
-    "app-name": "Automate",
-    "pkg-name": "com.llamalab.automate",
-    "uptodown-dlurl": "https://automate-beta.en.uptodown.com/android",
-    "apkmirror-dlurl": "https://www.apkmirror.com/apk/llamalab/automate-llamalab"
+    "pkg-name": "com.dv.adm",
+    "app-name": "Advanced Download Manager",
+    "brand": "oyasumi",
+    "arch": "all",
+    "patches-source": "dunecache/oyasumi-patches",
+    "apkmirror-dlurl": "https://www.apkmirror.com/apk/admtorrent/advanced-download-manager",
+    "uptodown-dlurl": "https://advanced-download-manager.en.uptodown.com/android",
+    "apkpure-dlurl": "https://apkpure.com/advanced-download-manager-app/com.dv.adm"
   },
-  "Symfonium-binarymend": {
-    "patches-source": "binarymend/morphe-patches",
-    "brand": "binarymend",
+  "Discord-rain": {
     "enabled": true,
-    "pkg-name": "app.symfonik.music.player",
-    "app-name": "Symfonium",
-    "apkmirror-dlurl": "https://www.apkmirror.com/apk/tolriq/symfonium-music-player-cast",
-    "uptodown-dlurl": "https://symfonium.en.uptodown.com/android",
-    "archive-dlurl": "https://archive.org/download/geologically/apks/app.symfonik.music.player"
+    "pkg-name": "com.discord",
+    "app-name": "Discord",
+    "brand": "rain",
+    "patches-source": "raincord/rainXposed",
+    "patches-source-host": "codeberg",
+    "cli-source": "JingMatrix/LSPatch",
+    "apkmirror-dlurl": "https://www.apkmirror.com/apk/discord/discord-chat-for-gamers",
+    "uptodown-dlurl": "https://discord-chat-for-gamers.en.uptodown.com/android",
+    "apkcombo-dlurl": "https://apkcombo.com/discord/com.discord"
   },
-  "Flipkart-debakarr-Experimental": {
+  "GoogleMaps-bearinmindcat-Experimental": {
+    "patches-source": "bearinmindcat/morphe-patches",
+    "brand": "bearinmindcat",
     "enabled": true,
-    "app-name": "Flipkart",
+    "app-name": "Google Maps",
     "sub-variant": "Experimental",
     "version": "latest",
     "patcher-args": "-f --continue-on-error",
     "skip-patch-app-check": true,
-    "pkg-name": "com.flipkart.android",
-    "patches-source": "debakarr/morphe-patches",
-    "brand": "debakarr",
-    "included-patches": "'Sort by number of ratings'",
-    "excluded-patches": "'Install alongside original'",
-    "apkmirror-dlurl": "https://www.apkmirror.com/apk/flipkart-inc/flipkart-online-shopping",
-    "apkpure-dlurl": "https://apkpure.com/flipkart-online-shopping-app/com.flipkart.android"
-  },
-  "GooglePhotos-k4z3x0r": {
-    "enabled": true,
-    "pkg-name": "com.google.android.apps.photos",
-    "app-name": "Google Photos",
-    "brand": "k4z3x0r",
-    "arch": "both",
-    "patches-source": "k4z3x0r/kazexor-patches",
-    "apkmirror-dlurl": "https://apkmirror.com/apk/google-inc/photos",
-    "uptodown-dlurl": "https://google-photos.en.uptodown.com/android",
-    "apkpure-dlurl": "https://apkpure.com/google-photos/com.google.android.apps.photos",
-    "apkcombo-dlurl": "https://apkcombo.com/google-photos/com.google.android.apps.photos"
-  },
-  "PodcastAddict-Hoodles-Experimental": {
-    "patches-source": "hoo-dles/morphe-patches",
-    "brand": "hoodles",
-    "enabled": true,
-    "app-name": "Podcast Addict",
-    "sub-variant": "Experimental",
-    "version": "latest",
-    "patcher-args": "-f --continue-on-error",
-    "skip-patch-app-check": true,
-    "pkg-name": "com.bambuna.podcastaddict",
-    "uptodown-dlurl": "https://podcast-addict.en.uptodown.com/android",
-    "apkmirror-dlurl": "https://www.apkmirror.com/apk/xavier-guillemane/podcast-addict"
-  },
-  "HelloChinese-Hoodles-Experimental": {
-    "patches-source": "hoo-dles/morphe-patches",
-    "brand": "hoodles",
-    "enabled": true,
-    "app-name": "HelloChinese",
-    "sub-variant": "Experimental",
-    "version": "latest",
-    "patcher-args": "-f --continue-on-error",
-    "skip-patch-app-check": true,
-    "arch": "arm64-v8a",
-    "pkg-name": "com.hellochinese",
-    "uptodown-dlurl": "https://hellochinese.en.uptodown.com/android",
-    "apkmirror-dlurl": "https://www.apkmirror.com/apk/hellochinese-learn-chinese-mandarin/hellochinese-learn-chinese/"
-  },
-  "BatteryGuru-Hooman": {
-    "patches-source": "arandomhooman/hoomans-morphe-patches",
-    "brand": "hooman",
-    "enabled": true,
-    "app-name": "Battery Guru",
-    "pkg-name": "com.paget96.batteryguru",
-    "uptodown-dlurl": "https://battery-guru.en.uptodown.com/android",
-    "apkmirror-dlurl": "https://www.apkmirror.com/apk/paget96/battery-guru-health-saver/"
-  },
-  "Tumblr-hooman": {
-    "patches-source": "arandomhooman/hoomans-morphe-patches",
-    "brand": "hooman",
-    "enabled": true,
-    "pkg-name": "com.tumblr",
-    "app-name": "Tumblr",
-    "apkmirror-dlurl": "https://www.apkmirror.com/apk/tumblr-inc/tumblr",
-    "uptodown-dlurl": "https://tumblr.en.uptodown.com/android",
-    "apkpure-dlurl": "https://apkpure.com/tumblr-1-for-android-app/com.tumblr",
-    "apkcombo-dlurl": "https://apkcombo.com/tumblr/com.tumblr"
+    "pkg-name": "com.google.android.apps.maps",
+    "apkmirror-dlurl": "https://www.apkmirror.com/apk/google-inc/maps",
+    "uptodown-dlurl": "https://google-maps.en.uptodown.com/android/download",
+    "apkpure-dlurl": "https://apkpure.com/google-maps-app/com.google.android.apps.maps",
+    "apkcombo-dlurl": "https://apkcombo.com/google-maps/com.google.android.apps.maps"
   },
   "Instagram-Piko": {
     "enabled": true,
@@ -106,89 +51,37 @@
     "apkmirror-dlurl": "https://www.apkmirror.com/apk/instagram/instagram-instagram",
     "uptodown-dlurl": "https://instagram.en.uptodown.com/android"
   },
-  "SDMaid-Paresh": {
-    "patches-source": "Paresh-Maheshwari/paresh-patches",
-    "patches-source-host": "gitlab",
-    "brand": "Paresh",
-    "enabled": true,
-    "app-name": "SD Maid 2/SE",
-    "pkg-name": "eu.darken.sdmse",
-    "uptodown-dlurl": "https://sd-maid-se.en.uptodown.com/android",
-    "apkmirror-dlurl": "https://www.apkmirror.com/apk/darken/sd-maid-2-se-system-cleaner",
-    "apkmirror-example-url": "https://www.apkmirror.com/apk/darken/sd-maid-2-se-system-cleaner/sd-maid-2-se-system-cleaner-2-0-3-rc0-release"
-  },
-  "GooglePhotos-AkashSriram-Experimental": {
-    "enabled": true,
-    "app-name": "Google Photos",
-    "sub-variant": "Experimental",
-    "version": "latest",
-    "patcher-args": "-f --continue-on-error",
-    "skip-patch-app-check": true,
-    "pkg-name": "com.google.android.apps.photos",
-    "patches-source": "Akash-Sriram/morphe-google-photos",
-    "brand": "AkashSriram",
-    "apkmirror-dlurl": "https://apkmirror.com/apk/google-inc/photos",
-    "uptodown-dlurl": "https://google-photos.en.uptodown.com/android"
-  },
-  "RAR-rushiranpise": {
+  "OxygenUpdater-Rushiranpise": {
     "patches-source": "rushiranpise/morphe-patches",
     "brand": "rushiranpise",
     "enabled": true,
-    "pkg-name": "com.rarlab.rar",
-    "app-name": "RAR",
-    "apkmirror-dlurl": "https://www.apkmirror.com/apk/rar-lab/rar-for-android",
-    "uptodown-dlurl": "https://rar-for-android.en.uptodown.com/android",
-    "apkpure-dlurl": "https://apkpure.com/rar-extractor-manager/com.rarlab.rar",
-    "apkcombo-dlurl": "https://apkcombo.com/rar/com.rarlab.rar"
-  },
-  "PCRemote-Rushiranpise": {
-    "patches-source": "rushiranpise/morphe-patches",
-    "brand": "rushiranpise",
-    "enabled": true,
-    "app-name": "PC Remote",
+    "app-name": "Oxygen Updater",
     "custom-microg-patches": "'None'",
-    "pkg-name": "com.monect.portable",
-    "uptodown-dlurl": "https://monect-pc-remote.en.uptodown.com/android",
-    "apkmirror-dlurl": "https://www.apkmirror.com/apk/monect-suzhou-co-ltd/pc-remote/"
+    "pkg-name": "com.arjanvlek.oxygenupdater",
+    "github-dlurl": "https://github.com/oxygen-updater/os-updater",
+    "github-asset-regex": "Oxygen\\.Updater\\.{version}\\.apk"
   },
-  "RAR-rushiranpise-Experimental": {
-    "patches-source": "rushiranpise/morphe-patches",
-    "brand": "rushiranpise",
+  "Symfonium-binarymend": {
+    "patches-source": "binarymend/morphe-patches",
+    "brand": "binarymend",
     "enabled": true,
-    "app-name": "RAR",
-    "sub-variant": "Experimental",
-    "version": "latest",
-    "patcher-args": "-f --continue-on-error",
-    "skip-patch-app-check": true,
-    "pkg-name": "com.rarlab.rar",
-    "apkmirror-dlurl": "https://www.apkmirror.com/apk/rar-lab/rar-for-android",
-    "uptodown-dlurl": "https://rar-for-android.en.uptodown.com/android",
-    "apkpure-dlurl": "https://apkpure.com/rar-extractor-manager/com.rarlab.rar",
-    "apkcombo-dlurl": "https://apkcombo.com/rar/com.rarlab.rar"
+    "pkg-name": "app.symfonik.music.player",
+    "app-name": "Symfonium",
+    "apkmirror-dlurl": "https://www.apkmirror.com/apk/tolriq/symfonium-music-player-cast",
+    "uptodown-dlurl": "https://symfonium.en.uptodown.com/android",
+    "archive-dlurl": "https://archive.org/download/geologically/apks/app.symfonik.music.player"
   },
-  "X-Piko": {
+  "YouTubeMusic-Anddea-AMOLED": {
     "enabled": true,
-    "pkg-name": "com.twitter.android",
-    "app-name": "X",
-    "patches-source": "crimera/piko",
-    "brand": "Piko",
-    "excluded-patches": "'Dynamic Color'",
-    "patcher-args": "--continue-on-error",
-    "uptodown-dlurl": "https://twitter.en.uptodown.com/android",
-    "apkmirror-dlurl": "https://www.apkmirror.com/apk/x-corp/twitter/",
-    "apkpure-dlurl": "https://apkpure.com/x-formerly-twitter/com.twitter.android"
-  },
-  "YouTube-Anddea-AMOLED": {
-    "enabled": true,
-    "pkg-name": "com.google.android.youtube",
-    "app-name": "YouTube",
+    "pkg-name": "com.google.android.apps.youtube.music",
+    "app-name": "YouTube Music",
     "patches-source": "anddea/revanced-patches",
     "brand": "anddea",
     "variant": "AMOLED",
     "build-mode": "both",
-    "included-patches": "'MaterialYou'",
-    "patcher-args": "-e 'Theme' -OdarkThemeBackgroundColor=#000000 -OlightThemeBackgroundColor=#FFFFFF --continue-on-error",
-    "uptodown-dlurl": "https://youtube.en.uptodown.com/android",
-    "apkmirror-dlurl": "https://apkmirror.com/apk/google-inc/youtube"
+    "arch": "arm64-v8a x86_64 armeabi-v7a x86",
+    "patcher-args": "-e 'Dark theme' -OdarkThemeBackgroundColor=#000000 --continue-on-error",
+    "uptodown-dlurl": "https://youtube-music.en.uptodown.com/android",
+    "apkmirror-dlurl": "https://apkmirror.com/apk/google-inc/youtube-music"
   }
 }

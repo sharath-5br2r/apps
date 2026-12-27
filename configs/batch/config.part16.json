@@ -1,85 +1,30 @@
 {
   "patches-version": "both",
   "enable-module-update": true,
-  "MoonPlusReader-binarymend": {
+  "Discord-revenge": {
     "enabled": true,
-    "pkg-name": "com.flyersoft.moonreader",
-    "app-name": "Moon+ Reader",
-    "brand": "binarymend",
-    "patches-source": "binarymend/morphe-patches",
-    "apkmirror-dlurl": "https://www.apkmirror.com/apk/moon/moon-reader",
-    "uptodown-dlurl": "https://moon-reader.en.uptodown.com/android",
-    "apkpure-dlurl": "https://apkpure.com/moon-reader/com.flyersoft.moonreader"
+    "pkg-name": "com.discord",
+    "app-name": "Discord",
+    "brand": "revenge",
+    "patches-source": "revenge-mod/revenge-xposed",
+    "cli-source": "JingMatrix/LSPatch",
+    "apkmirror-dlurl": "https://www.apkmirror.com/apk/discord/discord-chat-for-gamers",
+    "uptodown-dlurl": "https://discord-chat-for-gamers.en.uptodown.com/android",
+    "apkcombo-dlurl": "https://apkcombo.com/discord/com.discord"
   },
-  "Meesho-debakarr-Experimental": {
+  "GoogleMaps-bearinmindcat-UnGoogled-MicroG": {
     "enabled": true,
-    "app-name": "Meesho",
-    "sub-variant": "Experimental",
-    "version": "latest",
-    "patcher-args": "-f --continue-on-error",
-    "skip-patch-app-check": true,
-    "pkg-name": "com.meesho.supply",
-    "patches-source": "debakarr/morphe-patches",
-    "brand": "debakarr",
-    "included-patches": "'Sort by number of ratings'",
-    "excluded-patches": "'Install alongside original'",
-    "apkmirror-dlurl": "https://www.apkmirror.com/apk/meesho/meesho-shopping"
-  },
-  "GooglePhotos-rushiranpise": {
-    "enabled": true,
-    "pkg-name": "com.google.android.apps.photos",
-    "app-name": "Google Photos",
-    "brand": "rushiranpise",
-    "patches-source": "rushiranpise/morphe-patches",
-    "included-patches": "'AMOLED dark theme' 'Change package name' 'Enable DCIM folders backup control' 'Fix DCIM folder classification'",
-    "apkmirror-dlurl": "https://apkmirror.com/apk/google-inc/photos",
-    "uptodown-dlurl": "https://google-photos.en.uptodown.com/android"
-  },
-  "PodcastAddict-Hoodles": {
-    "patches-source": "hoo-dles/morphe-patches",
-    "brand": "hoodles",
-    "enabled": true,
-    "app-name": "Podcast Addict",
-    "pkg-name": "com.bambuna.podcastaddict",
-    "uptodown-dlurl": "https://podcast-addict.en.uptodown.com/android",
-    "apkmirror-dlurl": "https://www.apkmirror.com/apk/xavier-guillemane/podcast-addict"
-  },
-  "HelloChinese-Hoodles": {
-    "patches-source": "hoo-dles/morphe-patches",
-    "brand": "hoodles",
-    "enabled": true,
-    "app-name": "HelloChinese",
-    "arch": "arm64-v8a",
-    "pkg-name": "com.hellochinese",
-    "uptodown-dlurl": "https://hellochinese.en.uptodown.com/android",
-    "apkmirror-dlurl": "https://www.apkmirror.com/apk/hellochinese-learn-chinese-mandarin/hellochinese-learn-chinese/"
-  },
-  "Rumble-hooman-Experimental": {
-    "patches-source": "arandomhooman/hoomans-morphe-patches",
-    "brand": "hooman",
-    "enabled": true,
-    "app-name": "Rumble",
-    "sub-variant": "Experimental",
-    "version": "latest",
-    "patcher-args": "-f --continue-on-error",
-    "skip-patch-app-check": true,
-    "pkg-name": "com.rumble.battles",
-    "apkmirror-dlurl": "https://www.apkmirror.com/apk/rumble-inc/rumble",
-    "uptodown-dlurl": "https://rumble.en.uptodown.com/android"
-  },
-  "Todoist-hooman-Experimental": {
-    "patches-source": "arandomhooman/hoomans-morphe-patches",
-    "brand": "hooman",
-    "enabled": true,
-    "app-name": "Todoist",
-    "sub-variant": "Experimental",
-    "version": "latest",
-    "patcher-args": "-f --continue-on-error",
-    "skip-patch-app-check": true,
-    "pkg-name": "com.todoist",
-    "apkmirror-dlurl": "https://www.apkmirror.com/apk/doist/todoist",
-    "apkpure-dlurl": "https://apkpure.com/todoist-to-do-list-planner/com.todoist",
-    "apkcombo-dlurl": "https://apkcombo.com/todoist/com.todoist"
+    "pkg-name": "com.google.android.apps.maps",
+    "app-name": "Google Maps",
+    "brand": "bearinmindcat",
+    "variant": "UnGoogled",
+    "sub-variant": "MicroG",
+    "patches-source": "bearinmindcat/morphe-patches",
+    "included-patches": "'Add microG-RE support'",
+    "apkmirror-dlurl": "https://www.apkmirror.com/apk/google-inc/maps",
+    "uptodown-dlurl": "https://google-maps.en.uptodown.com/android/download",
+    "apkpure-dlurl": "https://apkpure.com/google-maps-app/com.google.android.apps.maps",
+    "apkcombo-dlurl": "https://apkcombo.com/google-maps/com.google.android.apps.maps"
   },
   "Instagram-InstaFel-Clone": {
     "enabled": true,
@@ -93,91 +38,44 @@
     "dpi": "480dpi nodpi anydpi auto",
     "apkmirror-dlurl": "https://www.apkmirror.com/apk/instagram/instagram-instagram"
   },
-  "TickTick-Paresh": {
-    "patches-source": "Paresh-Maheshwari/paresh-patches",
-    "patches-source-host": "gitlab",
-    "brand": "Paresh",
+  "MicrosoftWord-Rushiranpise-Experimental": {
+    "patches-source": "rushiranpise/morphe-patches",
+    "brand": "rushiranpise",
     "enabled": true,
-    "pkg-name": "com.ticktick.task",
-    "app-name": "TickTick",
-    "apkmirror-dlurl": "https://www.apkmirror.com/apk/ticktick-limited/ticktick-to-do-list-with-reminder-day-planner",
-    "uptodown-dlurl": "https://ticktick.en.uptodown.com/android",
-    "apkpure-dlurl": "https://apkpure.com/ticktick-to-do-list-calendar/com.ticktick.task",
-    "apkcombo-dlurl": "https://apkcombo.com/ticktick/com.ticktick.task"
-  },
-  "GooglePhotos-rushiranpise-Experimental": {
-    "enabled": true,
-    "app-name": "Google Photos",
+    "app-name": "Microsoft Word",
     "sub-variant": "Experimental",
     "version": "latest",
     "patcher-args": "-f --continue-on-error",
     "skip-patch-app-check": true,
-    "pkg-name": "com.google.android.apps.photos",
-    "patches-source": "rushiranpise/morphe-patches",
-    "brand": "rushiranpise",
-    "included-patches": "'AMOLED dark theme' 'Change package name' 'Enable DCIM folders backup control' 'Fix DCIM folder classification'",
-    "apkmirror-dlurl": "https://apkmirror.com/apk/google-inc/photos",
-    "uptodown-dlurl": "https://google-photos.en.uptodown.com/android"
+    "arch": "arm64-v8a x86_64 armeabi-v7a",
+    "pkg-name": "com.microsoft.office.word",
+    "apkmirror-dlurl": "https://www.apkmirror.com/apk/microsoft-corporation/word/",
+    "uptodown-dlurl": "https://microsoft-word-preview.en.uptodown.com/android"
   },
-  "PocketCasts-rushiranpise": {
-    "patches-source": "rushiranpise/morphe-patches",
-    "brand": "rushiranpise",
+  "Speedtest-BholeyKaBhakt-Experimental": {
+    "patches-source": "BholeyKaBhakt/revanced-patches-xtra",
+    "brand": "BholeyKaBhakt",
     "enabled": true,
-    "pkg-name": "au.com.shiftyjelly.pocketcasts",
-    "app-name": "Pocket Casts",
-    "apkmirror-dlurl": "https://www.apkmirror.com/apk/automattic-inc/pocket-casts",
-    "uptodown-dlurl": "https://pocket-casts-podcast-player.en.uptodown.com/android",
-    "apkcombo-dlurl": "https://apkcombo.com/pocket-casts/au.com.shiftyjelly.pocketcasts"
-  },
-  "AdobeAcrobat-Rushiranpise-Experimental": {
-    "patches-source": "rushiranpise/morphe-patches",
-    "brand": "rushiranpise",
-    "enabled": true,
-    "app-name": "Adobe Acrobat",
+    "app-name": "Speedtest",
+    "pkg-name": "org.zwanoo.android.speedtest",
     "sub-variant": "Experimental",
     "version": "latest",
     "patcher-args": "-f --continue-on-error",
     "skip-patch-app-check": true,
-    "arch": "all arm64-v8a x86_64",
-    "pkg-name": "com.adobe.reader",
-    "uptodown-dlurl": "https://adobe-reader.en.uptodown.com/android",
-    "apkmirror-dlurl": "https://www.apkmirror.com/apk/adobe/adobe-acrobat",
-    "custom-microg-patches": "'None'"
+    "arch": "arm64-v8a x86_64 armeabi-v7a x86",
+    "uptodown-dlurl": "https://speedtest-net-mobile.en.uptodown.com/android",
+    "apkmirror-dlurl": "https://www.apkmirror.com/apk/ookla/speedtest"
   },
-  "PocketCasts-rushiranpise-Experimental": {
-    "patches-source": "rushiranpise/morphe-patches",
-    "brand": "rushiranpise",
+  "YouTubeMusic-Anddea": {
     "enabled": true,
-    "app-name": "Pocket Casts",
-    "sub-variant": "Experimental",
-    "version": "latest",
-    "patcher-args": "-f --continue-on-error",
-    "skip-patch-app-check": true,
-    "pkg-name": "au.com.shiftyjelly.pocketcasts",
-    "apkmirror-dlurl": "https://www.apkmirror.com/apk/automattic-inc/pocket-casts",
-    "uptodown-dlurl": "https://pocket-casts-podcast-player.en.uptodown.com/android",
-    "apkcombo-dlurl": "https://apkcombo.com/pocket-casts/au.com.shiftyjelly.pocketcasts"
-  },
-  "WhatsApp-MightyMich": {
-    "enabled": true,
-    "pkg-name": "com.whatsapp",
-    "app-name": "WhatsApp",
-    "brand": "MightyMich",
-    "patches-source": "mich111discord/MightyMichs-Patches",
-    "apkmirror-dlurl": "https://www.apkmirror.com/apk/whatsapp-inc/whatsapp-messenger",
-    "uptodown-dlurl": "https://whatsapp-messenger.uptodown.com/android",
-    "apkpure-dlurl": "https://apkpure.com/whatsapp-android/com.whatsapp"
-  },
-  "YouTube-Anddea": {
-    "enabled": true,
-    "pkg-name": "com.google.android.youtube",
-    "app-name": "YouTube",
+    "pkg-name": "com.google.android.apps.youtube.music",
+    "app-name": "YouTube Music",
     "patches-source": "anddea/revanced-patches",
     "brand": "anddea",
     "build-mode": "both",
-    "included-patches": "'MaterialYou'",
-    "patcher-args": "-e 'Theme' -OdarkThemeBackgroundColor=@android:color/black --continue-on-error",
-    "uptodown-dlurl": "https://youtube.en.uptodown.com/android",
-    "apkmirror-dlurl": "https://apkmirror.com/apk/google-inc/youtube"
+    "arch": "arm64-v8a x86_64 armeabi-v7a x86",
+    "patcher-args": "-e 'Dark theme' -OdarkThemeBackgroundColor=@android:color/black --continue-on-error",
+    "uptodown-dlurl": "https://youtube-music.en.uptodown.com/android",
+    "apkmirror-dlurl": "https://apkmirror.com/apk/google-inc/youtube-music"
   }
 }

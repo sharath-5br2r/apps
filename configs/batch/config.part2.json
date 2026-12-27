@@ -1,94 +1,37 @@
 {
   "patches-version": "both",
   "enable-module-update": true,
-  "Speedtest-BholeyKaBhakt": {
-    "patches-source": "BholeyKaBhakt/revanced-patches-xtra",
-    "brand": "BholeyKaBhakt",
-    "enabled": true,
-    "app-name": "Speedtest",
-    "pkg-name": "org.zwanoo.android.speedtest",
-    "arch": "arm64-v8a x86_64 armeabi-v7a x86",
-    "uptodown-dlurl": "https://speedtest-net-mobile.en.uptodown.com/android",
-    "apkmirror-dlurl": "https://www.apkmirror.com/apk/ookla/speedtest"
-  },
-  "CalcNote-binarymend": {
-    "patches-source": "binarymend/morphe-patches",
-    "brand": "binarymend",
-    "enabled": true,
-    "pkg-name": "com.appumstudios.calcnote",
-    "app-name": "CalcNote",
-    "apkmirror-dlurl": "https://www.apkmirror.com/apk/burton999/calcnote-notepad-calculator",
-    "uptodown-dlurl": "https://calcnote-notepad-calculator.en.uptodown.com/android"
-  },
-  "TitaniumBrowser-dh6k": {
-    "patches-source": "dh6k/morphe-patches",
-    "brand": "dh6k",
-    "enabled": true,
-    "pkg-name": "io.github.jqssun.helium",
-    "app-name": "Titanium Browser",
-    "included-patches": "'Keep Titanium Extensions Child Processes Alive' 'Force highest refresh rate'",
-    "github-dlurl": "https://github.com/jqssun/android-titanium-browser",
-    "version": "latest"
-  },
-  "GooglePhotos-k4z3x0r-Clone": {
-    "enabled": true,
-    "pkg-name": "com.google.android.apps.photos",
-    "app-name": "Google Photos",
-    "brand": "k4z3x0r",
-    "variant": "Clone",
-    "arch": "both",
-    "patches-source": "k4z3x0r/kazexor-patches",
-    "included-patches": "'Install beside stock Photos (Clone)'",
-    "apkmirror-dlurl": "https://apkmirror.com/apk/google-inc/photos",
-    "uptodown-dlurl": "https://google-photos.en.uptodown.com/android",
-    "apkpure-dlurl": "https://apkpure.com/google-photos/com.google.android.apps.photos",
-    "apkcombo-dlurl": "https://apkcombo.com/google-photos/com.google.android.apps.photos"
-  },
-  "SmartLauncher6-Hoodles": {
-    "patches-source": "hoo-dles/morphe-patches",
-    "brand": "hoodles",
-    "enabled": true,
-    "app-name": "Smart Launcher 6",
-    "pkg-name": "ginlemon.flowerfree",
-    "uptodown-dlurl": "https://smart-launcher.en.uptodown.com/android",
-    "apkmirror-dlurl": "https://www.apkmirror.com/apk/smart-launcher-team/smart-launcher"
-  },
-  "MyFitnessPal-Hoodles": {
-    "patches-source": "hoo-dles/morphe-patches",
-    "brand": "hoodles",
-    "enabled": true,
-    "app-name": "MyFitnessPal",
-    "pkg-name": "com.myfitnesspal.android",
-    "uptodown-dlurl": "https://calorie-counter-myfitnesspal.en.uptodown.com/android",
-    "apkmirror-dlurl": "https://www.apkmirror.com/apk/myfitnesspal-inc/calorie-counter-myfitnesspal"
-  },
-  "BatteryGuru-Hooman-Experimental": {
+  "AdvancedDownloadManager-Hooman": {
     "patches-source": "arandomhooman/hoomans-morphe-patches",
     "brand": "hooman",
     "enabled": true,
-    "app-name": "Battery Guru",
-    "sub-variant": "Experimental",
-    "version": "latest",
-    "patcher-args": "-f --continue-on-error",
-    "skip-patch-app-check": true,
-    "pkg-name": "com.paget96.batteryguru",
-    "uptodown-dlurl": "https://battery-guru.en.uptodown.com/android",
-    "apkmirror-dlurl": "https://www.apkmirror.com/apk/paget96/battery-guru-health-saver/"
+    "app-name": "Advanced Download Manager",
+    "pkg-name": "com.dv.adm",
+    "uptodown-dlurl": "https://advanced-download-manager.en.uptodown.com/android",
+    "apkmirror-dlurl": "https://www.apkmirror.com/apk/admtorrent/advanced-download-manager/"
   },
-  "Tumblr-hooman-Experimental": {
-    "patches-source": "arandomhooman/hoomans-morphe-patches",
-    "brand": "hooman",
+  "Discord-Venus": {
     "enabled": true,
-    "app-name": "Tumblr",
-    "sub-variant": "Experimental",
-    "version": "latest",
-    "patcher-args": "-f --continue-on-error",
-    "skip-patch-app-check": true,
-    "pkg-name": "com.tumblr",
-    "apkmirror-dlurl": "https://www.apkmirror.com/apk/tumblr-inc/tumblr",
-    "uptodown-dlurl": "https://tumblr.en.uptodown.com/android",
-    "apkpure-dlurl": "https://apkpure.com/tumblr-1-for-android-app/com.tumblr",
-    "apkcombo-dlurl": "https://apkcombo.com/tumblr/com.tumblr"
+    "pkg-name": "com.discord",
+    "app-name": "Discord",
+    "brand": "Venus",
+    "arch": "all",
+    "patches-source": "VenusIsJaded/Venus-Patches",
+    "apkmirror-dlurl": "https://www.apkmirror.com/apk/discord/discord-chat-for-gamers",
+    "uptodown-dlurl": "https://discord-chat-for-gamers.en.uptodown.com/android",
+    "apkcombo-dlurl": "https://apkcombo.com/discord/com.discord"
+  },
+  "GooglePhone-hooman": {
+    "enabled": true,
+    "pkg-name": "com.google.android.dialer",
+    "app-name": "Google Phone",
+    "build-mode": "both",
+    "brand": "hooman",
+    "patches-source": "arandomhooman/hoomans-morphe-patches",
+    "apkmirror-dlurl": "https://www.apkmirror.com/apk/google-inc/google-phone",
+    "uptodown-dlurl": "https://google-phone.en.uptodown.com/android",
+    "apkpure-dlurl": "https://apkpure.com/phone-by-google-app/com.google.android.dialer",
+    "apkcombo-dlurl": "https://apkcombo.com/google-phone/com.google.android.dialer"
   },
   "Instagram-Piko-Clone": {
     "enabled": true,
@@ -104,95 +47,44 @@
     "apkmirror-dlurl": "https://www.apkmirror.com/apk/instagram/instagram-instagram",
     "uptodown-dlurl": "https://instagram.en.uptodown.com/android"
   },
-  "Fing-Paresh": {
-    "patches-source": "Paresh-Maheshwari/paresh-patches",
-    "patches-source-host": "gitlab",
-    "brand": "Paresh",
-    "enabled": true,
-    "app-name": "Fing",
-    "pkg-name": "com.overlook.android.fing",
-    "uptodown-dlurl": "https://fing-network-tools.en.uptodown.com/android",
-    "apkmirror-dlurl": "https://www.apkmirror.com/apk/fing-limited/fing-network-tools"
-  },
-  "ProtonVPN-hoodles": {
-    "enabled": true,
-    "pkg-name": "ch.protonvpn.android",
-    "app-name": "Proton VPN",
-    "patches-source": "hoo-dles/morphe-patches",
-    "brand": "hoodles",
-    "prefer-dl-mode": "bundle",
-    "dpi": "120-640dpi",
-    "apkmirror-dlurl": "https://www.apkmirror.com/apk/proton-technologies-ag/protonvpn-secure-and-free-vpn",
-    "uptodown-dlurl": "https://protonvpn.en.uptodown.com/android",
-    "apkcombo-dlurl": "https://apkcombo.com/proton-vpn/ch.protonvpn.android"
-  },
-  "AmazonIndia-Rushiranpise": {
+  "OxygenUpdater-Rushiranpise-Experimental": {
     "patches-source": "rushiranpise/morphe-patches",
     "brand": "rushiranpise",
     "enabled": true,
-    "app-name": "Amazon India",
-    "pkg-name": "in.amazon.mShop.android.shopping",
-    "uptodown-dlurl": "https://amazon-india.en.uptodown.com/android",
-    "apkmirror-dlurl": "https://www.apkmirror.com/apk/amazon-mobile-llc/amazon-india-shop-pay",
-    "included-patches": "'Dark Mode' 'Open Links in Browser'",
-    "excluded-patches": "'Hide Rufus Tab'",
+    "app-name": "Oxygen Updater",
+    "sub-variant": "Experimental",
+    "version": "beta",
     "custom-microg-patches": "'None'",
-    "arch": "all arm64-v8a armeabi-v7a"
+    "pkg-name": "com.arjanvlek.oxygenupdater",
+    "github-dlurl": "https://github.com/oxygen-updater/os-updater",
+    "github-asset-regex": "Oxygen\\.Updater\\.{version}\\.apk"
   },
-  "PCRemote-Rushiranpise-Experimental": {
-    "patches-source": "rushiranpise/morphe-patches",
-    "brand": "rushiranpise",
+  "Symfonium-binarymend-Experimental": {
+    "patches-source": "binarymend/morphe-patches",
+    "brand": "binarymend",
     "enabled": true,
-    "app-name": "PC Remote",
+    "app-name": "Symfonium",
     "sub-variant": "Experimental",
     "version": "latest",
     "patcher-args": "-f --continue-on-error",
     "skip-patch-app-check": true,
-    "custom-microg-patches": "'None'",
-    "pkg-name": "com.monect.portable",
-    "uptodown-dlurl": "https://monect-pc-remote.en.uptodown.com/android",
-    "apkmirror-dlurl": "https://www.apkmirror.com/apk/monect-suzhou-co-ltd/pc-remote/"
+    "pkg-name": "app.symfonik.music.player",
+    "apkmirror-dlurl": "https://www.apkmirror.com/apk/tolriq/symfonium-music-player-cast",
+    "uptodown-dlurl": "https://symfonium.en.uptodown.com/android",
+    "archive-dlurl": "https://archive.org/download/geologically/apks/app.symfonik.music.player"
   },
-  "Calm-rushiranpise-Experimental": {
-    "patches-source": "rushiranpise/morphe-patches",
-    "brand": "rushiranpise",
+  "YouTubeMusic-Anddea-Experimental": {
     "enabled": true,
-    "app-name": "Calm",
+    "app-name": "YouTube Music",
     "sub-variant": "Experimental",
     "version": "latest",
     "patcher-args": "-f --continue-on-error",
     "skip-patch-app-check": true,
-    "pkg-name": "com.calm.android",
-    "apkmirror-dlurl": "https://www.apkmirror.com/apk/calm-com-inc/calm-meditate-sleep-relax/",
-    "uptodown-dlurl": "https://calm.en.uptodown.com/android",
-    "apkpure-dlurl": "https://apkpure.com/calm-sleep-meditate-relax/com.calm.android",
-    "apkcombo-dlurl": "https://apkcombo.com/calm/com.calm.android"
-  },
-  "X-Piko-MaterialYou": {
-    "enabled": true,
-    "pkg-name": "com.twitter.android",
-    "app-name": "X",
-    "patches-source": "crimera/piko",
-    "brand": "Piko",
-    "variant": "Material You",
-    "included-patches": "'Dynamic color'",
-    "patcher-args": "--continue-on-error",
-    "apkmirror-dlurl": "https://www.apkmirror.com/apk/x-corp/twitter/",
-    "uptodown-dlurl": "https://twitter.en.uptodown.com/android",
-    "apkpure-dlurl": "https://apkpure.com/x-formerly-twitter/com.twitter.android"
-  },
-  "YouTube-Anddea-Experimental": {
-    "enabled": true,
-    "app-name": "YouTube",
-    "sub-variant": "Experimental",
-    "version": "latest",
-    "patcher-args": "-f --continue-on-error",
-    "skip-patch-app-check": true,
-    "pkg-name": "com.google.android.youtube",
+    "arch": "arm64-v8a x86_64 armeabi-v7a x86",
+    "pkg-name": "com.google.android.apps.youtube.music",
     "patches-source": "anddea/revanced-patches",
     "brand": "anddea",
-    "included-patches": "'MaterialYou'",
-    "apkmirror-dlurl": "https://apkmirror.com/apk/google-inc/youtube",
-    "uptodown-dlurl": "https://youtube.en.uptodown.com/android"
+    "apkmirror-dlurl": "https://apkmirror.com/apk/google-inc/youtube-music",
+    "uptodown-dlurl": "https://youtube-music.en.uptodown.com/android"
   }
 }

@@ -1,86 +1,32 @@
 {
   "patches-version": "both",
   "enable-module-update": true,
-  "GoogleMaps-bearinmindcat-Experimental": {
-    "patches-source": "bearinmindcat/morphe-patches",
-    "brand": "bearinmindcat",
+  "BraveBrowser-Beta-Dh6k": {
+    "brand": "dh6k",
     "enabled": true,
-    "app-name": "Google Maps",
-    "sub-variant": "Experimental",
-    "version": "latest",
-    "patcher-args": "-f --continue-on-error",
-    "skip-patch-app-check": true,
+    "app-name": "Brave Browser",
+    "patch-brand": "Dh6k",
+    "sub-variant": "Beta",
+    "version": "beta",
+    "arch": "arm64-v8a x86_64 armeabi-v7a x86",
+    "pkg-name": "com.brave.browser_beta",
+    "patches-source": "dh6k/morphe-patches",
+    "patcher-args": "--continue-on-error",
+    "github-dlurl": "https://github.com/brave/brave-browser/releases",
+    "github-asset-regex": "arm64-v8a: BraveMonoarm64\\.apk$ | armeabi-v7a: BraveMonoarm\\.apk$ | x86_64: BraveMonox64\\.apk$ | x86: BraveMonox86\\.apk$",
+    "github-release-name-regex": "^Beta v"
+  },
+  "GoogleMaps-bearinmindcat-UnGoogled": {
+    "enabled": true,
     "pkg-name": "com.google.android.apps.maps",
+    "app-name": "Google Maps",
+    "brand": "bearinmindcat",
+    "variant": "UnGoogled",
+    "patches-source": "bearinmindcat/morphe-patches",
     "apkmirror-dlurl": "https://www.apkmirror.com/apk/google-inc/maps",
     "uptodown-dlurl": "https://google-maps.en.uptodown.com/android/download",
     "apkpure-dlurl": "https://apkpure.com/google-maps-app/com.google.android.apps.maps",
     "apkcombo-dlurl": "https://apkcombo.com/google-maps/com.google.android.apps.maps"
-  },
-  "Flipkart-debakarr": {
-    "enabled": true,
-    "pkg-name": "com.flipkart.android",
-    "app-name": "Flipkart",
-    "brand": "debakarr",
-    "patches-source": "debakarr/morphe-patches",
-    "included-patches": "'Sort by number of ratings'",
-    "excluded-patches": "'Install alongside original'",
-    "apkmirror-dlurl": "https://www.apkmirror.com/apk/flipkart-inc/flipkart-online-shopping",
-    "apkpure-dlurl": "https://apkpure.com/flipkart-online-shopping-app/com.flipkart.android"
-  },
-  "GooglePhotos-DeVanced": {
-    "enabled": true,
-    "pkg-name": "com.google.android.apps.photos",
-    "app-name": "Google Photos",
-    "brand": "DeVanced",
-    "build-mode": "both",
-    "patches-version": "both",
-    "patches-source": "RookieEnough/De-Vanced",
-    "apkmirror-dlurl": "https://apkmirror.com/apk/google-inc/photos"
-  },
-  "IconPacker-hoodles-Experimental": {
-    "patches-source": "hoo-dles/morphe-patches",
-    "brand": "hoodles",
-    "enabled": true,
-    "app-name": "Icon Packer",
-    "sub-variant": "Experimental",
-    "version": "latest",
-    "patcher-args": "-f --continue-on-error",
-    "skip-patch-app-check": true,
-    "pkg-name": "cn.ommiao.iconpacker"
-  },
-  "CamScanner-Hoodles-Experimental": {
-    "patches-source": "hoo-dles/morphe-patches",
-    "brand": "hoodles",
-    "enabled": true,
-    "app-name": "CamScanner",
-    "sub-variant": "Experimental",
-    "version": "latest",
-    "patcher-args": "-f --continue-on-error",
-    "skip-patch-app-check": true,
-    "arch": "all arm64-v8a",
-    "pkg-name": "com.intsig.camscanner",
-    "uptodown-dlurl": "https://camscanner-pdf-creator.en.uptodown.com/android",
-    "apkmirror-dlurl": "https://www.apkmirror.com/apk/intsig-pte/camscanner-phone-pdf-creator",
-    "apkmirror-example-url": "https://www.apkmirror.com/apk/intsig-pte/camscanner-phone-pdf-creator/camscanner-scanner-pdf-maker-7-24-0-2608130000-release/"
-  },
-  "Rumble-hooman": {
-    "patches-source": "arandomhooman/hoomans-morphe-patches",
-    "brand": "hooman",
-    "enabled": true,
-    "pkg-name": "com.rumble.battles",
-    "app-name": "Rumble",
-    "apkmirror-dlurl": "https://www.apkmirror.com/apk/rumble-inc/rumble",
-    "uptodown-dlurl": "https://rumble.en.uptodown.com/android"
-  },
-  "Todoist-hooman": {
-    "patches-source": "arandomhooman/hoomans-morphe-patches",
-    "brand": "hooman",
-    "enabled": true,
-    "pkg-name": "com.todoist",
-    "app-name": "Todoist",
-    "apkmirror-dlurl": "https://www.apkmirror.com/apk/doist/todoist",
-    "apkpure-dlurl": "https://apkpure.com/todoist-to-do-list-planner/com.todoist",
-    "apkcombo-dlurl": "https://apkcombo.com/todoist/com.todoist"
   },
   "Instagram-InstaFel": {
     "enabled": true,
@@ -93,91 +39,44 @@
     "dpi": "480dpi nodpi anydpi auto",
     "apkmirror-dlurl": "https://www.apkmirror.com/apk/instagram/instagram-instagram"
   },
-  "Eyecon-Paresh": {
-    "patches-source": "Paresh-Maheshwari/paresh-patches",
-    "patches-source-host": "gitlab",
-    "brand": "Paresh",
-    "enabled": true,
-    "app-name": "Eyecon",
-    "pkg-name": "com.eyecon.global",
-    "uptodown-dlurl": "https://eyecon-phone-dialer-and-cont-eyecon.en.uptodown.com/android",
-    "apkmirror-dlurl": "https://www.apkmirror.com/apk/eyecon-phone-dialer-contacts/eyecon-caller-id-spam-block"
-  },
-  "GooglePhotos-DeVanced-Experimental": {
-    "enabled": true,
-    "app-name": "Google Photos",
-    "sub-variant": "Experimental",
-    "version": "latest",
-    "patcher-args": "-f --continue-on-error",
-    "skip-patch-app-check": true,
-    "pkg-name": "com.google.android.apps.photos",
-    "patches-source": "RookieEnough/De-Vanced",
-    "brand": "DeVanced",
-    "apkmirror-dlurl": "https://apkmirror.com/apk/google-inc/photos"
-  },
-  "BetaManiac-Rushiranpise": {
+  "MicrosoftWord-Rushiranpise": {
     "patches-source": "rushiranpise/morphe-patches",
     "brand": "rushiranpise",
     "enabled": true,
-    "app-name": "Beta Maniac",
-    "pkg-name": "it.mirko.beta",
-    "uptodown-dlurl": "https://beta-maniac.en.uptodown.com/android",
-    "apkmirror-dlurl": "https://www.apkmirror.com/apk/mirko-dimartino/beta-maniac-life-of-a-beta-tester-2"
+    "app-name": "Microsoft Word",
+    "custom-microg-patches": "'None'",
+    "arch": "arm64-v8a x86_64 armeabi-v7a",
+    "pkg-name": "com.microsoft.office.word",
+    "version-code": "arm64-v8a: 2006247667 | armeabi-v7a: 2005247673 | x86_64: 2005247676",
+    "uptodown-dlurl": "https://microsoft-word-preview.en.uptodown.com/android",
+    "apkmirror-dlurl": "https://www.apkmirror.com/apk/microsoft-corporation/word/"
   },
-  "AdobeAcrobat-Rushiranpise": {
-    "patches-source": "rushiranpise/morphe-patches",
-    "brand": "rushiranpise",
+  "Speedtest-BholeyKaBhakt": {
+    "patches-source": "BholeyKaBhakt/revanced-patches-xtra",
+    "brand": "BholeyKaBhakt",
     "enabled": true,
-    "app-name": "Adobe Acrobat",
-    "arch": "all arm64-v8a x86_64",
-    "pkg-name": "com.adobe.reader",
-    "uptodown-dlurl": "https://adobe-reader.en.uptodown.com/android",
-    "apkmirror-dlurl": "https://www.apkmirror.com/apk/adobe/adobe-acrobat",
-    "custom-microg-patches": "'None'"
+    "app-name": "Speedtest",
+    "pkg-name": "org.zwanoo.android.speedtest",
+    "arch": "arm64-v8a x86_64 armeabi-v7a x86",
+    "uptodown-dlurl": "https://speedtest-net-mobile.en.uptodown.com/android",
+    "apkmirror-dlurl": "https://www.apkmirror.com/apk/ookla/speedtest"
   },
-  "TheWeatherChannel-rushiranpise-Experimental": {
-    "patches-source": "rushiranpise/morphe-patches",
-    "brand": "rushiranpise",
+  "YouTubeMusic-Morphe-AMOLED-Experimental": {
     "enabled": true,
-    "app-name": "The Weather Channel",
-    "sub-variant": "Experimental",
-    "version": "latest",
-    "patcher-args": "-f --continue-on-error",
-    "skip-patch-app-check": true,
-    "pkg-name": "com.weather.Weather",
-    "apkmirror-dlurl": "https://www.apkmirror.com/apk/the-weather-channel/the-weather-channel-local-forecast-weather-maps",
-    "uptodown-dlurl": "https://the-weather-channel.en.uptodown.com/android",
-    "apkpure-dlurl": "https://apkpure.com/the-weather-channel-radar/com.weather.Weather",
-    "apkcombo-dlurl": "https://apkcombo.com/the-weather-channel/com.weather.Weather"
-  },
-  "Twitter-Piko-NewX": {
-    "enabled": true,
-    "pkg-name": "com.twitter.android",
-    "app-name": "Twitter",
-    "brand": "Piko",
-    "variant": "NewX",
-    "version": "new",
-    "patches-source": "crimera/piko",
-    "patches-version": "both",
-    "apkmirror-dlurl": "https://www.apkmirror.com/apk/x-corp/twitter",
-    "uptodown-dlurl": "https://twitter.en.uptodown.com/android",
-    "apkpure-dlurl": "https://apkpure.com/x-formerly-twitter/com.twitter.android"
-  },
-  "YouTube-Morphe-AMOLED-Experimental": {
-    "enabled": true,
-    "pkg-name": "com.google.android.youtube",
-    "app-name": "YouTube",
+    "pkg-name": "com.google.android.apps.youtube.music",
+    "app-name": "YouTube Music",
     "patches-source": "MorpheApp/morphe-patches",
     "brand": "Morphe",
     "variant": "AMOLED",
     "sub-variant": "Experimental",
     "build-mode": "both",
+    "arch": "arm64-v8a x86_64 armeabi-v7a x86",
     "version": "exp",
     "included-patches": "'Theme'",
-    "patcher-args": "-OdarkThemeBackgroundColor=#000000 -OlightThemeBackgroundColor=#FFFFFF",
-    "uptodown-dlurl": "https://youtube.en.uptodown.com/android",
-    "apkmirror-dlurl": "https://apkmirror.com/apk/google-inc/youtube",
-    "apkpure-dlurl": "https://apkpure.com/youtube-app/com.google.android.youtube",
-    "apkcombo-dlurl": "https://apkcombo.com/youtube/com.google.android.youtube"
+    "patcher-args": "-OdarkThemeBackgroundColor=#000000",
+    "uptodown-dlurl": "https://youtube-music.en.uptodown.com/android",
+    "apkmirror-dlurl": "https://apkmirror.com/apk/google-inc/youtube-music",
+    "apkpure-dlurl": "https://apkpure.com/youtube-music/com.google.android.apps.youtube.music",
+    "apkcombo-dlurl": "https://apkcombo.com/youtube-music/com.google.android.apps.youtube.music"
   }
 }
