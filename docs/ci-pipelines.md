@@ -22,7 +22,7 @@ watcher is idempotent, so an extra tick costs only the check steps unless someth
 actually moved. Spreading the minutes across each window takes ticks off the
 contended :00 and keeps every run off the website's `23 */6` rebuild (no window
 shares minute 23). Cadence is still not a guarantee — when a check must happen now,
-`manual-ci.yml` is the path.
+dispatch `ci.yml` directly (`manual-ci.yml` was folded into `ci.yml`).
 
 ## The watcher (`ci.yml`)
 
@@ -103,8 +103,8 @@ Step order, with the reason each is where it is:
    "which channel is this run".
 3. Bouncy Castle provider: Handled dynamically by `scripts/utils.sh` via `get_bcprov` whenever needed (for BKS keystores, apksigner, or BKS-to-PKCS12 conversions).
 4. Keystore identity verification: In this fork, separate `install_keystore.sh` is removed and integrated directly into `scripts/utils.sh`. It resolves universal keystore variables (`KEYSTORE_BASE64`, `KEYSTORE_FILE`, `KEYSTORE_PASSWORD`, `KEYSTORE_KEY_PASSWORD`, `KEYSTORE_ALIAS`), converting BKS to PKCS12 via `require_p12()` as needed. `build.sh` enforces `require_signing_identity` before any download starts.
-5. `build_resolve_version.sh` computes `NEXT_VER_CODE` (`YY` + the next 4-digit
-   sequence above the highest existing tag/release, e.g. `260141`).
+5. `build_resolve_version.sh` computes `NEXT_VER_CODE` (`YYYY.MM.DD-<rev>`,
+   counting up from today's highest existing matching tag, e.g. `2026.12.27-1`).
 6. Restore the Actions APK cache (`temp/apks`), optionally drop named APKs, then
    `pip install curl_cffi` for the store scrapers. The Cloudflare-bypass sidecar
    runs as a job `service` on `:8000`.
@@ -139,7 +139,7 @@ Step order, with the reason each is where it is:
 ## Cleanup (`cleanup.yml`)
 
 1. `ophub/delete-releases-workflows` deletes releases and tags, keeping the newest
-   **98** and anything matching the keyword `stable`/`beta` — that keyword list is
+   **200** and anything matching the keyword `stable`/`beta` — that keyword list is
    the only thing protecting the archive releases from deletion.
 2. `cleanup-archive-assets.py` prunes each archive to the **2 newest versions per
    app + architecture** (grouping by `<app>-<arch>.<ext>`, newest by `created_at`).

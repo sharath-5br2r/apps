@@ -57,6 +57,8 @@ document.
 | # | Decision | Affects |
 |---|---|---|
 | [fork/1](fork/1-Custom-Keystore-Handling.md) | Custom Keystore Handling: universal variables, mandatory BKS for apksigner, utils.sh integration | `scripts/utils.sh`, `scripts/build.sh`, CI workflows |
+| [fork/2](fork/2-Website-Files-Live-In-Branch.md) | Website files and manifests live on the `gh-pages` branch | `gh-pages`, `merge_archive_branch.sh`, `rebuild-catalog.yml`, `rebuild_catalog.py` |
+| [fork/3](fork/3-Rebase-From-Scratch-And-Unified-Architecture.md) | Rebase from scratch and unified workflow/notification architecture | `ci.yml`, `build.yml`, `scripts/`, `.github/scripts/` |
 
 Candidates still unwritten, because the reasoning currently lives only in commit
 messages: pinning a patch source's `patches-version` to a tag vs resolving the

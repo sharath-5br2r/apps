@@ -209,9 +209,9 @@ about which flags actually reached the tool. Two lessons baked into the habit:
 ## Reading the running system
 
 ```bash
-gh run list --repo sharath-5br2r-apps/rvb          # recent CI / Build / Cleanup runs
+gh run list --repo sharath-5br2r/apps                # recent CI / Build / Cleanup runs
 gh run view <id> --log-failed                      # the failing step, filtered
-gh api repos/sharath-5br2r-apps/rvb/releases/tags/stable -q '.assets[].name'   # what is downloadable now
+gh api repos/sharath-5br2r/apps/releases/tags/stable -q '.assets[].name'   # what is downloadable now
 git fetch origin website && git show FETCH_HEAD:archive/stable.json | jq '.files | length'
 ```
 

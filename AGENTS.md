@@ -1,6 +1,6 @@
 # Agent instructions
 
-Working in `sharath-5br2r-apps/revanced-morphe-xposed-builder` (downstream fork of `nullcpy/rvb`).
+Working in `sharath-5br2r/apps` (downstream fork of `nullcpy/rvb`).
 Read [docs/ai-context.md](docs/ai-context.md) and [CONFIG.md](CONFIG.md)
 before making a change. The rules below are the ones that cause damage when broken.
 
