@@ -2386,7 +2386,7 @@ _candidate_arch_verdict() {
 has_compatible_patches() {
 	local cli_jar=$1 patches_jar=$2 pkg_name=$3 version=$4 cli_source=$5
 	local inc_patches=${6:-}
-	if [ "${args[skip_patch_app_check]:-false}" = true ]; then
+	if [[ "$(declare -p args 2>/dev/null)" == "declare -A"* ]] && [ "${args[skip_patch_app_check]:-false}" = true ]; then
 		return 0
 	fi
 	resolve_patcher "$cli_source"
