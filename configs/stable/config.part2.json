@@ -1,33 +1,18 @@
 {
   "patches-version": "stable",
   "enable-module-update": true,
-  "GooglePhotos-k4z3x0r-Clone": {
+  "GoogleMaps-bearinmindcat": {
     "enabled": true,
-    "pkg-name": "com.google.android.apps.photos",
-    "app-name": "Google Photos",
-    "brand": "k4z3x0r",
-    "variant": "Clone",
-    "patches-source": "k4z3x0r/kazexor-patches",
-    "included-patches": "'Install beside stock Photos (Clone)'",
-    "apkmirror-dlurl": "https://apkmirror.com/apk/google-inc/photos",
-    "uptodown-dlurl": "https://google-photos.en.uptodown.com/android",
-    "apkpure-dlurl": "https://apkpure.com/google-photos/com.google.android.apps.photos",
-    "apkcombo-dlurl": "https://apkcombo.com/google-photos/com.google.android.apps.photos"
-  },
-  "ProtonVPN-hxreborn-Experimental": {
-    "enabled": true,
-    "pkg-name": "ch.protonvpn.android",
-    "app-name": "Proton VPN",
-    "patches-source": "hxreborn/morphe-patches",
-    "brand": "hxreborn",
-    "sub-variant": "Experimental",
-    "version": "latest",
-    "skip-patch-app-check": true,
-    "patcher-args": "-f --continue-on-error",
-    "prefer-dl-mode": "bundle",
-    "dpi": "120-640dpi",
-    "apkmirror-dlurl": "https://www.apkmirror.com/apk/proton-technologies-ag/protonvpn-secure-and-free-vpn",
-    "uptodown-dlurl": "https://protonvpn.en.uptodown.com/android",
-    "apkcombo-dlurl": "https://apkcombo.com/proton-vpn/ch.protonvpn.android"
+    "pkg-name": "com.google.android.apps.maps",
+    "app-name": "Google Maps",
+    "brand": "bearinmindcat",
+    "patches-source": "bearinmindcat/morphe-patches",
+    "build-mode": "both",
+    "included-patches": "'Add microG-RE support'",
+    "excluded-patches": "'Change app name' 'Change package name'",
+    "apkmirror-dlurl": "https://www.apkmirror.com/apk/google-inc/maps",
+    "uptodown-dlurl": "https://google-maps.en.uptodown.com/android/download",
+    "apkpure-dlurl": "https://apkpure.com/google-maps-app/com.google.android.apps.maps",
+    "apkcombo-dlurl": "https://apkcombo.com/google-maps/com.google.android.apps.maps"
   }
 }

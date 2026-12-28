@@ -104,8 +104,8 @@
     "blocked": false,
     "host": "github",
     "repo": "bearinmindcat/morphe-patches",
-    "stable": "v2.10.8",
-    "stable_date": "2026-12-26T14:40:40Z"
+    "stable": "v2.10.9",
+    "stable_date": "2026-12-28T14:36:06Z"
   },
   "binarymend/morphe-patches": {
     "beta": "v1.3.1-dev.1",
@@ -243,8 +243,8 @@
     "stable_date": "2026-11-24T04:40:07Z"
   },
   "kveld9/kveld-morphe-patches": {
-    "beta": "v2.15.0-experimental.4",
-    "beta_date": "2026-12-28T00:57:45+01:00",
+    "beta": "v2.15.0-experimental.7",
+    "beta_date": "2026-12-28T18:53:44+01:00",
     "blocked": false,
     "host": "codeberg",
     "repo": "kveld9/kveld-morphe-patches",
