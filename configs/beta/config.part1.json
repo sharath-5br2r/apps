@@ -15,39 +15,15 @@
     "github-dlurl": "https://github.com/brave/brave-browser",
     "github-regex": "arm64-v8a: BraveMonoarm64\\.apk | arm-v7a: BraveMonoarm\\.apk"
   },
-  "Gboard-Jasonwu1994-Adobo-Clone-Experimental": {
-    "patches-source": "jasonwu1994/Gboard-patches",
-    "patches-version": "both",
-    "brand": "jasonwu1994",
+  "GooglePhotos-k4z3x0r": {
     "enabled": true,
-    "app-name": "Gboard",
-    "sub-variant": "Experimental",
-    "version": "latest",
-    "patcher-args": "-f --continue-on-error",
-    "skip-patch-app-check": true,
-    "arch": "arm64-v8a x86_64 armeabi-v7a x86",
-    "pkg-name": "com.google.android.inputmethod.latin",
-    "included-patches": " | 'Enable clipboard in incognito' 'Enable voice typing in incognito'",
-    "excluded-patches": "'Package Rename' | ",
-    "apkmirror-dlurl": "https://www.apkmirror.com/apk/google-inc/gboard",
-    "apkmirror-example-url": "https://www.apkmirror.com/apk/google-inc/gboard/gboard-the-google-keyboard-17-8-7-939743344-release/"
-  },
-  "YouTubeMusic-Morphe-AMOLED-Experimental": {
-    "enabled": true,
-    "pkg-name": "com.google.android.apps.youtube.music",
-    "app-name": "YouTube Music",
-    "patches-source": "MorpheApp/morphe-patches",
-    "brand": "Morphe",
-    "variant": "AMOLED",
-    "sub-variant": "Experimental",
-    "build-mode": "both",
-    "arch": "arm64-v8a x86_64 armeabi-v7a x86",
-    "version": "exp",
-    "included-patches": "'Theme'",
-    "patcher-args": "-OdarkThemeBackgroundColor=#000000",
-    "uptodown-dlurl": "https://youtube-music.en.uptodown.com/android",
-    "apkmirror-dlurl": "https://apkmirror.com/apk/google-inc/youtube-music",
-    "apkpure-dlurl": "https://apkpure.com/youtube-music/com.google.android.apps.youtube.music",
-    "apkcombo-dlurl": "https://apkcombo.com/youtube-music/com.google.android.apps.youtube.music"
+    "pkg-name": "com.google.android.apps.photos",
+    "app-name": "Google Photos",
+    "brand": "k4z3x0r",
+    "patches-source": "k4z3x0r/kazexor-patches",
+    "apkmirror-dlurl": "https://apkmirror.com/apk/google-inc/photos",
+    "uptodown-dlurl": "https://google-photos.en.uptodown.com/android",
+    "apkpure-dlurl": "https://apkpure.com/google-photos/com.google.android.apps.photos",
+    "apkcombo-dlurl": "https://apkcombo.com/google-photos/com.google.android.apps.photos"
   }
 }
