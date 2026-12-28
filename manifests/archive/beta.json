@@ -4,7 +4,7 @@
   "meta": {
     "build": "beta",
     "channel": "beta",
-    "publishedAt": "2026-12-28T06:25:01Z"
+    "publishedAt": "2026-12-28T15:48:28Z"
   },
   "files": {
     "youtube-amoled-experimental-module-beta-v21.51.370-arm64-v8a.zip": {
@@ -1095,7 +1095,7 @@
       "subVariant": "Experimental",
       "packageName": "app.morphe.android.youtube",
       "cli": "MorpheApp/morphe-desktop",
-      "patches": "MorpheApp/patches-2.9.0-dev.3.mpp",
+      "patches": "MorpheApp/patches-2.9.0-dev.4.mpp",
       "patchesSource": "MorpheApp/morphe-patches",
       "engineBrand": null,
       "patchBrand": null,
@@ -1104,13 +1104,13 @@
       "minSdk": null,
       "versionCode": null,
       "patchSources": [
-        "MorpheApp/patches-2.9.0-dev.3.mpp"
+        "MorpheApp/patches-2.9.0-dev.4.mpp"
       ],
       "changelogUrls": [
-        "https://github.com/MorpheApp/morphe-patches/releases/tag/v2.9.0-dev.3"
+        "https://github.com/MorpheApp/morphe-patches/releases/tag/v2.9.0-dev.4"
       ],
       "changelogs": [
-        "https://github.com/MorpheApp/morphe-patches/releases/tag/v2.9.0-dev.3"
+        "https://github.com/MorpheApp/morphe-patches/releases/tag/v2.9.0-dev.4"
       ],
       "appliedPatches": [
         "AI channel filter",
@@ -1122,7 +1122,6 @@
         "Bypass image region restrictions",
         "Bypass link redirects",
         "Captions",
-        "Casting",
         "Change form factor",
         "Change header",
         "Change picture-in-picture actions",
@@ -1258,6 +1257,7 @@
         "Player icon style",
         "Navigation bar",
         "Enable debugging",
+        "Casting",
         "Android Auto parked app mode"
       ],
       "skippedPatches": [
@@ -1272,8 +1272,8 @@
         "Network proxy (default)"
       ],
       "failedPatches": [],
-      "originBuild": "2026.12.27-1",
-      "publishedAt": "2026-12-27T21:03:49Z"
+      "originBuild": "2026.12.28-6",
+      "publishedAt": "2026-12-28T13:57:00Z"
     },
     "youtube-experimental-module-beta-v21.51.370-armeabi-v7a.zip": {
       "name": "youtube-experimental",
@@ -1288,7 +1288,7 @@
       "subVariant": "Experimental",
       "packageName": "app.morphe.android.youtube",
       "cli": "MorpheApp/morphe-desktop",
-      "patches": "MorpheApp/patches-2.9.0-dev.3.mpp",
+      "patches": "MorpheApp/patches-2.9.0-dev.4.mpp",
       "patchesSource": "MorpheApp/morphe-patches",
       "engineBrand": null,
       "patchBrand": null,
@@ -1297,13 +1297,13 @@
       "minSdk": null,
       "versionCode": null,
       "patchSources": [
-        "MorpheApp/patches-2.9.0-dev.3.mpp"
+        "MorpheApp/patches-2.9.0-dev.4.mpp"
       ],
       "changelogUrls": [
-        "https://github.com/MorpheApp/morphe-patches/releases/tag/v2.9.0-dev.3"
+        "https://github.com/MorpheApp/morphe-patches/releases/tag/v2.9.0-dev.4"
       ],
       "changelogs": [
-        "https://github.com/MorpheApp/morphe-patches/releases/tag/v2.9.0-dev.3"
+        "https://github.com/MorpheApp/morphe-patches/releases/tag/v2.9.0-dev.4"
       ],
       "appliedPatches": [
         "AI channel filter",
@@ -1315,7 +1315,6 @@
         "Bypass image region restrictions",
         "Bypass link redirects",
         "Captions",
-        "Casting",
         "Change form factor",
         "Change header",
         "Change picture-in-picture actions",
@@ -1451,6 +1450,7 @@
         "Player icon style",
         "Navigation bar",
         "Enable debugging",
+        "Casting",
         "Android Auto parked app mode"
       ],
       "skippedPatches": [
@@ -1465,8 +1465,8 @@
         "Network proxy (default)"
       ],
       "failedPatches": [],
-      "originBuild": "2026.12.27-1",
-      "publishedAt": "2026-12-27T21:03:49Z"
+      "originBuild": "2026.12.28-6",
+      "publishedAt": "2026-12-28T13:57:00Z"
     },
     "youtube-experimental-module-beta-v21.51.370-x86_64.zip": {
       "name": "youtube-experimental",
@@ -1481,7 +1481,7 @@
       "subVariant": "Experimental",
       "packageName": "app.morphe.android.youtube",
       "cli": "MorpheApp/morphe-desktop",
-      "patches": "MorpheApp/patches-2.9.0-dev.3.mpp",
+      "patches": "MorpheApp/patches-2.9.0-dev.4.mpp",
       "patchesSource": "MorpheApp/morphe-patches",
       "engineBrand": null,
       "patchBrand": null,
@@ -1490,13 +1490,13 @@
       "minSdk": null,
       "versionCode": null,
       "patchSources": [
-        "MorpheApp/patches-2.9.0-dev.3.mpp"
+        "MorpheApp/patches-2.9.0-dev.4.mpp"
       ],
       "changelogUrls": [
-        "https://github.com/MorpheApp/morphe-patches/releases/tag/v2.9.0-dev.3"
+        "https://github.com/MorpheApp/morphe-patches/releases/tag/v2.9.0-dev.4"
       ],
       "changelogs": [
-        "https://github.com/MorpheApp/morphe-patches/releases/tag/v2.9.0-dev.3"
+        "https://github.com/MorpheApp/morphe-patches/releases/tag/v2.9.0-dev.4"
       ],
       "appliedPatches": [
         "AI channel filter",
@@ -1508,7 +1508,6 @@
         "Bypass image region restrictions",
         "Bypass link redirects",
         "Captions",
-        "Casting",
         "Change form factor",
         "Change header",
         "Change picture-in-picture actions",
@@ -1644,6 +1643,7 @@
         "Player icon style",
         "Navigation bar",
         "Enable debugging",
+        "Casting",
         "Android Auto parked app mode"
       ],
       "skippedPatches": [
@@ -1658,8 +1658,8 @@
         "Network proxy (default)"
       ],
       "failedPatches": [],
-      "originBuild": "2026.12.27-1",
-      "publishedAt": "2026-12-27T21:03:49Z"
+      "originBuild": "2026.12.28-6",
+      "publishedAt": "2026-12-28T13:57:00Z"
     },
     "youtube-music-v9.40.51-arm64-v8a.apk": {
       "name": "youtube-music",
@@ -1674,7 +1674,7 @@
       "subVariant": null,
       "packageName": "app.morphe.android.apps.youtube.music",
       "cli": "MorpheApp/morphe-desktop",
-      "patches": "MorpheApp/patches-2.9.0-dev.3.mpp",
+      "patches": "MorpheApp/patches-2.9.0-dev.4.mpp",
       "patchesSource": "MorpheApp/morphe-patches",
       "engineBrand": null,
       "patchBrand": null,
@@ -1685,13 +1685,13 @@
       "minSdk": null,
       "versionCode": null,
       "patchSources": [
-        "MorpheApp/patches-2.9.0-dev.3.mpp"
+        "MorpheApp/patches-2.9.0-dev.4.mpp"
       ],
       "changelogUrls": [
-        "https://github.com/MorpheApp/morphe-patches/releases/tag/v2.9.0-dev.3"
+        "https://github.com/MorpheApp/morphe-patches/releases/tag/v2.9.0-dev.4"
       ],
       "changelogs": [
-        "https://github.com/MorpheApp/morphe-patches/releases/tag/v2.9.0-dev.3"
+        "https://github.com/MorpheApp/morphe-patches/releases/tag/v2.9.0-dev.4"
       ],
       "appliedPatches": [
         "A-B loop",
@@ -1784,8 +1784,8 @@
         "Smart loudness control (default)"
       ],
       "failedPatches": [],
-      "originBuild": "2026.12.27-1",
-      "publishedAt": "2026-12-27T21:03:49Z"
+      "originBuild": "2026.12.28-6",
+      "publishedAt": "2026-12-28T13:57:00Z"
     },
     "youtube-music-module-beta-v9.40.51-x86_64.zip": {
       "name": "youtube-music",
@@ -1800,7 +1800,7 @@
       "subVariant": null,
       "packageName": "app.morphe.android.apps.youtube.music",
       "cli": "MorpheApp/morphe-desktop",
-      "patches": "MorpheApp/patches-2.9.0-dev.3.mpp",
+      "patches": "MorpheApp/patches-2.9.0-dev.4.mpp",
       "patchesSource": "MorpheApp/morphe-patches",
       "engineBrand": null,
       "patchBrand": null,
@@ -1809,13 +1809,13 @@
       "minSdk": null,
       "versionCode": null,
       "patchSources": [
-        "MorpheApp/patches-2.9.0-dev.3.mpp"
+        "MorpheApp/patches-2.9.0-dev.4.mpp"
       ],
       "changelogUrls": [
-        "https://github.com/MorpheApp/morphe-patches/releases/tag/v2.9.0-dev.3"
+        "https://github.com/MorpheApp/morphe-patches/releases/tag/v2.9.0-dev.4"
       ],
       "changelogs": [
-        "https://github.com/MorpheApp/morphe-patches/releases/tag/v2.9.0-dev.3"
+        "https://github.com/MorpheApp/morphe-patches/releases/tag/v2.9.0-dev.4"
       ],
       "appliedPatches": [
         "A-B loop",
@@ -1908,8 +1908,8 @@
         "Smart loudness control (default)"
       ],
       "failedPatches": [],
-      "originBuild": "2026.12.27-1",
-      "publishedAt": "2026-12-27T21:03:49Z"
+      "originBuild": "2026.12.28-6",
+      "publishedAt": "2026-12-28T13:57:00Z"
     },
     "youtube-music-module-beta-v9.40.51-armeabi-v7a.zip": {
       "name": "youtube-music",
@@ -1924,7 +1924,7 @@
       "subVariant": null,
       "packageName": "app.morphe.android.apps.youtube.music",
       "cli": "MorpheApp/morphe-desktop",
-      "patches": "MorpheApp/patches-2.9.0-dev.3.mpp",
+      "patches": "MorpheApp/patches-2.9.0-dev.4.mpp",
       "patchesSource": "MorpheApp/morphe-patches",
       "engineBrand": null,
       "patchBrand": null,
@@ -1933,13 +1933,13 @@
       "minSdk": null,
       "versionCode": null,
       "patchSources": [
-        "MorpheApp/patches-2.9.0-dev.3.mpp"
+        "MorpheApp/patches-2.9.0-dev.4.mpp"
       ],
       "changelogUrls": [
-        "https://github.com/MorpheApp/morphe-patches/releases/tag/v2.9.0-dev.3"
+        "https://github.com/MorpheApp/morphe-patches/releases/tag/v2.9.0-dev.4"
       ],
       "changelogs": [
-        "https://github.com/MorpheApp/morphe-patches/releases/tag/v2.9.0-dev.3"
+        "https://github.com/MorpheApp/morphe-patches/releases/tag/v2.9.0-dev.4"
       ],
       "appliedPatches": [
         "A-B loop",
@@ -2032,8 +2032,8 @@
         "Smart loudness control (default)"
       ],
       "failedPatches": [],
-      "originBuild": "2026.12.27-1",
-      "publishedAt": "2026-12-27T21:03:49Z"
+      "originBuild": "2026.12.28-6",
+      "publishedAt": "2026-12-28T13:57:00Z"
     },
     "youtube-music-v9.40.51-armeabi-v7a.apk": {
       "name": "youtube-music",
@@ -2048,7 +2048,7 @@
       "subVariant": null,
       "packageName": "app.morphe.android.apps.youtube.music",
       "cli": "MorpheApp/morphe-desktop",
-      "patches": "MorpheApp/patches-2.9.0-dev.3.mpp",
+      "patches": "MorpheApp/patches-2.9.0-dev.4.mpp",
       "patchesSource": "MorpheApp/morphe-patches",
       "engineBrand": null,
       "patchBrand": null,
@@ -2059,13 +2059,13 @@
       "minSdk": null,
       "versionCode": null,
       "patchSources": [
-        "MorpheApp/patches-2.9.0-dev.3.mpp"
+        "MorpheApp/patches-2.9.0-dev.4.mpp"
       ],
       "changelogUrls": [
-        "https://github.com/MorpheApp/morphe-patches/releases/tag/v2.9.0-dev.3"
+        "https://github.com/MorpheApp/morphe-patches/releases/tag/v2.9.0-dev.4"
       ],
       "changelogs": [
-        "https://github.com/MorpheApp/morphe-patches/releases/tag/v2.9.0-dev.3"
+        "https://github.com/MorpheApp/morphe-patches/releases/tag/v2.9.0-dev.4"
       ],
       "appliedPatches": [
         "A-B loop",
@@ -2158,8 +2158,8 @@
         "Smart loudness control (default)"
       ],
       "failedPatches": [],
-      "originBuild": "2026.12.27-1",
-      "publishedAt": "2026-12-27T21:03:49Z"
+      "originBuild": "2026.12.28-6",
+      "publishedAt": "2026-12-28T13:57:00Z"
     },
     "youtube-music-v9.40.51-x86_64.apk": {
       "name": "youtube-music",
@@ -2174,7 +2174,7 @@
       "subVariant": null,
       "packageName": "app.morphe.android.apps.youtube.music",
       "cli": "MorpheApp/morphe-desktop",
-      "patches": "MorpheApp/patches-2.9.0-dev.3.mpp",
+      "patches": "MorpheApp/patches-2.9.0-dev.4.mpp",
       "patchesSource": "MorpheApp/morphe-patches",
       "engineBrand": null,
       "patchBrand": null,
@@ -2185,13 +2185,13 @@
       "minSdk": null,
       "versionCode": null,
       "patchSources": [
-        "MorpheApp/patches-2.9.0-dev.3.mpp"
+        "MorpheApp/patches-2.9.0-dev.4.mpp"
       ],
       "changelogUrls": [
-        "https://github.com/MorpheApp/morphe-patches/releases/tag/v2.9.0-dev.3"
+        "https://github.com/MorpheApp/morphe-patches/releases/tag/v2.9.0-dev.4"
       ],
       "changelogs": [
-        "https://github.com/MorpheApp/morphe-patches/releases/tag/v2.9.0-dev.3"
+        "https://github.com/MorpheApp/morphe-patches/releases/tag/v2.9.0-dev.4"
       ],
       "appliedPatches": [
         "A-B loop",
@@ -2284,8 +2284,8 @@
         "Smart loudness control (default)"
       ],
       "failedPatches": [],
-      "originBuild": "2026.12.27-1",
-      "publishedAt": "2026-12-27T21:03:49Z"
+      "originBuild": "2026.12.28-6",
+      "publishedAt": "2026-12-28T13:57:00Z"
     },
     "youtube-music-module-beta-v9.40.51-arm64-v8a.zip": {
       "name": "youtube-music",
@@ -2300,7 +2300,7 @@
       "subVariant": null,
       "packageName": "app.morphe.android.apps.youtube.music",
       "cli": "MorpheApp/morphe-desktop",
-      "patches": "MorpheApp/patches-2.9.0-dev.3.mpp",
+      "patches": "MorpheApp/patches-2.9.0-dev.4.mpp",
       "patchesSource": "MorpheApp/morphe-patches",
       "engineBrand": null,
       "patchBrand": null,
@@ -2309,13 +2309,13 @@
       "minSdk": null,
       "versionCode": null,
       "patchSources": [
-        "MorpheApp/patches-2.9.0-dev.3.mpp"
+        "MorpheApp/patches-2.9.0-dev.4.mpp"
       ],
       "changelogUrls": [
-        "https://github.com/MorpheApp/morphe-patches/releases/tag/v2.9.0-dev.3"
+        "https://github.com/MorpheApp/morphe-patches/releases/tag/v2.9.0-dev.4"
       ],
       "changelogs": [
-        "https://github.com/MorpheApp/morphe-patches/releases/tag/v2.9.0-dev.3"
+        "https://github.com/MorpheApp/morphe-patches/releases/tag/v2.9.0-dev.4"
       ],
       "appliedPatches": [
         "A-B loop",
@@ -2408,8 +2408,8 @@
         "Smart loudness control (default)"
       ],
       "failedPatches": [],
-      "originBuild": "2026.12.27-1",
-      "publishedAt": "2026-12-27T21:03:49Z"
+      "originBuild": "2026.12.28-6",
+      "publishedAt": "2026-12-28T13:57:00Z"
     },
     "gboard-module-beta-v18.8.3.1022711984-beta-x86-x86.zip": {
       "name": "gboard",
@@ -2660,7 +2660,7 @@
       "subVariant": null,
       "packageName": "app.morphe.android.youtube",
       "cli": "MorpheApp/morphe-desktop",
-      "patches": "MorpheApp/patches-2.9.0-dev.3.mpp",
+      "patches": "MorpheApp/patches-2.9.0-dev.4.mpp",
       "patchesSource": "MorpheApp/morphe-patches",
       "engineBrand": null,
       "patchBrand": null,
@@ -2669,13 +2669,13 @@
       "minSdk": null,
       "versionCode": null,
       "patchSources": [
-        "MorpheApp/patches-2.9.0-dev.3.mpp"
+        "MorpheApp/patches-2.9.0-dev.4.mpp"
       ],
       "changelogUrls": [
-        "https://github.com/MorpheApp/morphe-patches/releases/tag/v2.9.0-dev.3"
+        "https://github.com/MorpheApp/morphe-patches/releases/tag/v2.9.0-dev.4"
       ],
       "changelogs": [
-        "https://github.com/MorpheApp/morphe-patches/releases/tag/v2.9.0-dev.3"
+        "https://github.com/MorpheApp/morphe-patches/releases/tag/v2.9.0-dev.4"
       ],
       "appliedPatches": [
         "AI channel filter",
@@ -2687,7 +2687,6 @@
         "Bypass image region restrictions",
         "Bypass link redirects",
         "Captions",
-        "Casting",
         "Change form factor",
         "Change header",
         "Change picture-in-picture actions",
@@ -2823,6 +2822,7 @@
         "Player icon style",
         "Navigation bar",
         "Enable debugging",
+        "Casting",
         "Android Auto parked app mode"
       ],
       "skippedPatches": [
@@ -2837,8 +2837,8 @@
         "Network proxy (default)"
       ],
       "failedPatches": [],
-      "originBuild": "2026.12.27-1",
-      "publishedAt": "2026-12-27T21:12:03Z"
+      "originBuild": "2026.12.28-6",
+      "publishedAt": "2026-12-28T13:52:25Z"
     },
     "youtube-amoled-module-beta-v21.51.370-armeabi-v7a.zip": {
       "name": "youtube-amoled",
@@ -2853,7 +2853,7 @@
       "subVariant": null,
       "packageName": "app.morphe.android.youtube",
       "cli": "MorpheApp/morphe-desktop",
-      "patches": "MorpheApp/patches-2.9.0-dev.3.mpp",
+      "patches": "MorpheApp/patches-2.9.0-dev.4.mpp",
       "patchesSource": "MorpheApp/morphe-patches",
       "engineBrand": null,
       "patchBrand": null,
@@ -2862,13 +2862,13 @@
       "minSdk": null,
       "versionCode": null,
       "patchSources": [
-        "MorpheApp/patches-2.9.0-dev.3.mpp"
+        "MorpheApp/patches-2.9.0-dev.4.mpp"
       ],
       "changelogUrls": [
-        "https://github.com/MorpheApp/morphe-patches/releases/tag/v2.9.0-dev.3"
+        "https://github.com/MorpheApp/morphe-patches/releases/tag/v2.9.0-dev.4"
       ],
       "changelogs": [
-        "https://github.com/MorpheApp/morphe-patches/releases/tag/v2.9.0-dev.3"
+        "https://github.com/MorpheApp/morphe-patches/releases/tag/v2.9.0-dev.4"
       ],
       "appliedPatches": [
         "AI channel filter",
@@ -2880,7 +2880,6 @@
         "Bypass image region restrictions",
         "Bypass link redirects",
         "Captions",
-        "Casting",
         "Change form factor",
         "Change header",
         "Change picture-in-picture actions",
@@ -3016,6 +3015,7 @@
         "Player icon style",
         "Navigation bar",
         "Enable debugging",
+        "Casting",
         "Android Auto parked app mode"
       ],
       "skippedPatches": [
@@ -3030,8 +3030,8 @@
         "Network proxy (default)"
       ],
       "failedPatches": [],
-      "originBuild": "2026.12.27-1",
-      "publishedAt": "2026-12-27T21:12:03Z"
+      "originBuild": "2026.12.28-6",
+      "publishedAt": "2026-12-28T13:52:25Z"
     },
     "youtube-amoled-module-beta-v21.51.370-arm64-v8a.zip": {
       "name": "youtube-amoled",
@@ -3046,7 +3046,7 @@
       "subVariant": null,
       "packageName": "app.morphe.android.youtube",
       "cli": "MorpheApp/morphe-desktop",
-      "patches": "MorpheApp/patches-2.9.0-dev.3.mpp",
+      "patches": "MorpheApp/patches-2.9.0-dev.4.mpp",
       "patchesSource": "MorpheApp/morphe-patches",
       "engineBrand": null,
       "patchBrand": null,
@@ -3055,13 +3055,13 @@
       "minSdk": null,
       "versionCode": null,
       "patchSources": [
-        "MorpheApp/patches-2.9.0-dev.3.mpp"
+        "MorpheApp/patches-2.9.0-dev.4.mpp"
       ],
       "changelogUrls": [
-        "https://github.com/MorpheApp/morphe-patches/releases/tag/v2.9.0-dev.3"
+        "https://github.com/MorpheApp/morphe-patches/releases/tag/v2.9.0-dev.4"
       ],
       "changelogs": [
-        "https://github.com/MorpheApp/morphe-patches/releases/tag/v2.9.0-dev.3"
+        "https://github.com/MorpheApp/morphe-patches/releases/tag/v2.9.0-dev.4"
       ],
       "appliedPatches": [
         "AI channel filter",
@@ -3073,7 +3073,6 @@
         "Bypass image region restrictions",
         "Bypass link redirects",
         "Captions",
-        "Casting",
         "Change form factor",
         "Change header",
         "Change picture-in-picture actions",
@@ -3209,6 +3208,7 @@
         "Player icon style",
         "Navigation bar",
         "Enable debugging",
+        "Casting",
         "Android Auto parked app mode"
       ],
       "skippedPatches": [
@@ -3223,8 +3223,8 @@
         "Network proxy (default)"
       ],
       "failedPatches": [],
-      "originBuild": "2026.12.27-1",
-      "publishedAt": "2026-12-27T21:12:03Z"
+      "originBuild": "2026.12.28-6",
+      "publishedAt": "2026-12-28T13:52:25Z"
     },
     "brave-browser-v1.101.68-arm64-v8a.apk": {
       "name": "brave-browser",
@@ -3308,7 +3308,7 @@
       "subVariant": null,
       "packageName": "app.morphe.android.youtube",
       "cli": "MorpheApp/morphe-desktop",
-      "patches": "MorpheApp/patches-2.9.0-dev.3.mpp",
+      "patches": "MorpheApp/patches-2.9.0-dev.4.mpp",
       "patchesSource": "MorpheApp/morphe-patches",
       "engineBrand": null,
       "patchBrand": null,
@@ -3317,13 +3317,13 @@
       "minSdk": null,
       "versionCode": null,
       "patchSources": [
-        "MorpheApp/patches-2.9.0-dev.3.mpp"
+        "MorpheApp/patches-2.9.0-dev.4.mpp"
       ],
       "changelogUrls": [
-        "https://github.com/MorpheApp/morphe-patches/releases/tag/v2.9.0-dev.3"
+        "https://github.com/MorpheApp/morphe-patches/releases/tag/v2.9.0-dev.4"
       ],
       "changelogs": [
-        "https://github.com/MorpheApp/morphe-patches/releases/tag/v2.9.0-dev.3"
+        "https://github.com/MorpheApp/morphe-patches/releases/tag/v2.9.0-dev.4"
       ],
       "appliedPatches": [
         "AI channel filter",
@@ -3335,7 +3335,6 @@
         "Bypass image region restrictions",
         "Bypass link redirects",
         "Captions",
-        "Casting",
         "Change form factor",
         "Change header",
         "Change picture-in-picture actions",
@@ -3471,6 +3470,7 @@
         "Player icon style",
         "Navigation bar",
         "Enable debugging",
+        "Casting",
         "Android Auto parked app mode"
       ],
       "skippedPatches": [
@@ -3485,8 +3485,8 @@
         "Network proxy (default)"
       ],
       "failedPatches": [],
-      "originBuild": "2026.12.27-1",
-      "publishedAt": "2026-12-27T21:04:01Z"
+      "originBuild": "2026.12.28-6",
+      "publishedAt": "2026-12-28T13:53:12Z"
     },
     "youtube-module-beta-v21.51.370-arm64-v8a.zip": {
       "name": "youtube",
@@ -3501,7 +3501,7 @@
       "subVariant": null,
       "packageName": "app.morphe.android.youtube",
       "cli": "MorpheApp/morphe-desktop",
-      "patches": "MorpheApp/patches-2.9.0-dev.3.mpp",
+      "patches": "MorpheApp/patches-2.9.0-dev.4.mpp",
       "patchesSource": "MorpheApp/morphe-patches",
       "engineBrand": null,
       "patchBrand": null,
@@ -3510,13 +3510,13 @@
       "minSdk": null,
       "versionCode": null,
       "patchSources": [
-        "MorpheApp/patches-2.9.0-dev.3.mpp"
+        "MorpheApp/patches-2.9.0-dev.4.mpp"
       ],
       "changelogUrls": [
-        "https://github.com/MorpheApp/morphe-patches/releases/tag/v2.9.0-dev.3"
+        "https://github.com/MorpheApp/morphe-patches/releases/tag/v2.9.0-dev.4"
       ],
       "changelogs": [
-        "https://github.com/MorpheApp/morphe-patches/releases/tag/v2.9.0-dev.3"
+        "https://github.com/MorpheApp/morphe-patches/releases/tag/v2.9.0-dev.4"
       ],
       "appliedPatches": [
         "AI channel filter",
@@ -3528,7 +3528,6 @@
         "Bypass image region restrictions",
         "Bypass link redirects",
         "Captions",
-        "Casting",
         "Change form factor",
         "Change header",
         "Change picture-in-picture actions",
@@ -3664,6 +3663,7 @@
         "Player icon style",
         "Navigation bar",
         "Enable debugging",
+        "Casting",
         "Android Auto parked app mode"
       ],
       "skippedPatches": [
@@ -3678,8 +3678,8 @@
         "Network proxy (default)"
       ],
       "failedPatches": [],
-      "originBuild": "2026.12.27-1",
-      "publishedAt": "2026-12-27T21:04:01Z"
+      "originBuild": "2026.12.28-6",
+      "publishedAt": "2026-12-28T13:53:12Z"
     },
     "youtube-module-beta-v21.51.370-x86_64.zip": {
       "name": "youtube",
@@ -3694,7 +3694,7 @@
       "subVariant": null,
       "packageName": "app.morphe.android.youtube",
       "cli": "MorpheApp/morphe-desktop",
-      "patches": "MorpheApp/patches-2.9.0-dev.3.mpp",
+      "patches": "MorpheApp/patches-2.9.0-dev.4.mpp",
       "patchesSource": "MorpheApp/morphe-patches",
       "engineBrand": null,
       "patchBrand": null,
@@ -3703,13 +3703,13 @@
       "minSdk": null,
       "versionCode": null,
       "patchSources": [
-        "MorpheApp/patches-2.9.0-dev.3.mpp"
+        "MorpheApp/patches-2.9.0-dev.4.mpp"
       ],
       "changelogUrls": [
-        "https://github.com/MorpheApp/morphe-patches/releases/tag/v2.9.0-dev.3"
+        "https://github.com/MorpheApp/morphe-patches/releases/tag/v2.9.0-dev.4"
       ],
       "changelogs": [
-        "https://github.com/MorpheApp/morphe-patches/releases/tag/v2.9.0-dev.3"
+        "https://github.com/MorpheApp/morphe-patches/releases/tag/v2.9.0-dev.4"
       ],
       "appliedPatches": [
         "AI channel filter",
@@ -3721,7 +3721,6 @@
         "Bypass image region restrictions",
         "Bypass link redirects",
         "Captions",
-        "Casting",
         "Change form factor",
         "Change header",
         "Change picture-in-picture actions",
@@ -3857,6 +3856,7 @@
         "Player icon style",
         "Navigation bar",
         "Enable debugging",
+        "Casting",
         "Android Auto parked app mode"
       ],
       "skippedPatches": [
@@ -3871,8 +3871,8 @@
         "Network proxy (default)"
       ],
       "failedPatches": [],
-      "originBuild": "2026.12.27-1",
-      "publishedAt": "2026-12-27T21:04:01Z"
+      "originBuild": "2026.12.28-6",
+      "publishedAt": "2026-12-28T13:53:12Z"
     },
     "google-phone-experimental-module-beta-v250.0.1037633866-pixel2026-arm64-v8a.zip": {
       "name": "google-phone-experimental",
@@ -4692,6 +4692,502 @@
       "failedPatches": [],
       "originBuild": "2026.12.28-1",
       "publishedAt": "2026-12-28T01:20:31Z"
+    },
+    "youtube-music-amoled-experimental-module-beta-v9.51.51-arm64-v8a.zip": {
+      "name": "youtube-music-amoled-experimental",
+      "version": "9.51.51",
+      "appKey": "youtubemusic",
+      "appName": "YouTube Music",
+      "arch": "arm64-v8a",
+      "fileType": "Module",
+      "brandKey": "morphe",
+      "brandName": "Morphe",
+      "variant": "AMOLED",
+      "subVariant": "Experimental",
+      "packageName": "app.morphe.android.apps.youtube.music",
+      "cli": "MorpheApp/morphe-desktop",
+      "patches": "MorpheApp/patches-2.9.0-dev.4.mpp",
+      "patchesSource": "MorpheApp/morphe-patches",
+      "engineBrand": null,
+      "patchBrand": null,
+      "densities": [],
+      "nativeLibraries": [],
+      "minSdk": null,
+      "versionCode": null,
+      "patchSources": [
+        "MorpheApp/patches-2.9.0-dev.4.mpp"
+      ],
+      "changelogUrls": [
+        "https://github.com/MorpheApp/morphe-patches/releases/tag/v2.9.0-dev.4"
+      ],
+      "changelogs": [
+        "https://github.com/MorpheApp/morphe-patches/releases/tag/v2.9.0-dev.4"
+      ],
+      "appliedPatches": [
+        "A-B loop",
+        "Android Auto",
+        "Android Auto third-party apps",
+        "Animated artwork",
+        "App refresh rate",
+        "Apple Music player",
+        "Ask Music",
+        "Casting",
+        "Change header",
+        "Change miniplayer color",
+        "Change start page",
+        "Check watch history domain name resolution",
+        "Crossfade",
+        "Custom branding",
+        "Custom font",
+        "Disable DRC audio",
+        "Disable QUIC protocol",
+        "Disable audio ducking",
+        "Disable auto captions",
+        "Disable dislike redirection",
+        "Disable swipe to change track",
+        "Discord Rich Presence",
+        "Downloads",
+        "Enable audio/video switch",
+        "Enable debugging",
+        "Enable exclusive audio playback",
+        "Enable forced miniplayer",
+        "Enable swipe to dismiss miniplayer",
+        "Force original audio",
+        "Force portrait orientation",
+        "Gemini support for Android Auto",
+        "Glass menus",
+        "Gradient effects",
+        "Hide ads",
+        "Hide flyout menu components",
+        "Hide layout components",
+        "Hide music action buttons",
+        "Jam queue sharing",
+        "Media notification controls",
+        "Miniplayer previous and next buttons",
+        "Miniplayer top progress bar",
+        "Navigation bar",
+        "No automatic mix",
+        "Open system share sheet",
+        "Pause when muted",
+        "Play album songs",
+        "Playback speed",
+        "Player view count",
+        "Playlist tags",
+        "Playlist track tap action",
+        "Queue likes filter",
+        "Remember repeat state",
+        "Remember shuffle state",
+        "Remember video quality",
+        "Remove background playback restrictions",
+        "Remove viewer discretion dialog",
+        "Return YouTube Dislike",
+        "Sanitize sharing links",
+        "Save start time",
+        "Scrobbling",
+        "Settings assistant",
+        "Settings menu filter",
+        "Share links of other music services",
+        "Show upload date",
+        "Shuffle only unplayed album tracks",
+        "Skip silence",
+        "Smart downloads",
+        "SoundProof",
+        "Spectrogram",
+        "SponsorBlock",
+        "Spoof app version",
+        "Spoof video streams",
+        "Theme",
+        "Translate comments",
+        "Video effects",
+        "Third-party lyrics"
+      ],
+      "skippedPatches": [
+        "Clone app (default)",
+        "Change installer source (default)",
+        "Override certificate pinning (default)",
+        "Spoof signature (default)",
+        "Disable Play Store updates (default)",
+        "MicroG support",
+        "Open other music player links (default)",
+        "Network proxy (default)",
+        "Manual song replacement (default)",
+        "Smart loudness control (default)"
+      ],
+      "failedPatches": [],
+      "originBuild": "2026.12.28-6",
+      "publishedAt": "2026-12-28T13:51:40Z"
+    },
+    "youtube-music-amoled-experimental-module-beta-v9.51.51-armeabi-v7a.zip": {
+      "name": "youtube-music-amoled-experimental",
+      "version": "9.51.51",
+      "appKey": "youtubemusic",
+      "appName": "YouTube Music",
+      "arch": "armeabi-v7a",
+      "fileType": "Module",
+      "brandKey": "morphe",
+      "brandName": "Morphe",
+      "variant": "AMOLED",
+      "subVariant": "Experimental",
+      "packageName": "app.morphe.android.apps.youtube.music",
+      "cli": "MorpheApp/morphe-desktop",
+      "patches": "MorpheApp/patches-2.9.0-dev.4.mpp",
+      "patchesSource": "MorpheApp/morphe-patches",
+      "engineBrand": null,
+      "patchBrand": null,
+      "densities": [],
+      "nativeLibraries": [],
+      "minSdk": null,
+      "versionCode": null,
+      "patchSources": [
+        "MorpheApp/patches-2.9.0-dev.4.mpp"
+      ],
+      "changelogUrls": [
+        "https://github.com/MorpheApp/morphe-patches/releases/tag/v2.9.0-dev.4"
+      ],
+      "changelogs": [
+        "https://github.com/MorpheApp/morphe-patches/releases/tag/v2.9.0-dev.4"
+      ],
+      "appliedPatches": [
+        "A-B loop",
+        "Android Auto",
+        "Android Auto third-party apps",
+        "Animated artwork",
+        "App refresh rate",
+        "Apple Music player",
+        "Ask Music",
+        "Casting",
+        "Change header",
+        "Change miniplayer color",
+        "Change start page",
+        "Check watch history domain name resolution",
+        "Crossfade",
+        "Custom branding",
+        "Custom font",
+        "Disable DRC audio",
+        "Disable QUIC protocol",
+        "Disable audio ducking",
+        "Disable auto captions",
+        "Disable dislike redirection",
+        "Disable swipe to change track",
+        "Discord Rich Presence",
+        "Downloads",
+        "Enable audio/video switch",
+        "Enable debugging",
+        "Enable exclusive audio playback",
+        "Enable forced miniplayer",
+        "Enable swipe to dismiss miniplayer",
+        "Force original audio",
+        "Force portrait orientation",
+        "Gemini support for Android Auto",
+        "Glass menus",
+        "Gradient effects",
+        "Hide ads",
+        "Hide flyout menu components",
+        "Hide layout components",
+        "Hide music action buttons",
+        "Jam queue sharing",
+        "Media notification controls",
+        "Miniplayer previous and next buttons",
+        "Miniplayer top progress bar",
+        "Navigation bar",
+        "No automatic mix",
+        "Open system share sheet",
+        "Pause when muted",
+        "Play album songs",
+        "Playback speed",
+        "Player view count",
+        "Playlist tags",
+        "Playlist track tap action",
+        "Queue likes filter",
+        "Remember repeat state",
+        "Remember shuffle state",
+        "Remember video quality",
+        "Remove background playback restrictions",
+        "Remove viewer discretion dialog",
+        "Return YouTube Dislike",
+        "Sanitize sharing links",
+        "Save start time",
+        "Scrobbling",
+        "Settings assistant",
+        "Settings menu filter",
+        "Share links of other music services",
+        "Show upload date",
+        "Shuffle only unplayed album tracks",
+        "Skip silence",
+        "Smart downloads",
+        "SoundProof",
+        "Spectrogram",
+        "SponsorBlock",
+        "Spoof app version",
+        "Spoof video streams",
+        "Theme",
+        "Translate comments",
+        "Video effects",
+        "Third-party lyrics"
+      ],
+      "skippedPatches": [
+        "Clone app (default)",
+        "Change installer source (default)",
+        "Override certificate pinning (default)",
+        "Spoof signature (default)",
+        "Disable Play Store updates (default)",
+        "MicroG support",
+        "Open other music player links (default)",
+        "Network proxy (default)",
+        "Manual song replacement (default)",
+        "Smart loudness control (default)"
+      ],
+      "failedPatches": [],
+      "originBuild": "2026.12.28-6",
+      "publishedAt": "2026-12-28T13:51:40Z"
+    },
+    "youtube-music-amoled-experimental-module-beta-v9.51.51-x86_64.zip": {
+      "name": "youtube-music-amoled-experimental",
+      "version": "9.51.51",
+      "appKey": "youtubemusic",
+      "appName": "YouTube Music",
+      "arch": "x86_64",
+      "fileType": "Module",
+      "brandKey": "morphe",
+      "brandName": "Morphe",
+      "variant": "AMOLED",
+      "subVariant": "Experimental",
+      "packageName": "app.morphe.android.apps.youtube.music",
+      "cli": "MorpheApp/morphe-desktop",
+      "patches": "MorpheApp/patches-2.9.0-dev.4.mpp",
+      "patchesSource": "MorpheApp/morphe-patches",
+      "engineBrand": null,
+      "patchBrand": null,
+      "densities": [],
+      "nativeLibraries": [],
+      "minSdk": null,
+      "versionCode": null,
+      "patchSources": [
+        "MorpheApp/patches-2.9.0-dev.4.mpp"
+      ],
+      "changelogUrls": [
+        "https://github.com/MorpheApp/morphe-patches/releases/tag/v2.9.0-dev.4"
+      ],
+      "changelogs": [
+        "https://github.com/MorpheApp/morphe-patches/releases/tag/v2.9.0-dev.4"
+      ],
+      "appliedPatches": [
+        "A-B loop",
+        "Android Auto",
+        "Android Auto third-party apps",
+        "Animated artwork",
+        "App refresh rate",
+        "Apple Music player",
+        "Ask Music",
+        "Casting",
+        "Change header",
+        "Change miniplayer color",
+        "Change start page",
+        "Check watch history domain name resolution",
+        "Crossfade",
+        "Custom branding",
+        "Custom font",
+        "Disable DRC audio",
+        "Disable QUIC protocol",
+        "Disable audio ducking",
+        "Disable auto captions",
+        "Disable dislike redirection",
+        "Disable swipe to change track",
+        "Discord Rich Presence",
+        "Downloads",
+        "Enable audio/video switch",
+        "Enable debugging",
+        "Enable exclusive audio playback",
+        "Enable forced miniplayer",
+        "Enable swipe to dismiss miniplayer",
+        "Force original audio",
+        "Force portrait orientation",
+        "Gemini support for Android Auto",
+        "Glass menus",
+        "Gradient effects",
+        "Hide ads",
+        "Hide flyout menu components",
+        "Hide layout components",
+        "Hide music action buttons",
+        "Jam queue sharing",
+        "Media notification controls",
+        "Miniplayer previous and next buttons",
+        "Miniplayer top progress bar",
+        "Navigation bar",
+        "No automatic mix",
+        "Open system share sheet",
+        "Pause when muted",
+        "Play album songs",
+        "Playback speed",
+        "Player view count",
+        "Playlist tags",
+        "Playlist track tap action",
+        "Queue likes filter",
+        "Remember repeat state",
+        "Remember shuffle state",
+        "Remember video quality",
+        "Remove background playback restrictions",
+        "Remove viewer discretion dialog",
+        "Return YouTube Dislike",
+        "Sanitize sharing links",
+        "Save start time",
+        "Scrobbling",
+        "Settings assistant",
+        "Settings menu filter",
+        "Share links of other music services",
+        "Show upload date",
+        "Shuffle only unplayed album tracks",
+        "Skip silence",
+        "Smart downloads",
+        "SoundProof",
+        "Spectrogram",
+        "SponsorBlock",
+        "Spoof app version",
+        "Spoof video streams",
+        "Theme",
+        "Translate comments",
+        "Video effects",
+        "Third-party lyrics"
+      ],
+      "skippedPatches": [
+        "Clone app (default)",
+        "Change installer source (default)",
+        "Override certificate pinning (default)",
+        "Spoof signature (default)",
+        "Disable Play Store updates (default)",
+        "MicroG support",
+        "Open other music player links (default)",
+        "Network proxy (default)",
+        "Manual song replacement (default)",
+        "Smart loudness control (default)"
+      ],
+      "failedPatches": [],
+      "originBuild": "2026.12.28-6",
+      "publishedAt": "2026-12-28T13:51:40Z"
+    },
+    "youtube-music-amoled-experimental-module-beta-v9.51.51-x86.zip": {
+      "name": "youtube-music-amoled-experimental",
+      "version": "9.51.51",
+      "appKey": "youtubemusic",
+      "appName": "YouTube Music",
+      "arch": "x86",
+      "fileType": "Module",
+      "brandKey": "morphe",
+      "brandName": "Morphe",
+      "variant": "AMOLED",
+      "subVariant": "Experimental",
+      "packageName": "app.morphe.android.apps.youtube.music",
+      "cli": "MorpheApp/morphe-desktop",
+      "patches": "MorpheApp/patches-2.9.0-dev.4.mpp",
+      "patchesSource": "MorpheApp/morphe-patches",
+      "engineBrand": null,
+      "patchBrand": null,
+      "densities": [],
+      "nativeLibraries": [],
+      "minSdk": null,
+      "versionCode": null,
+      "patchSources": [
+        "MorpheApp/patches-2.9.0-dev.4.mpp"
+      ],
+      "changelogUrls": [
+        "https://github.com/MorpheApp/morphe-patches/releases/tag/v2.9.0-dev.4"
+      ],
+      "changelogs": [
+        "https://github.com/MorpheApp/morphe-patches/releases/tag/v2.9.0-dev.4"
+      ],
+      "appliedPatches": [
+        "A-B loop",
+        "Android Auto",
+        "Android Auto third-party apps",
+        "Animated artwork",
+        "App refresh rate",
+        "Apple Music player",
+        "Ask Music",
+        "Casting",
+        "Change header",
+        "Change miniplayer color",
+        "Change start page",
+        "Check watch history domain name resolution",
+        "Crossfade",
+        "Custom branding",
+        "Custom font",
+        "Disable DRC audio",
+        "Disable QUIC protocol",
+        "Disable audio ducking",
+        "Disable auto captions",
+        "Disable dislike redirection",
+        "Disable swipe to change track",
+        "Discord Rich Presence",
+        "Downloads",
+        "Enable audio/video switch",
+        "Enable debugging",
+        "Enable exclusive audio playback",
+        "Enable forced miniplayer",
+        "Enable swipe to dismiss miniplayer",
+        "Force original audio",
+        "Force portrait orientation",
+        "Gemini support for Android Auto",
+        "Glass menus",
+        "Gradient effects",
+        "Hide ads",
+        "Hide flyout menu components",
+        "Hide layout components",
+        "Hide music action buttons",
+        "Jam queue sharing",
+        "Media notification controls",
+        "Miniplayer previous and next buttons",
+        "Miniplayer top progress bar",
+        "Navigation bar",
+        "No automatic mix",
+        "Open system share sheet",
+        "Pause when muted",
+        "Play album songs",
+        "Playback speed",
+        "Player view count",
+        "Playlist tags",
+        "Playlist track tap action",
+        "Queue likes filter",
+        "Remember repeat state",
+        "Remember shuffle state",
+        "Remember video quality",
+        "Remove background playback restrictions",
+        "Remove viewer discretion dialog",
+        "Return YouTube Dislike",
+        "Sanitize sharing links",
+        "Save start time",
+        "Scrobbling",
+        "Settings assistant",
+        "Settings menu filter",
+        "Share links of other music services",
+        "Show upload date",
+        "Shuffle only unplayed album tracks",
+        "Skip silence",
+        "Smart downloads",
+        "SoundProof",
+        "Spectrogram",
+        "SponsorBlock",
+        "Spoof app version",
+        "Spoof video streams",
+        "Theme",
+        "Translate comments",
+        "Video effects",
+        "Third-party lyrics"
+      ],
+      "skippedPatches": [
+        "Clone app (default)",
+        "Change installer source (default)",
+        "Override certificate pinning (default)",
+        "Spoof signature (default)",
+        "Disable Play Store updates (default)",
+        "MicroG support",
+        "Open other music player links (default)",
+        "Network proxy (default)",
+        "Manual song replacement (default)",
+        "Smart loudness control (default)"
+      ],
+      "failedPatches": [],
+      "originBuild": "2026.12.28-6",
+      "publishedAt": "2026-12-28T13:51:40Z"
     }
   }
 }
