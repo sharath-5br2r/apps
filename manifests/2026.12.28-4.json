@@ -1,0 +1,218 @@
+{
+  "schema": 1,
+  "kind": "build",
+  "meta": {
+    "build": "2026.12.28-4",
+    "channel": "beta",
+    "publishedAt": "2026-12-28T06:23:41Z"
+  },
+  "files": {
+    "brave-browser-v1.101.68-arm64-v8a.apk": {
+      "name": "brave-browser",
+      "version": "1.101.68",
+      "appKey": "bravebrowser",
+      "appName": "Brave Browser",
+      "arch": "arm64-v8a",
+      "fileType": "APK",
+      "brandKey": "heval",
+      "brandName": "Heval",
+      "variant": null,
+      "subVariant": null,
+      "packageName": "com.brave.browser",
+      "cli": "MorpheApp/morphe-desktop",
+      "patches": "heval99/patches-4.0.0-dev.12.mpp",
+      "patchesSource": "heval99/Heval-Morphe-Patches",
+      "engineBrand": null,
+      "patchBrand": null,
+      "densities": [],
+      "nativeLibraries": [
+        "arm64-v8a"
+      ],
+      "minSdk": null,
+      "versionCode": null,
+      "patchSources": [
+        "heval99/patches-4.0.0-dev.12.mpp"
+      ],
+      "changelogUrls": [
+        "https://github.com/heval99/Heval-Morphe-Patches/releases/tag/v4.0.0-dev.12"
+      ],
+      "changelogs": [
+        "https://github.com/heval99/Heval-Morphe-Patches/releases/tag/v4.0.0-dev.12"
+      ],
+      "appliedPatches": [
+        "Auto-hide toolbar with accessibility services",
+        "Brave Origin",
+        "Disable ads",
+        "Disable telemetry",
+        "Hide promotional prompts",
+        "Stop promo notifications"
+      ],
+      "skippedPatches": [
+        "Remove screenshot restriction (default)",
+        "Change version code (default)",
+        "Choose long-press menu entries (default)",
+        "Stop background sync wakeups (default)",
+        "DNS filter (default)",
+        "Turn off Brave News (default)",
+        "Block motion sensors (default)",
+        "Preserve last active tab (default)",
+        "Four-column new tab tiles (default)",
+        "Custom new tab wallpaper (default)",
+        "Force copy and paste (default)",
+        "Force picture-in-picture (default)",
+        "Force max refresh rate (default)",
+        "Strip tracking parameters (default)",
+        "Allow incognito screenshots (default)",
+        "Bookmark speed dial (default)",
+        "Fullscreen mode (default)",
+        "Keep toolbar visible (default)",
+        "AMOLED black theme (default)",
+        "Strip menu and settings bloat (default)",
+        "Userscripts (default)",
+        "Scroll with volume keys (default)",
+        "External download manager (default)"
+      ],
+      "failedPatches": [],
+      "originBuild": "2026.12.28-4",
+      "publishedAt": "2026-12-28T06:23:41Z"
+    },
+    "brave-browser-v1.101.68-x86_64.apkm": {
+      "name": "brave-browser",
+      "version": "1.101.68-x86_64.apkm",
+      "appKey": "bravebrowser",
+      "appName": "Brave Browser",
+      "arch": "x86_64",
+      "fileType": "APK",
+      "brandKey": "heval",
+      "brandName": "Heval",
+      "variant": null,
+      "subVariant": null,
+      "packageName": "com.brave.browser",
+      "cli": "MorpheApp/morphe-desktop",
+      "patches": "heval99/patches-4.0.0-dev.12.mpp",
+      "patchesSource": "heval99/Heval-Morphe-Patches",
+      "engineBrand": null,
+      "patchBrand": null,
+      "densities": [],
+      "nativeLibraries": [
+        "x86_64"
+      ],
+      "minSdk": null,
+      "versionCode": null,
+      "patchSources": [
+        "heval99/patches-4.0.0-dev.12.mpp"
+      ],
+      "changelogUrls": [
+        "https://github.com/heval99/Heval-Morphe-Patches/releases/tag/v4.0.0-dev.12"
+      ],
+      "changelogs": [
+        "https://github.com/heval99/Heval-Morphe-Patches/releases/tag/v4.0.0-dev.12"
+      ],
+      "appliedPatches": [
+        "Auto-hide toolbar with accessibility services",
+        "Brave Origin",
+        "Disable ads",
+        "Disable telemetry",
+        "Hide promotional prompts",
+        "Stop promo notifications"
+      ],
+      "skippedPatches": [
+        "Remove screenshot restriction (default)",
+        "Change version code (default)",
+        "Choose long-press menu entries (default)",
+        "Stop background sync wakeups (default)",
+        "DNS filter (default)",
+        "Turn off Brave News (default)",
+        "Block motion sensors (default)",
+        "Preserve last active tab (default)",
+        "Four-column new tab tiles (default)",
+        "Custom new tab wallpaper (default)",
+        "Force copy and paste (default)",
+        "Force picture-in-picture (default)",
+        "Force max refresh rate (default)",
+        "Strip tracking parameters (default)",
+        "Allow incognito screenshots (default)",
+        "Bookmark speed dial (default)",
+        "Fullscreen mode (default)",
+        "Keep toolbar visible (default)",
+        "AMOLED black theme (default)",
+        "Strip menu and settings bloat (default)",
+        "Userscripts (default)",
+        "Scroll with volume keys (default)",
+        "External download manager (default)"
+      ],
+      "failedPatches": [],
+      "originBuild": "2026.12.28-4",
+      "publishedAt": "2026-12-28T06:23:41Z"
+    },
+    "brave-browser-v1.101.68-armeabi-v7a.apkm": {
+      "name": "brave-browser",
+      "version": "1.101.68-armeabi-v7a.apkm",
+      "appKey": "bravebrowser",
+      "appName": "Brave Browser",
+      "arch": "v7a.apkm",
+      "fileType": "APK",
+      "brandKey": "heval",
+      "brandName": "Heval",
+      "variant": null,
+      "subVariant": null,
+      "packageName": "com.brave.browser",
+      "cli": "MorpheApp/morphe-desktop",
+      "patches": "heval99/patches-4.0.0-dev.12.mpp",
+      "patchesSource": "heval99/Heval-Morphe-Patches",
+      "engineBrand": null,
+      "patchBrand": null,
+      "densities": [],
+      "nativeLibraries": [
+        "armeabi-v7a"
+      ],
+      "minSdk": null,
+      "versionCode": null,
+      "patchSources": [
+        "heval99/patches-4.0.0-dev.12.mpp"
+      ],
+      "changelogUrls": [
+        "https://github.com/heval99/Heval-Morphe-Patches/releases/tag/v4.0.0-dev.12"
+      ],
+      "changelogs": [
+        "https://github.com/heval99/Heval-Morphe-Patches/releases/tag/v4.0.0-dev.12"
+      ],
+      "appliedPatches": [
+        "Auto-hide toolbar with accessibility services",
+        "Brave Origin",
+        "Disable ads",
+        "Disable telemetry",
+        "Hide promotional prompts",
+        "Stop promo notifications"
+      ],
+      "skippedPatches": [
+        "Remove screenshot restriction (default)",
+        "Change version code (default)",
+        "Choose long-press menu entries (default)",
+        "Stop background sync wakeups (default)",
+        "DNS filter (default)",
+        "Turn off Brave News (default)",
+        "Block motion sensors (default)",
+        "Preserve last active tab (default)",
+        "Four-column new tab tiles (default)",
+        "Custom new tab wallpaper (default)",
+        "Force copy and paste (default)",
+        "Force picture-in-picture (default)",
+        "Force max refresh rate (default)",
+        "Strip tracking parameters (default)",
+        "Allow incognito screenshots (default)",
+        "Bookmark speed dial (default)",
+        "Fullscreen mode (default)",
+        "Keep toolbar visible (default)",
+        "AMOLED black theme (default)",
+        "Strip menu and settings bloat (default)",
+        "Userscripts (default)",
+        "Scroll with volume keys (default)",
+        "External download manager (default)"
+      ],
+      "failedPatches": [],
+      "originBuild": "2026.12.28-4",
+      "publishedAt": "2026-12-28T06:23:41Z"
+    }
+  }
+}
