@@ -1,0 +1,2186 @@
+{
+  "schema": 1,
+  "kind": "build",
+  "meta": {
+    "build": "2026.12.28-11",
+    "channel": "stable",
+    "publishedAt": "2026-12-28T23:18:31Z"
+  },
+  "files": {
+    "gboard-experimental-v18.8.4.1022711984-beta-arm64-v8a-arm64-v8a.apkm": {
+      "name": "gboard-experimental",
+      "version": "18.8.4.1022711984-beta-arm64-v8a-arm64-v8a.apkm",
+      "appKey": "gboard",
+      "appName": "Gboard",
+      "arch": "v8a.apkm",
+      "fileType": "APK",
+      "brandKey": "gboard",
+      "brandName": "Gboard",
+      "variant": null,
+      "subVariant": "Experimental",
+      "packageName": "com.google.android.inputmethod.latin",
+      "cli": "MorpheApp/morphe-desktop",
+      "patches": "jasonwu1994/patches-5.3.0.mpp",
+      "patchesSource": "jasonwu1994/Gboard-patches",
+      "engineBrand": null,
+      "patchBrand": null,
+      "densities": [],
+      "nativeLibraries": [
+        "arm64-v8a"
+      ],
+      "minSdk": null,
+      "versionCode": null,
+      "patchSources": [
+        "jasonwu1994/patches-5.3.0.mpp"
+      ],
+      "changelogUrls": [
+        "https://github.com/jasonwu1994/Gboard-patches/releases/tag/v5.3.0"
+      ],
+      "changelogs": [
+        "https://github.com/jasonwu1994/Gboard-patches/releases/tag/v5.3.0"
+      ],
+      "appliedPatches": [
+        "Backup & Restore",
+        "Clipboard Custom Character Limit",
+        "Close Proactive Suggestions",
+        "Developer options",
+        "Emoji Kitchen Browse",
+        "Enable Inline Autofill Suggestions",
+        "Enable accessibility layout",
+        "English QWERTY Up-Flick Uppercase",
+        "FTP Server",
+        "G Logo on Spacebar",
+        "Grammar Checker",
+        "Hide Long-Press Accents",
+        "Key Shape Selection",
+        "Keypress Vibration Intensity Control",
+        "Show All Emoji",
+        "Swipe Down to Dismiss Keyboard",
+        "Top Toolbar Item Count",
+        "Use Bluetooth Microphone",
+        "Zhuyin Bottom Row Key Sizes",
+        "Zhuyin Slide Input"
+      ],
+      "skippedPatches": [
+        "Package Rename"
+      ],
+      "failedPatches": [],
+      "originBuild": "2026.12.28-11",
+      "publishedAt": "2026-12-28T23:17:25Z"
+    },
+    "gboard-experimental-v18.8.4.1022711984-beta-x86_64-x86_64.apkm": {
+      "name": "gboard-experimental",
+      "version": "18.8.4.1022711984-beta-x86_64-x86_64.apkm",
+      "appKey": "gboard",
+      "appName": "Gboard",
+      "arch": "x86_64",
+      "fileType": "APK",
+      "brandKey": "gboard",
+      "brandName": "Gboard",
+      "variant": null,
+      "subVariant": "Experimental",
+      "packageName": "com.google.android.inputmethod.latin",
+      "cli": "MorpheApp/morphe-desktop",
+      "patches": "jasonwu1994/patches-5.3.0.mpp",
+      "patchesSource": "jasonwu1994/Gboard-patches",
+      "engineBrand": null,
+      "patchBrand": null,
+      "densities": [],
+      "nativeLibraries": [
+        "x86_64"
+      ],
+      "minSdk": null,
+      "versionCode": null,
+      "patchSources": [
+        "jasonwu1994/patches-5.3.0.mpp"
+      ],
+      "changelogUrls": [
+        "https://github.com/jasonwu1994/Gboard-patches/releases/tag/v5.3.0"
+      ],
+      "changelogs": [
+        "https://github.com/jasonwu1994/Gboard-patches/releases/tag/v5.3.0"
+      ],
+      "appliedPatches": [
+        "Backup & Restore",
+        "Clipboard Custom Character Limit",
+        "Close Proactive Suggestions",
+        "Developer options",
+        "Emoji Kitchen Browse",
+        "Enable Inline Autofill Suggestions",
+        "Enable accessibility layout",
+        "English QWERTY Up-Flick Uppercase",
+        "FTP Server",
+        "G Logo on Spacebar",
+        "Grammar Checker",
+        "Hide Long-Press Accents",
+        "Key Shape Selection",
+        "Keypress Vibration Intensity Control",
+        "Show All Emoji",
+        "Swipe Down to Dismiss Keyboard",
+        "Top Toolbar Item Count",
+        "Use Bluetooth Microphone",
+        "Zhuyin Bottom Row Key Sizes",
+        "Zhuyin Slide Input"
+      ],
+      "skippedPatches": [
+        "Package Rename"
+      ],
+      "failedPatches": [],
+      "originBuild": "2026.12.28-11",
+      "publishedAt": "2026-12-28T23:17:25Z"
+    },
+    "gboard-experimental-v18.8.4.1022711984-beta-x86-x86.apkm": {
+      "name": "gboard-experimental",
+      "version": "18.8.4.1022711984-beta-x86-x86.apkm",
+      "appKey": "gboard",
+      "appName": "Gboard",
+      "arch": "x86",
+      "fileType": "APK",
+      "brandKey": "gboard",
+      "brandName": "Gboard",
+      "variant": null,
+      "subVariant": "Experimental",
+      "packageName": "com.google.android.inputmethod.latin",
+      "cli": "MorpheApp/morphe-desktop",
+      "patches": "jasonwu1994/patches-5.3.0.mpp",
+      "patchesSource": "jasonwu1994/Gboard-patches",
+      "engineBrand": null,
+      "patchBrand": null,
+      "densities": [],
+      "nativeLibraries": [
+        "x86"
+      ],
+      "minSdk": null,
+      "versionCode": null,
+      "patchSources": [
+        "jasonwu1994/patches-5.3.0.mpp"
+      ],
+      "changelogUrls": [
+        "https://github.com/jasonwu1994/Gboard-patches/releases/tag/v5.3.0"
+      ],
+      "changelogs": [
+        "https://github.com/jasonwu1994/Gboard-patches/releases/tag/v5.3.0"
+      ],
+      "appliedPatches": [
+        "Backup & Restore",
+        "Clipboard Custom Character Limit",
+        "Close Proactive Suggestions",
+        "Developer options",
+        "Emoji Kitchen Browse",
+        "Enable Inline Autofill Suggestions",
+        "Enable accessibility layout",
+        "English QWERTY Up-Flick Uppercase",
+        "FTP Server",
+        "G Logo on Spacebar",
+        "Grammar Checker",
+        "Hide Long-Press Accents",
+        "Key Shape Selection",
+        "Keypress Vibration Intensity Control",
+        "Show All Emoji",
+        "Swipe Down to Dismiss Keyboard",
+        "Top Toolbar Item Count",
+        "Use Bluetooth Microphone",
+        "Zhuyin Bottom Row Key Sizes",
+        "Zhuyin Slide Input"
+      ],
+      "skippedPatches": [
+        "Package Rename"
+      ],
+      "failedPatches": [],
+      "originBuild": "2026.12.28-11",
+      "publishedAt": "2026-12-28T23:17:25Z"
+    },
+    "gboard-experimental-v18.8.4.1022711984-release-armeabi-v7a-armeabi-v7a.apkm": {
+      "name": "gboard-experimental",
+      "version": "18.8.4.1022711984-release-armeabi-v7a-armeabi-v7a.apkm",
+      "appKey": "gboard",
+      "appName": "Gboard",
+      "arch": "v7a.apkm",
+      "fileType": "APK",
+      "brandKey": "gboard",
+      "brandName": "Gboard",
+      "variant": null,
+      "subVariant": "Experimental",
+      "packageName": "com.google.android.inputmethod.latin",
+      "cli": "MorpheApp/morphe-desktop",
+      "patches": "jasonwu1994/patches-5.3.0.mpp",
+      "patchesSource": "jasonwu1994/Gboard-patches",
+      "engineBrand": null,
+      "patchBrand": null,
+      "densities": [],
+      "nativeLibraries": [
+        "armeabi-v7a"
+      ],
+      "minSdk": null,
+      "versionCode": null,
+      "patchSources": [
+        "jasonwu1994/patches-5.3.0.mpp"
+      ],
+      "changelogUrls": [
+        "https://github.com/jasonwu1994/Gboard-patches/releases/tag/v5.3.0"
+      ],
+      "changelogs": [
+        "https://github.com/jasonwu1994/Gboard-patches/releases/tag/v5.3.0"
+      ],
+      "appliedPatches": [
+        "Backup & Restore",
+        "Clipboard Custom Character Limit",
+        "Close Proactive Suggestions",
+        "Developer options",
+        "Emoji Kitchen Browse",
+        "Enable Inline Autofill Suggestions",
+        "Enable accessibility layout",
+        "English QWERTY Up-Flick Uppercase",
+        "FTP Server",
+        "G Logo on Spacebar",
+        "Grammar Checker",
+        "Hide Long-Press Accents",
+        "Key Shape Selection",
+        "Keypress Vibration Intensity Control",
+        "Settings Homepage Override",
+        "Show All Emoji",
+        "Swipe Down to Dismiss Keyboard",
+        "Top Toolbar Item Count",
+        "Use Bluetooth Microphone",
+        "Zhuyin Bottom Row Key Sizes",
+        "Zhuyin Slide Input"
+      ],
+      "skippedPatches": [
+        "Package Rename"
+      ],
+      "failedPatches": [],
+      "originBuild": "2026.12.28-11",
+      "publishedAt": "2026-12-28T23:17:25Z"
+    },
+    "google-maps-experimental-v26.49.01.1032234246-armeabi-v7a.apkm": {
+      "name": "google-maps-experimental",
+      "version": "26.49.01.1032234246-armeabi-v7a.apkm",
+      "appKey": "googlemaps",
+      "appName": "Google Maps",
+      "arch": "v7a.apkm",
+      "fileType": "APK",
+      "brandKey": "morphe",
+      "brandName": "Morphe",
+      "variant": null,
+      "subVariant": "Experimental",
+      "packageName": "org.ungoogled.android.apps.maps",
+      "cli": "MorpheApp/morphe-desktop",
+      "patches": "bearinmindcat/patches-2.11.0.mpp",
+      "patchesSource": "bearinmindcat/morphe-patches",
+      "engineBrand": null,
+      "patchBrand": null,
+      "densities": [],
+      "nativeLibraries": [
+        "armeabi-v7a"
+      ],
+      "minSdk": null,
+      "versionCode": null,
+      "patchSources": [
+        "bearinmindcat/patches-2.11.0.mpp"
+      ],
+      "changelogUrls": [
+        "https://github.com/bearinmindcat/morphe-patches/releases/tag/v2.11.0"
+      ],
+      "changelogs": [
+        "https://github.com/bearinmindcat/morphe-patches/releases/tag/v2.11.0"
+      ],
+      "appliedPatches": [
+        "Account sheet cleanup",
+        "Any media app",
+        "Black theme",
+        "Blue pin",
+        "Bypass Play Services checks",
+        "Change app name",
+        "Change package name",
+        "Customization screen",
+        "Don't duck media for voice guidance",
+        "Drive with Waze",
+        "Hide reviews",
+        "Legacy icon",
+        "Light map",
+        "Map region",
+        "Media panel can be closed",
+        "Proxy",
+        "Rectangle shapes",
+        "Remove permissions",
+        "Remove telemetry",
+        "Speeding chime",
+        "Swipe to switch media app",
+        "Trim account menu"
+      ],
+      "skippedPatches": [
+        "Add microG-RE support (default)",
+        "Add original microG support (default)"
+      ],
+      "failedPatches": [],
+      "originBuild": "2026.12.28-11",
+      "publishedAt": "2026-12-28T23:20:31Z"
+    },
+    "google-maps-experimental-v26.49.01.1032234246-x86_64.apkm": {
+      "name": "google-maps-experimental",
+      "version": "26.49.01.1032234246-x86_64.apkm",
+      "appKey": "googlemaps",
+      "appName": "Google Maps",
+      "arch": "x86_64",
+      "fileType": "APK",
+      "brandKey": "morphe",
+      "brandName": "Morphe",
+      "variant": null,
+      "subVariant": "Experimental",
+      "packageName": "org.ungoogled.android.apps.maps",
+      "cli": "MorpheApp/morphe-desktop",
+      "patches": "bearinmindcat/patches-2.11.0.mpp",
+      "patchesSource": "bearinmindcat/morphe-patches",
+      "engineBrand": null,
+      "patchBrand": null,
+      "densities": [],
+      "nativeLibraries": [
+        "x86_64"
+      ],
+      "minSdk": null,
+      "versionCode": null,
+      "patchSources": [
+        "bearinmindcat/patches-2.11.0.mpp"
+      ],
+      "changelogUrls": [
+        "https://github.com/bearinmindcat/morphe-patches/releases/tag/v2.11.0"
+      ],
+      "changelogs": [
+        "https://github.com/bearinmindcat/morphe-patches/releases/tag/v2.11.0"
+      ],
+      "appliedPatches": [
+        "Account sheet cleanup",
+        "Any media app",
+        "Black theme",
+        "Blue pin",
+        "Bypass Play Services checks",
+        "Change app name",
+        "Change package name",
+        "Customization screen",
+        "Don't duck media for voice guidance",
+        "Drive with Waze",
+        "Hide reviews",
+        "Legacy icon",
+        "Light map",
+        "Map region",
+        "Media panel can be closed",
+        "Proxy",
+        "Rectangle shapes",
+        "Remove permissions",
+        "Remove telemetry",
+        "Speeding chime",
+        "Swipe to switch media app",
+        "Trim account menu"
+      ],
+      "skippedPatches": [
+        "Add microG-RE support (default)",
+        "Add original microG support (default)"
+      ],
+      "failedPatches": [],
+      "originBuild": "2026.12.28-11",
+      "publishedAt": "2026-12-28T23:20:31Z"
+    },
+    "google-maps-experimental-v26.49.01.1032234246-arm64-v8a.apkm": {
+      "name": "google-maps-experimental",
+      "version": "26.49.01.1032234246-arm64-v8a.apkm",
+      "appKey": "googlemaps",
+      "appName": "Google Maps",
+      "arch": "v8a.apkm",
+      "fileType": "APK",
+      "brandKey": "morphe",
+      "brandName": "Morphe",
+      "variant": null,
+      "subVariant": "Experimental",
+      "packageName": "org.ungoogled.android.apps.maps",
+      "cli": "MorpheApp/morphe-desktop",
+      "patches": "bearinmindcat/patches-2.11.0.mpp",
+      "patchesSource": "bearinmindcat/morphe-patches",
+      "engineBrand": null,
+      "patchBrand": null,
+      "densities": [],
+      "nativeLibraries": [
+        "arm64-v8a"
+      ],
+      "minSdk": null,
+      "versionCode": null,
+      "patchSources": [
+        "bearinmindcat/patches-2.11.0.mpp"
+      ],
+      "changelogUrls": [
+        "https://github.com/bearinmindcat/morphe-patches/releases/tag/v2.11.0"
+      ],
+      "changelogs": [
+        "https://github.com/bearinmindcat/morphe-patches/releases/tag/v2.11.0"
+      ],
+      "appliedPatches": [
+        "Account sheet cleanup",
+        "Any media app",
+        "Black theme",
+        "Blue pin",
+        "Bypass Play Services checks",
+        "Change app name",
+        "Change package name",
+        "Customization screen",
+        "Don't duck media for voice guidance",
+        "Drive with Waze",
+        "Hide reviews",
+        "Legacy icon",
+        "Light map",
+        "Map region",
+        "Media panel can be closed",
+        "Proxy",
+        "Rectangle shapes",
+        "Remove permissions",
+        "Remove telemetry",
+        "Speeding chime",
+        "Swipe to switch media app",
+        "Trim account menu"
+      ],
+      "skippedPatches": [
+        "Add microG-RE support (default)",
+        "Add original microG support (default)"
+      ],
+      "failedPatches": [],
+      "originBuild": "2026.12.28-11",
+      "publishedAt": "2026-12-28T23:20:31Z"
+    },
+    "gboard-module-beta-v18.8.3.1022711984-beta-x86-x86.zip": {
+      "name": "gboard",
+      "version": "18.8.3.1022711984-beta-x86",
+      "appKey": "gboard",
+      "appName": "Gboard",
+      "arch": "x86",
+      "fileType": "Module",
+      "brandKey": "gboard",
+      "brandName": "Gboard",
+      "variant": null,
+      "subVariant": null,
+      "packageName": "com.google.android.inputmethod.latin",
+      "cli": "MorpheApp/morphe-desktop",
+      "patches": "jasonwu1994/patches-5.3.0.mpp",
+      "patchesSource": "jasonwu1994/Gboard-patches",
+      "engineBrand": null,
+      "patchBrand": null,
+      "densities": [],
+      "nativeLibraries": [],
+      "minSdk": null,
+      "versionCode": null,
+      "patchSources": [
+        "jasonwu1994/patches-5.3.0.mpp"
+      ],
+      "changelogUrls": [
+        "https://github.com/jasonwu1994/Gboard-patches/releases/tag/v5.3.0"
+      ],
+      "changelogs": [
+        "https://github.com/jasonwu1994/Gboard-patches/releases/tag/v5.3.0"
+      ],
+      "appliedPatches": [
+        "Backup & Restore",
+        "Clipboard Custom Character Limit",
+        "Close Proactive Suggestions",
+        "Developer options",
+        "Emoji Kitchen Browse",
+        "Enable Inline Autofill Suggestions",
+        "Enable accessibility layout",
+        "English QWERTY Up-Flick Uppercase",
+        "FTP Server",
+        "G Logo on Spacebar",
+        "Grammar Checker",
+        "Hide Long-Press Accents",
+        "Key Shape Selection",
+        "Keypress Vibration Intensity Control",
+        "Show All Emoji",
+        "Swipe Down to Dismiss Keyboard",
+        "Top Toolbar Item Count",
+        "Use Bluetooth Microphone",
+        "Zhuyin Bottom Row Key Sizes",
+        "Zhuyin Slide Input"
+      ],
+      "skippedPatches": [
+        "Package Rename"
+      ],
+      "failedPatches": [],
+      "originBuild": "2026.12.28-11",
+      "publishedAt": "2026-12-28T23:22:27Z"
+    },
+    "gboard-v18.8.3.1022711984-beta-arm64-v8a-arm64-v8a.apkm": {
+      "name": "gboard",
+      "version": "18.8.3.1022711984-beta-arm64-v8a-arm64-v8a.apkm",
+      "appKey": "gboard",
+      "appName": "Gboard",
+      "arch": "v8a.apkm",
+      "fileType": "APK",
+      "brandKey": "gboard",
+      "brandName": "Gboard",
+      "variant": null,
+      "subVariant": null,
+      "packageName": "com.google.android.inputmethod.latin",
+      "cli": "MorpheApp/morphe-desktop",
+      "patches": "jasonwu1994/patches-5.3.0.mpp",
+      "patchesSource": "jasonwu1994/Gboard-patches",
+      "engineBrand": null,
+      "patchBrand": null,
+      "densities": [],
+      "nativeLibraries": [
+        "arm64-v8a"
+      ],
+      "minSdk": null,
+      "versionCode": null,
+      "patchSources": [
+        "jasonwu1994/patches-5.3.0.mpp"
+      ],
+      "changelogUrls": [
+        "https://github.com/jasonwu1994/Gboard-patches/releases/tag/v5.3.0"
+      ],
+      "changelogs": [
+        "https://github.com/jasonwu1994/Gboard-patches/releases/tag/v5.3.0"
+      ],
+      "appliedPatches": [
+        "Backup & Restore",
+        "Clipboard Custom Character Limit",
+        "Close Proactive Suggestions",
+        "Developer options",
+        "Emoji Kitchen Browse",
+        "Enable Inline Autofill Suggestions",
+        "Enable accessibility layout",
+        "English QWERTY Up-Flick Uppercase",
+        "FTP Server",
+        "G Logo on Spacebar",
+        "Grammar Checker",
+        "Hide Long-Press Accents",
+        "Key Shape Selection",
+        "Keypress Vibration Intensity Control",
+        "Show All Emoji",
+        "Swipe Down to Dismiss Keyboard",
+        "Top Toolbar Item Count",
+        "Use Bluetooth Microphone",
+        "Zhuyin Bottom Row Key Sizes",
+        "Zhuyin Slide Input"
+      ],
+      "skippedPatches": [
+        "Package Rename"
+      ],
+      "failedPatches": [],
+      "originBuild": "2026.12.28-11",
+      "publishedAt": "2026-12-28T23:22:27Z"
+    },
+    "gboard-v18.8.3.1022711984-beta-armeabi-v7a-armeabi-v7a.apkm": {
+      "name": "gboard",
+      "version": "18.8.3.1022711984-beta-armeabi-v7a-armeabi-v7a.apkm",
+      "appKey": "gboard",
+      "appName": "Gboard",
+      "arch": "v7a.apkm",
+      "fileType": "APK",
+      "brandKey": "gboard",
+      "brandName": "Gboard",
+      "variant": null,
+      "subVariant": null,
+      "packageName": "com.google.android.inputmethod.latin",
+      "cli": "MorpheApp/morphe-desktop",
+      "patches": "jasonwu1994/patches-5.3.0.mpp",
+      "patchesSource": "jasonwu1994/Gboard-patches",
+      "engineBrand": null,
+      "patchBrand": null,
+      "densities": [],
+      "nativeLibraries": [
+        "armeabi-v7a"
+      ],
+      "minSdk": null,
+      "versionCode": null,
+      "patchSources": [
+        "jasonwu1994/patches-5.3.0.mpp"
+      ],
+      "changelogUrls": [
+        "https://github.com/jasonwu1994/Gboard-patches/releases/tag/v5.3.0"
+      ],
+      "changelogs": [
+        "https://github.com/jasonwu1994/Gboard-patches/releases/tag/v5.3.0"
+      ],
+      "appliedPatches": [
+        "Backup & Restore",
+        "Clipboard Custom Character Limit",
+        "Close Proactive Suggestions",
+        "Developer options",
+        "Emoji Kitchen Browse",
+        "Enable Inline Autofill Suggestions",
+        "Enable accessibility layout",
+        "English QWERTY Up-Flick Uppercase",
+        "FTP Server",
+        "G Logo on Spacebar",
+        "Grammar Checker",
+        "Hide Long-Press Accents",
+        "Key Shape Selection",
+        "Keypress Vibration Intensity Control",
+        "Show All Emoji",
+        "Swipe Down to Dismiss Keyboard",
+        "Top Toolbar Item Count",
+        "Use Bluetooth Microphone",
+        "Zhuyin Bottom Row Key Sizes",
+        "Zhuyin Slide Input"
+      ],
+      "skippedPatches": [
+        "Package Rename"
+      ],
+      "failedPatches": [],
+      "originBuild": "2026.12.28-11",
+      "publishedAt": "2026-12-28T23:22:27Z"
+    },
+    "gboard-module-beta-v18.8.3.1022711984-beta-x86_64-x86_64.zip": {
+      "name": "gboard",
+      "version": "18.8.3.1022711984-beta-x86_64",
+      "appKey": "gboard",
+      "appName": "Gboard",
+      "arch": "x86_64",
+      "fileType": "Module",
+      "brandKey": "gboard",
+      "brandName": "Gboard",
+      "variant": null,
+      "subVariant": null,
+      "packageName": "com.google.android.inputmethod.latin",
+      "cli": "MorpheApp/morphe-desktop",
+      "patches": "jasonwu1994/patches-5.3.0.mpp",
+      "patchesSource": "jasonwu1994/Gboard-patches",
+      "engineBrand": null,
+      "patchBrand": null,
+      "densities": [],
+      "nativeLibraries": [],
+      "minSdk": null,
+      "versionCode": null,
+      "patchSources": [
+        "jasonwu1994/patches-5.3.0.mpp"
+      ],
+      "changelogUrls": [
+        "https://github.com/jasonwu1994/Gboard-patches/releases/tag/v5.3.0"
+      ],
+      "changelogs": [
+        "https://github.com/jasonwu1994/Gboard-patches/releases/tag/v5.3.0"
+      ],
+      "appliedPatches": [
+        "Backup & Restore",
+        "Clipboard Custom Character Limit",
+        "Close Proactive Suggestions",
+        "Developer options",
+        "Emoji Kitchen Browse",
+        "Enable Inline Autofill Suggestions",
+        "Enable accessibility layout",
+        "English QWERTY Up-Flick Uppercase",
+        "FTP Server",
+        "G Logo on Spacebar",
+        "Grammar Checker",
+        "Hide Long-Press Accents",
+        "Key Shape Selection",
+        "Keypress Vibration Intensity Control",
+        "Show All Emoji",
+        "Swipe Down to Dismiss Keyboard",
+        "Top Toolbar Item Count",
+        "Use Bluetooth Microphone",
+        "Zhuyin Bottom Row Key Sizes",
+        "Zhuyin Slide Input"
+      ],
+      "skippedPatches": [
+        "Package Rename"
+      ],
+      "failedPatches": [],
+      "originBuild": "2026.12.28-11",
+      "publishedAt": "2026-12-28T23:22:27Z"
+    },
+    "gboard-module-beta-v18.8.3.1022711984-beta-arm64-v8a-arm64-v8a.zip": {
+      "name": "gboard",
+      "version": "18.8.3.1022711984-beta-arm64-v8a",
+      "appKey": "gboard",
+      "appName": "Gboard",
+      "arch": "arm64-v8a",
+      "fileType": "Module",
+      "brandKey": "gboard",
+      "brandName": "Gboard",
+      "variant": null,
+      "subVariant": null,
+      "packageName": "com.google.android.inputmethod.latin",
+      "cli": "MorpheApp/morphe-desktop",
+      "patches": "jasonwu1994/patches-5.3.0.mpp",
+      "patchesSource": "jasonwu1994/Gboard-patches",
+      "engineBrand": null,
+      "patchBrand": null,
+      "densities": [],
+      "nativeLibraries": [],
+      "minSdk": null,
+      "versionCode": null,
+      "patchSources": [
+        "jasonwu1994/patches-5.3.0.mpp"
+      ],
+      "changelogUrls": [
+        "https://github.com/jasonwu1994/Gboard-patches/releases/tag/v5.3.0"
+      ],
+      "changelogs": [
+        "https://github.com/jasonwu1994/Gboard-patches/releases/tag/v5.3.0"
+      ],
+      "appliedPatches": [
+        "Backup & Restore",
+        "Clipboard Custom Character Limit",
+        "Close Proactive Suggestions",
+        "Developer options",
+        "Emoji Kitchen Browse",
+        "Enable Inline Autofill Suggestions",
+        "Enable accessibility layout",
+        "English QWERTY Up-Flick Uppercase",
+        "FTP Server",
+        "G Logo on Spacebar",
+        "Grammar Checker",
+        "Hide Long-Press Accents",
+        "Key Shape Selection",
+        "Keypress Vibration Intensity Control",
+        "Show All Emoji",
+        "Swipe Down to Dismiss Keyboard",
+        "Top Toolbar Item Count",
+        "Use Bluetooth Microphone",
+        "Zhuyin Bottom Row Key Sizes",
+        "Zhuyin Slide Input"
+      ],
+      "skippedPatches": [
+        "Package Rename"
+      ],
+      "failedPatches": [],
+      "originBuild": "2026.12.28-11",
+      "publishedAt": "2026-12-28T23:22:27Z"
+    },
+    "gboard-module-beta-v18.8.3.1022711984-beta-armeabi-v7a-armeabi-v7a.zip": {
+      "name": "gboard",
+      "version": "18.8.3.1022711984-beta-armeabi-v7a",
+      "appKey": "gboard",
+      "appName": "Gboard",
+      "arch": "armeabi-v7a",
+      "fileType": "Module",
+      "brandKey": "gboard",
+      "brandName": "Gboard",
+      "variant": null,
+      "subVariant": null,
+      "packageName": "com.google.android.inputmethod.latin",
+      "cli": "MorpheApp/morphe-desktop",
+      "patches": "jasonwu1994/patches-5.3.0.mpp",
+      "patchesSource": "jasonwu1994/Gboard-patches",
+      "engineBrand": null,
+      "patchBrand": null,
+      "densities": [],
+      "nativeLibraries": [],
+      "minSdk": null,
+      "versionCode": null,
+      "patchSources": [
+        "jasonwu1994/patches-5.3.0.mpp"
+      ],
+      "changelogUrls": [
+        "https://github.com/jasonwu1994/Gboard-patches/releases/tag/v5.3.0"
+      ],
+      "changelogs": [
+        "https://github.com/jasonwu1994/Gboard-patches/releases/tag/v5.3.0"
+      ],
+      "appliedPatches": [
+        "Backup & Restore",
+        "Clipboard Custom Character Limit",
+        "Close Proactive Suggestions",
+        "Developer options",
+        "Emoji Kitchen Browse",
+        "Enable Inline Autofill Suggestions",
+        "Enable accessibility layout",
+        "English QWERTY Up-Flick Uppercase",
+        "FTP Server",
+        "G Logo on Spacebar",
+        "Grammar Checker",
+        "Hide Long-Press Accents",
+        "Key Shape Selection",
+        "Keypress Vibration Intensity Control",
+        "Show All Emoji",
+        "Swipe Down to Dismiss Keyboard",
+        "Top Toolbar Item Count",
+        "Use Bluetooth Microphone",
+        "Zhuyin Bottom Row Key Sizes",
+        "Zhuyin Slide Input"
+      ],
+      "skippedPatches": [
+        "Package Rename"
+      ],
+      "failedPatches": [],
+      "originBuild": "2026.12.28-11",
+      "publishedAt": "2026-12-28T23:22:27Z"
+    },
+    "gboard-v18.8.3.1022711984-beta-x86_64-x86_64.apkm": {
+      "name": "gboard",
+      "version": "18.8.3.1022711984-beta-x86_64-x86_64.apkm",
+      "appKey": "gboard",
+      "appName": "Gboard",
+      "arch": "x86_64",
+      "fileType": "APK",
+      "brandKey": "gboard",
+      "brandName": "Gboard",
+      "variant": null,
+      "subVariant": null,
+      "packageName": "com.google.android.inputmethod.latin",
+      "cli": "MorpheApp/morphe-desktop",
+      "patches": "jasonwu1994/patches-5.3.0.mpp",
+      "patchesSource": "jasonwu1994/Gboard-patches",
+      "engineBrand": null,
+      "patchBrand": null,
+      "densities": [],
+      "nativeLibraries": [
+        "x86_64"
+      ],
+      "minSdk": null,
+      "versionCode": null,
+      "patchSources": [
+        "jasonwu1994/patches-5.3.0.mpp"
+      ],
+      "changelogUrls": [
+        "https://github.com/jasonwu1994/Gboard-patches/releases/tag/v5.3.0"
+      ],
+      "changelogs": [
+        "https://github.com/jasonwu1994/Gboard-patches/releases/tag/v5.3.0"
+      ],
+      "appliedPatches": [
+        "Backup & Restore",
+        "Clipboard Custom Character Limit",
+        "Close Proactive Suggestions",
+        "Developer options",
+        "Emoji Kitchen Browse",
+        "Enable Inline Autofill Suggestions",
+        "Enable accessibility layout",
+        "English QWERTY Up-Flick Uppercase",
+        "FTP Server",
+        "G Logo on Spacebar",
+        "Grammar Checker",
+        "Hide Long-Press Accents",
+        "Key Shape Selection",
+        "Keypress Vibration Intensity Control",
+        "Show All Emoji",
+        "Swipe Down to Dismiss Keyboard",
+        "Top Toolbar Item Count",
+        "Use Bluetooth Microphone",
+        "Zhuyin Bottom Row Key Sizes",
+        "Zhuyin Slide Input"
+      ],
+      "skippedPatches": [
+        "Package Rename"
+      ],
+      "failedPatches": [],
+      "originBuild": "2026.12.28-11",
+      "publishedAt": "2026-12-28T23:22:27Z"
+    },
+    "gboard-v18.8.3.1022711984-beta-x86-x86.apkm": {
+      "name": "gboard",
+      "version": "18.8.3.1022711984-beta-x86-x86.apkm",
+      "appKey": "gboard",
+      "appName": "Gboard",
+      "arch": "x86",
+      "fileType": "APK",
+      "brandKey": "gboard",
+      "brandName": "Gboard",
+      "variant": null,
+      "subVariant": null,
+      "packageName": "com.google.android.inputmethod.latin",
+      "cli": "MorpheApp/morphe-desktop",
+      "patches": "jasonwu1994/patches-5.3.0.mpp",
+      "patchesSource": "jasonwu1994/Gboard-patches",
+      "engineBrand": null,
+      "patchBrand": null,
+      "densities": [],
+      "nativeLibraries": [
+        "x86"
+      ],
+      "minSdk": null,
+      "versionCode": null,
+      "patchSources": [
+        "jasonwu1994/patches-5.3.0.mpp"
+      ],
+      "changelogUrls": [
+        "https://github.com/jasonwu1994/Gboard-patches/releases/tag/v5.3.0"
+      ],
+      "changelogs": [
+        "https://github.com/jasonwu1994/Gboard-patches/releases/tag/v5.3.0"
+      ],
+      "appliedPatches": [
+        "Backup & Restore",
+        "Clipboard Custom Character Limit",
+        "Close Proactive Suggestions",
+        "Developer options",
+        "Emoji Kitchen Browse",
+        "Enable Inline Autofill Suggestions",
+        "Enable accessibility layout",
+        "English QWERTY Up-Flick Uppercase",
+        "FTP Server",
+        "G Logo on Spacebar",
+        "Grammar Checker",
+        "Hide Long-Press Accents",
+        "Key Shape Selection",
+        "Keypress Vibration Intensity Control",
+        "Show All Emoji",
+        "Swipe Down to Dismiss Keyboard",
+        "Top Toolbar Item Count",
+        "Use Bluetooth Microphone",
+        "Zhuyin Bottom Row Key Sizes",
+        "Zhuyin Slide Input"
+      ],
+      "skippedPatches": [
+        "Package Rename"
+      ],
+      "failedPatches": [],
+      "originBuild": "2026.12.28-11",
+      "publishedAt": "2026-12-28T23:22:27Z"
+    },
+    "google-maps-module-beta-v26.44.06.1006895251-arm64-v8a.zip": {
+      "name": "google-maps",
+      "version": "26.44.06.1006895251",
+      "appKey": "googlemaps",
+      "appName": "Google Maps",
+      "arch": "arm64-v8a",
+      "fileType": "Module",
+      "brandKey": "morphe",
+      "brandName": "Morphe",
+      "variant": null,
+      "subVariant": null,
+      "packageName": "com.google.android.apps.maps",
+      "cli": "MorpheApp/morphe-desktop",
+      "patches": "bearinmindcat/patches-2.11.0.mpp",
+      "patchesSource": "bearinmindcat/morphe-patches",
+      "engineBrand": null,
+      "patchBrand": null,
+      "densities": [],
+      "nativeLibraries": [],
+      "minSdk": null,
+      "versionCode": null,
+      "patchSources": [
+        "bearinmindcat/patches-2.11.0.mpp"
+      ],
+      "changelogUrls": [
+        "https://github.com/bearinmindcat/morphe-patches/releases/tag/v2.11.0"
+      ],
+      "changelogs": [
+        "https://github.com/bearinmindcat/morphe-patches/releases/tag/v2.11.0"
+      ],
+      "appliedPatches": [
+        "120 refresh rate",
+        "Account sheet cleanup",
+        "Any media app",
+        "Avoid Flock cameras",
+        "Better offline maps",
+        "Black theme",
+        "Blue pin",
+        "Bypass Play Services checks",
+        "Current locality",
+        "Customization screen",
+        "Don't duck media for voice guidance",
+        "Drive with Waze",
+        "Flock cameras",
+        "Follow playing media",
+        "Hide ads and clutter",
+        "Hide reviews",
+        "Legacy icon",
+        "Light map",
+        "Location provider toggle",
+        "Map region",
+        "Media panel can be closed",
+        "Offline saved places",
+        "Proxy",
+        "Rectangle shapes",
+        "Remove permissions",
+        "Remove sign-in prompts",
+        "Remove telemetry",
+        "Review counts in navigation search",
+        "Speed cameras",
+        "Speeding chime",
+        "Swipe to switch media app",
+        "Trim account menu",
+        "Waze alerts",
+        "WhatsApp button",
+        "Zoom controls in navigation",
+        "Power saving mode"
+      ],
+      "skippedPatches": [
+        "Add microG-RE support",
+        "Add original microG support",
+        "Change app name",
+        "Change package name"
+      ],
+      "failedPatches": [],
+      "originBuild": "2026.12.28-11",
+      "publishedAt": "2026-12-28T23:22:27Z"
+    },
+    "google-maps-v26.44.06.1006895251-arm64-v8a.apkm": {
+      "name": "google-maps",
+      "version": "26.44.06.1006895251-arm64-v8a.apkm",
+      "appKey": "googlemaps",
+      "appName": "Google Maps",
+      "arch": "v8a.apkm",
+      "fileType": "APK",
+      "brandKey": "morphe",
+      "brandName": "Morphe",
+      "variant": null,
+      "subVariant": null,
+      "packageName": "com.google.android.apps.maps",
+      "cli": "MorpheApp/morphe-desktop",
+      "patches": "bearinmindcat/patches-2.11.0.mpp",
+      "patchesSource": "bearinmindcat/morphe-patches",
+      "engineBrand": null,
+      "patchBrand": null,
+      "densities": [],
+      "nativeLibraries": [
+        "arm64-v8a"
+      ],
+      "minSdk": null,
+      "versionCode": null,
+      "patchSources": [
+        "bearinmindcat/patches-2.11.0.mpp"
+      ],
+      "changelogUrls": [
+        "https://github.com/bearinmindcat/morphe-patches/releases/tag/v2.11.0"
+      ],
+      "changelogs": [
+        "https://github.com/bearinmindcat/morphe-patches/releases/tag/v2.11.0"
+      ],
+      "appliedPatches": [
+        "120 refresh rate",
+        "Account sheet cleanup",
+        "Any media app",
+        "Avoid Flock cameras",
+        "Better offline maps",
+        "Black theme",
+        "Blue pin",
+        "Bypass Play Services checks",
+        "Current locality",
+        "Customization screen",
+        "Don't duck media for voice guidance",
+        "Drive with Waze",
+        "Flock cameras",
+        "Follow playing media",
+        "Hide ads and clutter",
+        "Hide reviews",
+        "Legacy icon",
+        "Light map",
+        "Location provider toggle",
+        "Map region",
+        "Media panel can be closed",
+        "Offline saved places",
+        "Proxy",
+        "Rectangle shapes",
+        "Remove permissions",
+        "Remove sign-in prompts",
+        "Remove telemetry",
+        "Review counts in navigation search",
+        "Speed cameras",
+        "Speeding chime",
+        "Swipe to switch media app",
+        "Trim account menu",
+        "Waze alerts",
+        "WhatsApp button",
+        "Zoom controls in navigation",
+        "Power saving mode",
+        "Add microG-RE support"
+      ],
+      "skippedPatches": [
+        "Add original microG support (default)",
+        "Change app name",
+        "Change package name"
+      ],
+      "failedPatches": [],
+      "originBuild": "2026.12.28-11",
+      "publishedAt": "2026-12-28T23:22:27Z"
+    },
+    "google-maps-module-beta-v26.44.06.1006895251-armeabi-v7a.zip": {
+      "name": "google-maps",
+      "version": "26.44.06.1006895251",
+      "appKey": "googlemaps",
+      "appName": "Google Maps",
+      "arch": "armeabi-v7a",
+      "fileType": "Module",
+      "brandKey": "morphe",
+      "brandName": "Morphe",
+      "variant": null,
+      "subVariant": null,
+      "packageName": "com.google.android.apps.maps",
+      "cli": "MorpheApp/morphe-desktop",
+      "patches": "bearinmindcat/patches-2.11.0.mpp",
+      "patchesSource": "bearinmindcat/morphe-patches",
+      "engineBrand": null,
+      "patchBrand": null,
+      "densities": [],
+      "nativeLibraries": [],
+      "minSdk": null,
+      "versionCode": null,
+      "patchSources": [
+        "bearinmindcat/patches-2.11.0.mpp"
+      ],
+      "changelogUrls": [
+        "https://github.com/bearinmindcat/morphe-patches/releases/tag/v2.11.0"
+      ],
+      "changelogs": [
+        "https://github.com/bearinmindcat/morphe-patches/releases/tag/v2.11.0"
+      ],
+      "appliedPatches": [
+        "120 refresh rate",
+        "Account sheet cleanup",
+        "Any media app",
+        "Avoid Flock cameras",
+        "Better offline maps",
+        "Black theme",
+        "Blue pin",
+        "Bypass Play Services checks",
+        "Current locality",
+        "Customization screen",
+        "Don't duck media for voice guidance",
+        "Drive with Waze",
+        "Flock cameras",
+        "Follow playing media",
+        "Hide ads and clutter",
+        "Hide reviews",
+        "Legacy icon",
+        "Light map",
+        "Location provider toggle",
+        "Map region",
+        "Media panel can be closed",
+        "Offline saved places",
+        "Proxy",
+        "Rectangle shapes",
+        "Remove permissions",
+        "Remove sign-in prompts",
+        "Remove telemetry",
+        "Review counts in navigation search",
+        "Speed cameras",
+        "Speeding chime",
+        "Swipe to switch media app",
+        "Trim account menu",
+        "Waze alerts",
+        "WhatsApp button",
+        "Zoom controls in navigation",
+        "Power saving mode"
+      ],
+      "skippedPatches": [
+        "Add microG-RE support",
+        "Add original microG support",
+        "Change app name",
+        "Change package name"
+      ],
+      "failedPatches": [],
+      "originBuild": "2026.12.28-11",
+      "publishedAt": "2026-12-28T23:22:27Z"
+    },
+    "google-maps-v26.44.06.1006895251-x86_64.apkm": {
+      "name": "google-maps",
+      "version": "26.44.06.1006895251-x86_64.apkm",
+      "appKey": "googlemaps",
+      "appName": "Google Maps",
+      "arch": "x86_64",
+      "fileType": "APK",
+      "brandKey": "morphe",
+      "brandName": "Morphe",
+      "variant": null,
+      "subVariant": null,
+      "packageName": "com.google.android.apps.maps",
+      "cli": "MorpheApp/morphe-desktop",
+      "patches": "bearinmindcat/patches-2.11.0.mpp",
+      "patchesSource": "bearinmindcat/morphe-patches",
+      "engineBrand": null,
+      "patchBrand": null,
+      "densities": [],
+      "nativeLibraries": [
+        "x86_64"
+      ],
+      "minSdk": null,
+      "versionCode": null,
+      "patchSources": [
+        "bearinmindcat/patches-2.11.0.mpp"
+      ],
+      "changelogUrls": [
+        "https://github.com/bearinmindcat/morphe-patches/releases/tag/v2.11.0"
+      ],
+      "changelogs": [
+        "https://github.com/bearinmindcat/morphe-patches/releases/tag/v2.11.0"
+      ],
+      "appliedPatches": [
+        "120 refresh rate",
+        "Account sheet cleanup",
+        "Any media app",
+        "Avoid Flock cameras",
+        "Better offline maps",
+        "Black theme",
+        "Blue pin",
+        "Bypass Play Services checks",
+        "Current locality",
+        "Customization screen",
+        "Don't duck media for voice guidance",
+        "Drive with Waze",
+        "Flock cameras",
+        "Follow playing media",
+        "Hide ads and clutter",
+        "Hide reviews",
+        "Legacy icon",
+        "Light map",
+        "Location provider toggle",
+        "Map region",
+        "Media panel can be closed",
+        "Offline saved places",
+        "Proxy",
+        "Rectangle shapes",
+        "Remove permissions",
+        "Remove sign-in prompts",
+        "Remove telemetry",
+        "Review counts in navigation search",
+        "Speed cameras",
+        "Speeding chime",
+        "Swipe to switch media app",
+        "Trim account menu",
+        "Waze alerts",
+        "WhatsApp button",
+        "Zoom controls in navigation",
+        "Power saving mode",
+        "Add microG-RE support"
+      ],
+      "skippedPatches": [
+        "Add original microG support (default)",
+        "Change app name",
+        "Change package name"
+      ],
+      "failedPatches": [],
+      "originBuild": "2026.12.28-11",
+      "publishedAt": "2026-12-28T23:22:27Z"
+    },
+    "google-maps-module-beta-v26.44.06.1006895251-x86_64.zip": {
+      "name": "google-maps",
+      "version": "26.44.06.1006895251",
+      "appKey": "googlemaps",
+      "appName": "Google Maps",
+      "arch": "x86_64",
+      "fileType": "Module",
+      "brandKey": "morphe",
+      "brandName": "Morphe",
+      "variant": null,
+      "subVariant": null,
+      "packageName": "com.google.android.apps.maps",
+      "cli": "MorpheApp/morphe-desktop",
+      "patches": "bearinmindcat/patches-2.11.0.mpp",
+      "patchesSource": "bearinmindcat/morphe-patches",
+      "engineBrand": null,
+      "patchBrand": null,
+      "densities": [],
+      "nativeLibraries": [],
+      "minSdk": null,
+      "versionCode": null,
+      "patchSources": [
+        "bearinmindcat/patches-2.11.0.mpp"
+      ],
+      "changelogUrls": [
+        "https://github.com/bearinmindcat/morphe-patches/releases/tag/v2.11.0"
+      ],
+      "changelogs": [
+        "https://github.com/bearinmindcat/morphe-patches/releases/tag/v2.11.0"
+      ],
+      "appliedPatches": [
+        "120 refresh rate",
+        "Account sheet cleanup",
+        "Any media app",
+        "Avoid Flock cameras",
+        "Better offline maps",
+        "Black theme",
+        "Blue pin",
+        "Bypass Play Services checks",
+        "Current locality",
+        "Customization screen",
+        "Don't duck media for voice guidance",
+        "Drive with Waze",
+        "Flock cameras",
+        "Follow playing media",
+        "Hide ads and clutter",
+        "Hide reviews",
+        "Legacy icon",
+        "Light map",
+        "Location provider toggle",
+        "Map region",
+        "Media panel can be closed",
+        "Offline saved places",
+        "Proxy",
+        "Rectangle shapes",
+        "Remove permissions",
+        "Remove sign-in prompts",
+        "Remove telemetry",
+        "Review counts in navigation search",
+        "Speed cameras",
+        "Speeding chime",
+        "Swipe to switch media app",
+        "Trim account menu",
+        "Waze alerts",
+        "WhatsApp button",
+        "Zoom controls in navigation",
+        "Power saving mode"
+      ],
+      "skippedPatches": [
+        "Add microG-RE support",
+        "Add original microG support",
+        "Change app name",
+        "Change package name"
+      ],
+      "failedPatches": [],
+      "originBuild": "2026.12.28-11",
+      "publishedAt": "2026-12-28T23:22:27Z"
+    },
+    "google-maps-v26.44.06.1006895251-armeabi-v7a.apkm": {
+      "name": "google-maps",
+      "version": "26.44.06.1006895251-armeabi-v7a.apkm",
+      "appKey": "googlemaps",
+      "appName": "Google Maps",
+      "arch": "v7a.apkm",
+      "fileType": "APK",
+      "brandKey": "morphe",
+      "brandName": "Morphe",
+      "variant": null,
+      "subVariant": null,
+      "packageName": "com.google.android.apps.maps",
+      "cli": "MorpheApp/morphe-desktop",
+      "patches": "bearinmindcat/patches-2.11.0.mpp",
+      "patchesSource": "bearinmindcat/morphe-patches",
+      "engineBrand": null,
+      "patchBrand": null,
+      "densities": [],
+      "nativeLibraries": [
+        "armeabi-v7a"
+      ],
+      "minSdk": null,
+      "versionCode": null,
+      "patchSources": [
+        "bearinmindcat/patches-2.11.0.mpp"
+      ],
+      "changelogUrls": [
+        "https://github.com/bearinmindcat/morphe-patches/releases/tag/v2.11.0"
+      ],
+      "changelogs": [
+        "https://github.com/bearinmindcat/morphe-patches/releases/tag/v2.11.0"
+      ],
+      "appliedPatches": [
+        "120 refresh rate",
+        "Account sheet cleanup",
+        "Any media app",
+        "Avoid Flock cameras",
+        "Better offline maps",
+        "Black theme",
+        "Blue pin",
+        "Bypass Play Services checks",
+        "Current locality",
+        "Customization screen",
+        "Don't duck media for voice guidance",
+        "Drive with Waze",
+        "Flock cameras",
+        "Follow playing media",
+        "Hide ads and clutter",
+        "Hide reviews",
+        "Legacy icon",
+        "Light map",
+        "Location provider toggle",
+        "Map region",
+        "Media panel can be closed",
+        "Offline saved places",
+        "Proxy",
+        "Rectangle shapes",
+        "Remove permissions",
+        "Remove sign-in prompts",
+        "Remove telemetry",
+        "Review counts in navigation search",
+        "Speed cameras",
+        "Speeding chime",
+        "Swipe to switch media app",
+        "Trim account menu",
+        "Waze alerts",
+        "WhatsApp button",
+        "Zoom controls in navigation",
+        "Power saving mode",
+        "Add microG-RE support"
+      ],
+      "skippedPatches": [
+        "Add original microG support (default)",
+        "Change app name",
+        "Change package name"
+      ],
+      "failedPatches": [],
+      "originBuild": "2026.12.28-11",
+      "publishedAt": "2026-12-28T23:22:27Z"
+    },
+    "gmail-v2026.11.02.1012472355.Release-all.apk": {
+      "name": "gmail",
+      "version": "2026.11.02.1012472355.Release",
+      "appKey": "gmail",
+      "appName": "Gmail",
+      "arch": "all",
+      "fileType": "APK",
+      "brandKey": "morphe",
+      "brandName": "Morphe",
+      "variant": null,
+      "subVariant": null,
+      "packageName": "com.google.android.gm",
+      "cli": "MorpheApp/morphe-desktop",
+      "patches": "bearinmindcat/patches-2.11.0.mpp",
+      "patchesSource": "bearinmindcat/morphe-patches",
+      "engineBrand": null,
+      "patchBrand": null,
+      "densities": [],
+      "nativeLibraries": [
+        "arm64-v8a",
+        "armeabi-v7a",
+        "x86",
+        "x86_64"
+      ],
+      "minSdk": null,
+      "versionCode": null,
+      "patchSources": [
+        "bearinmindcat/patches-2.11.0.mpp"
+      ],
+      "changelogUrls": [
+        "https://github.com/bearinmindcat/morphe-patches/releases/tag/v2.11.0"
+      ],
+      "changelogs": [
+        "https://github.com/bearinmindcat/morphe-patches/releases/tag/v2.11.0"
+      ],
+      "appliedPatches": [
+        "Block remote images",
+        "Block tracking pixels",
+        "Extra compact list",
+        "Hide AI",
+        "Hide Compose button",
+        "Hide ads",
+        "Hide sender pictures",
+        "Hide upsells",
+        "Mark as read in notifications",
+        "Open to All inboxes",
+        "Remove telemetry",
+        "Strip link trackers",
+        "Turn off Smart Compose"
+      ],
+      "skippedPatches": [
+        "Black theme (default)",
+        "Change app name (default)",
+        "Add microG-RE support (default)",
+        "Skip Play Protect screen (default)"
+      ],
+      "failedPatches": [],
+      "originBuild": "2026.12.28-11",
+      "publishedAt": "2026-12-28T23:13:19Z"
+    },
+    "google-maps-ungoogled-microg-v26.44.06.1006895251-x86_64.apkm": {
+      "name": "google-maps-ungoogled-microg",
+      "version": "26.44.06.1006895251-x86_64.apkm",
+      "appKey": "googlemaps",
+      "appName": "Google Maps",
+      "arch": "x86_64",
+      "fileType": "APK",
+      "brandKey": "morphe",
+      "brandName": "Morphe",
+      "variant": "UnGoogled",
+      "subVariant": "MicroG",
+      "packageName": "org.ungoogled.android.apps.maps.microg",
+      "cli": "MorpheApp/morphe-desktop",
+      "patches": "bearinmindcat/patches-2.11.0.mpp",
+      "patchesSource": "bearinmindcat/morphe-patches",
+      "engineBrand": null,
+      "patchBrand": null,
+      "densities": [],
+      "nativeLibraries": [
+        "x86_64"
+      ],
+      "minSdk": null,
+      "versionCode": null,
+      "patchSources": [
+        "bearinmindcat/patches-2.11.0.mpp"
+      ],
+      "changelogUrls": [
+        "https://github.com/bearinmindcat/morphe-patches/releases/tag/v2.11.0"
+      ],
+      "changelogs": [
+        "https://github.com/bearinmindcat/morphe-patches/releases/tag/v2.11.0"
+      ],
+      "appliedPatches": [
+        "120 refresh rate",
+        "Account sheet cleanup",
+        "Any media app",
+        "Avoid Flock cameras",
+        "Better offline maps",
+        "Black theme",
+        "Blue pin",
+        "Bypass Play Services checks",
+        "Change app name",
+        "Change package name",
+        "Current locality",
+        "Customization screen",
+        "Don't duck media for voice guidance",
+        "Drive with Waze",
+        "Flock cameras",
+        "Follow playing media",
+        "Hide ads and clutter",
+        "Hide reviews",
+        "Legacy icon",
+        "Light map",
+        "Location provider toggle",
+        "Map region",
+        "Media panel can be closed",
+        "Offline saved places",
+        "Proxy",
+        "Rectangle shapes",
+        "Remove permissions",
+        "Remove sign-in prompts",
+        "Remove telemetry",
+        "Review counts in navigation search",
+        "Speed cameras",
+        "Speeding chime",
+        "Swipe to switch media app",
+        "Trim account menu",
+        "Waze alerts",
+        "WhatsApp button",
+        "Zoom controls in navigation",
+        "Power saving mode",
+        "Add microG-RE support"
+      ],
+      "skippedPatches": [
+        "Add original microG support (default)"
+      ],
+      "failedPatches": [],
+      "originBuild": "2026.12.28-11",
+      "publishedAt": "2026-12-28T23:17:25Z"
+    },
+    "google-maps-ungoogled-microg-v26.44.06.1006895251-arm64-v8a.apkm": {
+      "name": "google-maps-ungoogled-microg",
+      "version": "26.44.06.1006895251-arm64-v8a.apkm",
+      "appKey": "googlemaps",
+      "appName": "Google Maps",
+      "arch": "v8a.apkm",
+      "fileType": "APK",
+      "brandKey": "morphe",
+      "brandName": "Morphe",
+      "variant": "UnGoogled",
+      "subVariant": "MicroG",
+      "packageName": "org.ungoogled.android.apps.maps.microg",
+      "cli": "MorpheApp/morphe-desktop",
+      "patches": "bearinmindcat/patches-2.11.0.mpp",
+      "patchesSource": "bearinmindcat/morphe-patches",
+      "engineBrand": null,
+      "patchBrand": null,
+      "densities": [],
+      "nativeLibraries": [
+        "arm64-v8a"
+      ],
+      "minSdk": null,
+      "versionCode": null,
+      "patchSources": [
+        "bearinmindcat/patches-2.11.0.mpp"
+      ],
+      "changelogUrls": [
+        "https://github.com/bearinmindcat/morphe-patches/releases/tag/v2.11.0"
+      ],
+      "changelogs": [
+        "https://github.com/bearinmindcat/morphe-patches/releases/tag/v2.11.0"
+      ],
+      "appliedPatches": [
+        "120 refresh rate",
+        "Account sheet cleanup",
+        "Any media app",
+        "Avoid Flock cameras",
+        "Better offline maps",
+        "Black theme",
+        "Blue pin",
+        "Bypass Play Services checks",
+        "Change app name",
+        "Change package name",
+        "Current locality",
+        "Customization screen",
+        "Don't duck media for voice guidance",
+        "Drive with Waze",
+        "Flock cameras",
+        "Follow playing media",
+        "Hide ads and clutter",
+        "Hide reviews",
+        "Legacy icon",
+        "Light map",
+        "Location provider toggle",
+        "Map region",
+        "Media panel can be closed",
+        "Offline saved places",
+        "Proxy",
+        "Rectangle shapes",
+        "Remove permissions",
+        "Remove sign-in prompts",
+        "Remove telemetry",
+        "Review counts in navigation search",
+        "Speed cameras",
+        "Speeding chime",
+        "Swipe to switch media app",
+        "Trim account menu",
+        "Waze alerts",
+        "WhatsApp button",
+        "Zoom controls in navigation",
+        "Power saving mode",
+        "Add microG-RE support"
+      ],
+      "skippedPatches": [
+        "Add original microG support (default)"
+      ],
+      "failedPatches": [],
+      "originBuild": "2026.12.28-11",
+      "publishedAt": "2026-12-28T23:17:25Z"
+    },
+    "google-maps-ungoogled-microg-v26.44.06.1006895251-armeabi-v7a.apkm": {
+      "name": "google-maps-ungoogled-microg",
+      "version": "26.44.06.1006895251-armeabi-v7a.apkm",
+      "appKey": "googlemaps",
+      "appName": "Google Maps",
+      "arch": "v7a.apkm",
+      "fileType": "APK",
+      "brandKey": "morphe",
+      "brandName": "Morphe",
+      "variant": "UnGoogled",
+      "subVariant": "MicroG",
+      "packageName": "org.ungoogled.android.apps.maps.microg",
+      "cli": "MorpheApp/morphe-desktop",
+      "patches": "bearinmindcat/patches-2.11.0.mpp",
+      "patchesSource": "bearinmindcat/morphe-patches",
+      "engineBrand": null,
+      "patchBrand": null,
+      "densities": [],
+      "nativeLibraries": [
+        "armeabi-v7a"
+      ],
+      "minSdk": null,
+      "versionCode": null,
+      "patchSources": [
+        "bearinmindcat/patches-2.11.0.mpp"
+      ],
+      "changelogUrls": [
+        "https://github.com/bearinmindcat/morphe-patches/releases/tag/v2.11.0"
+      ],
+      "changelogs": [
+        "https://github.com/bearinmindcat/morphe-patches/releases/tag/v2.11.0"
+      ],
+      "appliedPatches": [
+        "120 refresh rate",
+        "Account sheet cleanup",
+        "Any media app",
+        "Avoid Flock cameras",
+        "Better offline maps",
+        "Black theme",
+        "Blue pin",
+        "Bypass Play Services checks",
+        "Change app name",
+        "Change package name",
+        "Current locality",
+        "Customization screen",
+        "Don't duck media for voice guidance",
+        "Drive with Waze",
+        "Flock cameras",
+        "Follow playing media",
+        "Hide ads and clutter",
+        "Hide reviews",
+        "Legacy icon",
+        "Light map",
+        "Location provider toggle",
+        "Map region",
+        "Media panel can be closed",
+        "Offline saved places",
+        "Proxy",
+        "Rectangle shapes",
+        "Remove permissions",
+        "Remove sign-in prompts",
+        "Remove telemetry",
+        "Review counts in navigation search",
+        "Speed cameras",
+        "Speeding chime",
+        "Swipe to switch media app",
+        "Trim account menu",
+        "Waze alerts",
+        "WhatsApp button",
+        "Zoom controls in navigation",
+        "Power saving mode",
+        "Add microG-RE support"
+      ],
+      "skippedPatches": [
+        "Add original microG support (default)"
+      ],
+      "failedPatches": [],
+      "originBuild": "2026.12.28-11",
+      "publishedAt": "2026-12-28T23:17:25Z"
+    },
+    "gboard-clone-v18.8.3.1022711984-beta-x86_64-x86_64.apkm": {
+      "name": "gboard-clone",
+      "version": "18.8.3.1022711984-beta-x86_64-x86_64.apkm",
+      "appKey": "gboard",
+      "appName": "Gboard",
+      "arch": "x86_64",
+      "fileType": "APK",
+      "brandKey": "gboard",
+      "brandName": "Gboard",
+      "variant": null,
+      "subVariant": "Clone",
+      "packageName": "com.google.android.inputmethod.latin",
+      "cli": "MorpheApp/morphe-desktop",
+      "patches": "jasonwu1994/patches-5.3.0.mpp",
+      "patchesSource": "jasonwu1994/Gboard-patches",
+      "engineBrand": null,
+      "patchBrand": null,
+      "densities": [],
+      "nativeLibraries": [
+        "x86_64"
+      ],
+      "minSdk": null,
+      "versionCode": null,
+      "patchSources": [
+        "jasonwu1994/patches-5.3.0.mpp"
+      ],
+      "changelogUrls": [
+        "https://github.com/jasonwu1994/Gboard-patches/releases/tag/v5.3.0"
+      ],
+      "changelogs": [
+        "https://github.com/jasonwu1994/Gboard-patches/releases/tag/v5.3.0"
+      ],
+      "appliedPatches": [
+        "Backup & Restore",
+        "Clipboard Custom Character Limit",
+        "Close Proactive Suggestions",
+        "Developer options",
+        "Emoji Kitchen Browse",
+        "Enable Inline Autofill Suggestions",
+        "Enable accessibility layout",
+        "English QWERTY Up-Flick Uppercase",
+        "FTP Server",
+        "G Logo on Spacebar",
+        "Grammar Checker",
+        "Hide Long-Press Accents",
+        "Key Shape Selection",
+        "Keypress Vibration Intensity Control",
+        "Show All Emoji",
+        "Swipe Down to Dismiss Keyboard",
+        "Top Toolbar Item Count",
+        "Use Bluetooth Microphone",
+        "Zhuyin Bottom Row Key Sizes",
+        "Zhuyin Slide Input"
+      ],
+      "skippedPatches": [
+        "Package Rename"
+      ],
+      "failedPatches": [],
+      "originBuild": "2026.12.28-11",
+      "publishedAt": "2026-12-28T23:18:31Z"
+    },
+    "gboard-clone-v18.8.3.1022711984-beta-arm64-v8a-arm64-v8a.apkm": {
+      "name": "gboard-clone",
+      "version": "18.8.3.1022711984-beta-arm64-v8a-arm64-v8a.apkm",
+      "appKey": "gboard",
+      "appName": "Gboard",
+      "arch": "v8a.apkm",
+      "fileType": "APK",
+      "brandKey": "gboard",
+      "brandName": "Gboard",
+      "variant": null,
+      "subVariant": "Clone",
+      "packageName": "com.google.android.inputmethod.latin",
+      "cli": "MorpheApp/morphe-desktop",
+      "patches": "jasonwu1994/patches-5.3.0.mpp",
+      "patchesSource": "jasonwu1994/Gboard-patches",
+      "engineBrand": null,
+      "patchBrand": null,
+      "densities": [],
+      "nativeLibraries": [
+        "arm64-v8a"
+      ],
+      "minSdk": null,
+      "versionCode": null,
+      "patchSources": [
+        "jasonwu1994/patches-5.3.0.mpp"
+      ],
+      "changelogUrls": [
+        "https://github.com/jasonwu1994/Gboard-patches/releases/tag/v5.3.0"
+      ],
+      "changelogs": [
+        "https://github.com/jasonwu1994/Gboard-patches/releases/tag/v5.3.0"
+      ],
+      "appliedPatches": [
+        "Backup & Restore",
+        "Clipboard Custom Character Limit",
+        "Close Proactive Suggestions",
+        "Developer options",
+        "Emoji Kitchen Browse",
+        "Enable Inline Autofill Suggestions",
+        "Enable accessibility layout",
+        "English QWERTY Up-Flick Uppercase",
+        "FTP Server",
+        "G Logo on Spacebar",
+        "Grammar Checker",
+        "Hide Long-Press Accents",
+        "Key Shape Selection",
+        "Keypress Vibration Intensity Control",
+        "Show All Emoji",
+        "Swipe Down to Dismiss Keyboard",
+        "Top Toolbar Item Count",
+        "Use Bluetooth Microphone",
+        "Zhuyin Bottom Row Key Sizes",
+        "Zhuyin Slide Input"
+      ],
+      "skippedPatches": [
+        "Package Rename"
+      ],
+      "failedPatches": [],
+      "originBuild": "2026.12.28-11",
+      "publishedAt": "2026-12-28T23:18:31Z"
+    },
+    "gboard-clone-v18.8.3.1022711984-beta-armeabi-v7a-armeabi-v7a.apkm": {
+      "name": "gboard-clone",
+      "version": "18.8.3.1022711984-beta-armeabi-v7a-armeabi-v7a.apkm",
+      "appKey": "gboard",
+      "appName": "Gboard",
+      "arch": "v7a.apkm",
+      "fileType": "APK",
+      "brandKey": "gboard",
+      "brandName": "Gboard",
+      "variant": null,
+      "subVariant": "Clone",
+      "packageName": "com.google.android.inputmethod.latin",
+      "cli": "MorpheApp/morphe-desktop",
+      "patches": "jasonwu1994/patches-5.3.0.mpp",
+      "patchesSource": "jasonwu1994/Gboard-patches",
+      "engineBrand": null,
+      "patchBrand": null,
+      "densities": [],
+      "nativeLibraries": [
+        "armeabi-v7a"
+      ],
+      "minSdk": null,
+      "versionCode": null,
+      "patchSources": [
+        "jasonwu1994/patches-5.3.0.mpp"
+      ],
+      "changelogUrls": [
+        "https://github.com/jasonwu1994/Gboard-patches/releases/tag/v5.3.0"
+      ],
+      "changelogs": [
+        "https://github.com/jasonwu1994/Gboard-patches/releases/tag/v5.3.0"
+      ],
+      "appliedPatches": [
+        "Backup & Restore",
+        "Clipboard Custom Character Limit",
+        "Close Proactive Suggestions",
+        "Developer options",
+        "Emoji Kitchen Browse",
+        "Enable Inline Autofill Suggestions",
+        "Enable accessibility layout",
+        "English QWERTY Up-Flick Uppercase",
+        "FTP Server",
+        "G Logo on Spacebar",
+        "Grammar Checker",
+        "Hide Long-Press Accents",
+        "Key Shape Selection",
+        "Keypress Vibration Intensity Control",
+        "Show All Emoji",
+        "Swipe Down to Dismiss Keyboard",
+        "Top Toolbar Item Count",
+        "Use Bluetooth Microphone",
+        "Zhuyin Bottom Row Key Sizes",
+        "Zhuyin Slide Input"
+      ],
+      "skippedPatches": [
+        "Package Rename"
+      ],
+      "failedPatches": [],
+      "originBuild": "2026.12.28-11",
+      "publishedAt": "2026-12-28T23:18:31Z"
+    },
+    "gboard-clone-v18.8.3.1022711984-beta-x86-x86.apkm": {
+      "name": "gboard-clone",
+      "version": "18.8.3.1022711984-beta-x86-x86.apkm",
+      "appKey": "gboard",
+      "appName": "Gboard",
+      "arch": "x86",
+      "fileType": "APK",
+      "brandKey": "gboard",
+      "brandName": "Gboard",
+      "variant": null,
+      "subVariant": "Clone",
+      "packageName": "com.google.android.inputmethod.latin",
+      "cli": "MorpheApp/morphe-desktop",
+      "patches": "jasonwu1994/patches-5.3.0.mpp",
+      "patchesSource": "jasonwu1994/Gboard-patches",
+      "engineBrand": null,
+      "patchBrand": null,
+      "densities": [],
+      "nativeLibraries": [
+        "x86"
+      ],
+      "minSdk": null,
+      "versionCode": null,
+      "patchSources": [
+        "jasonwu1994/patches-5.3.0.mpp"
+      ],
+      "changelogUrls": [
+        "https://github.com/jasonwu1994/Gboard-patches/releases/tag/v5.3.0"
+      ],
+      "changelogs": [
+        "https://github.com/jasonwu1994/Gboard-patches/releases/tag/v5.3.0"
+      ],
+      "appliedPatches": [
+        "Backup & Restore",
+        "Clipboard Custom Character Limit",
+        "Close Proactive Suggestions",
+        "Developer options",
+        "Emoji Kitchen Browse",
+        "Enable Inline Autofill Suggestions",
+        "Enable accessibility layout",
+        "English QWERTY Up-Flick Uppercase",
+        "FTP Server",
+        "G Logo on Spacebar",
+        "Grammar Checker",
+        "Hide Long-Press Accents",
+        "Key Shape Selection",
+        "Keypress Vibration Intensity Control",
+        "Show All Emoji",
+        "Swipe Down to Dismiss Keyboard",
+        "Top Toolbar Item Count",
+        "Use Bluetooth Microphone",
+        "Zhuyin Bottom Row Key Sizes",
+        "Zhuyin Slide Input"
+      ],
+      "skippedPatches": [
+        "Package Rename"
+      ],
+      "failedPatches": [],
+      "originBuild": "2026.12.28-11",
+      "publishedAt": "2026-12-28T23:18:31Z"
+    },
+    "google-maps-ungoogled-v26.44.06.1006895251-x86_64.apkm": {
+      "name": "google-maps-ungoogled",
+      "version": "26.44.06.1006895251-x86_64.apkm",
+      "appKey": "googlemaps",
+      "appName": "Google Maps",
+      "arch": "x86_64",
+      "fileType": "APK",
+      "brandKey": "morphe",
+      "brandName": "Morphe",
+      "variant": "UnGoogled",
+      "subVariant": null,
+      "packageName": "org.ungoogled.android.apps.maps",
+      "cli": "MorpheApp/morphe-desktop",
+      "patches": "bearinmindcat/patches-2.11.0.mpp",
+      "patchesSource": "bearinmindcat/morphe-patches",
+      "engineBrand": null,
+      "patchBrand": null,
+      "densities": [],
+      "nativeLibraries": [
+        "x86_64"
+      ],
+      "minSdk": null,
+      "versionCode": null,
+      "patchSources": [
+        "bearinmindcat/patches-2.11.0.mpp"
+      ],
+      "changelogUrls": [
+        "https://github.com/bearinmindcat/morphe-patches/releases/tag/v2.11.0"
+      ],
+      "changelogs": [
+        "https://github.com/bearinmindcat/morphe-patches/releases/tag/v2.11.0"
+      ],
+      "appliedPatches": [
+        "120 refresh rate",
+        "Account sheet cleanup",
+        "Any media app",
+        "Avoid Flock cameras",
+        "Better offline maps",
+        "Black theme",
+        "Blue pin",
+        "Bypass Play Services checks",
+        "Change app name",
+        "Change package name",
+        "Current locality",
+        "Customization screen",
+        "Don't duck media for voice guidance",
+        "Drive with Waze",
+        "Flock cameras",
+        "Follow playing media",
+        "Hide ads and clutter",
+        "Hide reviews",
+        "Legacy icon",
+        "Light map",
+        "Location provider toggle",
+        "Map region",
+        "Media panel can be closed",
+        "Offline saved places",
+        "Proxy",
+        "Rectangle shapes",
+        "Remove permissions",
+        "Remove sign-in prompts",
+        "Remove telemetry",
+        "Review counts in navigation search",
+        "Speed cameras",
+        "Speeding chime",
+        "Swipe to switch media app",
+        "Trim account menu",
+        "Waze alerts",
+        "WhatsApp button",
+        "Zoom controls in navigation",
+        "Power saving mode"
+      ],
+      "skippedPatches": [
+        "Add microG-RE support (default)",
+        "Add original microG support (default)"
+      ],
+      "failedPatches": [],
+      "originBuild": "2026.12.28-11",
+      "publishedAt": "2026-12-28T23:18:31Z"
+    },
+    "google-maps-ungoogled-v26.44.06.1006895251-armeabi-v7a.apkm": {
+      "name": "google-maps-ungoogled",
+      "version": "26.44.06.1006895251-armeabi-v7a.apkm",
+      "appKey": "googlemaps",
+      "appName": "Google Maps",
+      "arch": "v7a.apkm",
+      "fileType": "APK",
+      "brandKey": "morphe",
+      "brandName": "Morphe",
+      "variant": "UnGoogled",
+      "subVariant": null,
+      "packageName": "org.ungoogled.android.apps.maps",
+      "cli": "MorpheApp/morphe-desktop",
+      "patches": "bearinmindcat/patches-2.11.0.mpp",
+      "patchesSource": "bearinmindcat/morphe-patches",
+      "engineBrand": null,
+      "patchBrand": null,
+      "densities": [],
+      "nativeLibraries": [
+        "armeabi-v7a"
+      ],
+      "minSdk": null,
+      "versionCode": null,
+      "patchSources": [
+        "bearinmindcat/patches-2.11.0.mpp"
+      ],
+      "changelogUrls": [
+        "https://github.com/bearinmindcat/morphe-patches/releases/tag/v2.11.0"
+      ],
+      "changelogs": [
+        "https://github.com/bearinmindcat/morphe-patches/releases/tag/v2.11.0"
+      ],
+      "appliedPatches": [
+        "120 refresh rate",
+        "Account sheet cleanup",
+        "Any media app",
+        "Avoid Flock cameras",
+        "Better offline maps",
+        "Black theme",
+        "Blue pin",
+        "Bypass Play Services checks",
+        "Change app name",
+        "Change package name",
+        "Current locality",
+        "Customization screen",
+        "Don't duck media for voice guidance",
+        "Drive with Waze",
+        "Flock cameras",
+        "Follow playing media",
+        "Hide ads and clutter",
+        "Hide reviews",
+        "Legacy icon",
+        "Light map",
+        "Location provider toggle",
+        "Map region",
+        "Media panel can be closed",
+        "Offline saved places",
+        "Proxy",
+        "Rectangle shapes",
+        "Remove permissions",
+        "Remove sign-in prompts",
+        "Remove telemetry",
+        "Review counts in navigation search",
+        "Speed cameras",
+        "Speeding chime",
+        "Swipe to switch media app",
+        "Trim account menu",
+        "Waze alerts",
+        "WhatsApp button",
+        "Zoom controls in navigation",
+        "Power saving mode"
+      ],
+      "skippedPatches": [
+        "Add microG-RE support (default)",
+        "Add original microG support (default)"
+      ],
+      "failedPatches": [],
+      "originBuild": "2026.12.28-11",
+      "publishedAt": "2026-12-28T23:18:31Z"
+    },
+    "google-maps-ungoogled-v26.44.06.1006895251-arm64-v8a.apkm": {
+      "name": "google-maps-ungoogled",
+      "version": "26.44.06.1006895251-arm64-v8a.apkm",
+      "appKey": "googlemaps",
+      "appName": "Google Maps",
+      "arch": "v8a.apkm",
+      "fileType": "APK",
+      "brandKey": "morphe",
+      "brandName": "Morphe",
+      "variant": "UnGoogled",
+      "subVariant": null,
+      "packageName": "org.ungoogled.android.apps.maps",
+      "cli": "MorpheApp/morphe-desktop",
+      "patches": "bearinmindcat/patches-2.11.0.mpp",
+      "patchesSource": "bearinmindcat/morphe-patches",
+      "engineBrand": null,
+      "patchBrand": null,
+      "densities": [],
+      "nativeLibraries": [
+        "arm64-v8a"
+      ],
+      "minSdk": null,
+      "versionCode": null,
+      "patchSources": [
+        "bearinmindcat/patches-2.11.0.mpp"
+      ],
+      "changelogUrls": [
+        "https://github.com/bearinmindcat/morphe-patches/releases/tag/v2.11.0"
+      ],
+      "changelogs": [
+        "https://github.com/bearinmindcat/morphe-patches/releases/tag/v2.11.0"
+      ],
+      "appliedPatches": [
+        "120 refresh rate",
+        "Account sheet cleanup",
+        "Any media app",
+        "Avoid Flock cameras",
+        "Better offline maps",
+        "Black theme",
+        "Blue pin",
+        "Bypass Play Services checks",
+        "Change app name",
+        "Change package name",
+        "Current locality",
+        "Customization screen",
+        "Don't duck media for voice guidance",
+        "Drive with Waze",
+        "Flock cameras",
+        "Follow playing media",
+        "Hide ads and clutter",
+        "Hide reviews",
+        "Legacy icon",
+        "Light map",
+        "Location provider toggle",
+        "Map region",
+        "Media panel can be closed",
+        "Offline saved places",
+        "Proxy",
+        "Rectangle shapes",
+        "Remove permissions",
+        "Remove sign-in prompts",
+        "Remove telemetry",
+        "Review counts in navigation search",
+        "Speed cameras",
+        "Speeding chime",
+        "Swipe to switch media app",
+        "Trim account menu",
+        "Waze alerts",
+        "WhatsApp button",
+        "Zoom controls in navigation",
+        "Power saving mode"
+      ],
+      "skippedPatches": [
+        "Add microG-RE support (default)",
+        "Add original microG support (default)"
+      ],
+      "failedPatches": [],
+      "originBuild": "2026.12.28-11",
+      "publishedAt": "2026-12-28T23:18:31Z"
+    }
+  }
+}
