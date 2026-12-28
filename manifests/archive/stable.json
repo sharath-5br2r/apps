@@ -4,7 +4,7 @@
   "meta": {
     "build": "stable",
     "channel": "stable",
-    "publishedAt": "2026-12-28T15:55:01Z"
+    "publishedAt": "2026-12-28T20:20:05Z"
   },
   "files": {
     "advanced-download-manager-v14.0.39-arm64-v8a.apk": {
@@ -3432,6 +3432,143 @@
       "failedPatches": [],
       "originBuild": "2026.12.28-3",
       "publishedAt": "2026-12-28T01:52:03Z"
+    },
+    "gmail-v2026.11.02.1012472355.Release-all.apk": {
+      "name": "gmail",
+      "version": "2026.11.02.1012472355.Release",
+      "appKey": "gmail",
+      "appName": "Gmail",
+      "arch": "all",
+      "fileType": "APK",
+      "brandKey": "morphe",
+      "brandName": "Morphe",
+      "variant": null,
+      "subVariant": null,
+      "packageName": "com.google.android.gm",
+      "cli": "MorpheApp/morphe-desktop",
+      "patches": "bearinmindcat/patches-2.10.9.mpp",
+      "patchesSource": "bearinmindcat/morphe-patches",
+      "engineBrand": null,
+      "patchBrand": null,
+      "densities": [],
+      "nativeLibraries": [
+        "arm64-v8a",
+        "armeabi-v7a",
+        "x86",
+        "x86_64"
+      ],
+      "minSdk": null,
+      "versionCode": null,
+      "patchSources": [
+        "bearinmindcat/patches-2.10.9.mpp"
+      ],
+      "changelogUrls": [
+        "https://github.com/bearinmindcat/morphe-patches/releases/tag/v2.10.9"
+      ],
+      "changelogs": [
+        "https://github.com/bearinmindcat/morphe-patches/releases/tag/v2.10.9"
+      ],
+      "appliedPatches": [
+        "Block remote images",
+        "Extra compact list",
+        "Hide AI",
+        "Hide Compose button",
+        "Hide ads",
+        "Hide sender pictures",
+        "Hide upsells",
+        "Mark as read in notifications",
+        "Open to All inboxes",
+        "Remove telemetry",
+        "Strip link trackers",
+        "Turn off Smart Compose"
+      ],
+      "skippedPatches": [
+        "Black theme (default)",
+        "Change app name (default)",
+        "Add microG-RE support (default)",
+        "Skip Play Protect screen (default)"
+      ],
+      "failedPatches": [],
+      "originBuild": "2026.12.28-9",
+      "publishedAt": "2026-12-28T20:12:11Z"
+    },
+    "google-maps-module-beta-v26.44.06.1006895251-x86_64.zip": {
+      "name": "google-maps",
+      "version": "26.44.06.1006895251",
+      "appKey": "googlemaps",
+      "appName": "Google Maps",
+      "arch": "x86_64",
+      "fileType": "Module",
+      "brandKey": "morphe",
+      "brandName": "Morphe",
+      "variant": null,
+      "subVariant": null,
+      "packageName": "com.google.android.apps.maps",
+      "cli": "MorpheApp/morphe-desktop",
+      "patches": "bearinmindcat/patches-2.10.9.mpp",
+      "patchesSource": "bearinmindcat/morphe-patches",
+      "engineBrand": null,
+      "patchBrand": null,
+      "densities": [],
+      "nativeLibraries": [],
+      "minSdk": null,
+      "versionCode": null,
+      "patchSources": [
+        "bearinmindcat/patches-2.10.9.mpp"
+      ],
+      "changelogUrls": [
+        "https://github.com/bearinmindcat/morphe-patches/releases/tag/v2.10.9"
+      ],
+      "changelogs": [
+        "https://github.com/bearinmindcat/morphe-patches/releases/tag/v2.10.9"
+      ],
+      "appliedPatches": [
+        "120 refresh rate",
+        "Account sheet cleanup",
+        "Any media app",
+        "Avoid Flock cameras",
+        "Better offline maps",
+        "Black theme",
+        "Blue pin",
+        "Bypass Play Services checks",
+        "Current locality",
+        "Customization screen",
+        "Don't duck media for voice guidance",
+        "Drive with Waze",
+        "Flock cameras",
+        "Follow playing media",
+        "Hide ads and clutter",
+        "Hide reviews",
+        "Legacy icon",
+        "Light map",
+        "Location provider toggle",
+        "Map region",
+        "Media panel can be closed",
+        "Offline saved places",
+        "Proxy",
+        "Rectangle shapes",
+        "Remove permissions",
+        "Remove sign-in prompts",
+        "Remove telemetry",
+        "Review counts in navigation search",
+        "Speed cameras",
+        "Speeding chime",
+        "Swipe to switch media app",
+        "Trim account menu",
+        "Waze alerts",
+        "WhatsApp button",
+        "Zoom controls in navigation",
+        "Power saving mode"
+      ],
+      "skippedPatches": [
+        "Add microG-RE support",
+        "Add original microG support",
+        "Change app name",
+        "Change package name"
+      ],
+      "failedPatches": [],
+      "originBuild": "2026.12.28-9",
+      "publishedAt": "2026-12-28T20:17:22Z"
     }
   }
 }
