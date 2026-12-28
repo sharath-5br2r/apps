@@ -4,7 +4,7 @@
   "meta": {
     "build": "stable",
     "channel": "stable",
-    "publishedAt": "2026-12-28T00:57:47Z"
+    "publishedAt": "2026-12-28T01:58:03Z"
   },
   "files": {
     "advanced-download-manager-v14.0.39-arm64-v8a.apk": {
@@ -2904,6 +2904,534 @@
       "failedPatches": [],
       "originBuild": "2026.12.27-2",
       "publishedAt": "2026-12-27T23:42:38Z"
+    },
+    "microsoft-word-v16.0.20228.20090-arm64-v8a.apk": {
+      "name": "microsoft-word",
+      "version": "16.0.20228.20090",
+      "appKey": "microsoftword",
+      "appName": "Microsoft Word",
+      "arch": "arm64-v8a",
+      "fileType": "APK",
+      "brandKey": "morphe",
+      "brandName": "Morphe",
+      "variant": null,
+      "subVariant": null,
+      "packageName": "com.microsoft.office.word",
+      "cli": "MorpheApp/morphe-desktop",
+      "patches": "rushiranpise/patches-1.25.0.mpp",
+      "patchesSource": "rushiranpise/morphe-patches",
+      "engineBrand": null,
+      "patchBrand": null,
+      "densities": [],
+      "nativeLibraries": [
+        "arm64-v8a"
+      ],
+      "minSdk": null,
+      "versionCode": null,
+      "patchSources": [
+        "rushiranpise/patches-1.25.0.mpp"
+      ],
+      "changelogUrls": [
+        "https://github.com/rushiranpise/morphe-patches/releases/tag/v1.25.0"
+      ],
+      "changelogs": [
+        "https://github.com/rushiranpise/morphe-patches/releases/tag/v1.25.0"
+      ],
+      "appliedPatches": [
+        "Unlock Word"
+      ],
+      "skippedPatches": [
+        "Disable PairIP license check (default)",
+        "Provide Original app certificate (default)",
+        "Spoof Widevine / DRM level (default)",
+        "Fix Firebase after re-signing (default)",
+        "MicroG support (universal) (default)",
+        "Spoof install source (default)",
+        "Spoof app signature (default)"
+      ],
+      "failedPatches": [],
+      "originBuild": "2026.12.28-3",
+      "publishedAt": "2026-12-28T01:55:21Z"
+    },
+    "proton-vpn-v5.19.78.0-arm64-v8a.apk": {
+      "name": "proton-vpn",
+      "version": "5.19.78.0",
+      "appKey": "protonvpn",
+      "appName": "Proton VPN",
+      "arch": "arm64-v8a",
+      "fileType": "APK",
+      "brandKey": "morphe",
+      "brandName": "Morphe",
+      "variant": null,
+      "subVariant": null,
+      "packageName": "ch.protonvpn.android",
+      "cli": "MorpheApp/morphe-desktop",
+      "patches": "rushiranpise/patches-1.25.0.mpp",
+      "patchesSource": "rushiranpise/morphe-patches",
+      "engineBrand": null,
+      "patchBrand": null,
+      "densities": [],
+      "nativeLibraries": [
+        "arm64-v8a"
+      ],
+      "minSdk": null,
+      "versionCode": null,
+      "patchSources": [
+        "rushiranpise/patches-1.25.0.mpp"
+      ],
+      "changelogUrls": [
+        "https://github.com/rushiranpise/morphe-patches/releases/tag/v1.25.0"
+      ],
+      "changelogs": [
+        "https://github.com/rushiranpise/morphe-patches/releases/tag/v1.25.0"
+      ],
+      "appliedPatches": [
+        "Unlock VPN Plus"
+      ],
+      "skippedPatches": [
+        "Disable PairIP license check (default)",
+        "Provide Original app certificate (default)",
+        "Spoof Widevine / DRM level (default)",
+        "Fix Firebase after re-signing (default)",
+        "MicroG support (universal) (default)",
+        "Spoof install source (default)",
+        "Spoof app signature (default)"
+      ],
+      "failedPatches": [],
+      "originBuild": "2026.12.28-3",
+      "publishedAt": "2026-12-28T01:49:32Z"
+    },
+    "proton-vpn-v5.19.78.0-armeabi-v7a.apk": {
+      "name": "proton-vpn",
+      "version": "5.19.78.0",
+      "appKey": "protonvpn",
+      "appName": "Proton VPN",
+      "arch": "armeabi-v7a",
+      "fileType": "APK",
+      "brandKey": "morphe",
+      "brandName": "Morphe",
+      "variant": null,
+      "subVariant": null,
+      "packageName": "ch.protonvpn.android",
+      "cli": "MorpheApp/morphe-desktop",
+      "patches": "rushiranpise/patches-1.25.0.mpp",
+      "patchesSource": "rushiranpise/morphe-patches",
+      "engineBrand": null,
+      "patchBrand": null,
+      "densities": [],
+      "nativeLibraries": [
+        "armeabi-v7a"
+      ],
+      "minSdk": null,
+      "versionCode": null,
+      "patchSources": [
+        "rushiranpise/patches-1.25.0.mpp"
+      ],
+      "changelogUrls": [
+        "https://github.com/rushiranpise/morphe-patches/releases/tag/v1.25.0"
+      ],
+      "changelogs": [
+        "https://github.com/rushiranpise/morphe-patches/releases/tag/v1.25.0"
+      ],
+      "appliedPatches": [
+        "Unlock VPN Plus"
+      ],
+      "skippedPatches": [
+        "Disable PairIP license check (default)",
+        "Provide Original app certificate (default)",
+        "Spoof Widevine / DRM level (default)",
+        "Fix Firebase after re-signing (default)",
+        "MicroG support (universal) (default)",
+        "Spoof install source (default)",
+        "Spoof app signature (default)"
+      ],
+      "failedPatches": [],
+      "originBuild": "2026.12.28-3",
+      "publishedAt": "2026-12-28T01:49:32Z"
+    },
+    "proton-vpn-v5.19.78.0-x86_64.apk": {
+      "name": "proton-vpn",
+      "version": "5.19.78.0",
+      "appKey": "protonvpn",
+      "appName": "Proton VPN",
+      "arch": "x86_64",
+      "fileType": "APK",
+      "brandKey": "morphe",
+      "brandName": "Morphe",
+      "variant": null,
+      "subVariant": null,
+      "packageName": "ch.protonvpn.android",
+      "cli": "MorpheApp/morphe-desktop",
+      "patches": "rushiranpise/patches-1.25.0.mpp",
+      "patchesSource": "rushiranpise/morphe-patches",
+      "engineBrand": null,
+      "patchBrand": null,
+      "densities": [],
+      "nativeLibraries": [
+        "x86_64"
+      ],
+      "minSdk": null,
+      "versionCode": null,
+      "patchSources": [
+        "rushiranpise/patches-1.25.0.mpp"
+      ],
+      "changelogUrls": [
+        "https://github.com/rushiranpise/morphe-patches/releases/tag/v1.25.0"
+      ],
+      "changelogs": [
+        "https://github.com/rushiranpise/morphe-patches/releases/tag/v1.25.0"
+      ],
+      "appliedPatches": [
+        "Unlock VPN Plus"
+      ],
+      "skippedPatches": [
+        "Disable PairIP license check (default)",
+        "Provide Original app certificate (default)",
+        "Spoof Widevine / DRM level (default)",
+        "Fix Firebase after re-signing (default)",
+        "MicroG support (universal) (default)",
+        "Spoof install source (default)",
+        "Spoof app signature (default)"
+      ],
+      "failedPatches": [],
+      "originBuild": "2026.12.28-3",
+      "publishedAt": "2026-12-28T01:49:32Z"
+    },
+    "microsoft-excel-v16.0.20228.20090-arm64-v8a.apk": {
+      "name": "microsoft-excel",
+      "version": "16.0.20228.20090",
+      "appKey": "microsoftexcel",
+      "appName": "Microsoft Excel",
+      "arch": "arm64-v8a",
+      "fileType": "APK",
+      "brandKey": "morphe",
+      "brandName": "Morphe",
+      "variant": null,
+      "subVariant": null,
+      "packageName": "com.microsoft.office.excel",
+      "cli": "MorpheApp/morphe-desktop",
+      "patches": "rushiranpise/patches-1.25.0.mpp",
+      "patchesSource": "rushiranpise/morphe-patches",
+      "engineBrand": null,
+      "patchBrand": null,
+      "densities": [],
+      "nativeLibraries": [
+        "arm64-v8a"
+      ],
+      "minSdk": null,
+      "versionCode": null,
+      "patchSources": [
+        "rushiranpise/patches-1.25.0.mpp"
+      ],
+      "changelogUrls": [
+        "https://github.com/rushiranpise/morphe-patches/releases/tag/v1.25.0"
+      ],
+      "changelogs": [
+        "https://github.com/rushiranpise/morphe-patches/releases/tag/v1.25.0"
+      ],
+      "appliedPatches": [
+        "Unlock Excel"
+      ],
+      "skippedPatches": [
+        "Disable PairIP license check (default)",
+        "Provide Original app certificate (default)",
+        "Spoof Widevine / DRM level (default)",
+        "Fix Firebase after re-signing (default)",
+        "MicroG support (universal) (default)",
+        "Spoof install source (default)",
+        "Spoof app signature (default)"
+      ],
+      "failedPatches": [],
+      "originBuild": "2026.12.28-3",
+      "publishedAt": "2026-12-28T01:56:58Z"
+    },
+    "oxygen-updater-v7.1.0-arm64-v8a.apk": {
+      "name": "oxygen-updater",
+      "version": "7.1.0",
+      "appKey": "oxygenupdater",
+      "appName": "Oxygen Updater",
+      "arch": "arm64-v8a",
+      "fileType": "APK",
+      "brandKey": "morphe",
+      "brandName": "Morphe",
+      "variant": null,
+      "subVariant": null,
+      "packageName": "com.arjanvlek.oxygenupdater",
+      "cli": "MorpheApp/morphe-desktop",
+      "patches": "rushiranpise/patches-1.25.0.mpp",
+      "patchesSource": "rushiranpise/morphe-patches",
+      "engineBrand": null,
+      "patchBrand": null,
+      "densities": [],
+      "nativeLibraries": [
+        "arm64-v8a"
+      ],
+      "minSdk": null,
+      "versionCode": null,
+      "patchSources": [
+        "rushiranpise/patches-1.25.0.mpp"
+      ],
+      "changelogUrls": [
+        "https://github.com/rushiranpise/morphe-patches/releases/tag/v1.25.0"
+      ],
+      "changelogs": [
+        "https://github.com/rushiranpise/morphe-patches/releases/tag/v1.25.0"
+      ],
+      "appliedPatches": [
+        "Remove Ads"
+      ],
+      "skippedPatches": [
+        "Disable PairIP license check (default)",
+        "Provide Original app certificate (default)",
+        "Spoof Widevine / DRM level (default)",
+        "Fix Firebase after re-signing (default)",
+        "MicroG support (universal) (default)",
+        "Spoof install source (default)",
+        "Spoof app signature (default)"
+      ],
+      "failedPatches": [],
+      "originBuild": "2026.12.28-3",
+      "publishedAt": "2026-12-28T01:56:58Z"
+    },
+    "oxygen-updater-v7.1.0-armeabi-v7a.apk": {
+      "name": "oxygen-updater",
+      "version": "7.1.0",
+      "appKey": "oxygenupdater",
+      "appName": "Oxygen Updater",
+      "arch": "armeabi-v7a",
+      "fileType": "APK",
+      "brandKey": "morphe",
+      "brandName": "Morphe",
+      "variant": null,
+      "subVariant": null,
+      "packageName": "com.arjanvlek.oxygenupdater",
+      "cli": "MorpheApp/morphe-desktop",
+      "patches": "rushiranpise/patches-1.25.0.mpp",
+      "patchesSource": "rushiranpise/morphe-patches",
+      "engineBrand": null,
+      "patchBrand": null,
+      "densities": [],
+      "nativeLibraries": [
+        "armeabi-v7a"
+      ],
+      "minSdk": null,
+      "versionCode": null,
+      "patchSources": [
+        "rushiranpise/patches-1.25.0.mpp"
+      ],
+      "changelogUrls": [
+        "https://github.com/rushiranpise/morphe-patches/releases/tag/v1.25.0"
+      ],
+      "changelogs": [
+        "https://github.com/rushiranpise/morphe-patches/releases/tag/v1.25.0"
+      ],
+      "appliedPatches": [
+        "Remove Ads"
+      ],
+      "skippedPatches": [
+        "Disable PairIP license check (default)",
+        "Provide Original app certificate (default)",
+        "Spoof Widevine / DRM level (default)",
+        "Fix Firebase after re-signing (default)",
+        "MicroG support (universal) (default)",
+        "Spoof install source (default)",
+        "Spoof app signature (default)"
+      ],
+      "failedPatches": [],
+      "originBuild": "2026.12.28-3",
+      "publishedAt": "2026-12-28T01:56:58Z"
+    },
+    "oxygen-updater-v7.1.0-x86_64.apk": {
+      "name": "oxygen-updater",
+      "version": "7.1.0",
+      "appKey": "oxygenupdater",
+      "appName": "Oxygen Updater",
+      "arch": "x86_64",
+      "fileType": "APK",
+      "brandKey": "morphe",
+      "brandName": "Morphe",
+      "variant": null,
+      "subVariant": null,
+      "packageName": "com.arjanvlek.oxygenupdater",
+      "cli": "MorpheApp/morphe-desktop",
+      "patches": "rushiranpise/patches-1.25.0.mpp",
+      "patchesSource": "rushiranpise/morphe-patches",
+      "engineBrand": null,
+      "patchBrand": null,
+      "densities": [],
+      "nativeLibraries": [
+        "x86_64"
+      ],
+      "minSdk": null,
+      "versionCode": null,
+      "patchSources": [
+        "rushiranpise/patches-1.25.0.mpp"
+      ],
+      "changelogUrls": [
+        "https://github.com/rushiranpise/morphe-patches/releases/tag/v1.25.0"
+      ],
+      "changelogs": [
+        "https://github.com/rushiranpise/morphe-patches/releases/tag/v1.25.0"
+      ],
+      "appliedPatches": [
+        "Remove Ads"
+      ],
+      "skippedPatches": [
+        "Disable PairIP license check (default)",
+        "Provide Original app certificate (default)",
+        "Spoof Widevine / DRM level (default)",
+        "Fix Firebase after re-signing (default)",
+        "MicroG support (universal) (default)",
+        "Spoof install source (default)",
+        "Spoof app signature (default)"
+      ],
+      "failedPatches": [],
+      "originBuild": "2026.12.28-3",
+      "publishedAt": "2026-12-28T01:56:58Z"
+    },
+    "oxygen-updater-experimental-v7.1.0-x86_64.apk": {
+      "name": "oxygen-updater-experimental",
+      "version": "7.1.0",
+      "appKey": "oxygenupdater",
+      "appName": "Oxygen Updater",
+      "arch": "x86_64",
+      "fileType": "APK",
+      "brandKey": "morphe",
+      "brandName": "Morphe",
+      "variant": null,
+      "subVariant": "Experimental",
+      "packageName": "com.arjanvlek.oxygenupdater",
+      "cli": "MorpheApp/morphe-desktop",
+      "patches": "rushiranpise/patches-1.25.0.mpp",
+      "patchesSource": "rushiranpise/morphe-patches",
+      "engineBrand": null,
+      "patchBrand": null,
+      "densities": [],
+      "nativeLibraries": [
+        "x86_64"
+      ],
+      "minSdk": null,
+      "versionCode": null,
+      "patchSources": [
+        "rushiranpise/patches-1.25.0.mpp"
+      ],
+      "changelogUrls": [
+        "https://github.com/rushiranpise/morphe-patches/releases/tag/v1.25.0"
+      ],
+      "changelogs": [
+        "https://github.com/rushiranpise/morphe-patches/releases/tag/v1.25.0"
+      ],
+      "appliedPatches": [
+        "Remove Ads"
+      ],
+      "skippedPatches": [
+        "Disable PairIP license check (default)",
+        "Provide Original app certificate (default)",
+        "Spoof Widevine / DRM level (default)",
+        "Fix Firebase after re-signing (default)",
+        "MicroG support (universal) (default)",
+        "Spoof install source (default)",
+        "Spoof app signature (default)"
+      ],
+      "failedPatches": [],
+      "originBuild": "2026.12.28-3",
+      "publishedAt": "2026-12-28T01:52:03Z"
+    },
+    "oxygen-updater-experimental-v7.1.0-arm64-v8a.apk": {
+      "name": "oxygen-updater-experimental",
+      "version": "7.1.0",
+      "appKey": "oxygenupdater",
+      "appName": "Oxygen Updater",
+      "arch": "arm64-v8a",
+      "fileType": "APK",
+      "brandKey": "morphe",
+      "brandName": "Morphe",
+      "variant": null,
+      "subVariant": "Experimental",
+      "packageName": "com.arjanvlek.oxygenupdater",
+      "cli": "MorpheApp/morphe-desktop",
+      "patches": "rushiranpise/patches-1.25.0.mpp",
+      "patchesSource": "rushiranpise/morphe-patches",
+      "engineBrand": null,
+      "patchBrand": null,
+      "densities": [],
+      "nativeLibraries": [
+        "arm64-v8a"
+      ],
+      "minSdk": null,
+      "versionCode": null,
+      "patchSources": [
+        "rushiranpise/patches-1.25.0.mpp"
+      ],
+      "changelogUrls": [
+        "https://github.com/rushiranpise/morphe-patches/releases/tag/v1.25.0"
+      ],
+      "changelogs": [
+        "https://github.com/rushiranpise/morphe-patches/releases/tag/v1.25.0"
+      ],
+      "appliedPatches": [
+        "Remove Ads"
+      ],
+      "skippedPatches": [
+        "Disable PairIP license check (default)",
+        "Provide Original app certificate (default)",
+        "Spoof Widevine / DRM level (default)",
+        "Fix Firebase after re-signing (default)",
+        "MicroG support (universal) (default)",
+        "Spoof install source (default)",
+        "Spoof app signature (default)"
+      ],
+      "failedPatches": [],
+      "originBuild": "2026.12.28-3",
+      "publishedAt": "2026-12-28T01:52:03Z"
+    },
+    "oxygen-updater-experimental-v7.1.0-armeabi-v7a.apk": {
+      "name": "oxygen-updater-experimental",
+      "version": "7.1.0",
+      "appKey": "oxygenupdater",
+      "appName": "Oxygen Updater",
+      "arch": "armeabi-v7a",
+      "fileType": "APK",
+      "brandKey": "morphe",
+      "brandName": "Morphe",
+      "variant": null,
+      "subVariant": "Experimental",
+      "packageName": "com.arjanvlek.oxygenupdater",
+      "cli": "MorpheApp/morphe-desktop",
+      "patches": "rushiranpise/patches-1.25.0.mpp",
+      "patchesSource": "rushiranpise/morphe-patches",
+      "engineBrand": null,
+      "patchBrand": null,
+      "densities": [],
+      "nativeLibraries": [
+        "armeabi-v7a"
+      ],
+      "minSdk": null,
+      "versionCode": null,
+      "patchSources": [
+        "rushiranpise/patches-1.25.0.mpp"
+      ],
+      "changelogUrls": [
+        "https://github.com/rushiranpise/morphe-patches/releases/tag/v1.25.0"
+      ],
+      "changelogs": [
+        "https://github.com/rushiranpise/morphe-patches/releases/tag/v1.25.0"
+      ],
+      "appliedPatches": [
+        "Remove Ads"
+      ],
+      "skippedPatches": [
+        "Disable PairIP license check (default)",
+        "Provide Original app certificate (default)",
+        "Spoof Widevine / DRM level (default)",
+        "Fix Firebase after re-signing (default)",
+        "MicroG support (universal) (default)",
+        "Spoof install source (default)",
+        "Spoof app signature (default)"
+      ],
+      "failedPatches": [],
+      "originBuild": "2026.12.28-3",
+      "publishedAt": "2026-12-28T01:52:03Z"
     }
   }
 }
