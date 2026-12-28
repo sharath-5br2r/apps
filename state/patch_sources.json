@@ -27,8 +27,8 @@
     "stable_date": "2026-12-20T05:26:48Z"
   },
   "MorpheApp/morphe-patches": {
-    "beta": "v2.9.0-dev.3",
-    "beta_date": "2026-12-27T13:55:01Z",
+    "beta": "v2.9.0-dev.4",
+    "beta_date": "2026-12-28T12:15:16Z",
     "blocked": false,
     "host": "github",
     "repo": "MorpheApp/morphe-patches",
@@ -189,13 +189,13 @@
     "stable_date": "2026-10-04T18:45:44Z"
   },
   "hxreborn/morphe-patches": {
-    "beta": "v1.114.0-dev.1",
-    "beta_date": "2026-12-27T13:24:42Z",
+    "beta": "v1.115.0-dev.2",
+    "beta_date": "2026-12-28T09:56:13Z",
     "blocked": false,
     "host": "github",
     "repo": "hxreborn/morphe-patches",
-    "stable": "v1.114.0",
-    "stable_date": "2026-12-27T13:42:10Z"
+    "stable": "v1.115.0",
+    "stable_date": "2026-12-28T10:04:42Z"
   },
   "instafel/pc-rel": {
     "beta": "",
@@ -216,13 +216,13 @@
     "stable_date": "2026-12-26T10:40:14Z"
   },
   "k4z3x0r/kazexor-patches": {
-    "beta": "v1.166.0-dev.1",
-    "beta_date": "2026-12-28T03:22:42Z",
+    "beta": "v1.166.0-dev.2",
+    "beta_date": "2026-12-28T07:42:00Z",
     "blocked": false,
     "host": "github",
     "repo": "k4z3x0r/kazexor-patches",
-    "stable": "v1.166.0",
-    "stable_date": "2026-12-28T03:29:16Z"
+    "stable": "v1.166.2",
+    "stable_date": "2026-12-28T09:07:33Z"
   },
   "kasimeka/morphe-patches": {
     "beta": "",
