@@ -1,45 +1,17 @@
 {
   "patches-version": "stable",
   "enable-module-update": true,
-  "AdobeAcrobat-Rushiranpise-Experimental": {
-    "patches-source": "rushiranpise/morphe-patches",
-    "brand": "rushiranpise",
+  "GooglePhotos-k4z3x0r-Clone": {
     "enabled": true,
-    "app-name": "Adobe Acrobat",
-    "sub-variant": "Experimental",
-    "version": "latest",
-    "patcher-args": "-f --continue-on-error",
-    "skip-patch-app-check": true,
-    "arch": "all arm64-v8a x86_64",
-    "pkg-name": "com.adobe.reader",
-    "uptodown-dlurl": "https://adobe-reader.en.uptodown.com/android",
-    "apkmirror-dlurl": "https://www.apkmirror.com/apk/adobe/adobe-acrobat",
-    "custom-microg-patches": "'None'"
-  },
-  "MicrosoftExcel-Rushiranpise-Experimental": {
-    "patches-source": "rushiranpise/morphe-patches",
-    "brand": "rushiranpise",
-    "enabled": true,
-    "app-name": "Microsoft Excel",
-    "sub-variant": "Experimental",
-    "version": "latest",
-    "patcher-args": "-f --continue-on-error",
-    "skip-patch-app-check": true,
-    "arch": "arm64-v8a x86_64 armeabi-v7a x86",
-    "pkg-name": "com.microsoft.office.excel",
-    "apkmirror-dlurl": "https://www.apkmirror.com/apk/microsoft-corporation/excel/",
-    "uptodown-dlurl": "https://microsoft-excel-preview.en.uptodown.com/android"
-  },
-  "OxygenUpdater-Rushiranpise-Experimental": {
-    "patches-source": "rushiranpise/morphe-patches",
-    "brand": "rushiranpise",
-    "enabled": true,
-    "app-name": "Oxygen Updater",
-    "sub-variant": "Experimental",
-    "version": "beta",
-    "custom-microg-patches": "'None'",
-    "pkg-name": "com.arjanvlek.oxygenupdater",
-    "github-dlurl": "https://github.com/oxygen-updater/os-updater",
-    "github-asset-regex": "Oxygen\\.Updater\\.{version}\\.apk"
+    "pkg-name": "com.google.android.apps.photos",
+    "app-name": "Google Photos",
+    "brand": "k4z3x0r",
+    "variant": "Clone",
+    "patches-source": "k4z3x0r/kazexor-patches",
+    "included-patches": "'Install beside stock Photos (Clone)'",
+    "apkmirror-dlurl": "https://apkmirror.com/apk/google-inc/photos",
+    "uptodown-dlurl": "https://google-photos.en.uptodown.com/android",
+    "apkpure-dlurl": "https://apkpure.com/google-photos/com.google.android.apps.photos",
+    "apkcombo-dlurl": "https://apkcombo.com/google-photos/com.google.android.apps.photos"
   }
 }
