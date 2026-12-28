@@ -1,0 +1,2393 @@
+{
+  "schema": 1,
+  "kind": "build",
+  "meta": {
+    "build": "2026.12.28-1",
+    "channel": "beta",
+    "publishedAt": "2026-12-28T01:08:17Z"
+  },
+  "files": {
+    "fing-experimental-v12.13.7-x86_64.apkm": {
+      "name": "fing-experimental",
+      "version": "12.13.7-x86_64.apkm",
+      "appKey": "fing",
+      "appName": "Fing",
+      "arch": "x86_64",
+      "fileType": "APK",
+      "brandKey": "paresh",
+      "brandName": "Paresh",
+      "variant": null,
+      "subVariant": "Experimental",
+      "packageName": "com.overlook.android.fing",
+      "cli": "MorpheApp/morphe-desktop",
+      "patches": "Paresh-Maheshwari/patches-1.20.1.mpp",
+      "patchesSource": "Paresh-Maheshwari/paresh-patches",
+      "engineBrand": null,
+      "patchBrand": null,
+      "densities": [],
+      "nativeLibraries": [
+        "x86_64"
+      ],
+      "minSdk": null,
+      "versionCode": null,
+      "patchSources": [
+        "Paresh-Maheshwari/patches-1.20.1.mpp"
+      ],
+      "changelogUrls": [
+        "https://gitlab.com/Paresh-Maheshwari/paresh-patches/-/releases/v1.20.1"
+      ],
+      "changelogs": [
+        "https://gitlab.com/Paresh-Maheshwari/paresh-patches/-/releases/v1.20.1"
+      ],
+      "appliedPatches": [
+        "Fing Premium"
+      ],
+      "skippedPatches": [],
+      "failedPatches": [],
+      "originBuild": "2026.12.28-1",
+      "publishedAt": "2026-12-28T01:13:21Z"
+    },
+    "fing-experimental-v12.13.7-armeabi-v7a.apkm": {
+      "name": "fing-experimental",
+      "version": "12.13.7-armeabi-v7a.apkm",
+      "appKey": "fing",
+      "appName": "Fing",
+      "arch": "v7a.apkm",
+      "fileType": "APK",
+      "brandKey": "paresh",
+      "brandName": "Paresh",
+      "variant": null,
+      "subVariant": "Experimental",
+      "packageName": "com.overlook.android.fing",
+      "cli": "MorpheApp/morphe-desktop",
+      "patches": "Paresh-Maheshwari/patches-1.20.1.mpp",
+      "patchesSource": "Paresh-Maheshwari/paresh-patches",
+      "engineBrand": null,
+      "patchBrand": null,
+      "densities": [],
+      "nativeLibraries": [],
+      "minSdk": null,
+      "versionCode": null,
+      "patchSources": [
+        "Paresh-Maheshwari/patches-1.20.1.mpp"
+      ],
+      "changelogUrls": [
+        "https://gitlab.com/Paresh-Maheshwari/paresh-patches/-/releases/v1.20.1"
+      ],
+      "changelogs": [
+        "https://gitlab.com/Paresh-Maheshwari/paresh-patches/-/releases/v1.20.1"
+      ],
+      "appliedPatches": [
+        "Fing Premium"
+      ],
+      "skippedPatches": [],
+      "failedPatches": [],
+      "originBuild": "2026.12.28-1",
+      "publishedAt": "2026-12-28T01:13:21Z"
+    },
+    "fing-experimental-v12.13.7-arm64-v8a.apkm": {
+      "name": "fing-experimental",
+      "version": "12.13.7-arm64-v8a.apkm",
+      "appKey": "fing",
+      "appName": "Fing",
+      "arch": "v8a.apkm",
+      "fileType": "APK",
+      "brandKey": "paresh",
+      "brandName": "Paresh",
+      "variant": null,
+      "subVariant": "Experimental",
+      "packageName": "com.overlook.android.fing",
+      "cli": "MorpheApp/morphe-desktop",
+      "patches": "Paresh-Maheshwari/patches-1.20.1.mpp",
+      "patchesSource": "Paresh-Maheshwari/paresh-patches",
+      "engineBrand": null,
+      "patchBrand": null,
+      "densities": [],
+      "nativeLibraries": [
+        "arm64-v8a"
+      ],
+      "minSdk": null,
+      "versionCode": null,
+      "patchSources": [
+        "Paresh-Maheshwari/patches-1.20.1.mpp"
+      ],
+      "changelogUrls": [
+        "https://gitlab.com/Paresh-Maheshwari/paresh-patches/-/releases/v1.20.1"
+      ],
+      "changelogs": [
+        "https://gitlab.com/Paresh-Maheshwari/paresh-patches/-/releases/v1.20.1"
+      ],
+      "appliedPatches": [
+        "Fing Premium"
+      ],
+      "skippedPatches": [],
+      "failedPatches": [],
+      "originBuild": "2026.12.28-1",
+      "publishedAt": "2026-12-28T01:13:21Z"
+    },
+    "google-phone-experimental-module-beta-v250.0.1037633866-pixel2026-arm64-v8a.zip": {
+      "name": "google-phone-experimental",
+      "version": "250.0.1037633866-pixel2026",
+      "appKey": "googlephone",
+      "appName": "Google Phone",
+      "arch": "arm64-v8a",
+      "fileType": "Module",
+      "brandKey": "hoomans",
+      "brandName": "Hoomans",
+      "variant": null,
+      "subVariant": "Experimental",
+      "packageName": "com.google.android.dialer",
+      "cli": "MorpheApp/morphe-desktop",
+      "patches": "arandomhooman/patches-1.56.2.mpp",
+      "patchesSource": "arandomhooman/hoomans-morphe-patches",
+      "engineBrand": null,
+      "patchBrand": null,
+      "densities": [],
+      "nativeLibraries": [],
+      "minSdk": null,
+      "versionCode": null,
+      "patchSources": [
+        "arandomhooman/patches-1.56.2.mpp"
+      ],
+      "changelogUrls": [
+        "https://github.com/arandomhooman/hoomans-morphe-patches/releases/tag/v1.56.2"
+      ],
+      "changelogs": [
+        "https://github.com/arandomhooman/hoomans-morphe-patches/releases/tag/v1.56.2"
+      ],
+      "appliedPatches": [
+        "Enable call recording"
+      ],
+      "skippedPatches": [],
+      "failedPatches": [],
+      "originBuild": "2026.12.28-1",
+      "publishedAt": "2026-12-28T01:13:21Z"
+    },
+    "google-phone-experimental-v161.0.726587057-armeabi-v7a.apk": {
+      "name": "google-phone-experimental",
+      "version": "161.0.726587057",
+      "appKey": "googlephone",
+      "appName": "Google Phone",
+      "arch": "armeabi-v7a",
+      "fileType": "APK",
+      "brandKey": "hoomans",
+      "brandName": "Hoomans",
+      "variant": null,
+      "subVariant": "Experimental",
+      "packageName": "com.google.android.dialer",
+      "cli": "MorpheApp/morphe-desktop",
+      "patches": "arandomhooman/patches-1.56.2.mpp",
+      "patchesSource": "arandomhooman/hoomans-morphe-patches",
+      "engineBrand": null,
+      "patchBrand": null,
+      "densities": [],
+      "nativeLibraries": [
+        "armeabi-v7a"
+      ],
+      "minSdk": null,
+      "versionCode": null,
+      "patchSources": [
+        "arandomhooman/patches-1.56.2.mpp"
+      ],
+      "changelogUrls": [
+        "https://github.com/arandomhooman/hoomans-morphe-patches/releases/tag/v1.56.2"
+      ],
+      "changelogs": [
+        "https://github.com/arandomhooman/hoomans-morphe-patches/releases/tag/v1.56.2"
+      ],
+      "appliedPatches": [
+        "Enable call recording"
+      ],
+      "skippedPatches": [],
+      "failedPatches": [],
+      "originBuild": "2026.12.28-1",
+      "publishedAt": "2026-12-28T01:13:21Z"
+    },
+    "google-phone-experimental-module-beta-v161.0.726587057-armeabi-v7a.zip": {
+      "name": "google-phone-experimental",
+      "version": "161.0.726587057",
+      "appKey": "googlephone",
+      "appName": "Google Phone",
+      "arch": "armeabi-v7a",
+      "fileType": "Module",
+      "brandKey": "hoomans",
+      "brandName": "Hoomans",
+      "variant": null,
+      "subVariant": "Experimental",
+      "packageName": "com.google.android.dialer",
+      "cli": "MorpheApp/morphe-desktop",
+      "patches": "arandomhooman/patches-1.56.2.mpp",
+      "patchesSource": "arandomhooman/hoomans-morphe-patches",
+      "engineBrand": null,
+      "patchBrand": null,
+      "densities": [],
+      "nativeLibraries": [],
+      "minSdk": null,
+      "versionCode": null,
+      "patchSources": [
+        "arandomhooman/patches-1.56.2.mpp"
+      ],
+      "changelogUrls": [
+        "https://github.com/arandomhooman/hoomans-morphe-patches/releases/tag/v1.56.2"
+      ],
+      "changelogs": [
+        "https://github.com/arandomhooman/hoomans-morphe-patches/releases/tag/v1.56.2"
+      ],
+      "appliedPatches": [
+        "Enable call recording"
+      ],
+      "skippedPatches": [],
+      "failedPatches": [],
+      "originBuild": "2026.12.28-1",
+      "publishedAt": "2026-12-28T01:13:21Z"
+    },
+    "google-phone-experimental-v250.0.1037633866-pixel2026-arm64-v8a.apk": {
+      "name": "google-phone-experimental",
+      "version": "250.0.1037633866-pixel2026",
+      "appKey": "googlephone",
+      "appName": "Google Phone",
+      "arch": "arm64-v8a",
+      "fileType": "APK",
+      "brandKey": "hoomans",
+      "brandName": "Hoomans",
+      "variant": null,
+      "subVariant": "Experimental",
+      "packageName": "com.google.android.dialer",
+      "cli": "MorpheApp/morphe-desktop",
+      "patches": "arandomhooman/patches-1.56.2.mpp",
+      "patchesSource": "arandomhooman/hoomans-morphe-patches",
+      "engineBrand": null,
+      "patchBrand": null,
+      "densities": [],
+      "nativeLibraries": [
+        "arm64-v8a"
+      ],
+      "minSdk": null,
+      "versionCode": null,
+      "patchSources": [
+        "arandomhooman/patches-1.56.2.mpp"
+      ],
+      "changelogUrls": [
+        "https://github.com/arandomhooman/hoomans-morphe-patches/releases/tag/v1.56.2"
+      ],
+      "changelogs": [
+        "https://github.com/arandomhooman/hoomans-morphe-patches/releases/tag/v1.56.2"
+      ],
+      "appliedPatches": [
+        "Enable call recording"
+      ],
+      "skippedPatches": [],
+      "failedPatches": [],
+      "originBuild": "2026.12.28-1",
+      "publishedAt": "2026-12-28T01:13:21Z"
+    },
+    "moon-reader-experimental-v10.8-arm64-v8a.apkm": {
+      "name": "moon-reader-experimental",
+      "version": "10.8-arm64-v8a.apkm",
+      "appKey": "moonreader",
+      "appName": "Moon+ Reader",
+      "arch": "v8a.apkm",
+      "fileType": "APK",
+      "brandKey": "morphe",
+      "brandName": "Morphe",
+      "variant": null,
+      "subVariant": "Experimental",
+      "packageName": "com.flyersoft.moonreader",
+      "cli": "MorpheApp/morphe-desktop",
+      "patches": "binarymend/patches-1.3.1.mpp",
+      "patchesSource": "binarymend/morphe-patches",
+      "engineBrand": null,
+      "patchBrand": null,
+      "densities": [],
+      "nativeLibraries": [
+        "arm64-v8a"
+      ],
+      "minSdk": null,
+      "versionCode": null,
+      "patchSources": [
+        "binarymend/patches-1.3.1.mpp"
+      ],
+      "changelogUrls": [
+        "https://github.com/binarymend/morphe-patches/releases/tag/v1.3.1"
+      ],
+      "changelogs": [
+        "https://github.com/binarymend/morphe-patches/releases/tag/v1.3.1"
+      ],
+      "appliedPatches": [
+        "Make UI look like Pro",
+        "Unlock Moon+ Reader Pro"
+      ],
+      "skippedPatches": [],
+      "failedPatches": [],
+      "originBuild": "2026.12.28-1",
+      "publishedAt": "2026-12-28T01:13:21Z"
+    },
+    "moon-reader-experimental-v10.8-x86_64.apkm": {
+      "name": "moon-reader-experimental",
+      "version": "10.8-x86_64.apkm",
+      "appKey": "moonreader",
+      "appName": "Moon+ Reader",
+      "arch": "x86_64",
+      "fileType": "APK",
+      "brandKey": "morphe",
+      "brandName": "Morphe",
+      "variant": null,
+      "subVariant": "Experimental",
+      "packageName": "com.flyersoft.moonreader",
+      "cli": "MorpheApp/morphe-desktop",
+      "patches": "binarymend/patches-1.3.1.mpp",
+      "patchesSource": "binarymend/morphe-patches",
+      "engineBrand": null,
+      "patchBrand": null,
+      "densities": [],
+      "nativeLibraries": [
+        "x86_64"
+      ],
+      "minSdk": null,
+      "versionCode": null,
+      "patchSources": [
+        "binarymend/patches-1.3.1.mpp"
+      ],
+      "changelogUrls": [
+        "https://github.com/binarymend/morphe-patches/releases/tag/v1.3.1"
+      ],
+      "changelogs": [
+        "https://github.com/binarymend/morphe-patches/releases/tag/v1.3.1"
+      ],
+      "appliedPatches": [
+        "Make UI look like Pro",
+        "Unlock Moon+ Reader Pro"
+      ],
+      "skippedPatches": [],
+      "failedPatches": [],
+      "originBuild": "2026.12.28-1",
+      "publishedAt": "2026-12-28T01:13:21Z"
+    },
+    "moon-reader-experimental-v10.8-armeabi-v7a.apkm": {
+      "name": "moon-reader-experimental",
+      "version": "10.8-armeabi-v7a.apkm",
+      "appKey": "moonreader",
+      "appName": "Moon+ Reader",
+      "arch": "v7a.apkm",
+      "fileType": "APK",
+      "brandKey": "morphe",
+      "brandName": "Morphe",
+      "variant": null,
+      "subVariant": "Experimental",
+      "packageName": "com.flyersoft.moonreader",
+      "cli": "MorpheApp/morphe-desktop",
+      "patches": "binarymend/patches-1.3.1.mpp",
+      "patchesSource": "binarymend/morphe-patches",
+      "engineBrand": null,
+      "patchBrand": null,
+      "densities": [],
+      "nativeLibraries": [
+        "armeabi-v7a"
+      ],
+      "minSdk": null,
+      "versionCode": null,
+      "patchSources": [
+        "binarymend/patches-1.3.1.mpp"
+      ],
+      "changelogUrls": [
+        "https://github.com/binarymend/morphe-patches/releases/tag/v1.3.1"
+      ],
+      "changelogs": [
+        "https://github.com/binarymend/morphe-patches/releases/tag/v1.3.1"
+      ],
+      "appliedPatches": [
+        "Make UI look like Pro",
+        "Unlock Moon+ Reader Pro"
+      ],
+      "skippedPatches": [],
+      "failedPatches": [],
+      "originBuild": "2026.12.28-1",
+      "publishedAt": "2026-12-28T01:13:21Z"
+    },
+    "speedtest-experimental-v7.1.6-armeabi-v7a.apk": {
+      "name": "speedtest-experimental",
+      "version": "7.1.6",
+      "appKey": "speedtest",
+      "appName": "Speedtest",
+      "arch": "armeabi-v7a",
+      "fileType": "APK",
+      "brandKey": "revanced",
+      "brandName": "Revanced",
+      "variant": null,
+      "subVariant": "Experimental",
+      "packageName": "org.zwanoo.android.speedtest",
+      "cli": "MorpheApp/morphe-desktop",
+      "patches": "BholeyKaBhakt/patches-2.18.1.mpp",
+      "patchesSource": "BholeyKaBhakt/revanced-patches-xtra",
+      "engineBrand": null,
+      "patchBrand": null,
+      "densities": [],
+      "nativeLibraries": [
+        "armeabi-v7a"
+      ],
+      "minSdk": null,
+      "versionCode": null,
+      "patchSources": [
+        "BholeyKaBhakt/patches-2.18.1.mpp"
+      ],
+      "changelogUrls": [
+        "https://github.com/BholeyKaBhakt/revanced-patches-xtra/releases/tag/v2.18.1"
+      ],
+      "changelogs": [
+        "https://github.com/BholeyKaBhakt/revanced-patches-xtra/releases/tag/v2.18.1"
+      ],
+      "appliedPatches": [
+        "AdFree Account",
+        "Disable Logging(analytics)",
+        "Hide Main View Cards"
+      ],
+      "skippedPatches": [
+        "Custom name and icon (default)",
+        "Bypass ADB/Developer Options Detection (default)",
+        "Disable Firebase(Google) Analytics (default)",
+        "Disable Facebook SDK Tracking (default)"
+      ],
+      "failedPatches": [],
+      "originBuild": "2026.12.28-1",
+      "publishedAt": "2026-12-28T01:13:21Z"
+    },
+    "speedtest-experimental-v7.1.6-x86_64.apk": {
+      "name": "speedtest-experimental",
+      "version": "7.1.6",
+      "appKey": "speedtest",
+      "appName": "Speedtest",
+      "arch": "x86_64",
+      "fileType": "APK",
+      "brandKey": "revanced",
+      "brandName": "Revanced",
+      "variant": null,
+      "subVariant": "Experimental",
+      "packageName": "org.zwanoo.android.speedtest",
+      "cli": "MorpheApp/morphe-desktop",
+      "patches": "BholeyKaBhakt/patches-2.18.1.mpp",
+      "patchesSource": "BholeyKaBhakt/revanced-patches-xtra",
+      "engineBrand": null,
+      "patchBrand": null,
+      "densities": [],
+      "nativeLibraries": [
+        "x86_64"
+      ],
+      "minSdk": null,
+      "versionCode": null,
+      "patchSources": [
+        "BholeyKaBhakt/patches-2.18.1.mpp"
+      ],
+      "changelogUrls": [
+        "https://github.com/BholeyKaBhakt/revanced-patches-xtra/releases/tag/v2.18.1"
+      ],
+      "changelogs": [
+        "https://github.com/BholeyKaBhakt/revanced-patches-xtra/releases/tag/v2.18.1"
+      ],
+      "appliedPatches": [
+        "AdFree Account",
+        "Disable Logging(analytics)",
+        "Hide Main View Cards"
+      ],
+      "skippedPatches": [
+        "Custom name and icon (default)",
+        "Bypass ADB/Developer Options Detection (default)",
+        "Disable Firebase(Google) Analytics (default)",
+        "Disable Facebook SDK Tracking (default)"
+      ],
+      "failedPatches": [],
+      "originBuild": "2026.12.28-1",
+      "publishedAt": "2026-12-28T01:13:21Z"
+    },
+    "speedtest-experimental-v7.1.6-arm64-v8a.apk": {
+      "name": "speedtest-experimental",
+      "version": "7.1.6",
+      "appKey": "speedtest",
+      "appName": "Speedtest",
+      "arch": "arm64-v8a",
+      "fileType": "APK",
+      "brandKey": "revanced",
+      "brandName": "Revanced",
+      "variant": null,
+      "subVariant": "Experimental",
+      "packageName": "org.zwanoo.android.speedtest",
+      "cli": "MorpheApp/morphe-desktop",
+      "patches": "BholeyKaBhakt/patches-2.18.1.mpp",
+      "patchesSource": "BholeyKaBhakt/revanced-patches-xtra",
+      "engineBrand": null,
+      "patchBrand": null,
+      "densities": [],
+      "nativeLibraries": [
+        "arm64-v8a"
+      ],
+      "minSdk": null,
+      "versionCode": null,
+      "patchSources": [
+        "BholeyKaBhakt/patches-2.18.1.mpp"
+      ],
+      "changelogUrls": [
+        "https://github.com/BholeyKaBhakt/revanced-patches-xtra/releases/tag/v2.18.1"
+      ],
+      "changelogs": [
+        "https://github.com/BholeyKaBhakt/revanced-patches-xtra/releases/tag/v2.18.1"
+      ],
+      "appliedPatches": [
+        "AdFree Account",
+        "Disable Logging(analytics)",
+        "Hide Main View Cards"
+      ],
+      "skippedPatches": [
+        "Custom name and icon (default)",
+        "Bypass ADB/Developer Options Detection (default)",
+        "Disable Firebase(Google) Analytics (default)",
+        "Disable Facebook SDK Tracking (default)"
+      ],
+      "failedPatches": [],
+      "originBuild": "2026.12.28-1",
+      "publishedAt": "2026-12-28T01:13:21Z"
+    },
+    "speedtest-experimental-v7.1.6-x86.apk": {
+      "name": "speedtest-experimental",
+      "version": "7.1.6",
+      "appKey": "speedtest",
+      "appName": "Speedtest",
+      "arch": "x86",
+      "fileType": "APK",
+      "brandKey": "revanced",
+      "brandName": "Revanced",
+      "variant": null,
+      "subVariant": "Experimental",
+      "packageName": "org.zwanoo.android.speedtest",
+      "cli": "MorpheApp/morphe-desktop",
+      "patches": "BholeyKaBhakt/patches-2.18.1.mpp",
+      "patchesSource": "BholeyKaBhakt/revanced-patches-xtra",
+      "engineBrand": null,
+      "patchBrand": null,
+      "densities": [],
+      "nativeLibraries": [
+        "x86"
+      ],
+      "minSdk": null,
+      "versionCode": null,
+      "patchSources": [
+        "BholeyKaBhakt/patches-2.18.1.mpp"
+      ],
+      "changelogUrls": [
+        "https://github.com/BholeyKaBhakt/revanced-patches-xtra/releases/tag/v2.18.1"
+      ],
+      "changelogs": [
+        "https://github.com/BholeyKaBhakt/revanced-patches-xtra/releases/tag/v2.18.1"
+      ],
+      "appliedPatches": [
+        "AdFree Account",
+        "Disable Logging(analytics)",
+        "Hide Main View Cards"
+      ],
+      "skippedPatches": [
+        "Custom name and icon (default)",
+        "Bypass ADB/Developer Options Detection (default)",
+        "Disable Firebase(Google) Analytics (default)",
+        "Disable Facebook SDK Tracking (default)"
+      ],
+      "failedPatches": [],
+      "originBuild": "2026.12.28-1",
+      "publishedAt": "2026-12-28T01:13:21Z"
+    },
+    "amazon-india-experimental-v32.21.0.300-arm64-v8a.apkm": {
+      "name": "amazon-india-experimental",
+      "version": "32.21.0.300-arm64-v8a.apkm",
+      "appKey": "amazonindia",
+      "appName": "Amazon India",
+      "arch": "v8a.apkm",
+      "fileType": "APK",
+      "brandKey": "morphe",
+      "brandName": "Morphe",
+      "variant": null,
+      "subVariant": "Experimental",
+      "packageName": "in.amazon.mShop.android.shopping",
+      "cli": "MorpheApp/morphe-desktop",
+      "patches": "rushiranpise/patches-1.24.0.mpp",
+      "patchesSource": "rushiranpise/morphe-patches",
+      "engineBrand": null,
+      "patchBrand": null,
+      "densities": [],
+      "nativeLibraries": [
+        "arm64-v8a"
+      ],
+      "minSdk": null,
+      "versionCode": null,
+      "patchSources": [
+        "rushiranpise/patches-1.24.0.mpp"
+      ],
+      "changelogUrls": [
+        "https://github.com/rushiranpise/morphe-patches/releases/tag/v1.24.0"
+      ],
+      "changelogs": [
+        "https://github.com/rushiranpise/morphe-patches/releases/tag/v1.24.0"
+      ],
+      "appliedPatches": [
+        "Dark mode",
+        "Disable search suggestions tracking",
+        "Disable video autoplay",
+        "Fix Amazon manifest conflicts",
+        "Open links in browser",
+        "Price history charts",
+        "Remove ads"
+      ],
+      "skippedPatches": [
+        "Hide Rufus tab",
+        "Disable PairIP license check (default)",
+        "Provide Original app certificate (default)",
+        "Spoof Widevine / DRM level (default)",
+        "Fix Firebase after re-signing (default)",
+        "GmsCore support (MicroG) (default)",
+        "Spoof install source (default)",
+        "Spoof app signature (default)"
+      ],
+      "failedPatches": [],
+      "originBuild": "2026.12.28-1",
+      "publishedAt": "2026-12-28T01:15:12Z"
+    },
+    "amazon-india-experimental-v32.21.0.300-armeabi-v7a.apkm": {
+      "name": "amazon-india-experimental",
+      "version": "32.21.0.300-armeabi-v7a.apkm",
+      "appKey": "amazonindia",
+      "appName": "Amazon India",
+      "arch": "v7a.apkm",
+      "fileType": "APK",
+      "brandKey": "morphe",
+      "brandName": "Morphe",
+      "variant": null,
+      "subVariant": "Experimental",
+      "packageName": "in.amazon.mShop.android.shopping",
+      "cli": "MorpheApp/morphe-desktop",
+      "patches": "rushiranpise/patches-1.24.0.mpp",
+      "patchesSource": "rushiranpise/morphe-patches",
+      "engineBrand": null,
+      "patchBrand": null,
+      "densities": [],
+      "nativeLibraries": [
+        "armeabi-v7a"
+      ],
+      "minSdk": null,
+      "versionCode": null,
+      "patchSources": [
+        "rushiranpise/patches-1.24.0.mpp"
+      ],
+      "changelogUrls": [
+        "https://github.com/rushiranpise/morphe-patches/releases/tag/v1.24.0"
+      ],
+      "changelogs": [
+        "https://github.com/rushiranpise/morphe-patches/releases/tag/v1.24.0"
+      ],
+      "appliedPatches": [
+        "Dark mode",
+        "Disable search suggestions tracking",
+        "Disable video autoplay",
+        "Fix Amazon manifest conflicts",
+        "Open links in browser",
+        "Price history charts",
+        "Remove ads"
+      ],
+      "skippedPatches": [
+        "Hide Rufus tab",
+        "Disable PairIP license check (default)",
+        "Provide Original app certificate (default)",
+        "Spoof Widevine / DRM level (default)",
+        "Fix Firebase after re-signing (default)",
+        "GmsCore support (MicroG) (default)",
+        "Spoof install source (default)",
+        "Spoof app signature (default)"
+      ],
+      "failedPatches": [],
+      "originBuild": "2026.12.28-1",
+      "publishedAt": "2026-12-28T01:15:12Z"
+    },
+    "amazon-india-experimental-v32.21.0.300-all.apkm": {
+      "name": "amazon-india-experimental",
+      "version": "32.21.0.300-all.apkm",
+      "appKey": "amazonindia",
+      "appName": "Amazon India",
+      "arch": "all.apkm",
+      "fileType": "APK",
+      "brandKey": "morphe",
+      "brandName": "Morphe",
+      "variant": null,
+      "subVariant": "Experimental",
+      "packageName": "in.amazon.mShop.android.shopping",
+      "cli": "MorpheApp/morphe-desktop",
+      "patches": "rushiranpise/patches-1.24.0.mpp",
+      "patchesSource": "rushiranpise/morphe-patches",
+      "engineBrand": null,
+      "patchBrand": null,
+      "densities": [],
+      "nativeLibraries": [
+        "arm64-v8a",
+        "armeabi-v7a"
+      ],
+      "minSdk": null,
+      "versionCode": null,
+      "patchSources": [
+        "rushiranpise/patches-1.24.0.mpp"
+      ],
+      "changelogUrls": [
+        "https://github.com/rushiranpise/morphe-patches/releases/tag/v1.24.0"
+      ],
+      "changelogs": [
+        "https://github.com/rushiranpise/morphe-patches/releases/tag/v1.24.0"
+      ],
+      "appliedPatches": [
+        "Dark mode",
+        "Disable search suggestions tracking",
+        "Disable video autoplay",
+        "Fix Amazon manifest conflicts",
+        "Open links in browser",
+        "Price history charts",
+        "Remove ads"
+      ],
+      "skippedPatches": [
+        "Hide Rufus tab",
+        "Disable PairIP license check (default)",
+        "Provide Original app certificate (default)",
+        "Spoof Widevine / DRM level (default)",
+        "Fix Firebase after re-signing (default)",
+        "GmsCore support (MicroG) (default)",
+        "Spoof install source (default)",
+        "Spoof app signature (default)"
+      ],
+      "failedPatches": [],
+      "originBuild": "2026.12.28-1",
+      "publishedAt": "2026-12-28T01:15:12Z"
+    },
+    "flipkart-experimental-v9.15-arm64-v8a.apk": {
+      "name": "flipkart-experimental",
+      "version": "9.15",
+      "appKey": "flipkart",
+      "appName": "Flipkart",
+      "arch": "arm64-v8a",
+      "fileType": "APK",
+      "brandKey": "morphe",
+      "brandName": "Morphe",
+      "variant": null,
+      "subVariant": "Experimental",
+      "packageName": "com.flipkart.android",
+      "cli": "MorpheApp/morphe-desktop",
+      "patches": "debakarr/patches-1.9.0.mpp",
+      "patchesSource": "debakarr/morphe-patches",
+      "engineBrand": null,
+      "patchBrand": null,
+      "densities": [],
+      "nativeLibraries": [
+        "arm64-v8a"
+      ],
+      "minSdk": null,
+      "versionCode": null,
+      "patchSources": [
+        "debakarr/patches-1.9.0.mpp"
+      ],
+      "changelogUrls": [
+        "https://github.com/debakarr/morphe-patches/releases/tag/v1.9.0"
+      ],
+      "changelogs": [
+        "https://github.com/debakarr/morphe-patches/releases/tag/v1.9.0"
+      ],
+      "appliedPatches": [
+        "Sort by number of ratings"
+      ],
+      "skippedPatches": [
+        "Install alongside original"
+      ],
+      "failedPatches": [],
+      "originBuild": "2026.12.28-1",
+      "publishedAt": "2026-12-28T01:15:12Z"
+    },
+    "instagram-v460.0.0.45.74-x86_64.apk": {
+      "name": "instagram",
+      "version": "460.0.0.45.74",
+      "appKey": "instagram",
+      "appName": "Instagram",
+      "arch": "x86_64",
+      "fileType": "APK",
+      "brandKey": "pc",
+      "brandName": "Pc",
+      "variant": null,
+      "subVariant": null,
+      "packageName": "com.instagram.android",
+      "cli": "instafel/p-rel",
+      "patches": "instafel/ifl-patcher-core-f443c43.jar",
+      "patchesSource": "instafel/pc-rel",
+      "engineBrand": null,
+      "patchBrand": null,
+      "densities": [],
+      "nativeLibraries": [
+        "libs.spo",
+        "metadata.txt",
+        "x86_64"
+      ],
+      "minSdk": null,
+      "versionCode": null,
+      "patchSources": [
+        "instafel/ifl-patcher-core-f443c43.jar"
+      ],
+      "changelogUrls": [
+        "https://github.com/instafel/pc-rel/releases/tag/f443c43-4.7.0"
+      ],
+      "changelogs": [
+        "https://github.com/instafel/pc-rel/releases/tag/f443c43-4.7.0"
+      ],
+      "appliedPatches": [
+        "AMOLED Theme",
+        "Add App Trigger",
+        "Add Initialize Instafel",
+        "Change Home Long Click",
+        "Copy Instafel Sources",
+        "Get Generation Info",
+        "Remove Ads",
+        "Remove Snooze Warning",
+        "Unlock Developer Options"
+      ],
+      "skippedPatches": [],
+      "failedPatches": [],
+      "originBuild": "2026.12.28-1",
+      "publishedAt": "2026-12-28T01:15:12Z"
+    },
+    "instagram-v460.0.0.45.74-arm64-v8a.apk": {
+      "name": "instagram",
+      "version": "460.0.0.45.74",
+      "appKey": "instagram",
+      "appName": "Instagram",
+      "arch": "arm64-v8a",
+      "fileType": "APK",
+      "brandKey": "pc",
+      "brandName": "Pc",
+      "variant": null,
+      "subVariant": null,
+      "packageName": "com.instagram.android",
+      "cli": "instafel/p-rel",
+      "patches": "instafel/ifl-patcher-core-f443c43.jar",
+      "patchesSource": "instafel/pc-rel",
+      "engineBrand": null,
+      "patchBrand": null,
+      "densities": [],
+      "nativeLibraries": [
+        "arm64-v8a",
+        "libs.spo",
+        "metadata.txt"
+      ],
+      "minSdk": null,
+      "versionCode": null,
+      "patchSources": [
+        "instafel/ifl-patcher-core-f443c43.jar"
+      ],
+      "changelogUrls": [
+        "https://github.com/instafel/pc-rel/releases/tag/f443c43-4.7.0"
+      ],
+      "changelogs": [
+        "https://github.com/instafel/pc-rel/releases/tag/f443c43-4.7.0"
+      ],
+      "appliedPatches": [
+        "AMOLED Theme",
+        "Add App Trigger",
+        "Add Initialize Instafel",
+        "Change Home Long Click",
+        "Copy Instafel Sources",
+        "Get Generation Info",
+        "Remove Ads",
+        "Remove Snooze Warning",
+        "Unlock Developer Options"
+      ],
+      "skippedPatches": [],
+      "failedPatches": [],
+      "originBuild": "2026.12.28-1",
+      "publishedAt": "2026-12-28T01:15:12Z"
+    },
+    "instagram-v460.0.0.45.74-armeabi-v7a.apk": {
+      "name": "instagram",
+      "version": "460.0.0.45.74",
+      "appKey": "instagram",
+      "appName": "Instagram",
+      "arch": "armeabi-v7a",
+      "fileType": "APK",
+      "brandKey": "pc",
+      "brandName": "Pc",
+      "variant": null,
+      "subVariant": null,
+      "packageName": "com.instagram.android",
+      "cli": "instafel/p-rel",
+      "patches": "instafel/ifl-patcher-core-f443c43.jar",
+      "patchesSource": "instafel/pc-rel",
+      "engineBrand": null,
+      "patchBrand": null,
+      "densities": [],
+      "nativeLibraries": [
+        "armeabi-v7a",
+        "libs.spo",
+        "metadata.txt"
+      ],
+      "minSdk": null,
+      "versionCode": null,
+      "patchSources": [
+        "instafel/ifl-patcher-core-f443c43.jar"
+      ],
+      "changelogUrls": [
+        "https://github.com/instafel/pc-rel/releases/tag/f443c43-4.7.0"
+      ],
+      "changelogs": [
+        "https://github.com/instafel/pc-rel/releases/tag/f443c43-4.7.0"
+      ],
+      "appliedPatches": [
+        "AMOLED Theme",
+        "Add App Trigger",
+        "Add Initialize Instafel",
+        "Change Home Long Click",
+        "Copy Instafel Sources",
+        "Get Generation Info",
+        "Remove Ads",
+        "Remove Snooze Warning",
+        "Unlock Developer Options"
+      ],
+      "skippedPatches": [],
+      "failedPatches": [],
+      "originBuild": "2026.12.28-1",
+      "publishedAt": "2026-12-28T01:15:12Z"
+    },
+    "proton-vpn-experimental-v5.22.38.0-x86_64.apkm": {
+      "name": "proton-vpn-experimental",
+      "version": "5.22.38.0-x86_64.apkm",
+      "appKey": "protonvpn",
+      "appName": "Proton VPN",
+      "arch": "x86_64",
+      "fileType": "APK",
+      "brandKey": "morphe",
+      "brandName": "Morphe",
+      "variant": null,
+      "subVariant": "Experimental",
+      "packageName": "ch.protonvpn.android",
+      "cli": "MorpheApp/morphe-desktop",
+      "patches": "hxreborn/patches-1.114.0.mpp",
+      "patchesSource": "hxreborn/morphe-patches",
+      "engineBrand": null,
+      "patchBrand": null,
+      "densities": [],
+      "nativeLibraries": [
+        "x86_64"
+      ],
+      "minSdk": null,
+      "versionCode": null,
+      "patchSources": [
+        "hxreborn/patches-1.114.0.mpp"
+      ],
+      "changelogUrls": [
+        "https://github.com/hxreborn/morphe-patches/releases/tag/v1.114.0"
+      ],
+      "changelogs": [
+        "https://github.com/hxreborn/morphe-patches/releases/tag/v1.114.0"
+      ],
+      "appliedPatches": [
+        "AMOLED dark theme",
+        "Custom accent color",
+        "Disable telemetry",
+        "Enable guest mode",
+        "Hide update and feedback prompts",
+        "Hide upgrade promotions",
+        "Material 3 switches",
+        "Pause VPN",
+        "Remove server change delay",
+        "Show free server locations",
+        "Split tunneling rules",
+        "Unlock LAN connections",
+        "Unlock NetShield",
+        "Unlock connection preferences",
+        "Unlock custom DNS",
+        "Unlock profiles",
+        "Unlock split tunneling"
+      ],
+      "skippedPatches": [
+        "Override certificate pinning (default)",
+        "Disable Play Store updates (default)",
+        "Floating navigation bar (default)"
+      ],
+      "failedPatches": [],
+      "originBuild": "2026.12.28-1",
+      "publishedAt": "2026-12-28T01:15:12Z"
+    },
+    "proton-vpn-experimental-v5.22.38.0-arm64-v8a.apkm": {
+      "name": "proton-vpn-experimental",
+      "version": "5.22.38.0-arm64-v8a.apkm",
+      "appKey": "protonvpn",
+      "appName": "Proton VPN",
+      "arch": "v8a.apkm",
+      "fileType": "APK",
+      "brandKey": "morphe",
+      "brandName": "Morphe",
+      "variant": null,
+      "subVariant": "Experimental",
+      "packageName": "ch.protonvpn.android",
+      "cli": "MorpheApp/morphe-desktop",
+      "patches": "hxreborn/patches-1.114.0.mpp",
+      "patchesSource": "hxreborn/morphe-patches",
+      "engineBrand": null,
+      "patchBrand": null,
+      "densities": [],
+      "nativeLibraries": [
+        "arm64-v8a"
+      ],
+      "minSdk": null,
+      "versionCode": null,
+      "patchSources": [
+        "hxreborn/patches-1.114.0.mpp"
+      ],
+      "changelogUrls": [
+        "https://github.com/hxreborn/morphe-patches/releases/tag/v1.114.0"
+      ],
+      "changelogs": [
+        "https://github.com/hxreborn/morphe-patches/releases/tag/v1.114.0"
+      ],
+      "appliedPatches": [
+        "AMOLED dark theme",
+        "Custom accent color",
+        "Disable telemetry",
+        "Enable guest mode",
+        "Hide update and feedback prompts",
+        "Hide upgrade promotions",
+        "Material 3 switches",
+        "Pause VPN",
+        "Remove server change delay",
+        "Show free server locations",
+        "Split tunneling rules",
+        "Unlock LAN connections",
+        "Unlock NetShield",
+        "Unlock connection preferences",
+        "Unlock custom DNS",
+        "Unlock profiles",
+        "Unlock split tunneling"
+      ],
+      "skippedPatches": [
+        "Override certificate pinning (default)",
+        "Disable Play Store updates (default)",
+        "Floating navigation bar (default)"
+      ],
+      "failedPatches": [],
+      "originBuild": "2026.12.28-1",
+      "publishedAt": "2026-12-28T01:15:12Z"
+    },
+    "proton-vpn-experimental-v5.22.38.0-armeabi-v7a.apkm": {
+      "name": "proton-vpn-experimental",
+      "version": "5.22.38.0-armeabi-v7a.apkm",
+      "appKey": "protonvpn",
+      "appName": "Proton VPN",
+      "arch": "v7a.apkm",
+      "fileType": "APK",
+      "brandKey": "morphe",
+      "brandName": "Morphe",
+      "variant": null,
+      "subVariant": "Experimental",
+      "packageName": "ch.protonvpn.android",
+      "cli": "MorpheApp/morphe-desktop",
+      "patches": "hxreborn/patches-1.114.0.mpp",
+      "patchesSource": "hxreborn/morphe-patches",
+      "engineBrand": null,
+      "patchBrand": null,
+      "densities": [],
+      "nativeLibraries": [
+        "armeabi-v7a"
+      ],
+      "minSdk": null,
+      "versionCode": null,
+      "patchSources": [
+        "hxreborn/patches-1.114.0.mpp"
+      ],
+      "changelogUrls": [
+        "https://github.com/hxreborn/morphe-patches/releases/tag/v1.114.0"
+      ],
+      "changelogs": [
+        "https://github.com/hxreborn/morphe-patches/releases/tag/v1.114.0"
+      ],
+      "appliedPatches": [
+        "AMOLED dark theme",
+        "Custom accent color",
+        "Disable telemetry",
+        "Enable guest mode",
+        "Hide update and feedback prompts",
+        "Hide upgrade promotions",
+        "Material 3 switches",
+        "Pause VPN",
+        "Remove server change delay",
+        "Show free server locations",
+        "Split tunneling rules",
+        "Unlock LAN connections",
+        "Unlock NetShield",
+        "Unlock connection preferences",
+        "Unlock custom DNS",
+        "Unlock profiles",
+        "Unlock split tunneling"
+      ],
+      "skippedPatches": [
+        "Override certificate pinning (default)",
+        "Disable Play Store updates (default)",
+        "Floating navigation bar (default)"
+      ],
+      "failedPatches": [],
+      "originBuild": "2026.12.28-1",
+      "publishedAt": "2026-12-28T01:15:12Z"
+    },
+    "advanced-download-manager-experimental-v14.0.45-x86_64.apkm": {
+      "name": "advanced-download-manager-experimental",
+      "version": "14.0.45-x86_64.apkm",
+      "appKey": "advanceddownloadmanager",
+      "appName": "Advanced Download Manager",
+      "arch": "x86_64",
+      "fileType": "APK",
+      "brandKey": "hoomans",
+      "brandName": "Hoomans",
+      "variant": null,
+      "subVariant": "Experimental",
+      "packageName": "com.dv.adm",
+      "cli": "MorpheApp/morphe-desktop",
+      "patches": "arandomhooman/patches-1.56.2.mpp",
+      "patchesSource": "arandomhooman/hoomans-morphe-patches",
+      "engineBrand": null,
+      "patchBrand": null,
+      "densities": [],
+      "nativeLibraries": [
+        "x86_64"
+      ],
+      "minSdk": null,
+      "versionCode": null,
+      "patchSources": [
+        "arandomhooman/patches-1.56.2.mpp"
+      ],
+      "changelogUrls": [
+        "https://github.com/arandomhooman/hoomans-morphe-patches/releases/tag/v1.56.2"
+      ],
+      "changelogs": [
+        "https://github.com/arandomhooman/hoomans-morphe-patches/releases/tag/v1.56.2"
+      ],
+      "appliedPatches": [
+        "Remove ads"
+      ],
+      "skippedPatches": [],
+      "failedPatches": [],
+      "originBuild": "2026.12.28-1",
+      "publishedAt": "2026-12-28T01:10:17Z"
+    },
+    "advanced-download-manager-experimental-v14.0.45-arm64-v8a.apkm": {
+      "name": "advanced-download-manager-experimental",
+      "version": "14.0.45-arm64-v8a.apkm",
+      "appKey": "advanceddownloadmanager",
+      "appName": "Advanced Download Manager",
+      "arch": "v8a.apkm",
+      "fileType": "APK",
+      "brandKey": "hoomans",
+      "brandName": "Hoomans",
+      "variant": null,
+      "subVariant": "Experimental",
+      "packageName": "com.dv.adm",
+      "cli": "MorpheApp/morphe-desktop",
+      "patches": "arandomhooman/patches-1.56.2.mpp",
+      "patchesSource": "arandomhooman/hoomans-morphe-patches",
+      "engineBrand": null,
+      "patchBrand": null,
+      "densities": [],
+      "nativeLibraries": [
+        "arm64-v8a"
+      ],
+      "minSdk": null,
+      "versionCode": null,
+      "patchSources": [
+        "arandomhooman/patches-1.56.2.mpp"
+      ],
+      "changelogUrls": [
+        "https://github.com/arandomhooman/hoomans-morphe-patches/releases/tag/v1.56.2"
+      ],
+      "changelogs": [
+        "https://github.com/arandomhooman/hoomans-morphe-patches/releases/tag/v1.56.2"
+      ],
+      "appliedPatches": [
+        "Remove ads"
+      ],
+      "skippedPatches": [],
+      "failedPatches": [],
+      "originBuild": "2026.12.28-1",
+      "publishedAt": "2026-12-28T01:10:17Z"
+    },
+    "advanced-download-manager-experimental-v14.0.45-armeabi-v7a.apkm": {
+      "name": "advanced-download-manager-experimental",
+      "version": "14.0.45-armeabi-v7a.apkm",
+      "appKey": "advanceddownloadmanager",
+      "appName": "Advanced Download Manager",
+      "arch": "v7a.apkm",
+      "fileType": "APK",
+      "brandKey": "hoomans",
+      "brandName": "Hoomans",
+      "variant": null,
+      "subVariant": "Experimental",
+      "packageName": "com.dv.adm",
+      "cli": "MorpheApp/morphe-desktop",
+      "patches": "arandomhooman/patches-1.56.2.mpp",
+      "patchesSource": "arandomhooman/hoomans-morphe-patches",
+      "engineBrand": null,
+      "patchBrand": null,
+      "densities": [],
+      "nativeLibraries": [],
+      "minSdk": null,
+      "versionCode": null,
+      "patchSources": [
+        "arandomhooman/patches-1.56.2.mpp"
+      ],
+      "changelogUrls": [
+        "https://github.com/arandomhooman/hoomans-morphe-patches/releases/tag/v1.56.2"
+      ],
+      "changelogs": [
+        "https://github.com/arandomhooman/hoomans-morphe-patches/releases/tag/v1.56.2"
+      ],
+      "appliedPatches": [
+        "Remove ads"
+      ],
+      "skippedPatches": [],
+      "failedPatches": [],
+      "originBuild": "2026.12.28-1",
+      "publishedAt": "2026-12-28T01:10:17Z"
+    },
+    "discord-v359.24-Stable-x86_64.apk": {
+      "name": "discord",
+      "version": "359.24-Stable",
+      "appKey": "discord",
+      "appName": "Discord",
+      "arch": "x86_64",
+      "fileType": "APK",
+      "brandKey": "rainxposed",
+      "brandName": "rainXposed",
+      "variant": null,
+      "subVariant": null,
+      "packageName": "com.discord",
+      "cli": "JingMatrix/LSPatch",
+      "patches": "raincord/app-release.apk",
+      "patchesSource": "raincord/rainXposed",
+      "engineBrand": null,
+      "patchBrand": null,
+      "densities": [],
+      "nativeLibraries": [
+        "x86_64"
+      ],
+      "minSdk": null,
+      "versionCode": null,
+      "patchSources": [
+        "raincord/app-release.apk"
+      ],
+      "changelogUrls": [],
+      "changelogs": [],
+      "appliedPatches": [],
+      "skippedPatches": [],
+      "failedPatches": [],
+      "originBuild": "2026.12.28-1",
+      "publishedAt": "2026-12-28T01:08:17Z"
+    },
+    "discord-v359.24-Stable-arm64-v8a.apk": {
+      "name": "discord",
+      "version": "359.24-Stable",
+      "appKey": "discord",
+      "appName": "Discord",
+      "arch": "arm64-v8a",
+      "fileType": "APK",
+      "brandKey": "rainxposed",
+      "brandName": "rainXposed",
+      "variant": null,
+      "subVariant": null,
+      "packageName": "com.discord",
+      "cli": "JingMatrix/LSPatch",
+      "patches": "raincord/app-release.apk",
+      "patchesSource": "raincord/rainXposed",
+      "engineBrand": null,
+      "patchBrand": null,
+      "densities": [],
+      "nativeLibraries": [
+        "arm64-v8a"
+      ],
+      "minSdk": null,
+      "versionCode": null,
+      "patchSources": [
+        "raincord/app-release.apk"
+      ],
+      "changelogUrls": [],
+      "changelogs": [],
+      "appliedPatches": [],
+      "skippedPatches": [],
+      "failedPatches": [],
+      "originBuild": "2026.12.28-1",
+      "publishedAt": "2026-12-28T01:08:17Z"
+    },
+    "discord-v359.24-Stable-armeabi-v7a.apk": {
+      "name": "discord",
+      "version": "359.24-Stable",
+      "appKey": "discord",
+      "appName": "Discord",
+      "arch": "armeabi-v7a",
+      "fileType": "APK",
+      "brandKey": "rainxposed",
+      "brandName": "rainXposed",
+      "variant": null,
+      "subVariant": null,
+      "packageName": "com.discord",
+      "cli": "JingMatrix/LSPatch",
+      "patches": "raincord/app-release.apk",
+      "patchesSource": "raincord/rainXposed",
+      "engineBrand": null,
+      "patchBrand": null,
+      "densities": [],
+      "nativeLibraries": [
+        "armeabi-v7a"
+      ],
+      "minSdk": null,
+      "versionCode": null,
+      "patchSources": [
+        "raincord/app-release.apk"
+      ],
+      "changelogUrls": [],
+      "changelogs": [],
+      "appliedPatches": [],
+      "skippedPatches": [],
+      "failedPatches": [],
+      "originBuild": "2026.12.28-1",
+      "publishedAt": "2026-12-28T01:08:17Z"
+    },
+    "gboard-experimental-v18.8.4.1022711984-beta-arm64-v8a-arm64-v8a.apkm": {
+      "name": "gboard-experimental",
+      "version": "18.8.4.1022711984-beta-arm64-v8a-arm64-v8a.apkm",
+      "appKey": "gboard",
+      "appName": "Gboard",
+      "arch": "v8a.apkm",
+      "fileType": "APK",
+      "brandKey": "gboard",
+      "brandName": "Gboard",
+      "variant": null,
+      "subVariant": "Experimental",
+      "packageName": "com.google.android.inputmethod.latin",
+      "cli": "MorpheApp/morphe-desktop",
+      "patches": "jasonwu1994/patches-5.2.0.mpp",
+      "patchesSource": "jasonwu1994/Gboard-patches",
+      "engineBrand": null,
+      "patchBrand": null,
+      "densities": [],
+      "nativeLibraries": [
+        "arm64-v8a"
+      ],
+      "minSdk": null,
+      "versionCode": null,
+      "patchSources": [
+        "jasonwu1994/patches-5.2.0.mpp"
+      ],
+      "changelogUrls": [
+        "https://github.com/jasonwu1994/Gboard-patches/releases/tag/v5.2.0"
+      ],
+      "changelogs": [
+        "https://github.com/jasonwu1994/Gboard-patches/releases/tag/v5.2.0"
+      ],
+      "appliedPatches": [
+        "Backup & Restore",
+        "Clipboard Custom Character Limit",
+        "Close Proactive Suggestions",
+        "Developer options",
+        "Emoji Kitchen Browse",
+        "Enable Inline Autofill Suggestions",
+        "Enable accessibility layout",
+        "English QWERTY Up-Flick Uppercase",
+        "FTP Server",
+        "G Logo on Spacebar",
+        "Grammar Checker",
+        "Hide Long-Press Accents",
+        "Key Shape Selection",
+        "Keypress Vibration Intensity Control",
+        "Show All Emoji",
+        "Swipe Down to Dismiss Keyboard",
+        "Top Toolbar Item Count",
+        "Use Bluetooth Microphone",
+        "Zhuyin Bottom Row Key Sizes",
+        "Zhuyin Slide Input"
+      ],
+      "skippedPatches": [
+        "Package Rename"
+      ],
+      "failedPatches": [],
+      "originBuild": "2026.12.28-1",
+      "publishedAt": "2026-12-28T01:20:31Z"
+    },
+    "gboard-experimental-v18.8.4.1022711984-beta-x86_64-x86_64.apkm": {
+      "name": "gboard-experimental",
+      "version": "18.8.4.1022711984-beta-x86_64-x86_64.apkm",
+      "appKey": "gboard",
+      "appName": "Gboard",
+      "arch": "x86_64",
+      "fileType": "APK",
+      "brandKey": "gboard",
+      "brandName": "Gboard",
+      "variant": null,
+      "subVariant": "Experimental",
+      "packageName": "com.google.android.inputmethod.latin",
+      "cli": "MorpheApp/morphe-desktop",
+      "patches": "jasonwu1994/patches-5.2.0.mpp",
+      "patchesSource": "jasonwu1994/Gboard-patches",
+      "engineBrand": null,
+      "patchBrand": null,
+      "densities": [],
+      "nativeLibraries": [
+        "x86_64"
+      ],
+      "minSdk": null,
+      "versionCode": null,
+      "patchSources": [
+        "jasonwu1994/patches-5.2.0.mpp"
+      ],
+      "changelogUrls": [
+        "https://github.com/jasonwu1994/Gboard-patches/releases/tag/v5.2.0"
+      ],
+      "changelogs": [
+        "https://github.com/jasonwu1994/Gboard-patches/releases/tag/v5.2.0"
+      ],
+      "appliedPatches": [
+        "Backup & Restore",
+        "Clipboard Custom Character Limit",
+        "Close Proactive Suggestions",
+        "Developer options",
+        "Emoji Kitchen Browse",
+        "Enable Inline Autofill Suggestions",
+        "Enable accessibility layout",
+        "English QWERTY Up-Flick Uppercase",
+        "FTP Server",
+        "G Logo on Spacebar",
+        "Grammar Checker",
+        "Hide Long-Press Accents",
+        "Key Shape Selection",
+        "Keypress Vibration Intensity Control",
+        "Show All Emoji",
+        "Swipe Down to Dismiss Keyboard",
+        "Top Toolbar Item Count",
+        "Use Bluetooth Microphone",
+        "Zhuyin Bottom Row Key Sizes",
+        "Zhuyin Slide Input"
+      ],
+      "skippedPatches": [
+        "Package Rename"
+      ],
+      "failedPatches": [],
+      "originBuild": "2026.12.28-1",
+      "publishedAt": "2026-12-28T01:20:31Z"
+    },
+    "gboard-experimental-v18.8.4.1022711984-beta-x86-x86.apkm": {
+      "name": "gboard-experimental",
+      "version": "18.8.4.1022711984-beta-x86-x86.apkm",
+      "appKey": "gboard",
+      "appName": "Gboard",
+      "arch": "x86",
+      "fileType": "APK",
+      "brandKey": "gboard",
+      "brandName": "Gboard",
+      "variant": null,
+      "subVariant": "Experimental",
+      "packageName": "com.google.android.inputmethod.latin",
+      "cli": "MorpheApp/morphe-desktop",
+      "patches": "jasonwu1994/patches-5.2.0.mpp",
+      "patchesSource": "jasonwu1994/Gboard-patches",
+      "engineBrand": null,
+      "patchBrand": null,
+      "densities": [],
+      "nativeLibraries": [
+        "x86"
+      ],
+      "minSdk": null,
+      "versionCode": null,
+      "patchSources": [
+        "jasonwu1994/patches-5.2.0.mpp"
+      ],
+      "changelogUrls": [
+        "https://github.com/jasonwu1994/Gboard-patches/releases/tag/v5.2.0"
+      ],
+      "changelogs": [
+        "https://github.com/jasonwu1994/Gboard-patches/releases/tag/v5.2.0"
+      ],
+      "appliedPatches": [
+        "Backup & Restore",
+        "Clipboard Custom Character Limit",
+        "Close Proactive Suggestions",
+        "Developer options",
+        "Emoji Kitchen Browse",
+        "Enable Inline Autofill Suggestions",
+        "Enable accessibility layout",
+        "English QWERTY Up-Flick Uppercase",
+        "FTP Server",
+        "G Logo on Spacebar",
+        "Grammar Checker",
+        "Hide Long-Press Accents",
+        "Key Shape Selection",
+        "Keypress Vibration Intensity Control",
+        "Show All Emoji",
+        "Swipe Down to Dismiss Keyboard",
+        "Top Toolbar Item Count",
+        "Use Bluetooth Microphone",
+        "Zhuyin Bottom Row Key Sizes",
+        "Zhuyin Slide Input"
+      ],
+      "skippedPatches": [
+        "Package Rename"
+      ],
+      "failedPatches": [],
+      "originBuild": "2026.12.28-1",
+      "publishedAt": "2026-12-28T01:20:31Z"
+    },
+    "gboard-experimental-v18.8.4.1022711984-release-armeabi-v7a-armeabi-v7a.apkm": {
+      "name": "gboard-experimental",
+      "version": "18.8.4.1022711984-release-armeabi-v7a-armeabi-v7a.apkm",
+      "appKey": "gboard",
+      "appName": "Gboard",
+      "arch": "v7a.apkm",
+      "fileType": "APK",
+      "brandKey": "gboard",
+      "brandName": "Gboard",
+      "variant": null,
+      "subVariant": "Experimental",
+      "packageName": "com.google.android.inputmethod.latin",
+      "cli": "MorpheApp/morphe-desktop",
+      "patches": "jasonwu1994/patches-5.2.0.mpp",
+      "patchesSource": "jasonwu1994/Gboard-patches",
+      "engineBrand": null,
+      "patchBrand": null,
+      "densities": [],
+      "nativeLibraries": [
+        "armeabi-v7a"
+      ],
+      "minSdk": null,
+      "versionCode": null,
+      "patchSources": [
+        "jasonwu1994/patches-5.2.0.mpp"
+      ],
+      "changelogUrls": [
+        "https://github.com/jasonwu1994/Gboard-patches/releases/tag/v5.2.0"
+      ],
+      "changelogs": [
+        "https://github.com/jasonwu1994/Gboard-patches/releases/tag/v5.2.0"
+      ],
+      "appliedPatches": [
+        "Backup & Restore",
+        "Clipboard Custom Character Limit",
+        "Close Proactive Suggestions",
+        "Developer options",
+        "Emoji Kitchen Browse",
+        "Enable Inline Autofill Suggestions",
+        "Enable accessibility layout",
+        "English QWERTY Up-Flick Uppercase",
+        "FTP Server",
+        "G Logo on Spacebar",
+        "Grammar Checker",
+        "Hide Long-Press Accents",
+        "Key Shape Selection",
+        "Keypress Vibration Intensity Control",
+        "Settings Homepage Override",
+        "Show All Emoji",
+        "Swipe Down to Dismiss Keyboard",
+        "Top Toolbar Item Count",
+        "Use Bluetooth Microphone",
+        "Zhuyin Bottom Row Key Sizes",
+        "Zhuyin Slide Input"
+      ],
+      "skippedPatches": [
+        "Package Rename"
+      ],
+      "failedPatches": [],
+      "originBuild": "2026.12.28-1",
+      "publishedAt": "2026-12-28T01:20:31Z"
+    },
+    "google-photos-experimental-v8.4.0.1038368332-arm64-v8a.apkm": {
+      "name": "google-photos-experimental",
+      "version": "8.4.0.1038368332-arm64-v8a.apkm",
+      "appKey": "googlephotos",
+      "appName": "Google Photos",
+      "arch": "v8a.apkm",
+      "fileType": "APK",
+      "brandKey": "morphe",
+      "brandName": "Morphe",
+      "variant": null,
+      "subVariant": "Experimental",
+      "packageName": "app.morphe.android.apps.photos",
+      "cli": "MorpheApp/morphe-desktop",
+      "patches": "Akash-Sriram/patches-1.20.0.mpp",
+      "patchesSource": "Akash-Sriram/morphe-google-photos",
+      "engineBrand": null,
+      "patchBrand": null,
+      "densities": [],
+      "nativeLibraries": [
+        "arm64-v8a"
+      ],
+      "minSdk": null,
+      "versionCode": null,
+      "patchSources": [
+        "Akash-Sriram/patches-1.20.0.mpp"
+      ],
+      "changelogUrls": [
+        "https://github.com/Akash-Sriram/morphe-google-photos/releases/tag/v1.20.0"
+      ],
+      "changelogs": [
+        "https://github.com/Akash-Sriram/morphe-google-photos/releases/tag/v1.20.0"
+      ],
+      "appliedPatches": [
+        "AMOLED dark theme",
+        "DCIM & backup folder control",
+        "External storage & USB media scanner",
+        "Floating tab bar",
+        "Google Photos toolkit",
+        "Morphe settings",
+        "Phenotype flag manager",
+        "Remove telemetry & analytics",
+        "Restore Made for You & creation downloads",
+        "Share privacy & EXIF scrubber",
+        "Spoof features",
+        "Story fonts & Memory carousel",
+        "Timeline folder filter",
+        "GmsCore support"
+      ],
+      "skippedPatches": [
+        "Custom branding (default)",
+        "Auto-download AI models (default)"
+      ],
+      "failedPatches": [],
+      "originBuild": "2026.12.28-1",
+      "publishedAt": "2026-12-28T01:08:17Z"
+    },
+    "google-photos-experimental-v8.4.0.1038368332-armeabi-v7a.apkm": {
+      "name": "google-photos-experimental",
+      "version": "8.4.0.1038368332-armeabi-v7a.apkm",
+      "appKey": "googlephotos",
+      "appName": "Google Photos",
+      "arch": "v7a.apkm",
+      "fileType": "APK",
+      "brandKey": "morphe",
+      "brandName": "Morphe",
+      "variant": null,
+      "subVariant": "Experimental",
+      "packageName": "app.morphe.android.apps.photos",
+      "cli": "MorpheApp/morphe-desktop",
+      "patches": "Akash-Sriram/patches-1.20.0.mpp",
+      "patchesSource": "Akash-Sriram/morphe-google-photos",
+      "engineBrand": null,
+      "patchBrand": null,
+      "densities": [],
+      "nativeLibraries": [
+        "armeabi-v7a"
+      ],
+      "minSdk": null,
+      "versionCode": null,
+      "patchSources": [
+        "Akash-Sriram/patches-1.20.0.mpp"
+      ],
+      "changelogUrls": [
+        "https://github.com/Akash-Sriram/morphe-google-photos/releases/tag/v1.20.0"
+      ],
+      "changelogs": [
+        "https://github.com/Akash-Sriram/morphe-google-photos/releases/tag/v1.20.0"
+      ],
+      "appliedPatches": [
+        "AMOLED dark theme",
+        "DCIM & backup folder control",
+        "External storage & USB media scanner",
+        "Floating tab bar",
+        "Google Photos toolkit",
+        "Morphe settings",
+        "Phenotype flag manager",
+        "Remove telemetry & analytics",
+        "Restore Made for You & creation downloads",
+        "Share privacy & EXIF scrubber",
+        "Spoof features",
+        "Story fonts & Memory carousel",
+        "Timeline folder filter",
+        "GmsCore support"
+      ],
+      "skippedPatches": [
+        "Custom branding (default)",
+        "Auto-download AI models (default)"
+      ],
+      "failedPatches": [],
+      "originBuild": "2026.12.28-1",
+      "publishedAt": "2026-12-28T01:08:17Z"
+    },
+    "google-photos-experimental-v8.4.0.1038368332-x86_64.apkm": {
+      "name": "google-photos-experimental",
+      "version": "8.4.0.1038368332-x86_64.apkm",
+      "appKey": "googlephotos",
+      "appName": "Google Photos",
+      "arch": "x86_64",
+      "fileType": "APK",
+      "brandKey": "morphe",
+      "brandName": "Morphe",
+      "variant": null,
+      "subVariant": "Experimental",
+      "packageName": "app.morphe.android.apps.photos",
+      "cli": "MorpheApp/morphe-desktop",
+      "patches": "Akash-Sriram/patches-1.20.0.mpp",
+      "patchesSource": "Akash-Sriram/morphe-google-photos",
+      "engineBrand": null,
+      "patchBrand": null,
+      "densities": [],
+      "nativeLibraries": [
+        "x86_64"
+      ],
+      "minSdk": null,
+      "versionCode": null,
+      "patchSources": [
+        "Akash-Sriram/patches-1.20.0.mpp"
+      ],
+      "changelogUrls": [
+        "https://github.com/Akash-Sriram/morphe-google-photos/releases/tag/v1.20.0"
+      ],
+      "changelogs": [
+        "https://github.com/Akash-Sriram/morphe-google-photos/releases/tag/v1.20.0"
+      ],
+      "appliedPatches": [
+        "AMOLED dark theme",
+        "DCIM & backup folder control",
+        "External storage & USB media scanner",
+        "Floating tab bar",
+        "Google Photos toolkit",
+        "Morphe settings",
+        "Phenotype flag manager",
+        "Remove telemetry & analytics",
+        "Restore Made for You & creation downloads",
+        "Share privacy & EXIF scrubber",
+        "Spoof features",
+        "Story fonts & Memory carousel",
+        "Timeline folder filter",
+        "GmsCore support"
+      ],
+      "skippedPatches": [
+        "Custom branding (default)",
+        "Auto-download AI models (default)"
+      ],
+      "failedPatches": [],
+      "originBuild": "2026.12.28-1",
+      "publishedAt": "2026-12-28T01:08:17Z"
+    },
+    "jiohotstar-experimental-v26.12.07.1-armeabi-v7a.apkm": {
+      "name": "jiohotstar-experimental",
+      "version": "26.12.07.1-armeabi-v7a.apkm",
+      "appKey": "jiohotstar",
+      "appName": "JioHotstar",
+      "arch": "v7a.apkm",
+      "fileType": "APK",
+      "brandKey": "paresh",
+      "brandName": "Paresh",
+      "variant": null,
+      "subVariant": "Experimental",
+      "packageName": "in.startv.hotstar",
+      "cli": "MorpheApp/morphe-desktop",
+      "patches": "Paresh-Maheshwari/patches-1.20.1.mpp",
+      "patchesSource": "Paresh-Maheshwari/paresh-patches",
+      "engineBrand": null,
+      "patchBrand": null,
+      "densities": [],
+      "nativeLibraries": [
+        "armeabi-v7a"
+      ],
+      "minSdk": null,
+      "versionCode": null,
+      "patchSources": [
+        "Paresh-Maheshwari/patches-1.20.1.mpp"
+      ],
+      "changelogUrls": [
+        "https://gitlab.com/Paresh-Maheshwari/paresh-patches/-/releases/v1.20.1"
+      ],
+      "changelogs": [
+        "https://gitlab.com/Paresh-Maheshwari/paresh-patches/-/releases/v1.20.1"
+      ],
+      "appliedPatches": [
+        "Bypass signature check",
+        "Enable all codecs",
+        "Enable screen mirroring",
+        "Enable screenshots",
+        "Force HDR10",
+        "Premium unlock"
+      ],
+      "skippedPatches": [],
+      "failedPatches": [],
+      "originBuild": "2026.12.28-1",
+      "publishedAt": "2026-12-28T01:10:17Z"
+    },
+    "jiohotstar-experimental-v26.12.07.1-x86_64.apkm": {
+      "name": "jiohotstar-experimental",
+      "version": "26.12.07.1-x86_64.apkm",
+      "appKey": "jiohotstar",
+      "appName": "JioHotstar",
+      "arch": "x86_64",
+      "fileType": "APK",
+      "brandKey": "paresh",
+      "brandName": "Paresh",
+      "variant": null,
+      "subVariant": "Experimental",
+      "packageName": "in.startv.hotstar",
+      "cli": "MorpheApp/morphe-desktop",
+      "patches": "Paresh-Maheshwari/patches-1.20.1.mpp",
+      "patchesSource": "Paresh-Maheshwari/paresh-patches",
+      "engineBrand": null,
+      "patchBrand": null,
+      "densities": [],
+      "nativeLibraries": [
+        "x86_64"
+      ],
+      "minSdk": null,
+      "versionCode": null,
+      "patchSources": [
+        "Paresh-Maheshwari/patches-1.20.1.mpp"
+      ],
+      "changelogUrls": [
+        "https://gitlab.com/Paresh-Maheshwari/paresh-patches/-/releases/v1.20.1"
+      ],
+      "changelogs": [
+        "https://gitlab.com/Paresh-Maheshwari/paresh-patches/-/releases/v1.20.1"
+      ],
+      "appliedPatches": [
+        "Bypass signature check",
+        "Enable all codecs",
+        "Enable screen mirroring",
+        "Enable screenshots",
+        "Force HDR10",
+        "Premium unlock"
+      ],
+      "skippedPatches": [],
+      "failedPatches": [],
+      "originBuild": "2026.12.28-1",
+      "publishedAt": "2026-12-28T01:10:17Z"
+    },
+    "jiohotstar-experimental-v26.12.07.1-arm64-v8a.apkm": {
+      "name": "jiohotstar-experimental",
+      "version": "26.12.07.1-arm64-v8a.apkm",
+      "appKey": "jiohotstar",
+      "appName": "JioHotstar",
+      "arch": "v8a.apkm",
+      "fileType": "APK",
+      "brandKey": "paresh",
+      "brandName": "Paresh",
+      "variant": null,
+      "subVariant": "Experimental",
+      "packageName": "in.startv.hotstar",
+      "cli": "MorpheApp/morphe-desktop",
+      "patches": "Paresh-Maheshwari/patches-1.20.1.mpp",
+      "patchesSource": "Paresh-Maheshwari/paresh-patches",
+      "engineBrand": null,
+      "patchBrand": null,
+      "densities": [],
+      "nativeLibraries": [
+        "arm64-v8a"
+      ],
+      "minSdk": null,
+      "versionCode": null,
+      "patchSources": [
+        "Paresh-Maheshwari/patches-1.20.1.mpp"
+      ],
+      "changelogUrls": [
+        "https://gitlab.com/Paresh-Maheshwari/paresh-patches/-/releases/v1.20.1"
+      ],
+      "changelogs": [
+        "https://gitlab.com/Paresh-Maheshwari/paresh-patches/-/releases/v1.20.1"
+      ],
+      "appliedPatches": [
+        "Bypass signature check",
+        "Enable all codecs",
+        "Enable screen mirroring",
+        "Enable screenshots",
+        "Force HDR10",
+        "Premium unlock"
+      ],
+      "skippedPatches": [],
+      "failedPatches": [],
+      "originBuild": "2026.12.28-1",
+      "publishedAt": "2026-12-28T01:10:17Z"
+    },
+    "bitwarden-stylus-experimental-v2026.12.0-x86_64.apk": {
+      "name": "bitwarden-stylus-experimental",
+      "version": "2026.12.0",
+      "appKey": "bitwarden",
+      "appName": "Bitwarden",
+      "arch": "x86_64",
+      "fileType": "APK",
+      "brandKey": "stylus",
+      "brandName": "Stylus",
+      "variant": null,
+      "subVariant": "Experimental",
+      "packageName": "com.x8bit.bitwarden",
+      "cli": "MorpheApp/morphe-desktop",
+      "patches": "ch3thanhs/patches-1.14.1.mpp",
+      "patchesSource": "ch3thanhs/stylus",
+      "engineBrand": null,
+      "patchBrand": "Stylus",
+      "densities": [],
+      "nativeLibraries": [
+        "x86_64"
+      ],
+      "minSdk": null,
+      "versionCode": null,
+      "patchSources": [
+        "ch3thanhs/patches-1.14.1.mpp"
+      ],
+      "changelogUrls": [
+        "https://github.com/ch3thanhs/stylus/releases/tag/v1.14.1"
+      ],
+      "changelogs": [
+        "https://github.com/ch3thanhs/stylus/releases/tag/v1.14.1"
+      ],
+      "appliedPatches": [
+        "Force system font"
+      ],
+      "skippedPatches": [
+        "Custom font (default)",
+        "Custom monospace font (default)"
+      ],
+      "failedPatches": [],
+      "originBuild": "2026.12.28-1",
+      "publishedAt": "2026-12-28T01:20:31Z"
+    },
+    "bitwarden-stylus-experimental-v2026.12.0-armeabi-v7a.apk": {
+      "name": "bitwarden-stylus-experimental",
+      "version": "2026.12.0",
+      "appKey": "bitwarden",
+      "appName": "Bitwarden",
+      "arch": "armeabi-v7a",
+      "fileType": "APK",
+      "brandKey": "stylus",
+      "brandName": "Stylus",
+      "variant": null,
+      "subVariant": "Experimental",
+      "packageName": "com.x8bit.bitwarden",
+      "cli": "MorpheApp/morphe-desktop",
+      "patches": "ch3thanhs/patches-1.14.1.mpp",
+      "patchesSource": "ch3thanhs/stylus",
+      "engineBrand": null,
+      "patchBrand": "Stylus",
+      "densities": [],
+      "nativeLibraries": [
+        "armeabi-v7a"
+      ],
+      "minSdk": null,
+      "versionCode": null,
+      "patchSources": [
+        "ch3thanhs/patches-1.14.1.mpp"
+      ],
+      "changelogUrls": [
+        "https://github.com/ch3thanhs/stylus/releases/tag/v1.14.1"
+      ],
+      "changelogs": [
+        "https://github.com/ch3thanhs/stylus/releases/tag/v1.14.1"
+      ],
+      "appliedPatches": [
+        "Force system font"
+      ],
+      "skippedPatches": [
+        "Custom font (default)",
+        "Custom monospace font (default)"
+      ],
+      "failedPatches": [],
+      "originBuild": "2026.12.28-1",
+      "publishedAt": "2026-12-28T01:20:31Z"
+    },
+    "bitwarden-stylus-experimental-v2026.12.0-arm64-v8a.apk": {
+      "name": "bitwarden-stylus-experimental",
+      "version": "2026.12.0",
+      "appKey": "bitwarden",
+      "appName": "Bitwarden",
+      "arch": "arm64-v8a",
+      "fileType": "APK",
+      "brandKey": "stylus",
+      "brandName": "Stylus",
+      "variant": null,
+      "subVariant": "Experimental",
+      "packageName": "com.x8bit.bitwarden",
+      "cli": "MorpheApp/morphe-desktop",
+      "patches": "ch3thanhs/patches-1.14.1.mpp",
+      "patchesSource": "ch3thanhs/stylus",
+      "engineBrand": null,
+      "patchBrand": "Stylus",
+      "densities": [],
+      "nativeLibraries": [
+        "arm64-v8a"
+      ],
+      "minSdk": null,
+      "versionCode": null,
+      "patchSources": [
+        "ch3thanhs/patches-1.14.1.mpp"
+      ],
+      "changelogUrls": [
+        "https://github.com/ch3thanhs/stylus/releases/tag/v1.14.1"
+      ],
+      "changelogs": [
+        "https://github.com/ch3thanhs/stylus/releases/tag/v1.14.1"
+      ],
+      "appliedPatches": [
+        "Force system font"
+      ],
+      "skippedPatches": [
+        "Custom font (default)",
+        "Custom monospace font (default)"
+      ],
+      "failedPatches": [],
+      "originBuild": "2026.12.28-1",
+      "publishedAt": "2026-12-28T01:20:31Z"
+    },
+    "instagram-clone-v460.0.0.45.74-arm64-v8a.apk": {
+      "name": "instagram-clone",
+      "version": "460.0.0.45.74",
+      "appKey": "instagram",
+      "appName": "Instagram",
+      "arch": "arm64-v8a",
+      "fileType": "APK",
+      "brandKey": "pc",
+      "brandName": "Pc",
+      "variant": "Clone",
+      "subVariant": null,
+      "packageName": "com.instafel.android",
+      "cli": "instafel/p-rel",
+      "patches": "instafel/ifl-patcher-core-f443c43.jar",
+      "patchesSource": "instafel/pc-rel",
+      "engineBrand": null,
+      "patchBrand": null,
+      "densities": [],
+      "nativeLibraries": [
+        "arm64-v8a",
+        "libs.spo",
+        "metadata.txt"
+      ],
+      "minSdk": null,
+      "versionCode": null,
+      "patchSources": [
+        "instafel/ifl-patcher-core-f443c43.jar"
+      ],
+      "changelogUrls": [
+        "https://github.com/instafel/pc-rel/releases/tag/f443c43-4.7.0"
+      ],
+      "changelogs": [
+        "https://github.com/instafel/pc-rel/releases/tag/f443c43-4.7.0"
+      ],
+      "appliedPatches": [
+        "AMOLED Theme",
+        "Add App Trigger",
+        "Add Initialize Instafel",
+        "Change Home Long Click",
+        "Clone General",
+        "Copy Instafel Sources",
+        "Get Generation Info",
+        "Remove Ads",
+        "Remove Snooze Warning",
+        "Replace Instagram Strings",
+        "Unlock Developer Options"
+      ],
+      "skippedPatches": [],
+      "failedPatches": [],
+      "originBuild": "2026.12.28-1",
+      "publishedAt": "2026-12-28T01:20:31Z"
+    },
+    "adobe-acrobat-experimental-v26.12.2.52610-all.apkm": {
+      "name": "adobe-acrobat-experimental",
+      "version": "26.12.2.52610-all.apkm",
+      "appKey": "adobeacrobat",
+      "appName": "Adobe Acrobat",
+      "arch": "all.apkm",
+      "fileType": "APK",
+      "brandKey": "hoomans",
+      "brandName": "Hoomans",
+      "variant": null,
+      "subVariant": "Experimental",
+      "packageName": "com.adobe.reader",
+      "cli": "MorpheApp/morphe-desktop",
+      "patches": "arandomhooman/patches-1.56.2.mpp",
+      "patchesSource": "arandomhooman/hoomans-morphe-patches",
+      "engineBrand": null,
+      "patchBrand": null,
+      "densities": [],
+      "nativeLibraries": [
+        "arm64-v8a",
+        "x86_64"
+      ],
+      "minSdk": null,
+      "versionCode": null,
+      "patchSources": [
+        "arandomhooman/patches-1.56.2.mpp"
+      ],
+      "changelogUrls": [
+        "https://github.com/arandomhooman/hoomans-morphe-patches/releases/tag/v1.56.2"
+      ],
+      "changelogs": [
+        "https://github.com/arandomhooman/hoomans-morphe-patches/releases/tag/v1.56.2"
+      ],
+      "appliedPatches": [
+        "Unlock Pro"
+      ],
+      "skippedPatches": [],
+      "failedPatches": [],
+      "originBuild": "2026.12.28-1",
+      "publishedAt": "2026-12-28T01:08:17Z"
+    },
+    "adobe-acrobat-experimental-v26.12.2.52610-x86_64.apkm": {
+      "name": "adobe-acrobat-experimental",
+      "version": "26.12.2.52610-x86_64.apkm",
+      "appKey": "adobeacrobat",
+      "appName": "Adobe Acrobat",
+      "arch": "x86_64",
+      "fileType": "APK",
+      "brandKey": "hoomans",
+      "brandName": "Hoomans",
+      "variant": null,
+      "subVariant": "Experimental",
+      "packageName": "com.adobe.reader",
+      "cli": "MorpheApp/morphe-desktop",
+      "patches": "arandomhooman/patches-1.56.2.mpp",
+      "patchesSource": "arandomhooman/hoomans-morphe-patches",
+      "engineBrand": null,
+      "patchBrand": null,
+      "densities": [],
+      "nativeLibraries": [
+        "x86_64"
+      ],
+      "minSdk": null,
+      "versionCode": null,
+      "patchSources": [
+        "arandomhooman/patches-1.56.2.mpp"
+      ],
+      "changelogUrls": [
+        "https://github.com/arandomhooman/hoomans-morphe-patches/releases/tag/v1.56.2"
+      ],
+      "changelogs": [
+        "https://github.com/arandomhooman/hoomans-morphe-patches/releases/tag/v1.56.2"
+      ],
+      "appliedPatches": [
+        "Unlock Pro"
+      ],
+      "skippedPatches": [],
+      "failedPatches": [],
+      "originBuild": "2026.12.28-1",
+      "publishedAt": "2026-12-28T01:08:17Z"
+    },
+    "adobe-acrobat-experimental-v26.12.2.52610-arm64-v8a.apkm": {
+      "name": "adobe-acrobat-experimental",
+      "version": "26.12.2.52610-arm64-v8a.apkm",
+      "appKey": "adobeacrobat",
+      "appName": "Adobe Acrobat",
+      "arch": "v8a.apkm",
+      "fileType": "APK",
+      "brandKey": "hoomans",
+      "brandName": "Hoomans",
+      "variant": null,
+      "subVariant": "Experimental",
+      "packageName": "com.adobe.reader",
+      "cli": "MorpheApp/morphe-desktop",
+      "patches": "arandomhooman/patches-1.56.2.mpp",
+      "patchesSource": "arandomhooman/hoomans-morphe-patches",
+      "engineBrand": null,
+      "patchBrand": null,
+      "densities": [],
+      "nativeLibraries": [
+        "arm64-v8a"
+      ],
+      "minSdk": null,
+      "versionCode": null,
+      "patchSources": [
+        "arandomhooman/patches-1.56.2.mpp"
+      ],
+      "changelogUrls": [
+        "https://github.com/arandomhooman/hoomans-morphe-patches/releases/tag/v1.56.2"
+      ],
+      "changelogs": [
+        "https://github.com/arandomhooman/hoomans-morphe-patches/releases/tag/v1.56.2"
+      ],
+      "appliedPatches": [
+        "Unlock Pro"
+      ],
+      "skippedPatches": [],
+      "failedPatches": [],
+      "originBuild": "2026.12.28-1",
+      "publishedAt": "2026-12-28T01:08:17Z"
+    },
+    "google-maps-experimental-v26.49.01.1032234246-armeabi-v7a.apkm": {
+      "name": "google-maps-experimental",
+      "version": "26.49.01.1032234246-armeabi-v7a.apkm",
+      "appKey": "googlemaps",
+      "appName": "Google Maps",
+      "arch": "v7a.apkm",
+      "fileType": "APK",
+      "brandKey": "morphe",
+      "brandName": "Morphe",
+      "variant": null,
+      "subVariant": "Experimental",
+      "packageName": "org.ungoogled.android.apps.maps",
+      "cli": "MorpheApp/morphe-desktop",
+      "patches": "bearinmindcat/patches-2.10.8.mpp",
+      "patchesSource": "bearinmindcat/morphe-patches",
+      "engineBrand": null,
+      "patchBrand": null,
+      "densities": [],
+      "nativeLibraries": [
+        "armeabi-v7a"
+      ],
+      "minSdk": null,
+      "versionCode": null,
+      "patchSources": [
+        "bearinmindcat/patches-2.10.8.mpp"
+      ],
+      "changelogUrls": [
+        "https://github.com/bearinmindcat/morphe-patches/releases/tag/v2.10.8"
+      ],
+      "changelogs": [
+        "https://github.com/bearinmindcat/morphe-patches/releases/tag/v2.10.8"
+      ],
+      "appliedPatches": [
+        "Account sheet cleanup",
+        "Any media app",
+        "Black theme",
+        "Blue pin",
+        "Bypass Play Services checks",
+        "Change app name",
+        "Change package name",
+        "Customization screen",
+        "Don't duck media for voice guidance",
+        "Drive with Waze",
+        "Hide reviews",
+        "Legacy icon",
+        "Light map",
+        "Map region",
+        "Media panel can be closed",
+        "Proxy",
+        "Rectangle shapes",
+        "Remove permissions",
+        "Remove telemetry",
+        "Speeding chime",
+        "Trim account menu"
+      ],
+      "skippedPatches": [
+        "Add microG-RE support (default)",
+        "Add original microG support (default)"
+      ],
+      "failedPatches": [],
+      "originBuild": "2026.12.28-1",
+      "publishedAt": "2026-12-28T01:08:17Z"
+    },
+    "google-maps-experimental-v26.49.01.1032234246-x86_64.apkm": {
+      "name": "google-maps-experimental",
+      "version": "26.49.01.1032234246-x86_64.apkm",
+      "appKey": "googlemaps",
+      "appName": "Google Maps",
+      "arch": "x86_64",
+      "fileType": "APK",
+      "brandKey": "morphe",
+      "brandName": "Morphe",
+      "variant": null,
+      "subVariant": "Experimental",
+      "packageName": "org.ungoogled.android.apps.maps",
+      "cli": "MorpheApp/morphe-desktop",
+      "patches": "bearinmindcat/patches-2.10.8.mpp",
+      "patchesSource": "bearinmindcat/morphe-patches",
+      "engineBrand": null,
+      "patchBrand": null,
+      "densities": [],
+      "nativeLibraries": [
+        "x86_64"
+      ],
+      "minSdk": null,
+      "versionCode": null,
+      "patchSources": [
+        "bearinmindcat/patches-2.10.8.mpp"
+      ],
+      "changelogUrls": [
+        "https://github.com/bearinmindcat/morphe-patches/releases/tag/v2.10.8"
+      ],
+      "changelogs": [
+        "https://github.com/bearinmindcat/morphe-patches/releases/tag/v2.10.8"
+      ],
+      "appliedPatches": [
+        "Account sheet cleanup",
+        "Any media app",
+        "Black theme",
+        "Blue pin",
+        "Bypass Play Services checks",
+        "Change app name",
+        "Change package name",
+        "Customization screen",
+        "Don't duck media for voice guidance",
+        "Drive with Waze",
+        "Hide reviews",
+        "Legacy icon",
+        "Light map",
+        "Map region",
+        "Media panel can be closed",
+        "Proxy",
+        "Rectangle shapes",
+        "Remove permissions",
+        "Remove telemetry",
+        "Speeding chime",
+        "Trim account menu"
+      ],
+      "skippedPatches": [
+        "Add microG-RE support (default)",
+        "Add original microG support (default)"
+      ],
+      "failedPatches": [],
+      "originBuild": "2026.12.28-1",
+      "publishedAt": "2026-12-28T01:08:17Z"
+    },
+    "google-maps-experimental-v26.49.01.1032234246-arm64-v8a.apkm": {
+      "name": "google-maps-experimental",
+      "version": "26.49.01.1032234246-arm64-v8a.apkm",
+      "appKey": "googlemaps",
+      "appName": "Google Maps",
+      "arch": "v8a.apkm",
+      "fileType": "APK",
+      "brandKey": "morphe",
+      "brandName": "Morphe",
+      "variant": null,
+      "subVariant": "Experimental",
+      "packageName": "org.ungoogled.android.apps.maps",
+      "cli": "MorpheApp/morphe-desktop",
+      "patches": "bearinmindcat/patches-2.10.8.mpp",
+      "patchesSource": "bearinmindcat/morphe-patches",
+      "engineBrand": null,
+      "patchBrand": null,
+      "densities": [],
+      "nativeLibraries": [
+        "arm64-v8a"
+      ],
+      "minSdk": null,
+      "versionCode": null,
+      "patchSources": [
+        "bearinmindcat/patches-2.10.8.mpp"
+      ],
+      "changelogUrls": [
+        "https://github.com/bearinmindcat/morphe-patches/releases/tag/v2.10.8"
+      ],
+      "changelogs": [
+        "https://github.com/bearinmindcat/morphe-patches/releases/tag/v2.10.8"
+      ],
+      "appliedPatches": [
+        "Account sheet cleanup",
+        "Any media app",
+        "Black theme",
+        "Blue pin",
+        "Bypass Play Services checks",
+        "Change app name",
+        "Change package name",
+        "Customization screen",
+        "Don't duck media for voice guidance",
+        "Drive with Waze",
+        "Hide reviews",
+        "Legacy icon",
+        "Light map",
+        "Map region",
+        "Media panel can be closed",
+        "Proxy",
+        "Rectangle shapes",
+        "Remove permissions",
+        "Remove telemetry",
+        "Speeding chime",
+        "Trim account menu"
+      ],
+      "skippedPatches": [
+        "Add microG-RE support (default)",
+        "Add original microG support (default)"
+      ],
+      "failedPatches": [],
+      "originBuild": "2026.12.28-1",
+      "publishedAt": "2026-12-28T01:08:17Z"
+    }
+  }
+}
