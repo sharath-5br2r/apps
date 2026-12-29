@@ -1,12 +1,16 @@
 {
   "patches-version": "beta",
   "enable-module-update": true,
-  "ProtonVPN-hxreborn": {
+  "ProtonVPN-hxreborn-Experimental": {
     "enabled": true,
     "pkg-name": "ch.protonvpn.android",
     "app-name": "Proton VPN",
     "patches-source": "hxreborn/morphe-patches",
     "brand": "hxreborn",
+    "sub-variant": "Experimental",
+    "version": "latest",
+    "skip-patch-app-check": true,
+    "patcher-args": "-f --continue-on-error",
     "prefer-dl-mode": "bundle",
     "dpi": "120-640dpi",
     "apkmirror-dlurl": "https://www.apkmirror.com/apk/proton-technologies-ag/protonvpn-secure-and-free-vpn",

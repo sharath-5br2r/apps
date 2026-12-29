@@ -1,19 +1,15 @@
 {
   "patches-version": "beta",
   "enable-module-update": true,
-  "BraveBrowser-heval99": {
+  "MoonPlusReader-hxreborn": {
     "enabled": true,
-    "pkg-name": "com.brave.browser",
-    "app-name": "Brave Browser",
-    "brand": "heval99",
-    "patches-source": "heval99/Heval-Morphe-Patches",
-    "included-patches": "'Disable ads' 'Disable telemetry' 'Hide promotional prompts'",
-    "preferred-format": "apkm",
-    "apkmirror-dlurl": "https://www.apkmirror.com/apk/brave-software/brave-browser",
-    "uptodown-dlurl": "https://brave-software-brave.en.uptodown.com/android",
-    "apkpure-dlurl": "https://apkpure.com/brave-browser-private-ads-block/com.brave.browser",
-    "apkcombo-dlurl": "https://apkcombo.com/brave-browser/com.brave.browser",
-    "github-dlurl": "https://github.com/brave/brave-browser",
-    "github-regex": "arm64-v8a: BraveMonoarm64\\.apk | arm-v7a: BraveMonoarm\\.apk"
+    "pkg-name": "com.flyersoft.moonreader",
+    "app-name": "Moon+ Reader",
+    "brand": "hxreborn",
+    "arch": "all",
+    "patches-source": "hxreborn/morphe-patches",
+    "apkmirror-dlurl": "https://www.apkmirror.com/apk/moon/moon-reader",
+    "uptodown-dlurl": "https://moon-reader.en.uptodown.com/android",
+    "apkpure-dlurl": "https://apkpure.com/moon-reader/com.flyersoft.moonreader"
   }
 }

@@ -1,15 +1,16 @@
 {
   "patches-version": "beta",
   "enable-module-update": true,
-  "MoonPlusReader-hxreborn": {
+  "ProtonVPN-hxreborn": {
     "enabled": true,
-    "pkg-name": "com.flyersoft.moonreader",
-    "app-name": "Moon+ Reader",
-    "brand": "hxreborn",
-    "arch": "all",
+    "pkg-name": "ch.protonvpn.android",
+    "app-name": "Proton VPN",
     "patches-source": "hxreborn/morphe-patches",
-    "apkmirror-dlurl": "https://www.apkmirror.com/apk/moon/moon-reader",
-    "uptodown-dlurl": "https://moon-reader.en.uptodown.com/android",
-    "apkpure-dlurl": "https://apkpure.com/moon-reader/com.flyersoft.moonreader"
+    "brand": "hxreborn",
+    "prefer-dl-mode": "bundle",
+    "dpi": "120-640dpi",
+    "apkmirror-dlurl": "https://www.apkmirror.com/apk/proton-technologies-ag/protonvpn-secure-and-free-vpn",
+    "uptodown-dlurl": "https://protonvpn.en.uptodown.com/android",
+    "apkcombo-dlurl": "https://apkcombo.com/proton-vpn/ch.protonvpn.android"
   }
 }
