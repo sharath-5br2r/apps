@@ -4,7 +4,7 @@
   "meta": {
     "build": "beta",
     "channel": "beta",
-    "publishedAt": "2026-12-29T15:19:19Z"
+    "publishedAt": "2026-12-29T20:39:02Z"
   },
   "files": {
     "youtube-amoled-experimental-module-beta-v21.51.370-arm64-v8a.zip": {
@@ -3251,14 +3251,14 @@
       "appName": "Brave Browser",
       "arch": "arm64-v8a",
       "fileType": "APK",
-      "brandKey": "kveld",
-      "brandName": "Kveld",
+      "brandKey": "heval",
+      "brandName": "Heval",
       "variant": null,
       "subVariant": null,
       "packageName": "com.brave.browser",
       "cli": "MorpheApp/morphe-desktop",
-      "patches": "kveld9/patches-2.14.1.mpp",
-      "patchesSource": "kveld9/kveld-morphe-patches",
+      "patches": "heval99/patches-4.1.0-dev.1.mpp",
+      "patchesSource": "heval99/Heval-Morphe-Patches",
       "engineBrand": null,
       "patchBrand": null,
       "densities": [],
@@ -3268,56 +3268,50 @@
       "minSdk": null,
       "versionCode": null,
       "patchSources": [
-        "kveld9/patches-2.14.1.mpp"
+        "heval99/patches-4.1.0-dev.1.mpp"
       ],
-      "changelogUrls": [],
-      "changelogs": [],
+      "changelogUrls": [
+        "https://github.com/heval99/Heval-Morphe-Patches/releases/tag/v4.1.0-dev.1"
+      ],
+      "changelogs": [
+        "https://github.com/heval99/Heval-Morphe-Patches/releases/tag/v4.1.0-dev.1"
+      ],
       "appliedPatches": [
-        "Block Motion Sensors",
-        "Block Popups & Ratings",
-        "Block Telemetry",
+        "Auto-hide toolbar with accessibility services",
         "Brave Origin",
-        "Brave Privacy Permissions",
-        "Clean New Tab",
-        "Close Tab In Group Order",
-        "Keep All Tabs Loaded",
-        "Skip Welcome Screens",
-        "Stop Background Wakeups",
-        "Stop Promo Notifications",
-        "Stop Text Sharing with System"
+        "Disable ads",
+        "Disable telemetry",
+        "Hide promotional prompts",
+        "Stop promo notifications"
       ],
       "skippedPatches": [
-        "Custom NTP wallpaper (default)",
-        "Custom Brave theme (default)",
-        "Remove Unused AI & VPN (default)",
-        "Remove Extra Languages (default)",
-        "Clean App Packaging (default)",
-        "Stop Background Sync (Universal) (default)",
-        "Remove Unused Screen Sizes (default)",
-        "Remove Extra Languages (Universal) (default)",
-        "Shrink PNG Images (default)",
-        "Disable Browser File Associations (default)",
-        "Disable Play Store updates (default)",
-        "Block Tracking Servers (Universal) (default)",
-        "Zero Tracking Libraries (default)",
-        "Disable Play Billing (default)",
-        "Go Fully Offline (default)",
-        "Strip Sensitive Permissions (Universal) (default)",
-        "Remove ads (default)",
-        "Lock Screen Brightness (default)",
-        "Force Screen Timeout (default)",
-        "Allow Screenshots (Universal) (default)",
-        "Block Tracking SDKs (default)",
-        "Report Play Store as installer (default)",
-        "Spoof signature (default)",
-        "Block Trackers (Universal) (default)",
-        "Trust User Certificates (Universal) (default)",
-        "Shrink WebP Images (default)",
-        "Wake Locks Off (Universal) (default)"
+        "Remove screenshot restriction (default)",
+        "Change version code (default)",
+        "Choose long-press menu entries (default)",
+        "Stop background sync wakeups (default)",
+        "DNS filter (default)",
+        "Turn off Brave News (default)",
+        "Block motion sensors (default)",
+        "Preserve last active tab (default)",
+        "Four-column new tab tiles (default)",
+        "Custom new tab wallpaper (default)",
+        "Force copy and paste (default)",
+        "Force picture-in-picture (default)",
+        "Force max refresh rate (default)",
+        "Strip tracking parameters (default)",
+        "Allow incognito screenshots (default)",
+        "Bookmark speed dial (default)",
+        "Fullscreen mode (default)",
+        "Keep toolbar visible (default)",
+        "AMOLED black theme (default)",
+        "Strip menu and settings bloat (default)",
+        "Userscripts (default)",
+        "Scroll with volume keys (default)",
+        "External download manager (default)"
       ],
       "failedPatches": [],
-      "originBuild": "2026.12.29-3",
-      "publishedAt": "2026-12-29T07:17:21Z"
+      "originBuild": "2026.12.29-9",
+      "publishedAt": "2026-12-29T20:37:29Z"
     },
     "youtube-module-beta-v21.51.370-armeabi-v7a.zip": {
       "name": "youtube",
