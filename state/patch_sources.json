@@ -171,8 +171,8 @@
     "stable_date": "2026-09-30T21:30:22Z"
   },
   "heval99/Heval-Morphe-Patches": {
-    "beta": "v4.0.0-dev.12",
-    "beta_date": "2026-12-28T03:27:12Z",
+    "beta": "v4.1.0-dev.1",
+    "beta_date": "2026-12-29T20:24:41Z",
     "blocked": false,
     "host": "github",
     "repo": "heval99/Heval-Morphe-Patches",
@@ -189,8 +189,8 @@
     "stable_date": "2026-10-04T18:45:44Z"
   },
   "hxreborn/morphe-patches": {
-    "beta": "v1.117.0-dev.2",
-    "beta_date": "2026-12-29T13:44:58Z",
+    "beta": "v1.118.0-dev.1",
+    "beta_date": "2026-12-29T17:10:45Z",
     "blocked": false,
     "host": "github",
     "repo": "hxreborn/morphe-patches",
