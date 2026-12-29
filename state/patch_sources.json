@@ -135,8 +135,8 @@
     "stable_date": "2026-12-26T18:38:17Z"
   },
   "crimera/piko": {
-    "beta": "v3.13.0-dev.5",
-    "beta_date": "2026-12-23T16:37:03Z",
+    "beta": "v3.14.0-dev.1",
+    "beta_date": "2026-12-29T00:38:11Z",
     "blocked": false,
     "host": "github",
     "repo": "crimera/piko",
@@ -243,8 +243,8 @@
     "stable_date": "2026-11-24T04:40:07Z"
   },
   "kveld9/kveld-morphe-patches": {
-    "beta": "v2.15.0-experimental.8",
-    "beta_date": "2026-12-28T23:25:03+01:00",
+    "beta": "v2.15.0-experimental.10",
+    "beta_date": "2026-12-29T01:23:58+01:00",
     "blocked": false,
     "host": "codeberg",
     "repo": "kveld9/kveld-morphe-patches",
