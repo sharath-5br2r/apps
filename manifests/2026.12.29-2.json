@@ -1,0 +1,91 @@
+{
+  "schema": 1,
+  "kind": "build",
+  "meta": {
+    "build": "2026.12.29-2",
+    "channel": "beta",
+    "publishedAt": "2026-12-29T03:00:10Z"
+  },
+  "files": {
+    "brave-browser-v1.101.68-arm64-v8a.apk": {
+      "name": "brave-browser",
+      "version": "1.101.68",
+      "appKey": "bravebrowser",
+      "appName": "Brave Browser",
+      "arch": "arm64-v8a",
+      "fileType": "APK",
+      "brandKey": "kveld",
+      "brandName": "Kveld",
+      "variant": null,
+      "subVariant": null,
+      "packageName": "com.brave.browser",
+      "cli": "MorpheApp/morphe-desktop",
+      "patches": "kveld9/patches-2.15.0-experimental.11.mpp",
+      "patchesSource": "kveld9/kveld-morphe-patches",
+      "engineBrand": null,
+      "patchBrand": null,
+      "densities": [],
+      "nativeLibraries": [
+        "arm64-v8a"
+      ],
+      "minSdk": null,
+      "versionCode": null,
+      "patchSources": [
+        "kveld9/patches-2.15.0-experimental.11.mpp"
+      ],
+      "changelogUrls": [],
+      "changelogs": [],
+      "appliedPatches": [
+        "Block Device Sensors",
+        "Block Telemetry",
+        "Brave Origin",
+        "Brave Privacy Permissions",
+        "Clean New Tab",
+        "Close Tab in Group Order",
+        "Disable Background Sync",
+        "Disable Inactivity Screen",
+        "Disable System Text Capture",
+        "Skip Welcome Screens",
+        "Stop Promo Notifications",
+        "Suppress Promo Dialogs & Ratings"
+      ],
+      "skippedPatches": [
+        "Custom New Tab Wallpaper (default)",
+        "Custom Brave Theme (default)",
+        "Disable Unused Services (default)",
+        "External Download Manager (default)",
+        "Force Refresh Rate (default)",
+        "Remove Extra Interface Languages (default)",
+        "Remove Unused XR Libraries (default)",
+        "Four-Column New Tab Tiles (default)",
+        "Remove Extra Language Packs (default)",
+        "Clean App Packaging (default)",
+        "Stop Background Sync (Universal) (default)",
+        "Remove Unused Screen Sizes (default)",
+        "Remove Extra Languages (Universal) (default)",
+        "Shrink PNG Images (default)",
+        "Disable Web Link Handling (default)",
+        "Disable Play Store updates (default)",
+        "Block Listed Hosts (Universal) (default)",
+        "Zero Tracking Libraries (default)",
+        "Disable Play Billing (default)",
+        "Go Fully Offline (default)",
+        "Strip Sensitive Permissions (Universal) (default)",
+        "Remove ads (default)",
+        "Lock Screen Brightness (default)",
+        "Force Screen Timeout (default)",
+        "Allow Screenshots (Universal) (default)",
+        "Block Tracking SDKs (default)",
+        "Report Play Store as installer (default)",
+        "Spoof signature (default)",
+        "Block Trackers (Universal) (default)",
+        "Trust User Certificates (Universal) (default)",
+        "Strip WebP Metadata (default)",
+        "Wake Locks Off (Universal) (default)"
+      ],
+      "failedPatches": [],
+      "originBuild": "2026.12.29-2",
+      "publishedAt": "2026-12-29T03:00:10Z"
+    }
+  }
+}

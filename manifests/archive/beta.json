@@ -4,7 +4,7 @@
   "meta": {
     "build": "beta",
     "channel": "beta",
-    "publishedAt": "2026-12-29T00:53:50Z"
+    "publishedAt": "2026-12-29T03:01:51Z"
   },
   "files": {
     "youtube-amoled-experimental-module-beta-v21.51.370-arm64-v8a.zip": {
@@ -3239,7 +3239,7 @@
       "subVariant": null,
       "packageName": "com.brave.browser",
       "cli": "MorpheApp/morphe-desktop",
-      "patches": "kveld9/patches-2.15.0-experimental.10.mpp",
+      "patches": "kveld9/patches-2.15.0-experimental.11.mpp",
       "patchesSource": "kveld9/kveld-morphe-patches",
       "engineBrand": null,
       "patchBrand": null,
@@ -3250,7 +3250,7 @@
       "minSdk": null,
       "versionCode": null,
       "patchSources": [
-        "kveld9/patches-2.15.0-experimental.10.mpp"
+        "kveld9/patches-2.15.0-experimental.11.mpp"
       ],
       "changelogUrls": [],
       "changelogs": [],
@@ -3303,8 +3303,8 @@
         "Wake Locks Off (Universal) (default)"
       ],
       "failedPatches": [],
-      "originBuild": "2026.12.29-1",
-      "publishedAt": "2026-12-29T00:50:16Z"
+      "originBuild": "2026.12.29-2",
+      "publishedAt": "2026-12-29T03:00:10Z"
     },
     "youtube-module-beta-v21.51.370-armeabi-v7a.zip": {
       "name": "youtube",
