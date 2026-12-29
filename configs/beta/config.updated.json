@@ -1,5 +1,44 @@
 {
   "patches-version": "beta",
+  "MoonPlusReader-hxreborn": {
+    "enabled": true,
+    "pkg-name": "com.flyersoft.moonreader",
+    "app-name": "Moon+ Reader",
+    "brand": "hxreborn",
+    "arch": "all",
+    "patches-source": "hxreborn/morphe-patches",
+    "apkmirror-dlurl": "https://www.apkmirror.com/apk/moon/moon-reader",
+    "uptodown-dlurl": "https://moon-reader.en.uptodown.com/android",
+    "apkpure-dlurl": "https://apkpure.com/moon-reader/com.flyersoft.moonreader"
+  },
+  "ProtonVPN-hxreborn": {
+    "enabled": true,
+    "pkg-name": "ch.protonvpn.android",
+    "app-name": "Proton VPN",
+    "patches-source": "hxreborn/morphe-patches",
+    "brand": "hxreborn",
+    "prefer-dl-mode": "bundle",
+    "dpi": "120-640dpi",
+    "apkmirror-dlurl": "https://www.apkmirror.com/apk/proton-technologies-ag/protonvpn-secure-and-free-vpn",
+    "uptodown-dlurl": "https://protonvpn.en.uptodown.com/android",
+    "apkcombo-dlurl": "https://apkcombo.com/proton-vpn/ch.protonvpn.android"
+  },
+  "ProtonVPN-hxreborn-Experimental": {
+    "enabled": true,
+    "pkg-name": "ch.protonvpn.android",
+    "app-name": "Proton VPN",
+    "patches-source": "hxreborn/morphe-patches",
+    "brand": "hxreborn",
+    "sub-variant": "Experimental",
+    "version": "latest",
+    "skip-patch-app-check": true,
+    "patcher-args": "-f --continue-on-error",
+    "prefer-dl-mode": "bundle",
+    "dpi": "120-640dpi",
+    "apkmirror-dlurl": "https://www.apkmirror.com/apk/proton-technologies-ag/protonvpn-secure-and-free-vpn",
+    "uptodown-dlurl": "https://protonvpn.en.uptodown.com/android",
+    "apkcombo-dlurl": "https://apkcombo.com/proton-vpn/ch.protonvpn.android"
+  },
   "YouTubeMusic-Morphe": {
     "enabled": true,
     "pkg-name": "com.google.android.apps.youtube.music",

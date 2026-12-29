@@ -27,8 +27,8 @@
     "stable_date": "2026-12-20T05:26:48Z"
   },
   "MorpheApp/morphe-patches": {
-    "beta": "v2.9.0-dev.5",
-    "beta_date": "2026-12-29T08:16:38Z",
+    "beta": "v2.9.0-dev.6",
+    "beta_date": "2026-12-29T10:15:25Z",
     "blocked": false,
     "host": "github",
     "repo": "MorpheApp/morphe-patches",
@@ -189,8 +189,8 @@
     "stable_date": "2026-10-04T18:45:44Z"
   },
   "hxreborn/morphe-patches": {
-    "beta": "v1.116.0-dev.2",
-    "beta_date": "2026-12-29T08:25:21Z",
+    "beta": "v1.117.0-dev.1",
+    "beta_date": "2026-12-29T13:10:01Z",
     "blocked": false,
     "host": "github",
     "repo": "hxreborn/morphe-patches",
