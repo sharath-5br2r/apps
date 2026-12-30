@@ -1,32 +1,67 @@
 {
   "patches-version": "stable",
   "enable-module-update": true,
-  "BraveBrowser-kveld9": {
+  "GooglePhotos-k4z3x0r": {
     "enabled": true,
-    "pkg-name": "com.brave.browser",
-    "app-name": "Brave Browser",
-    "brand": "kveld9",
-    "patches-source": "kveld9/kveld-morphe-patches",
-    "patches-source-host": "codeberg",
-    "apkmirror-dlurl": "https://www.apkmirror.com/apk/brave-software/brave-browser",
-    "uptodown-dlurl": "https://brave-software-brave.en.uptodown.com/android",
-    "apkpure-dlurl": "https://apkpure.com/brave-browser-private-ads-block/com.brave.browser",
-    "apkcombo-dlurl": "https://apkcombo.com/brave-browser/com.brave.browser",
-    "github-dlurl": "https://github.com/brave/brave-browser",
-    "github-regex": "arm64-v8a: BraveMonoarm64\\.apk | arm-v7a: BraveMonoarm\\.apk"
+    "pkg-name": "com.google.android.apps.photos",
+    "app-name": "Google Photos",
+    "brand": "k4z3x0r",
+    "patches-source": "k4z3x0r/kazexor-patches",
+    "apkmirror-dlurl": "https://apkmirror.com/apk/google-inc/photos",
+    "uptodown-dlurl": "https://google-photos.en.uptodown.com/android",
+    "apkpure-dlurl": "https://apkpure.com/google-photos/com.google.android.apps.photos",
+    "apkcombo-dlurl": "https://apkcombo.com/google-photos/com.google.android.apps.photos"
   },
-  "Jiohotstar-Paresh-Experimental": {
-    "patches-source": "Paresh-Maheshwari/paresh-patches",
-    "patches-source-host": "gitlab",
-    "brand": "Paresh",
+  "GooglePhotos-k4z3x0r-Clone": {
     "enabled": true,
-    "app-name": "JioHotstar",
+    "pkg-name": "com.google.android.apps.photos",
+    "app-name": "Google Photos",
+    "brand": "k4z3x0r",
+    "variant": "Clone",
+    "patches-source": "k4z3x0r/kazexor-patches",
+    "included-patches": "'Install beside stock Photos (Clone)'",
+    "apkmirror-dlurl": "https://apkmirror.com/apk/google-inc/photos",
+    "uptodown-dlurl": "https://google-photos.en.uptodown.com/android",
+    "apkpure-dlurl": "https://apkpure.com/google-photos/com.google.android.apps.photos",
+    "apkcombo-dlurl": "https://apkcombo.com/google-photos/com.google.android.apps.photos"
+  },
+  "MoonPlusReader-hxreborn": {
+    "enabled": true,
+    "pkg-name": "com.flyersoft.moonreader",
+    "app-name": "Moon+ Reader",
+    "brand": "hxreborn",
+    "arch": "all",
+    "patches-source": "hxreborn/morphe-patches",
+    "apkmirror-dlurl": "https://www.apkmirror.com/apk/moon/moon-reader",
+    "uptodown-dlurl": "https://moon-reader.en.uptodown.com/android",
+    "apkpure-dlurl": "https://apkpure.com/moon-reader/com.flyersoft.moonreader"
+  },
+  "ProtonVPN-hxreborn": {
+    "enabled": true,
+    "pkg-name": "ch.protonvpn.android",
+    "app-name": "Proton VPN",
+    "patches-source": "hxreborn/morphe-patches",
+    "brand": "hxreborn",
+    "prefer-dl-mode": "bundle",
+    "dpi": "120-640dpi",
+    "apkmirror-dlurl": "https://www.apkmirror.com/apk/proton-technologies-ag/protonvpn-secure-and-free-vpn",
+    "uptodown-dlurl": "https://protonvpn.en.uptodown.com/android",
+    "apkcombo-dlurl": "https://apkcombo.com/proton-vpn/ch.protonvpn.android"
+  },
+  "ProtonVPN-hxreborn-Experimental": {
+    "enabled": true,
+    "pkg-name": "ch.protonvpn.android",
+    "app-name": "Proton VPN",
+    "patches-source": "hxreborn/morphe-patches",
+    "brand": "hxreborn",
     "sub-variant": "Experimental",
     "version": "latest",
-    "patcher-args": "-f --continue-on-error",
     "skip-patch-app-check": true,
-    "pkg-name": "in.startv.hotstar",
-    "apkmirror-dlurl": "https://www.apkmirror.com/apk/jiostar-india-private-limited/jiohotstar-4/",
-    "apkmirror-example-url": "https://www.apkmirror.com/apk/jiostar-india-private-limited/jiohotstar-4/jiohotstar-26-08-03-2-release/"
+    "patcher-args": "-f --continue-on-error",
+    "prefer-dl-mode": "bundle",
+    "dpi": "120-640dpi",
+    "apkmirror-dlurl": "https://www.apkmirror.com/apk/proton-technologies-ag/protonvpn-secure-and-free-vpn",
+    "uptodown-dlurl": "https://protonvpn.en.uptodown.com/android",
+    "apkcombo-dlurl": "https://apkcombo.com/proton-vpn/ch.protonvpn.android"
   }
 }
