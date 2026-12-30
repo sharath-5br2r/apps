@@ -4,7 +4,7 @@
   "meta": {
     "build": "beta",
     "channel": "beta",
-    "publishedAt": "2026-12-30T06:29:06Z"
+    "publishedAt": "2026-12-30T12:36:03Z"
   },
   "files": {
     "youtube-amoled-experimental-module-beta-v21.51.370-arm64-v8a.zip": {
@@ -20,7 +20,7 @@
       "subVariant": "Experimental",
       "packageName": "app.morphe.android.youtube",
       "cli": "MorpheApp/morphe-desktop",
-      "patches": "MorpheApp/patches-2.9.0-dev.6.mpp",
+      "patches": "MorpheApp/patches-2.9.0-dev.7.mpp",
       "patchesSource": "MorpheApp/morphe-patches",
       "engineBrand": null,
       "patchBrand": null,
@@ -29,13 +29,13 @@
       "minSdk": null,
       "versionCode": null,
       "patchSources": [
-        "MorpheApp/patches-2.9.0-dev.6.mpp"
+        "MorpheApp/patches-2.9.0-dev.7.mpp"
       ],
       "changelogUrls": [
-        "https://github.com/MorpheApp/morphe-patches/releases/tag/v2.9.0-dev.6"
+        "https://github.com/MorpheApp/morphe-patches/releases/tag/v2.9.0-dev.7"
       ],
       "changelogs": [
-        "https://github.com/MorpheApp/morphe-patches/releases/tag/v2.9.0-dev.6"
+        "https://github.com/MorpheApp/morphe-patches/releases/tag/v2.9.0-dev.7"
       ],
       "appliedPatches": [
         "AI channel filter",
@@ -95,6 +95,7 @@
         "Ghost mode",
         "Glass menus",
         "Glass player control buttons",
+        "Glass refresh indicator",
         "Glass thumbnail badges",
         "Glass top bar",
         "Hide Shorts components",
@@ -113,6 +114,7 @@
         "Hide timestamp",
         "Hide video action buttons",
         "Hold gesture",
+        "Ignore audio focus",
         "Keyboard shortcuts",
         "Liquid glass",
         "Live stream calendar",
@@ -125,6 +127,7 @@
         "Niconico comments",
         "On-the-go player",
         "Open Shorts in regular player",
+        "Open channel from feed menu",
         "Open channel of live avatar",
         "Open links externally",
         "Open post images in fullscreen",
@@ -199,8 +202,8 @@
         "Network proxy (default)"
       ],
       "failedPatches": [],
-      "originBuild": "2026.12.29-6",
-      "publishedAt": "2026-12-29T13:21:13Z"
+      "originBuild": "2026.12.30-3",
+      "publishedAt": "2026-12-30T12:32:05Z"
     },
     "youtube-amoled-experimental-module-beta-v21.51.370-armeabi-v7a.zip": {
       "name": "youtube-amoled-experimental",
@@ -215,7 +218,7 @@
       "subVariant": "Experimental",
       "packageName": "app.morphe.android.youtube",
       "cli": "MorpheApp/morphe-desktop",
-      "patches": "MorpheApp/patches-2.9.0-dev.6.mpp",
+      "patches": "MorpheApp/patches-2.9.0-dev.7.mpp",
       "patchesSource": "MorpheApp/morphe-patches",
       "engineBrand": null,
       "patchBrand": null,
@@ -224,13 +227,13 @@
       "minSdk": null,
       "versionCode": null,
       "patchSources": [
-        "MorpheApp/patches-2.9.0-dev.6.mpp"
+        "MorpheApp/patches-2.9.0-dev.7.mpp"
       ],
       "changelogUrls": [
-        "https://github.com/MorpheApp/morphe-patches/releases/tag/v2.9.0-dev.6"
+        "https://github.com/MorpheApp/morphe-patches/releases/tag/v2.9.0-dev.7"
       ],
       "changelogs": [
-        "https://github.com/MorpheApp/morphe-patches/releases/tag/v2.9.0-dev.6"
+        "https://github.com/MorpheApp/morphe-patches/releases/tag/v2.9.0-dev.7"
       ],
       "appliedPatches": [
         "AI channel filter",
@@ -290,6 +293,7 @@
         "Ghost mode",
         "Glass menus",
         "Glass player control buttons",
+        "Glass refresh indicator",
         "Glass thumbnail badges",
         "Glass top bar",
         "Hide Shorts components",
@@ -308,6 +312,7 @@
         "Hide timestamp",
         "Hide video action buttons",
         "Hold gesture",
+        "Ignore audio focus",
         "Keyboard shortcuts",
         "Liquid glass",
         "Live stream calendar",
@@ -320,6 +325,7 @@
         "Niconico comments",
         "On-the-go player",
         "Open Shorts in regular player",
+        "Open channel from feed menu",
         "Open channel of live avatar",
         "Open links externally",
         "Open post images in fullscreen",
@@ -394,8 +400,8 @@
         "Network proxy (default)"
       ],
       "failedPatches": [],
-      "originBuild": "2026.12.29-6",
-      "publishedAt": "2026-12-29T13:21:13Z"
+      "originBuild": "2026.12.30-3",
+      "publishedAt": "2026-12-30T12:32:05Z"
     },
     "youtube-amoled-experimental-module-beta-v21.51.370-x86_64.zip": {
       "name": "youtube-amoled-experimental",
@@ -410,7 +416,7 @@
       "subVariant": "Experimental",
       "packageName": "app.morphe.android.youtube",
       "cli": "MorpheApp/morphe-desktop",
-      "patches": "MorpheApp/patches-2.9.0-dev.6.mpp",
+      "patches": "MorpheApp/patches-2.9.0-dev.7.mpp",
       "patchesSource": "MorpheApp/morphe-patches",
       "engineBrand": null,
       "patchBrand": null,
@@ -419,13 +425,13 @@
       "minSdk": null,
       "versionCode": null,
       "patchSources": [
-        "MorpheApp/patches-2.9.0-dev.6.mpp"
+        "MorpheApp/patches-2.9.0-dev.7.mpp"
       ],
       "changelogUrls": [
-        "https://github.com/MorpheApp/morphe-patches/releases/tag/v2.9.0-dev.6"
+        "https://github.com/MorpheApp/morphe-patches/releases/tag/v2.9.0-dev.7"
       ],
       "changelogs": [
-        "https://github.com/MorpheApp/morphe-patches/releases/tag/v2.9.0-dev.6"
+        "https://github.com/MorpheApp/morphe-patches/releases/tag/v2.9.0-dev.7"
       ],
       "appliedPatches": [
         "AI channel filter",
@@ -485,6 +491,7 @@
         "Ghost mode",
         "Glass menus",
         "Glass player control buttons",
+        "Glass refresh indicator",
         "Glass thumbnail badges",
         "Glass top bar",
         "Hide Shorts components",
@@ -503,6 +510,7 @@
         "Hide timestamp",
         "Hide video action buttons",
         "Hold gesture",
+        "Ignore audio focus",
         "Keyboard shortcuts",
         "Liquid glass",
         "Live stream calendar",
@@ -515,6 +523,7 @@
         "Niconico comments",
         "On-the-go player",
         "Open Shorts in regular player",
+        "Open channel from feed menu",
         "Open channel of live avatar",
         "Open links externally",
         "Open post images in fullscreen",
@@ -589,8 +598,8 @@
         "Network proxy (default)"
       ],
       "failedPatches": [],
-      "originBuild": "2026.12.29-6",
-      "publishedAt": "2026-12-29T13:21:13Z"
+      "originBuild": "2026.12.30-3",
+      "publishedAt": "2026-12-30T12:32:05Z"
     },
     "youtube-music-experimental-module-beta-v9.51.51-armeabi-v7a.zip": {
       "name": "youtube-music-experimental",
@@ -605,7 +614,7 @@
       "subVariant": "Experimental",
       "packageName": "app.morphe.android.apps.youtube.music",
       "cli": "MorpheApp/morphe-desktop",
-      "patches": "MorpheApp/patches-2.9.0-dev.6.mpp",
+      "patches": "MorpheApp/patches-2.9.0-dev.7.mpp",
       "patchesSource": "MorpheApp/morphe-patches",
       "engineBrand": null,
       "patchBrand": null,
@@ -614,13 +623,13 @@
       "minSdk": null,
       "versionCode": null,
       "patchSources": [
-        "MorpheApp/patches-2.9.0-dev.6.mpp"
+        "MorpheApp/patches-2.9.0-dev.7.mpp"
       ],
       "changelogUrls": [
-        "https://github.com/MorpheApp/morphe-patches/releases/tag/v2.9.0-dev.6"
+        "https://github.com/MorpheApp/morphe-patches/releases/tag/v2.9.0-dev.7"
       ],
       "changelogs": [
-        "https://github.com/MorpheApp/morphe-patches/releases/tag/v2.9.0-dev.6"
+        "https://github.com/MorpheApp/morphe-patches/releases/tag/v2.9.0-dev.7"
       ],
       "appliedPatches": [
         "A-B loop",
@@ -660,7 +669,9 @@
         "Hide flyout menu components",
         "Hide layout components",
         "Hide music action buttons",
+        "Ignore audio focus",
         "Jam queue sharing",
+        "Liquid glass",
         "Media notification controls",
         "Miniplayer previous and next buttons",
         "Miniplayer top progress bar",
@@ -713,8 +724,8 @@
         "Smart loudness control (default)"
       ],
       "failedPatches": [],
-      "originBuild": "2026.12.29-6",
-      "publishedAt": "2026-12-29T13:21:13Z"
+      "originBuild": "2026.12.30-3",
+      "publishedAt": "2026-12-30T12:32:05Z"
     },
     "youtube-music-experimental-module-beta-v9.51.51-arm64-v8a.zip": {
       "name": "youtube-music-experimental",
@@ -729,7 +740,7 @@
       "subVariant": "Experimental",
       "packageName": "app.morphe.android.apps.youtube.music",
       "cli": "MorpheApp/morphe-desktop",
-      "patches": "MorpheApp/patches-2.9.0-dev.6.mpp",
+      "patches": "MorpheApp/patches-2.9.0-dev.7.mpp",
       "patchesSource": "MorpheApp/morphe-patches",
       "engineBrand": null,
       "patchBrand": null,
@@ -738,13 +749,13 @@
       "minSdk": null,
       "versionCode": null,
       "patchSources": [
-        "MorpheApp/patches-2.9.0-dev.6.mpp"
+        "MorpheApp/patches-2.9.0-dev.7.mpp"
       ],
       "changelogUrls": [
-        "https://github.com/MorpheApp/morphe-patches/releases/tag/v2.9.0-dev.6"
+        "https://github.com/MorpheApp/morphe-patches/releases/tag/v2.9.0-dev.7"
       ],
       "changelogs": [
-        "https://github.com/MorpheApp/morphe-patches/releases/tag/v2.9.0-dev.6"
+        "https://github.com/MorpheApp/morphe-patches/releases/tag/v2.9.0-dev.7"
       ],
       "appliedPatches": [
         "A-B loop",
@@ -784,7 +795,9 @@
         "Hide flyout menu components",
         "Hide layout components",
         "Hide music action buttons",
+        "Ignore audio focus",
         "Jam queue sharing",
+        "Liquid glass",
         "Media notification controls",
         "Miniplayer previous and next buttons",
         "Miniplayer top progress bar",
@@ -837,8 +850,8 @@
         "Smart loudness control (default)"
       ],
       "failedPatches": [],
-      "originBuild": "2026.12.29-6",
-      "publishedAt": "2026-12-29T13:21:13Z"
+      "originBuild": "2026.12.30-3",
+      "publishedAt": "2026-12-30T12:32:05Z"
     },
     "youtube-music-experimental-module-beta-v9.51.51-x86_64.zip": {
       "name": "youtube-music-experimental",
@@ -977,7 +990,7 @@
       "subVariant": "Experimental",
       "packageName": "app.morphe.android.apps.youtube.music",
       "cli": "MorpheApp/morphe-desktop",
-      "patches": "MorpheApp/patches-2.9.0-dev.6.mpp",
+      "patches": "MorpheApp/patches-2.9.0-dev.7.mpp",
       "patchesSource": "MorpheApp/morphe-patches",
       "engineBrand": null,
       "patchBrand": null,
@@ -986,13 +999,13 @@
       "minSdk": null,
       "versionCode": null,
       "patchSources": [
-        "MorpheApp/patches-2.9.0-dev.6.mpp"
+        "MorpheApp/patches-2.9.0-dev.7.mpp"
       ],
       "changelogUrls": [
-        "https://github.com/MorpheApp/morphe-patches/releases/tag/v2.9.0-dev.6"
+        "https://github.com/MorpheApp/morphe-patches/releases/tag/v2.9.0-dev.7"
       ],
       "changelogs": [
-        "https://github.com/MorpheApp/morphe-patches/releases/tag/v2.9.0-dev.6"
+        "https://github.com/MorpheApp/morphe-patches/releases/tag/v2.9.0-dev.7"
       ],
       "appliedPatches": [
         "A-B loop",
@@ -1032,7 +1045,9 @@
         "Hide flyout menu components",
         "Hide layout components",
         "Hide music action buttons",
+        "Ignore audio focus",
         "Jam queue sharing",
+        "Liquid glass",
         "Media notification controls",
         "Miniplayer previous and next buttons",
         "Miniplayer top progress bar",
@@ -1085,8 +1100,8 @@
         "Smart loudness control (default)"
       ],
       "failedPatches": [],
-      "originBuild": "2026.12.29-6",
-      "publishedAt": "2026-12-29T13:21:13Z"
+      "originBuild": "2026.12.30-3",
+      "publishedAt": "2026-12-30T12:32:05Z"
     },
     "youtube-experimental-module-beta-v21.51.370-arm64-v8a.zip": {
       "name": "youtube-experimental",
@@ -1101,7 +1116,7 @@
       "subVariant": "Experimental",
       "packageName": "app.morphe.android.youtube",
       "cli": "MorpheApp/morphe-desktop",
-      "patches": "MorpheApp/patches-2.9.0-dev.6.mpp",
+      "patches": "MorpheApp/patches-2.9.0-dev.7.mpp",
       "patchesSource": "MorpheApp/morphe-patches",
       "engineBrand": null,
       "patchBrand": null,
@@ -1110,13 +1125,13 @@
       "minSdk": null,
       "versionCode": null,
       "patchSources": [
-        "MorpheApp/patches-2.9.0-dev.6.mpp"
+        "MorpheApp/patches-2.9.0-dev.7.mpp"
       ],
       "changelogUrls": [
-        "https://github.com/MorpheApp/morphe-patches/releases/tag/v2.9.0-dev.6"
+        "https://github.com/MorpheApp/morphe-patches/releases/tag/v2.9.0-dev.7"
       ],
       "changelogs": [
-        "https://github.com/MorpheApp/morphe-patches/releases/tag/v2.9.0-dev.6"
+        "https://github.com/MorpheApp/morphe-patches/releases/tag/v2.9.0-dev.7"
       ],
       "appliedPatches": [
         "AI channel filter",
@@ -1176,6 +1191,7 @@
         "Ghost mode",
         "Glass menus",
         "Glass player control buttons",
+        "Glass refresh indicator",
         "Glass thumbnail badges",
         "Glass top bar",
         "Hide Shorts components",
@@ -1194,6 +1210,7 @@
         "Hide timestamp",
         "Hide video action buttons",
         "Hold gesture",
+        "Ignore audio focus",
         "Keyboard shortcuts",
         "Liquid glass",
         "Live stream calendar",
@@ -1206,6 +1223,7 @@
         "Niconico comments",
         "On-the-go player",
         "Open Shorts in regular player",
+        "Open channel from feed menu",
         "Open channel of live avatar",
         "Open links externally",
         "Open post images in fullscreen",
@@ -1280,8 +1298,8 @@
         "Network proxy (default)"
       ],
       "failedPatches": [],
-      "originBuild": "2026.12.29-6",
-      "publishedAt": "2026-12-29T13:17:37Z"
+      "originBuild": "2026.12.30-3",
+      "publishedAt": "2026-12-30T12:30:47Z"
     },
     "youtube-experimental-module-beta-v21.51.370-armeabi-v7a.zip": {
       "name": "youtube-experimental",
@@ -1296,7 +1314,7 @@
       "subVariant": "Experimental",
       "packageName": "app.morphe.android.youtube",
       "cli": "MorpheApp/morphe-desktop",
-      "patches": "MorpheApp/patches-2.9.0-dev.6.mpp",
+      "patches": "MorpheApp/patches-2.9.0-dev.7.mpp",
       "patchesSource": "MorpheApp/morphe-patches",
       "engineBrand": null,
       "patchBrand": null,
@@ -1305,13 +1323,13 @@
       "minSdk": null,
       "versionCode": null,
       "patchSources": [
-        "MorpheApp/patches-2.9.0-dev.6.mpp"
+        "MorpheApp/patches-2.9.0-dev.7.mpp"
       ],
       "changelogUrls": [
-        "https://github.com/MorpheApp/morphe-patches/releases/tag/v2.9.0-dev.6"
+        "https://github.com/MorpheApp/morphe-patches/releases/tag/v2.9.0-dev.7"
       ],
       "changelogs": [
-        "https://github.com/MorpheApp/morphe-patches/releases/tag/v2.9.0-dev.6"
+        "https://github.com/MorpheApp/morphe-patches/releases/tag/v2.9.0-dev.7"
       ],
       "appliedPatches": [
         "AI channel filter",
@@ -1371,6 +1389,7 @@
         "Ghost mode",
         "Glass menus",
         "Glass player control buttons",
+        "Glass refresh indicator",
         "Glass thumbnail badges",
         "Glass top bar",
         "Hide Shorts components",
@@ -1389,6 +1408,7 @@
         "Hide timestamp",
         "Hide video action buttons",
         "Hold gesture",
+        "Ignore audio focus",
         "Keyboard shortcuts",
         "Liquid glass",
         "Live stream calendar",
@@ -1401,6 +1421,7 @@
         "Niconico comments",
         "On-the-go player",
         "Open Shorts in regular player",
+        "Open channel from feed menu",
         "Open channel of live avatar",
         "Open links externally",
         "Open post images in fullscreen",
@@ -1475,8 +1496,8 @@
         "Network proxy (default)"
       ],
       "failedPatches": [],
-      "originBuild": "2026.12.29-6",
-      "publishedAt": "2026-12-29T13:17:37Z"
+      "originBuild": "2026.12.30-3",
+      "publishedAt": "2026-12-30T12:30:47Z"
     },
     "youtube-experimental-module-beta-v21.51.370-x86_64.zip": {
       "name": "youtube-experimental",
@@ -1491,7 +1512,7 @@
       "subVariant": "Experimental",
       "packageName": "app.morphe.android.youtube",
       "cli": "MorpheApp/morphe-desktop",
-      "patches": "MorpheApp/patches-2.9.0-dev.6.mpp",
+      "patches": "MorpheApp/patches-2.9.0-dev.7.mpp",
       "patchesSource": "MorpheApp/morphe-patches",
       "engineBrand": null,
       "patchBrand": null,
@@ -1500,13 +1521,13 @@
       "minSdk": null,
       "versionCode": null,
       "patchSources": [
-        "MorpheApp/patches-2.9.0-dev.6.mpp"
+        "MorpheApp/patches-2.9.0-dev.7.mpp"
       ],
       "changelogUrls": [
-        "https://github.com/MorpheApp/morphe-patches/releases/tag/v2.9.0-dev.6"
+        "https://github.com/MorpheApp/morphe-patches/releases/tag/v2.9.0-dev.7"
       ],
       "changelogs": [
-        "https://github.com/MorpheApp/morphe-patches/releases/tag/v2.9.0-dev.6"
+        "https://github.com/MorpheApp/morphe-patches/releases/tag/v2.9.0-dev.7"
       ],
       "appliedPatches": [
         "AI channel filter",
@@ -1566,6 +1587,7 @@
         "Ghost mode",
         "Glass menus",
         "Glass player control buttons",
+        "Glass refresh indicator",
         "Glass thumbnail badges",
         "Glass top bar",
         "Hide Shorts components",
@@ -1584,6 +1606,7 @@
         "Hide timestamp",
         "Hide video action buttons",
         "Hold gesture",
+        "Ignore audio focus",
         "Keyboard shortcuts",
         "Liquid glass",
         "Live stream calendar",
@@ -1596,6 +1619,7 @@
         "Niconico comments",
         "On-the-go player",
         "Open Shorts in regular player",
+        "Open channel from feed menu",
         "Open channel of live avatar",
         "Open links externally",
         "Open post images in fullscreen",
@@ -1670,8 +1694,8 @@
         "Network proxy (default)"
       ],
       "failedPatches": [],
-      "originBuild": "2026.12.29-6",
-      "publishedAt": "2026-12-29T13:17:37Z"
+      "originBuild": "2026.12.30-3",
+      "publishedAt": "2026-12-30T12:30:47Z"
     },
     "youtube-music-v9.40.51-arm64-v8a.apk": {
       "name": "youtube-music",
@@ -1686,7 +1710,7 @@
       "subVariant": null,
       "packageName": "app.morphe.android.apps.youtube.music",
       "cli": "MorpheApp/morphe-desktop",
-      "patches": "MorpheApp/patches-2.9.0-dev.6.mpp",
+      "patches": "MorpheApp/patches-2.9.0-dev.7.mpp",
       "patchesSource": "MorpheApp/morphe-patches",
       "engineBrand": null,
       "patchBrand": null,
@@ -1697,13 +1721,13 @@
       "minSdk": null,
       "versionCode": null,
       "patchSources": [
-        "MorpheApp/patches-2.9.0-dev.6.mpp"
+        "MorpheApp/patches-2.9.0-dev.7.mpp"
       ],
       "changelogUrls": [
-        "https://github.com/MorpheApp/morphe-patches/releases/tag/v2.9.0-dev.6"
+        "https://github.com/MorpheApp/morphe-patches/releases/tag/v2.9.0-dev.7"
       ],
       "changelogs": [
-        "https://github.com/MorpheApp/morphe-patches/releases/tag/v2.9.0-dev.6"
+        "https://github.com/MorpheApp/morphe-patches/releases/tag/v2.9.0-dev.7"
       ],
       "appliedPatches": [
         "A-B loop",
@@ -1743,7 +1767,9 @@
         "Hide flyout menu components",
         "Hide layout components",
         "Hide music action buttons",
+        "Ignore audio focus",
         "Jam queue sharing",
+        "Liquid glass",
         "Media notification controls",
         "MicroG support",
         "Miniplayer previous and next buttons",
@@ -1796,8 +1822,8 @@
         "Smart loudness control (default)"
       ],
       "failedPatches": [],
-      "originBuild": "2026.12.29-6",
-      "publishedAt": "2026-12-29T13:17:37Z"
+      "originBuild": "2026.12.30-3",
+      "publishedAt": "2026-12-30T12:30:47Z"
     },
     "youtube-music-module-beta-v9.40.51-x86_64.zip": {
       "name": "youtube-music",
@@ -1812,7 +1838,7 @@
       "subVariant": null,
       "packageName": "app.morphe.android.apps.youtube.music",
       "cli": "MorpheApp/morphe-desktop",
-      "patches": "MorpheApp/patches-2.9.0-dev.6.mpp",
+      "patches": "MorpheApp/patches-2.9.0-dev.7.mpp",
       "patchesSource": "MorpheApp/morphe-patches",
       "engineBrand": null,
       "patchBrand": null,
@@ -1821,13 +1847,13 @@
       "minSdk": null,
       "versionCode": null,
       "patchSources": [
-        "MorpheApp/patches-2.9.0-dev.6.mpp"
+        "MorpheApp/patches-2.9.0-dev.7.mpp"
       ],
       "changelogUrls": [
-        "https://github.com/MorpheApp/morphe-patches/releases/tag/v2.9.0-dev.6"
+        "https://github.com/MorpheApp/morphe-patches/releases/tag/v2.9.0-dev.7"
       ],
       "changelogs": [
-        "https://github.com/MorpheApp/morphe-patches/releases/tag/v2.9.0-dev.6"
+        "https://github.com/MorpheApp/morphe-patches/releases/tag/v2.9.0-dev.7"
       ],
       "appliedPatches": [
         "A-B loop",
@@ -1867,7 +1893,9 @@
         "Hide flyout menu components",
         "Hide layout components",
         "Hide music action buttons",
+        "Ignore audio focus",
         "Jam queue sharing",
+        "Liquid glass",
         "Media notification controls",
         "Miniplayer previous and next buttons",
         "Miniplayer top progress bar",
@@ -1920,8 +1948,8 @@
         "Smart loudness control (default)"
       ],
       "failedPatches": [],
-      "originBuild": "2026.12.29-6",
-      "publishedAt": "2026-12-29T13:17:37Z"
+      "originBuild": "2026.12.30-3",
+      "publishedAt": "2026-12-30T12:30:47Z"
     },
     "youtube-music-module-beta-v9.40.51-armeabi-v7a.zip": {
       "name": "youtube-music",
@@ -1936,7 +1964,7 @@
       "subVariant": null,
       "packageName": "app.morphe.android.apps.youtube.music",
       "cli": "MorpheApp/morphe-desktop",
-      "patches": "MorpheApp/patches-2.9.0-dev.6.mpp",
+      "patches": "MorpheApp/patches-2.9.0-dev.7.mpp",
       "patchesSource": "MorpheApp/morphe-patches",
       "engineBrand": null,
       "patchBrand": null,
@@ -1945,13 +1973,13 @@
       "minSdk": null,
       "versionCode": null,
       "patchSources": [
-        "MorpheApp/patches-2.9.0-dev.6.mpp"
+        "MorpheApp/patches-2.9.0-dev.7.mpp"
       ],
       "changelogUrls": [
-        "https://github.com/MorpheApp/morphe-patches/releases/tag/v2.9.0-dev.6"
+        "https://github.com/MorpheApp/morphe-patches/releases/tag/v2.9.0-dev.7"
       ],
       "changelogs": [
-        "https://github.com/MorpheApp/morphe-patches/releases/tag/v2.9.0-dev.6"
+        "https://github.com/MorpheApp/morphe-patches/releases/tag/v2.9.0-dev.7"
       ],
       "appliedPatches": [
         "A-B loop",
@@ -1991,7 +2019,9 @@
         "Hide flyout menu components",
         "Hide layout components",
         "Hide music action buttons",
+        "Ignore audio focus",
         "Jam queue sharing",
+        "Liquid glass",
         "Media notification controls",
         "Miniplayer previous and next buttons",
         "Miniplayer top progress bar",
@@ -2044,8 +2074,8 @@
         "Smart loudness control (default)"
       ],
       "failedPatches": [],
-      "originBuild": "2026.12.29-6",
-      "publishedAt": "2026-12-29T13:17:37Z"
+      "originBuild": "2026.12.30-3",
+      "publishedAt": "2026-12-30T12:30:47Z"
     },
     "youtube-music-v9.40.51-armeabi-v7a.apk": {
       "name": "youtube-music",
@@ -2060,7 +2090,7 @@
       "subVariant": null,
       "packageName": "app.morphe.android.apps.youtube.music",
       "cli": "MorpheApp/morphe-desktop",
-      "patches": "MorpheApp/patches-2.9.0-dev.6.mpp",
+      "patches": "MorpheApp/patches-2.9.0-dev.7.mpp",
       "patchesSource": "MorpheApp/morphe-patches",
       "engineBrand": null,
       "patchBrand": null,
@@ -2071,13 +2101,13 @@
       "minSdk": null,
       "versionCode": null,
       "patchSources": [
-        "MorpheApp/patches-2.9.0-dev.6.mpp"
+        "MorpheApp/patches-2.9.0-dev.7.mpp"
       ],
       "changelogUrls": [
-        "https://github.com/MorpheApp/morphe-patches/releases/tag/v2.9.0-dev.6"
+        "https://github.com/MorpheApp/morphe-patches/releases/tag/v2.9.0-dev.7"
       ],
       "changelogs": [
-        "https://github.com/MorpheApp/morphe-patches/releases/tag/v2.9.0-dev.6"
+        "https://github.com/MorpheApp/morphe-patches/releases/tag/v2.9.0-dev.7"
       ],
       "appliedPatches": [
         "A-B loop",
@@ -2117,7 +2147,9 @@
         "Hide flyout menu components",
         "Hide layout components",
         "Hide music action buttons",
+        "Ignore audio focus",
         "Jam queue sharing",
+        "Liquid glass",
         "Media notification controls",
         "MicroG support",
         "Miniplayer previous and next buttons",
@@ -2170,8 +2202,8 @@
         "Smart loudness control (default)"
       ],
       "failedPatches": [],
-      "originBuild": "2026.12.29-6",
-      "publishedAt": "2026-12-29T13:17:37Z"
+      "originBuild": "2026.12.30-3",
+      "publishedAt": "2026-12-30T12:30:47Z"
     },
     "youtube-music-v9.40.51-x86_64.apk": {
       "name": "youtube-music",
@@ -2186,7 +2218,7 @@
       "subVariant": null,
       "packageName": "app.morphe.android.apps.youtube.music",
       "cli": "MorpheApp/morphe-desktop",
-      "patches": "MorpheApp/patches-2.9.0-dev.6.mpp",
+      "patches": "MorpheApp/patches-2.9.0-dev.7.mpp",
       "patchesSource": "MorpheApp/morphe-patches",
       "engineBrand": null,
       "patchBrand": null,
@@ -2197,13 +2229,13 @@
       "minSdk": null,
       "versionCode": null,
       "patchSources": [
-        "MorpheApp/patches-2.9.0-dev.6.mpp"
+        "MorpheApp/patches-2.9.0-dev.7.mpp"
       ],
       "changelogUrls": [
-        "https://github.com/MorpheApp/morphe-patches/releases/tag/v2.9.0-dev.6"
+        "https://github.com/MorpheApp/morphe-patches/releases/tag/v2.9.0-dev.7"
       ],
       "changelogs": [
-        "https://github.com/MorpheApp/morphe-patches/releases/tag/v2.9.0-dev.6"
+        "https://github.com/MorpheApp/morphe-patches/releases/tag/v2.9.0-dev.7"
       ],
       "appliedPatches": [
         "A-B loop",
@@ -2243,7 +2275,9 @@
         "Hide flyout menu components",
         "Hide layout components",
         "Hide music action buttons",
+        "Ignore audio focus",
         "Jam queue sharing",
+        "Liquid glass",
         "Media notification controls",
         "MicroG support",
         "Miniplayer previous and next buttons",
@@ -2296,8 +2330,8 @@
         "Smart loudness control (default)"
       ],
       "failedPatches": [],
-      "originBuild": "2026.12.29-6",
-      "publishedAt": "2026-12-29T13:17:37Z"
+      "originBuild": "2026.12.30-3",
+      "publishedAt": "2026-12-30T12:30:47Z"
     },
     "youtube-music-module-beta-v9.40.51-arm64-v8a.zip": {
       "name": "youtube-music",
@@ -2312,7 +2346,7 @@
       "subVariant": null,
       "packageName": "app.morphe.android.apps.youtube.music",
       "cli": "MorpheApp/morphe-desktop",
-      "patches": "MorpheApp/patches-2.9.0-dev.6.mpp",
+      "patches": "MorpheApp/patches-2.9.0-dev.7.mpp",
       "patchesSource": "MorpheApp/morphe-patches",
       "engineBrand": null,
       "patchBrand": null,
@@ -2321,13 +2355,13 @@
       "minSdk": null,
       "versionCode": null,
       "patchSources": [
-        "MorpheApp/patches-2.9.0-dev.6.mpp"
+        "MorpheApp/patches-2.9.0-dev.7.mpp"
       ],
       "changelogUrls": [
-        "https://github.com/MorpheApp/morphe-patches/releases/tag/v2.9.0-dev.6"
+        "https://github.com/MorpheApp/morphe-patches/releases/tag/v2.9.0-dev.7"
       ],
       "changelogs": [
-        "https://github.com/MorpheApp/morphe-patches/releases/tag/v2.9.0-dev.6"
+        "https://github.com/MorpheApp/morphe-patches/releases/tag/v2.9.0-dev.7"
       ],
       "appliedPatches": [
         "A-B loop",
@@ -2367,7 +2401,9 @@
         "Hide flyout menu components",
         "Hide layout components",
         "Hide music action buttons",
+        "Ignore audio focus",
         "Jam queue sharing",
+        "Liquid glass",
         "Media notification controls",
         "Miniplayer previous and next buttons",
         "Miniplayer top progress bar",
@@ -2420,8 +2456,8 @@
         "Smart loudness control (default)"
       ],
       "failedPatches": [],
-      "originBuild": "2026.12.29-6",
-      "publishedAt": "2026-12-29T13:17:37Z"
+      "originBuild": "2026.12.30-3",
+      "publishedAt": "2026-12-30T12:30:47Z"
     },
     "gboard-module-beta-v18.8.3.1022711984-beta-x86-x86.zip": {
       "name": "gboard",
@@ -2672,7 +2708,7 @@
       "subVariant": null,
       "packageName": "app.morphe.android.youtube",
       "cli": "MorpheApp/morphe-desktop",
-      "patches": "MorpheApp/patches-2.9.0-dev.6.mpp",
+      "patches": "MorpheApp/patches-2.9.0-dev.7.mpp",
       "patchesSource": "MorpheApp/morphe-patches",
       "engineBrand": null,
       "patchBrand": null,
@@ -2681,13 +2717,13 @@
       "minSdk": null,
       "versionCode": null,
       "patchSources": [
-        "MorpheApp/patches-2.9.0-dev.6.mpp"
+        "MorpheApp/patches-2.9.0-dev.7.mpp"
       ],
       "changelogUrls": [
-        "https://github.com/MorpheApp/morphe-patches/releases/tag/v2.9.0-dev.6"
+        "https://github.com/MorpheApp/morphe-patches/releases/tag/v2.9.0-dev.7"
       ],
       "changelogs": [
-        "https://github.com/MorpheApp/morphe-patches/releases/tag/v2.9.0-dev.6"
+        "https://github.com/MorpheApp/morphe-patches/releases/tag/v2.9.0-dev.7"
       ],
       "appliedPatches": [
         "AI channel filter",
@@ -2747,6 +2783,7 @@
         "Ghost mode",
         "Glass menus",
         "Glass player control buttons",
+        "Glass refresh indicator",
         "Glass thumbnail badges",
         "Glass top bar",
         "Hide Shorts components",
@@ -2765,6 +2802,7 @@
         "Hide timestamp",
         "Hide video action buttons",
         "Hold gesture",
+        "Ignore audio focus",
         "Keyboard shortcuts",
         "Liquid glass",
         "Live stream calendar",
@@ -2777,6 +2815,7 @@
         "Niconico comments",
         "On-the-go player",
         "Open Shorts in regular player",
+        "Open channel from feed menu",
         "Open channel of live avatar",
         "Open links externally",
         "Open post images in fullscreen",
@@ -2851,8 +2890,8 @@
         "Network proxy (default)"
       ],
       "failedPatches": [],
-      "originBuild": "2026.12.29-6",
-      "publishedAt": "2026-12-29T13:17:48Z"
+      "originBuild": "2026.12.30-3",
+      "publishedAt": "2026-12-30T12:32:52Z"
     },
     "youtube-amoled-module-beta-v21.51.370-armeabi-v7a.zip": {
       "name": "youtube-amoled",
@@ -2867,7 +2906,7 @@
       "subVariant": null,
       "packageName": "app.morphe.android.youtube",
       "cli": "MorpheApp/morphe-desktop",
-      "patches": "MorpheApp/patches-2.9.0-dev.6.mpp",
+      "patches": "MorpheApp/patches-2.9.0-dev.7.mpp",
       "patchesSource": "MorpheApp/morphe-patches",
       "engineBrand": null,
       "patchBrand": null,
@@ -2876,13 +2915,13 @@
       "minSdk": null,
       "versionCode": null,
       "patchSources": [
-        "MorpheApp/patches-2.9.0-dev.6.mpp"
+        "MorpheApp/patches-2.9.0-dev.7.mpp"
       ],
       "changelogUrls": [
-        "https://github.com/MorpheApp/morphe-patches/releases/tag/v2.9.0-dev.6"
+        "https://github.com/MorpheApp/morphe-patches/releases/tag/v2.9.0-dev.7"
       ],
       "changelogs": [
-        "https://github.com/MorpheApp/morphe-patches/releases/tag/v2.9.0-dev.6"
+        "https://github.com/MorpheApp/morphe-patches/releases/tag/v2.9.0-dev.7"
       ],
       "appliedPatches": [
         "AI channel filter",
@@ -2942,6 +2981,7 @@
         "Ghost mode",
         "Glass menus",
         "Glass player control buttons",
+        "Glass refresh indicator",
         "Glass thumbnail badges",
         "Glass top bar",
         "Hide Shorts components",
@@ -2960,6 +3000,7 @@
         "Hide timestamp",
         "Hide video action buttons",
         "Hold gesture",
+        "Ignore audio focus",
         "Keyboard shortcuts",
         "Liquid glass",
         "Live stream calendar",
@@ -2972,6 +3013,7 @@
         "Niconico comments",
         "On-the-go player",
         "Open Shorts in regular player",
+        "Open channel from feed menu",
         "Open channel of live avatar",
         "Open links externally",
         "Open post images in fullscreen",
@@ -3046,8 +3088,8 @@
         "Network proxy (default)"
       ],
       "failedPatches": [],
-      "originBuild": "2026.12.29-6",
-      "publishedAt": "2026-12-29T13:17:48Z"
+      "originBuild": "2026.12.30-3",
+      "publishedAt": "2026-12-30T12:32:52Z"
     },
     "youtube-amoled-module-beta-v21.51.370-arm64-v8a.zip": {
       "name": "youtube-amoled",
@@ -3062,7 +3104,7 @@
       "subVariant": null,
       "packageName": "app.morphe.android.youtube",
       "cli": "MorpheApp/morphe-desktop",
-      "patches": "MorpheApp/patches-2.9.0-dev.6.mpp",
+      "patches": "MorpheApp/patches-2.9.0-dev.7.mpp",
       "patchesSource": "MorpheApp/morphe-patches",
       "engineBrand": null,
       "patchBrand": null,
@@ -3071,13 +3113,13 @@
       "minSdk": null,
       "versionCode": null,
       "patchSources": [
-        "MorpheApp/patches-2.9.0-dev.6.mpp"
+        "MorpheApp/patches-2.9.0-dev.7.mpp"
       ],
       "changelogUrls": [
-        "https://github.com/MorpheApp/morphe-patches/releases/tag/v2.9.0-dev.6"
+        "https://github.com/MorpheApp/morphe-patches/releases/tag/v2.9.0-dev.7"
       ],
       "changelogs": [
-        "https://github.com/MorpheApp/morphe-patches/releases/tag/v2.9.0-dev.6"
+        "https://github.com/MorpheApp/morphe-patches/releases/tag/v2.9.0-dev.7"
       ],
       "appliedPatches": [
         "AI channel filter",
@@ -3137,6 +3179,7 @@
         "Ghost mode",
         "Glass menus",
         "Glass player control buttons",
+        "Glass refresh indicator",
         "Glass thumbnail badges",
         "Glass top bar",
         "Hide Shorts components",
@@ -3155,6 +3198,7 @@
         "Hide timestamp",
         "Hide video action buttons",
         "Hold gesture",
+        "Ignore audio focus",
         "Keyboard shortcuts",
         "Liquid glass",
         "Live stream calendar",
@@ -3167,6 +3211,7 @@
         "Niconico comments",
         "On-the-go player",
         "Open Shorts in regular player",
+        "Open channel from feed menu",
         "Open channel of live avatar",
         "Open links externally",
         "Open post images in fullscreen",
@@ -3241,8 +3286,8 @@
         "Network proxy (default)"
       ],
       "failedPatches": [],
-      "originBuild": "2026.12.29-6",
-      "publishedAt": "2026-12-29T13:17:48Z"
+      "originBuild": "2026.12.30-3",
+      "publishedAt": "2026-12-30T12:32:52Z"
     },
     "brave-browser-v1.101.68-arm64-v8a.apk": {
       "name": "brave-browser",
@@ -3257,7 +3302,7 @@
       "subVariant": null,
       "packageName": "com.brave.browser",
       "cli": "MorpheApp/morphe-desktop",
-      "patches": "kveld9/patches-2.15.0-experimental.13.mpp",
+      "patches": "kveld9/patches-2.15.0-experimental.14.mpp",
       "patchesSource": "kveld9/kveld-morphe-patches",
       "engineBrand": null,
       "patchBrand": null,
@@ -3268,7 +3313,7 @@
       "minSdk": null,
       "versionCode": null,
       "patchSources": [
-        "kveld9/patches-2.15.0-experimental.13.mpp"
+        "kveld9/patches-2.15.0-experimental.14.mpp"
       ],
       "changelogUrls": [],
       "changelogs": [],
@@ -3321,8 +3366,8 @@
         "Wake Locks Off (Universal) (default)"
       ],
       "failedPatches": [],
-      "originBuild": "2026.12.30-2",
-      "publishedAt": "2026-12-30T06:19:16Z"
+      "originBuild": "2026.12.30-3",
+      "publishedAt": "2026-12-30T12:32:05Z"
     },
     "youtube-module-beta-v21.51.370-armeabi-v7a.zip": {
       "name": "youtube",
@@ -3337,7 +3382,7 @@
       "subVariant": null,
       "packageName": "app.morphe.android.youtube",
       "cli": "MorpheApp/morphe-desktop",
-      "patches": "MorpheApp/patches-2.9.0-dev.6.mpp",
+      "patches": "MorpheApp/patches-2.9.0-dev.7.mpp",
       "patchesSource": "MorpheApp/morphe-patches",
       "engineBrand": null,
       "patchBrand": null,
@@ -3346,13 +3391,13 @@
       "minSdk": null,
       "versionCode": null,
       "patchSources": [
-        "MorpheApp/patches-2.9.0-dev.6.mpp"
+        "MorpheApp/patches-2.9.0-dev.7.mpp"
       ],
       "changelogUrls": [
-        "https://github.com/MorpheApp/morphe-patches/releases/tag/v2.9.0-dev.6"
+        "https://github.com/MorpheApp/morphe-patches/releases/tag/v2.9.0-dev.7"
       ],
       "changelogs": [
-        "https://github.com/MorpheApp/morphe-patches/releases/tag/v2.9.0-dev.6"
+        "https://github.com/MorpheApp/morphe-patches/releases/tag/v2.9.0-dev.7"
       ],
       "appliedPatches": [
         "AI channel filter",
@@ -3412,6 +3457,7 @@
         "Ghost mode",
         "Glass menus",
         "Glass player control buttons",
+        "Glass refresh indicator",
         "Glass thumbnail badges",
         "Glass top bar",
         "Hide Shorts components",
@@ -3430,6 +3476,7 @@
         "Hide timestamp",
         "Hide video action buttons",
         "Hold gesture",
+        "Ignore audio focus",
         "Keyboard shortcuts",
         "Liquid glass",
         "Live stream calendar",
@@ -3442,6 +3489,7 @@
         "Niconico comments",
         "On-the-go player",
         "Open Shorts in regular player",
+        "Open channel from feed menu",
         "Open channel of live avatar",
         "Open links externally",
         "Open post images in fullscreen",
@@ -3516,8 +3564,8 @@
         "Network proxy (default)"
       ],
       "failedPatches": [],
-      "originBuild": "2026.12.29-6",
-      "publishedAt": "2026-12-29T13:19:55Z"
+      "originBuild": "2026.12.30-3",
+      "publishedAt": "2026-12-30T12:32:50Z"
     },
     "youtube-module-beta-v21.51.370-arm64-v8a.zip": {
       "name": "youtube",
@@ -3532,7 +3580,7 @@
       "subVariant": null,
       "packageName": "app.morphe.android.youtube",
       "cli": "MorpheApp/morphe-desktop",
-      "patches": "MorpheApp/patches-2.9.0-dev.6.mpp",
+      "patches": "MorpheApp/patches-2.9.0-dev.7.mpp",
       "patchesSource": "MorpheApp/morphe-patches",
       "engineBrand": null,
       "patchBrand": null,
@@ -3541,13 +3589,13 @@
       "minSdk": null,
       "versionCode": null,
       "patchSources": [
-        "MorpheApp/patches-2.9.0-dev.6.mpp"
+        "MorpheApp/patches-2.9.0-dev.7.mpp"
       ],
       "changelogUrls": [
-        "https://github.com/MorpheApp/morphe-patches/releases/tag/v2.9.0-dev.6"
+        "https://github.com/MorpheApp/morphe-patches/releases/tag/v2.9.0-dev.7"
       ],
       "changelogs": [
-        "https://github.com/MorpheApp/morphe-patches/releases/tag/v2.9.0-dev.6"
+        "https://github.com/MorpheApp/morphe-patches/releases/tag/v2.9.0-dev.7"
       ],
       "appliedPatches": [
         "AI channel filter",
@@ -3607,6 +3655,7 @@
         "Ghost mode",
         "Glass menus",
         "Glass player control buttons",
+        "Glass refresh indicator",
         "Glass thumbnail badges",
         "Glass top bar",
         "Hide Shorts components",
@@ -3625,6 +3674,7 @@
         "Hide timestamp",
         "Hide video action buttons",
         "Hold gesture",
+        "Ignore audio focus",
         "Keyboard shortcuts",
         "Liquid glass",
         "Live stream calendar",
@@ -3637,6 +3687,7 @@
         "Niconico comments",
         "On-the-go player",
         "Open Shorts in regular player",
+        "Open channel from feed menu",
         "Open channel of live avatar",
         "Open links externally",
         "Open post images in fullscreen",
@@ -3711,8 +3762,8 @@
         "Network proxy (default)"
       ],
       "failedPatches": [],
-      "originBuild": "2026.12.29-6",
-      "publishedAt": "2026-12-29T13:19:55Z"
+      "originBuild": "2026.12.30-3",
+      "publishedAt": "2026-12-30T12:32:50Z"
     },
     "youtube-module-beta-v21.51.370-x86_64.zip": {
       "name": "youtube",
@@ -3727,7 +3778,7 @@
       "subVariant": null,
       "packageName": "app.morphe.android.youtube",
       "cli": "MorpheApp/morphe-desktop",
-      "patches": "MorpheApp/patches-2.9.0-dev.6.mpp",
+      "patches": "MorpheApp/patches-2.9.0-dev.7.mpp",
       "patchesSource": "MorpheApp/morphe-patches",
       "engineBrand": null,
       "patchBrand": null,
@@ -3736,13 +3787,13 @@
       "minSdk": null,
       "versionCode": null,
       "patchSources": [
-        "MorpheApp/patches-2.9.0-dev.6.mpp"
+        "MorpheApp/patches-2.9.0-dev.7.mpp"
       ],
       "changelogUrls": [
-        "https://github.com/MorpheApp/morphe-patches/releases/tag/v2.9.0-dev.6"
+        "https://github.com/MorpheApp/morphe-patches/releases/tag/v2.9.0-dev.7"
       ],
       "changelogs": [
-        "https://github.com/MorpheApp/morphe-patches/releases/tag/v2.9.0-dev.6"
+        "https://github.com/MorpheApp/morphe-patches/releases/tag/v2.9.0-dev.7"
       ],
       "appliedPatches": [
         "AI channel filter",
@@ -3802,6 +3853,7 @@
         "Ghost mode",
         "Glass menus",
         "Glass player control buttons",
+        "Glass refresh indicator",
         "Glass thumbnail badges",
         "Glass top bar",
         "Hide Shorts components",
@@ -3820,6 +3872,7 @@
         "Hide timestamp",
         "Hide video action buttons",
         "Hold gesture",
+        "Ignore audio focus",
         "Keyboard shortcuts",
         "Liquid glass",
         "Live stream calendar",
@@ -3832,6 +3885,7 @@
         "Niconico comments",
         "On-the-go player",
         "Open Shorts in regular player",
+        "Open channel from feed menu",
         "Open channel of live avatar",
         "Open links externally",
         "Open post images in fullscreen",
@@ -3906,8 +3960,8 @@
         "Network proxy (default)"
       ],
       "failedPatches": [],
-      "originBuild": "2026.12.29-6",
-      "publishedAt": "2026-12-29T13:19:55Z"
+      "originBuild": "2026.12.30-3",
+      "publishedAt": "2026-12-30T12:32:50Z"
     },
     "google-phone-experimental-module-beta-v250.0.1037633866-pixel2026-arm64-v8a.zip": {
       "name": "google-phone-experimental",
@@ -4843,7 +4897,7 @@
       "subVariant": "Experimental",
       "packageName": "app.morphe.android.apps.youtube.music",
       "cli": "MorpheApp/morphe-desktop",
-      "patches": "MorpheApp/patches-2.8.0.mpp",
+      "patches": "MorpheApp/patches-2.9.0-dev.7.mpp",
       "patchesSource": "MorpheApp/morphe-patches",
       "engineBrand": null,
       "patchBrand": null,
@@ -4852,13 +4906,13 @@
       "minSdk": null,
       "versionCode": null,
       "patchSources": [
-        "MorpheApp/patches-2.8.0.mpp"
+        "MorpheApp/patches-2.9.0-dev.7.mpp"
       ],
       "changelogUrls": [
-        "https://github.com/MorpheApp/morphe-patches/releases/tag/v2.8.0"
+        "https://github.com/MorpheApp/morphe-patches/releases/tag/v2.9.0-dev.7"
       ],
       "changelogs": [
-        "https://github.com/MorpheApp/morphe-patches/releases/tag/v2.8.0"
+        "https://github.com/MorpheApp/morphe-patches/releases/tag/v2.9.0-dev.7"
       ],
       "appliedPatches": [
         "A-B loop",
@@ -4898,9 +4952,12 @@
         "Hide flyout menu components",
         "Hide layout components",
         "Hide music action buttons",
+        "Ignore audio focus",
         "Jam queue sharing",
+        "Liquid glass",
         "Media notification controls",
         "Miniplayer previous and next buttons",
+        "Miniplayer top progress bar",
         "Navigation bar",
         "No automatic mix",
         "Open system share sheet",
@@ -4923,14 +4980,17 @@
         "Settings assistant",
         "Settings menu filter",
         "Share links of other music services",
+        "Show upload date",
         "Shuffle only unplayed album tracks",
         "Skip silence",
         "Smart downloads",
         "SoundProof",
+        "Spectrogram",
         "SponsorBlock",
         "Spoof app version",
         "Spoof video streams",
         "Theme",
+        "Translate comments",
         "Video effects",
         "Third-party lyrics"
       ],
@@ -4947,8 +5007,8 @@
         "Smart loudness control (default)"
       ],
       "failedPatches": [],
-      "originBuild": "2026.12.29-3",
-      "publishedAt": "2026-12-29T07:05:58Z"
+      "originBuild": "2026.12.30-3",
+      "publishedAt": "2026-12-30T12:28:55Z"
     },
     "youtube-music-amoled-experimental-module-beta-v9.51.51-x86_64.zip": {
       "name": "youtube-music-amoled-experimental",
@@ -4963,7 +5023,7 @@
       "subVariant": "Experimental",
       "packageName": "app.morphe.android.apps.youtube.music",
       "cli": "MorpheApp/morphe-desktop",
-      "patches": "MorpheApp/patches-2.8.0.mpp",
+      "patches": "MorpheApp/patches-2.9.0-dev.7.mpp",
       "patchesSource": "MorpheApp/morphe-patches",
       "engineBrand": null,
       "patchBrand": null,
@@ -4972,13 +5032,13 @@
       "minSdk": null,
       "versionCode": null,
       "patchSources": [
-        "MorpheApp/patches-2.8.0.mpp"
+        "MorpheApp/patches-2.9.0-dev.7.mpp"
       ],
       "changelogUrls": [
-        "https://github.com/MorpheApp/morphe-patches/releases/tag/v2.8.0"
+        "https://github.com/MorpheApp/morphe-patches/releases/tag/v2.9.0-dev.7"
       ],
       "changelogs": [
-        "https://github.com/MorpheApp/morphe-patches/releases/tag/v2.8.0"
+        "https://github.com/MorpheApp/morphe-patches/releases/tag/v2.9.0-dev.7"
       ],
       "appliedPatches": [
         "A-B loop",
@@ -5018,9 +5078,12 @@
         "Hide flyout menu components",
         "Hide layout components",
         "Hide music action buttons",
+        "Ignore audio focus",
         "Jam queue sharing",
+        "Liquid glass",
         "Media notification controls",
         "Miniplayer previous and next buttons",
+        "Miniplayer top progress bar",
         "Navigation bar",
         "No automatic mix",
         "Open system share sheet",
@@ -5043,14 +5106,17 @@
         "Settings assistant",
         "Settings menu filter",
         "Share links of other music services",
+        "Show upload date",
         "Shuffle only unplayed album tracks",
         "Skip silence",
         "Smart downloads",
         "SoundProof",
+        "Spectrogram",
         "SponsorBlock",
         "Spoof app version",
         "Spoof video streams",
         "Theme",
+        "Translate comments",
         "Video effects",
         "Third-party lyrics"
       ],
@@ -5067,8 +5133,8 @@
         "Smart loudness control (default)"
       ],
       "failedPatches": [],
-      "originBuild": "2026.12.29-3",
-      "publishedAt": "2026-12-29T07:05:58Z"
+      "originBuild": "2026.12.30-3",
+      "publishedAt": "2026-12-30T12:28:55Z"
     },
     "youtube-music-amoled-experimental-module-beta-v9.51.51-x86.zip": {
       "name": "youtube-music-amoled-experimental",
@@ -5083,7 +5149,7 @@
       "subVariant": "Experimental",
       "packageName": "app.morphe.android.apps.youtube.music",
       "cli": "MorpheApp/morphe-desktop",
-      "patches": "MorpheApp/patches-2.8.0.mpp",
+      "patches": "MorpheApp/patches-2.9.0-dev.7.mpp",
       "patchesSource": "MorpheApp/morphe-patches",
       "engineBrand": null,
       "patchBrand": null,
@@ -5092,13 +5158,13 @@
       "minSdk": null,
       "versionCode": null,
       "patchSources": [
-        "MorpheApp/patches-2.8.0.mpp"
+        "MorpheApp/patches-2.9.0-dev.7.mpp"
       ],
       "changelogUrls": [
-        "https://github.com/MorpheApp/morphe-patches/releases/tag/v2.8.0"
+        "https://github.com/MorpheApp/morphe-patches/releases/tag/v2.9.0-dev.7"
       ],
       "changelogs": [
-        "https://github.com/MorpheApp/morphe-patches/releases/tag/v2.8.0"
+        "https://github.com/MorpheApp/morphe-patches/releases/tag/v2.9.0-dev.7"
       ],
       "appliedPatches": [
         "A-B loop",
@@ -5138,9 +5204,12 @@
         "Hide flyout menu components",
         "Hide layout components",
         "Hide music action buttons",
+        "Ignore audio focus",
         "Jam queue sharing",
+        "Liquid glass",
         "Media notification controls",
         "Miniplayer previous and next buttons",
+        "Miniplayer top progress bar",
         "Navigation bar",
         "No automatic mix",
         "Open system share sheet",
@@ -5163,14 +5232,17 @@
         "Settings assistant",
         "Settings menu filter",
         "Share links of other music services",
+        "Show upload date",
         "Shuffle only unplayed album tracks",
         "Skip silence",
         "Smart downloads",
         "SoundProof",
+        "Spectrogram",
         "SponsorBlock",
         "Spoof app version",
         "Spoof video streams",
         "Theme",
+        "Translate comments",
         "Video effects",
         "Third-party lyrics"
       ],
@@ -5187,8 +5259,8 @@
         "Smart loudness control (default)"
       ],
       "failedPatches": [],
-      "originBuild": "2026.12.29-3",
-      "publishedAt": "2026-12-29T07:05:58Z"
+      "originBuild": "2026.12.30-3",
+      "publishedAt": "2026-12-30T12:28:55Z"
     },
     "twitter-material-you-module-beta-v12.19.1-release.0-arm64-v8a.zip": {
       "name": "twitter-material-you",
