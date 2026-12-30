@@ -4,7 +4,7 @@
   "meta": {
     "build": "stable",
     "channel": "stable",
-    "publishedAt": "2026-12-30T16:41:42Z"
+    "publishedAt": "2026-12-30T22:15:21Z"
   },
   "files": {
     "advanced-download-manager-v14.0.39-arm64-v8a.apk": {
@@ -3451,7 +3451,7 @@
       "subVariant": null,
       "packageName": "com.google.android.gm",
       "cli": "MorpheApp/morphe-desktop",
-      "patches": "bearinmindcat/patches-2.11.0.mpp",
+      "patches": "bearinmindcat/patches-2.11.1.mpp",
       "patchesSource": "bearinmindcat/morphe-patches",
       "engineBrand": null,
       "patchBrand": null,
@@ -3465,13 +3465,13 @@
       "minSdk": null,
       "versionCode": null,
       "patchSources": [
-        "bearinmindcat/patches-2.11.0.mpp"
+        "bearinmindcat/patches-2.11.1.mpp"
       ],
       "changelogUrls": [
-        "https://github.com/bearinmindcat/morphe-patches/releases/tag/v2.11.0"
+        "https://github.com/bearinmindcat/morphe-patches/releases/tag/v2.11.1"
       ],
       "changelogs": [
-        "https://github.com/bearinmindcat/morphe-patches/releases/tag/v2.11.0"
+        "https://github.com/bearinmindcat/morphe-patches/releases/tag/v2.11.1"
       ],
       "appliedPatches": [
         "Block remote images",
@@ -3495,8 +3495,8 @@
         "Skip Play Protect screen (default)"
       ],
       "failedPatches": [],
-      "originBuild": "2026.12.28-11",
-      "publishedAt": "2026-12-28T23:13:19Z"
+      "originBuild": "2026.12.30-8",
+      "publishedAt": "2026-12-30T20:16:01Z"
     },
     "google-maps-module-beta-v26.44.06.1006895251-x86_64.zip": {
       "name": "google-maps",
