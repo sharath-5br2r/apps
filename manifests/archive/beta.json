@@ -4,7 +4,7 @@
   "meta": {
     "build": "beta",
     "channel": "beta",
-    "publishedAt": "2026-12-30T01:24:40Z"
+    "publishedAt": "2026-12-30T06:29:06Z"
   },
   "files": {
     "youtube-amoled-experimental-module-beta-v21.51.370-arm64-v8a.zip": {
@@ -2436,7 +2436,7 @@
       "subVariant": null,
       "packageName": "com.google.android.inputmethod.latin",
       "cli": "MorpheApp/morphe-desktop",
-      "patches": "jasonwu1994/patches-5.3.0.mpp",
+      "patches": "jasonwu1994/patches-5.4.0-dev.1.mpp",
       "patchesSource": "jasonwu1994/Gboard-patches",
       "engineBrand": null,
       "patchBrand": null,
@@ -2445,13 +2445,13 @@
       "minSdk": null,
       "versionCode": null,
       "patchSources": [
-        "jasonwu1994/patches-5.3.0.mpp"
+        "jasonwu1994/patches-5.4.0-dev.1.mpp"
       ],
       "changelogUrls": [
-        "https://github.com/jasonwu1994/Gboard-patches/releases/tag/v5.3.0"
+        "https://github.com/jasonwu1994/Gboard-patches/releases/tag/v5.4.0-dev.1"
       ],
       "changelogs": [
-        "https://github.com/jasonwu1994/Gboard-patches/releases/tag/v5.3.0"
+        "https://github.com/jasonwu1994/Gboard-patches/releases/tag/v5.4.0-dev.1"
       ],
       "appliedPatches": [
         "Backup & Restore",
@@ -2479,8 +2479,8 @@
         "Package Rename"
       ],
       "failedPatches": [],
-      "originBuild": "2026.12.29-3",
-      "publishedAt": "2026-12-29T07:16:22Z"
+      "originBuild": "2026.12.30-2",
+      "publishedAt": "2026-12-30T06:27:09Z"
     },
     "gboard-module-beta-v18.8.3.1022711984-beta-x86_64-x86_64.zip": {
       "name": "gboard",
@@ -2495,7 +2495,7 @@
       "subVariant": null,
       "packageName": "com.google.android.inputmethod.latin",
       "cli": "MorpheApp/morphe-desktop",
-      "patches": "jasonwu1994/patches-5.3.0.mpp",
+      "patches": "jasonwu1994/patches-5.4.0-dev.1.mpp",
       "patchesSource": "jasonwu1994/Gboard-patches",
       "engineBrand": null,
       "patchBrand": null,
@@ -2504,13 +2504,13 @@
       "minSdk": null,
       "versionCode": null,
       "patchSources": [
-        "jasonwu1994/patches-5.3.0.mpp"
+        "jasonwu1994/patches-5.4.0-dev.1.mpp"
       ],
       "changelogUrls": [
-        "https://github.com/jasonwu1994/Gboard-patches/releases/tag/v5.3.0"
+        "https://github.com/jasonwu1994/Gboard-patches/releases/tag/v5.4.0-dev.1"
       ],
       "changelogs": [
-        "https://github.com/jasonwu1994/Gboard-patches/releases/tag/v5.3.0"
+        "https://github.com/jasonwu1994/Gboard-patches/releases/tag/v5.4.0-dev.1"
       ],
       "appliedPatches": [
         "Backup & Restore",
@@ -2538,8 +2538,8 @@
         "Package Rename"
       ],
       "failedPatches": [],
-      "originBuild": "2026.12.29-3",
-      "publishedAt": "2026-12-29T07:16:22Z"
+      "originBuild": "2026.12.30-2",
+      "publishedAt": "2026-12-30T06:27:09Z"
     },
     "gboard-module-beta-v18.8.3.1022711984-beta-arm64-v8a-arm64-v8a.zip": {
       "name": "gboard",
@@ -2554,7 +2554,7 @@
       "subVariant": null,
       "packageName": "com.google.android.inputmethod.latin",
       "cli": "MorpheApp/morphe-desktop",
-      "patches": "jasonwu1994/patches-5.3.0.mpp",
+      "patches": "jasonwu1994/patches-5.4.0-dev.1.mpp",
       "patchesSource": "jasonwu1994/Gboard-patches",
       "engineBrand": null,
       "patchBrand": null,
@@ -2563,13 +2563,13 @@
       "minSdk": null,
       "versionCode": null,
       "patchSources": [
-        "jasonwu1994/patches-5.3.0.mpp"
+        "jasonwu1994/patches-5.4.0-dev.1.mpp"
       ],
       "changelogUrls": [
-        "https://github.com/jasonwu1994/Gboard-patches/releases/tag/v5.3.0"
+        "https://github.com/jasonwu1994/Gboard-patches/releases/tag/v5.4.0-dev.1"
       ],
       "changelogs": [
-        "https://github.com/jasonwu1994/Gboard-patches/releases/tag/v5.3.0"
+        "https://github.com/jasonwu1994/Gboard-patches/releases/tag/v5.4.0-dev.1"
       ],
       "appliedPatches": [
         "Backup & Restore",
@@ -2597,8 +2597,8 @@
         "Package Rename"
       ],
       "failedPatches": [],
-      "originBuild": "2026.12.29-3",
-      "publishedAt": "2026-12-29T07:16:22Z"
+      "originBuild": "2026.12.30-2",
+      "publishedAt": "2026-12-30T06:27:09Z"
     },
     "gboard-module-beta-v18.8.3.1022711984-beta-armeabi-v7a-armeabi-v7a.zip": {
       "name": "gboard",
@@ -2613,7 +2613,7 @@
       "subVariant": null,
       "packageName": "com.google.android.inputmethod.latin",
       "cli": "MorpheApp/morphe-desktop",
-      "patches": "jasonwu1994/patches-5.3.0.mpp",
+      "patches": "jasonwu1994/patches-5.4.0-dev.1.mpp",
       "patchesSource": "jasonwu1994/Gboard-patches",
       "engineBrand": null,
       "patchBrand": null,
@@ -2622,13 +2622,13 @@
       "minSdk": null,
       "versionCode": null,
       "patchSources": [
-        "jasonwu1994/patches-5.3.0.mpp"
+        "jasonwu1994/patches-5.4.0-dev.1.mpp"
       ],
       "changelogUrls": [
-        "https://github.com/jasonwu1994/Gboard-patches/releases/tag/v5.3.0"
+        "https://github.com/jasonwu1994/Gboard-patches/releases/tag/v5.4.0-dev.1"
       ],
       "changelogs": [
-        "https://github.com/jasonwu1994/Gboard-patches/releases/tag/v5.3.0"
+        "https://github.com/jasonwu1994/Gboard-patches/releases/tag/v5.4.0-dev.1"
       ],
       "appliedPatches": [
         "Backup & Restore",
@@ -2656,8 +2656,8 @@
         "Package Rename"
       ],
       "failedPatches": [],
-      "originBuild": "2026.12.29-3",
-      "publishedAt": "2026-12-29T07:16:22Z"
+      "originBuild": "2026.12.30-2",
+      "publishedAt": "2026-12-30T06:27:09Z"
     },
     "youtube-amoled-module-beta-v21.51.370-x86_64.zip": {
       "name": "youtube-amoled",
@@ -3251,14 +3251,14 @@
       "appName": "Brave Browser",
       "arch": "arm64-v8a",
       "fileType": "APK",
-      "brandKey": "heval",
-      "brandName": "Heval",
+      "brandKey": "kveld",
+      "brandName": "Kveld",
       "variant": null,
       "subVariant": null,
       "packageName": "com.brave.browser",
       "cli": "MorpheApp/morphe-desktop",
-      "patches": "heval99/patches-4.1.0-dev.1.mpp",
-      "patchesSource": "heval99/Heval-Morphe-Patches",
+      "patches": "kveld9/patches-2.15.0-experimental.13.mpp",
+      "patchesSource": "kveld9/kveld-morphe-patches",
       "engineBrand": null,
       "patchBrand": null,
       "densities": [],
@@ -3268,50 +3268,61 @@
       "minSdk": null,
       "versionCode": null,
       "patchSources": [
-        "heval99/patches-4.1.0-dev.1.mpp"
+        "kveld9/patches-2.15.0-experimental.13.mpp"
       ],
-      "changelogUrls": [
-        "https://github.com/heval99/Heval-Morphe-Patches/releases/tag/v4.1.0-dev.1"
-      ],
-      "changelogs": [
-        "https://github.com/heval99/Heval-Morphe-Patches/releases/tag/v4.1.0-dev.1"
-      ],
+      "changelogUrls": [],
+      "changelogs": [],
       "appliedPatches": [
-        "Auto-hide toolbar with accessibility services",
+        "Block Device Sensors",
+        "Block Telemetry",
         "Brave Origin",
-        "Disable ads",
-        "Disable telemetry",
-        "Hide promotional prompts",
-        "Stop promo notifications"
+        "Brave Privacy Permissions",
+        "Clean New Tab",
+        "Close Tab in Group Order",
+        "Disable Background Sync",
+        "Disable Inactivity Screen",
+        "Disable System Text Capture",
+        "Skip Welcome Screens",
+        "Stop Promo Notifications",
+        "Suppress Promo Dialogs & Ratings"
       ],
       "skippedPatches": [
-        "Remove screenshot restriction (default)",
-        "Change version code (default)",
-        "Choose long-press menu entries (default)",
-        "Stop background sync wakeups (default)",
-        "DNS filter (default)",
-        "Turn off Brave News (default)",
-        "Block motion sensors (default)",
-        "Preserve last active tab (default)",
-        "Four-column new tab tiles (default)",
-        "Custom new tab wallpaper (default)",
-        "Force copy and paste (default)",
-        "Force picture-in-picture (default)",
-        "Force max refresh rate (default)",
-        "Strip tracking parameters (default)",
-        "Allow incognito screenshots (default)",
-        "Bookmark speed dial (default)",
-        "Fullscreen mode (default)",
-        "Keep toolbar visible (default)",
-        "AMOLED black theme (default)",
-        "Strip menu and settings bloat (default)",
-        "Userscripts (default)",
-        "Scroll with volume keys (default)",
-        "External download manager (default)"
+        "Custom New Tab Wallpaper (default)",
+        "Custom Brave Theme (default)",
+        "Disable Unused Services (default)",
+        "External Download Manager (default)",
+        "Force Refresh Rate (default)",
+        "Remove Extra Interface Languages (default)",
+        "Remove Unused XR Libraries (default)",
+        "Four-Column New Tab Tiles (default)",
+        "Remove Extra Language Packs (default)",
+        "Clean App Packaging (default)",
+        "Stop Background Sync (Universal) (default)",
+        "Remove Unused Screen Sizes (default)",
+        "Remove Extra Languages (Universal) (default)",
+        "Shrink PNG Images (default)",
+        "Disable Web Link Handling (default)",
+        "Disable Play Store updates (default)",
+        "Block Listed Hosts (Universal) (default)",
+        "Zero Tracking Libraries (default)",
+        "Disable Play Billing (default)",
+        "Go Fully Offline (default)",
+        "Strip Sensitive Permissions (Universal) (default)",
+        "Remove ads (default)",
+        "Lock Screen Brightness (default)",
+        "Force Screen Timeout (default)",
+        "Allow Screenshots (Universal) (default)",
+        "Block Tracking SDKs (default)",
+        "Report Play Store as installer (default)",
+        "Spoof signature (default)",
+        "Block Trackers (Universal) (default)",
+        "Trust User Certificates (Universal) (default)",
+        "Strip WebP Metadata (default)",
+        "Wake Locks Off (Universal) (default)"
       ],
       "failedPatches": [],
-      "originBuild": "2026.12.29-9",
-      "publishedAt": "2026-12-29T20:37:29Z"
+      "originBuild": "2026.12.30-2",
+      "publishedAt": "2026-12-30T06:19:16Z"
     },
     "youtube-module-beta-v21.51.370-armeabi-v7a.zip": {
       "name": "youtube",
