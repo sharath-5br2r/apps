@@ -1,15 +1,18 @@
 {
   "patches-version": "stable",
   "enable-module-update": true,
-  "MoonPlusReader-hxreborn": {
+  "Jiohotstar-Paresh-Experimental": {
+    "patches-source": "Paresh-Maheshwari/paresh-patches",
+    "patches-source-host": "gitlab",
+    "brand": "Paresh",
     "enabled": true,
-    "pkg-name": "com.flyersoft.moonreader",
-    "app-name": "Moon+ Reader",
-    "brand": "hxreborn",
-    "arch": "all",
-    "patches-source": "hxreborn/morphe-patches",
-    "apkmirror-dlurl": "https://www.apkmirror.com/apk/moon/moon-reader",
-    "uptodown-dlurl": "https://moon-reader.en.uptodown.com/android",
-    "apkpure-dlurl": "https://apkpure.com/moon-reader/com.flyersoft.moonreader"
+    "app-name": "JioHotstar",
+    "sub-variant": "Experimental",
+    "version": "latest",
+    "patcher-args": "-f --continue-on-error",
+    "skip-patch-app-check": true,
+    "pkg-name": "in.startv.hotstar",
+    "apkmirror-dlurl": "https://www.apkmirror.com/apk/jiostar-india-private-limited/jiohotstar-4/",
+    "apkmirror-example-url": "https://www.apkmirror.com/apk/jiostar-india-private-limited/jiohotstar-4/jiohotstar-26-08-03-2-release/"
   }
 }
