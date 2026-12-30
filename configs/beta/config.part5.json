@@ -1,33 +1,45 @@
 {
   "patches-version": "beta",
   "enable-module-update": true,
-  "YouTubeMusic-Morphe": {
+  "MoonPlusReader-hxreborn": {
     "enabled": true,
-    "pkg-name": "com.google.android.apps.youtube.music",
-    "app-name": "YouTube Music",
-    "patches-source": "MorpheApp/morphe-patches",
-    "brand": "Morphe",
+    "pkg-name": "com.flyersoft.moonreader",
+    "app-name": "Moon+ Reader",
+    "brand": "hxreborn",
+    "arch": "all",
+    "patches-source": "hxreborn/morphe-patches",
+    "apkmirror-dlurl": "https://www.apkmirror.com/apk/moon/moon-reader",
+    "uptodown-dlurl": "https://moon-reader.en.uptodown.com/android",
+    "apkpure-dlurl": "https://apkpure.com/moon-reader/com.flyersoft.moonreader"
+  },
+  "Twitter-Piko-MaterialYou": {
+    "enabled": true,
+    "pkg-name": "com.twitter.android",
+    "app-name": "Twitter",
+    "variant": "Material You",
+    "patches-source": "crimera/piko",
     "patches-version": "both",
     "build-mode": "both",
-    "patch-folder": "music",
-    "apkmirror-dlurl": "https://apkmirror.com/apk/google-inc/youtube-music",
-    "uptodown-dlurl": "https://youtube-music.en.uptodown.com/android",
-    "apkpure-dlurl": "https://apkpure.com/youtube-music/com.google.android.apps.youtube.music",
-    "apkcombo-dlurl": "https://apkcombo.com/youtube-music/com.google.android.apps.youtube.music"
+    "brand": "Piko",
+    "included-patches": "'Bring back twitter' 'Dynamic color'",
+    "apkmirror-dlurl": "https://www.apkmirror.com/apk/x-corp/twitter/",
+    "uptodown-dlurl": "https://twitter.en.uptodown.com/android",
+    "apkpure-dlurl": "https://apkpure.com/x-formerly-twitter/com.twitter.android"
   },
-  "YouTube-Morphe-Experimental": {
+  "X-Piko-MaterialYou-Experimental": {
     "enabled": true,
-    "pkg-name": "com.google.android.youtube",
-    "app-name": "YouTube",
-    "patches-source": "MorpheApp/morphe-patches",
-    "brand": "Morphe",
+    "pkg-name": "com.twitter.android",
+    "app-name": "X",
+    "patches-source": "crimera/piko",
+    "brand": "Piko",
+    "variant": "Material You",
     "sub-variant": "Experimental",
-    "build-mode": "both",
-    "version": "exp",
-    "included-patches": "'Theme'",
-    "uptodown-dlurl": "https://youtube.en.uptodown.com/android",
-    "apkmirror-dlurl": "https://apkmirror.com/apk/google-inc/youtube",
-    "apkpure-dlurl": "https://apkpure.com/youtube-app/com.google.android.youtube",
-    "apkcombo-dlurl": "https://apkcombo.com/youtube/com.google.android.youtube"
+    "version": "latest",
+    "skip-patch-app-check": true,
+    "included-patches": "'Dynamic Color'",
+    "patcher-args": "-f --continue-on-error",
+    "uptodown-dlurl": "https://twitter.en.uptodown.com/android",
+    "apkmirror-dlurl": "https://www.apkmirror.com/apk/x-corp/twitter/",
+    "apkpure-dlurl": "https://apkpure.com/x-formerly-twitter/com.twitter.android"
   }
 }
