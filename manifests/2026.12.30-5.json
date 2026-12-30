@@ -1,0 +1,146 @@
+{
+  "schema": 1,
+  "kind": "build",
+  "meta": {
+    "build": "2026.12.30-5",
+    "channel": "beta",
+    "publishedAt": "2026-12-30T12:43:34Z"
+  },
+  "files": {
+    "jiohotstar-experimental-v26.12.21.1-x86_64.apkm": {
+      "name": "jiohotstar-experimental",
+      "version": "26.12.21.1-x86_64.apkm",
+      "appKey": "jiohotstar",
+      "appName": "JioHotstar",
+      "arch": "x86_64",
+      "fileType": "APK",
+      "brandKey": "paresh",
+      "brandName": "Paresh",
+      "variant": null,
+      "subVariant": "Experimental",
+      "packageName": "in.startv.hotstar",
+      "cli": "MorpheApp/morphe-desktop",
+      "patches": "Paresh-Maheshwari/patches-1.20.1.mpp",
+      "patchesSource": "Paresh-Maheshwari/paresh-patches",
+      "engineBrand": null,
+      "patchBrand": null,
+      "densities": [],
+      "nativeLibraries": [
+        "x86_64"
+      ],
+      "minSdk": null,
+      "versionCode": null,
+      "patchSources": [
+        "Paresh-Maheshwari/patches-1.20.1.mpp"
+      ],
+      "changelogUrls": [
+        "https://gitlab.com/Paresh-Maheshwari/paresh-patches/-/releases/v1.20.1"
+      ],
+      "changelogs": [
+        "https://gitlab.com/Paresh-Maheshwari/paresh-patches/-/releases/v1.20.1"
+      ],
+      "appliedPatches": [
+        "Bypass signature check",
+        "Enable all codecs",
+        "Enable screen mirroring",
+        "Enable screenshots",
+        "Force HDR10",
+        "Premium unlock"
+      ],
+      "skippedPatches": [],
+      "failedPatches": [],
+      "originBuild": "2026.12.30-5",
+      "publishedAt": "2026-12-30T12:43:34Z"
+    },
+    "jiohotstar-experimental-v26.12.21.1-armeabi-v7a.apkm": {
+      "name": "jiohotstar-experimental",
+      "version": "26.12.21.1-armeabi-v7a.apkm",
+      "appKey": "jiohotstar",
+      "appName": "JioHotstar",
+      "arch": "v7a.apkm",
+      "fileType": "APK",
+      "brandKey": "paresh",
+      "brandName": "Paresh",
+      "variant": null,
+      "subVariant": "Experimental",
+      "packageName": "in.startv.hotstar",
+      "cli": "MorpheApp/morphe-desktop",
+      "patches": "Paresh-Maheshwari/patches-1.20.1.mpp",
+      "patchesSource": "Paresh-Maheshwari/paresh-patches",
+      "engineBrand": null,
+      "patchBrand": null,
+      "densities": [],
+      "nativeLibraries": [
+        "armeabi-v7a"
+      ],
+      "minSdk": null,
+      "versionCode": null,
+      "patchSources": [
+        "Paresh-Maheshwari/patches-1.20.1.mpp"
+      ],
+      "changelogUrls": [
+        "https://gitlab.com/Paresh-Maheshwari/paresh-patches/-/releases/v1.20.1"
+      ],
+      "changelogs": [
+        "https://gitlab.com/Paresh-Maheshwari/paresh-patches/-/releases/v1.20.1"
+      ],
+      "appliedPatches": [
+        "Bypass signature check",
+        "Enable all codecs",
+        "Enable screen mirroring",
+        "Enable screenshots",
+        "Force HDR10",
+        "Premium unlock"
+      ],
+      "skippedPatches": [],
+      "failedPatches": [],
+      "originBuild": "2026.12.30-5",
+      "publishedAt": "2026-12-30T12:43:34Z"
+    },
+    "jiohotstar-experimental-v26.12.21.1-arm64-v8a.apkm": {
+      "name": "jiohotstar-experimental",
+      "version": "26.12.21.1-arm64-v8a.apkm",
+      "appKey": "jiohotstar",
+      "appName": "JioHotstar",
+      "arch": "v8a.apkm",
+      "fileType": "APK",
+      "brandKey": "paresh",
+      "brandName": "Paresh",
+      "variant": null,
+      "subVariant": "Experimental",
+      "packageName": "in.startv.hotstar",
+      "cli": "MorpheApp/morphe-desktop",
+      "patches": "Paresh-Maheshwari/patches-1.20.1.mpp",
+      "patchesSource": "Paresh-Maheshwari/paresh-patches",
+      "engineBrand": null,
+      "patchBrand": null,
+      "densities": [],
+      "nativeLibraries": [
+        "arm64-v8a"
+      ],
+      "minSdk": null,
+      "versionCode": null,
+      "patchSources": [
+        "Paresh-Maheshwari/patches-1.20.1.mpp"
+      ],
+      "changelogUrls": [
+        "https://gitlab.com/Paresh-Maheshwari/paresh-patches/-/releases/v1.20.1"
+      ],
+      "changelogs": [
+        "https://gitlab.com/Paresh-Maheshwari/paresh-patches/-/releases/v1.20.1"
+      ],
+      "appliedPatches": [
+        "Bypass signature check",
+        "Enable all codecs",
+        "Enable screen mirroring",
+        "Enable screenshots",
+        "Force HDR10",
+        "Premium unlock"
+      ],
+      "skippedPatches": [],
+      "failedPatches": [],
+      "originBuild": "2026.12.30-5",
+      "publishedAt": "2026-12-30T12:43:34Z"
+    }
+  }
+}
