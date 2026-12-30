@@ -1,43 +1,15 @@
 {
   "patches-version": "beta",
   "enable-module-update": true,
-  "BraveBrowser-kveld9": {
+  "GooglePhotos-k4z3x0r": {
     "enabled": true,
-    "pkg-name": "com.brave.browser",
-    "app-name": "Brave Browser",
-    "brand": "kveld9",
-    "patches-source": "kveld9/kveld-morphe-patches",
-    "patches-source-host": "codeberg",
-    "apkmirror-dlurl": "https://www.apkmirror.com/apk/brave-software/brave-browser",
-    "uptodown-dlurl": "https://brave-software-brave.en.uptodown.com/android",
-    "apkpure-dlurl": "https://apkpure.com/brave-browser-private-ads-block/com.brave.browser",
-    "apkcombo-dlurl": "https://apkcombo.com/brave-browser/com.brave.browser",
-    "github-dlurl": "https://github.com/brave/brave-browser",
-    "github-regex": "arm64-v8a: BraveMonoarm64\\.apk | arm-v7a: BraveMonoarm\\.apk"
-  },
-  "GooglePhotos-DeVanced-Experimental": {
-    "enabled": true,
-    "app-name": "Google Photos",
-    "sub-variant": "Experimental",
-    "version": "latest",
-    "patcher-args": "-f --continue-on-error",
-    "skip-patch-app-check": true,
     "pkg-name": "com.google.android.apps.photos",
-    "patches-source": "RookieEnough/De-Vanced",
-    "brand": "DeVanced",
-    "apkmirror-dlurl": "https://apkmirror.com/apk/google-inc/photos"
-  },
-  "Twitter-Piko-NewX": {
-    "enabled": true,
-    "pkg-name": "com.twitter.android",
-    "app-name": "Twitter",
-    "brand": "Piko",
-    "variant": "NewX",
-    "version": "new",
-    "patches-source": "crimera/piko",
-    "patches-version": "both",
-    "apkmirror-dlurl": "https://www.apkmirror.com/apk/x-corp/twitter",
-    "uptodown-dlurl": "https://twitter.en.uptodown.com/android",
-    "apkpure-dlurl": "https://apkpure.com/x-formerly-twitter/com.twitter.android"
+    "app-name": "Google Photos",
+    "brand": "k4z3x0r",
+    "patches-source": "k4z3x0r/kazexor-patches",
+    "apkmirror-dlurl": "https://apkmirror.com/apk/google-inc/photos",
+    "uptodown-dlurl": "https://google-photos.en.uptodown.com/android",
+    "apkpure-dlurl": "https://apkpure.com/google-photos/com.google.android.apps.photos",
+    "apkcombo-dlurl": "https://apkcombo.com/google-photos/com.google.android.apps.photos"
   }
 }
