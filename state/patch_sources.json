@@ -207,8 +207,8 @@
     "stable_date": "2026-12-06T15:59:27Z"
   },
   "jasonwu1994/Gboard-patches": {
-    "beta": "v5.3.0-dev.2",
-    "beta_date": "2026-12-28T00:00:52Z",
+    "beta": "v5.4.0-dev.1",
+    "beta_date": "2026-12-30T01:54:34Z",
     "blocked": false,
     "host": "github",
     "repo": "jasonwu1994/Gboard-patches",
@@ -216,8 +216,8 @@
     "stable_date": "2026-12-28T20:57:15Z"
   },
   "k4z3x0r/kazexor-patches": {
-    "beta": "v1.166.0-dev.2",
-    "beta_date": "2026-12-28T07:42:00Z",
+    "beta": "v1.167.0-dev.1",
+    "beta_date": "2026-12-30T04:34:12Z",
     "blocked": false,
     "host": "github",
     "repo": "k4z3x0r/kazexor-patches",
@@ -243,8 +243,8 @@
     "stable_date": "2026-11-24T04:40:07Z"
   },
   "kveld9/kveld-morphe-patches": {
-    "beta": "v2.15.0-experimental.12",
-    "beta_date": "2026-12-29T04:07:44+01:00",
+    "beta": "v2.15.0-experimental.13",
+    "beta_date": "2026-12-30T03:03:02+01:00",
     "blocked": false,
     "host": "codeberg",
     "repo": "kveld9/kveld-morphe-patches",
