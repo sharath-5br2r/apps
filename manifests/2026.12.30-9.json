@@ -1,0 +1,129 @@
+{
+  "schema": 1,
+  "kind": "build",
+  "meta": {
+    "build": "2026.12.30-9",
+    "channel": "beta",
+    "publishedAt": "2026-12-30T22:17:55Z"
+  },
+  "files": {
+    "advanced-download-manager-experimental-v14.0.47-x86_64.apkm": {
+      "name": "advanced-download-manager-experimental",
+      "version": "14.0.47-x86_64.apkm",
+      "appKey": "advanceddownloadmanager",
+      "appName": "Advanced Download Manager",
+      "arch": "x86_64",
+      "fileType": "APK",
+      "brandKey": "hoomans",
+      "brandName": "Hoomans",
+      "variant": null,
+      "subVariant": "Experimental",
+      "packageName": "com.dv.adm",
+      "cli": "MorpheApp/morphe-desktop",
+      "patches": "arandomhooman/patches-1.56.2.mpp",
+      "patchesSource": "arandomhooman/hoomans-morphe-patches",
+      "engineBrand": null,
+      "patchBrand": null,
+      "densities": [],
+      "nativeLibraries": [],
+      "minSdk": null,
+      "versionCode": null,
+      "patchSources": [
+        "arandomhooman/patches-1.56.2.mpp"
+      ],
+      "changelogUrls": [
+        "https://github.com/arandomhooman/hoomans-morphe-patches/releases/tag/v1.56.2"
+      ],
+      "changelogs": [
+        "https://github.com/arandomhooman/hoomans-morphe-patches/releases/tag/v1.56.2"
+      ],
+      "appliedPatches": [
+        "Remove ads"
+      ],
+      "skippedPatches": [],
+      "failedPatches": [],
+      "originBuild": "2026.12.30-9",
+      "publishedAt": "2026-12-30T22:17:55Z"
+    },
+    "advanced-download-manager-experimental-v14.0.47-arm64-v8a.apkm": {
+      "name": "advanced-download-manager-experimental",
+      "version": "14.0.47-arm64-v8a.apkm",
+      "appKey": "advanceddownloadmanager",
+      "appName": "Advanced Download Manager",
+      "arch": "v8a.apkm",
+      "fileType": "APK",
+      "brandKey": "hoomans",
+      "brandName": "Hoomans",
+      "variant": null,
+      "subVariant": "Experimental",
+      "packageName": "com.dv.adm",
+      "cli": "MorpheApp/morphe-desktop",
+      "patches": "arandomhooman/patches-1.56.2.mpp",
+      "patchesSource": "arandomhooman/hoomans-morphe-patches",
+      "engineBrand": null,
+      "patchBrand": null,
+      "densities": [],
+      "nativeLibraries": [
+        "arm64-v8a"
+      ],
+      "minSdk": null,
+      "versionCode": null,
+      "patchSources": [
+        "arandomhooman/patches-1.56.2.mpp"
+      ],
+      "changelogUrls": [
+        "https://github.com/arandomhooman/hoomans-morphe-patches/releases/tag/v1.56.2"
+      ],
+      "changelogs": [
+        "https://github.com/arandomhooman/hoomans-morphe-patches/releases/tag/v1.56.2"
+      ],
+      "appliedPatches": [
+        "Remove ads"
+      ],
+      "skippedPatches": [],
+      "failedPatches": [],
+      "originBuild": "2026.12.30-9",
+      "publishedAt": "2026-12-30T22:17:55Z"
+    },
+    "advanced-download-manager-experimental-v14.0.47-armeabi-v7a.apkm": {
+      "name": "advanced-download-manager-experimental",
+      "version": "14.0.47-armeabi-v7a.apkm",
+      "appKey": "advanceddownloadmanager",
+      "appName": "Advanced Download Manager",
+      "arch": "v7a.apkm",
+      "fileType": "APK",
+      "brandKey": "hoomans",
+      "brandName": "Hoomans",
+      "variant": null,
+      "subVariant": "Experimental",
+      "packageName": "com.dv.adm",
+      "cli": "MorpheApp/morphe-desktop",
+      "patches": "arandomhooman/patches-1.56.2.mpp",
+      "patchesSource": "arandomhooman/hoomans-morphe-patches",
+      "engineBrand": null,
+      "patchBrand": null,
+      "densities": [],
+      "nativeLibraries": [
+        "armeabi-v7a"
+      ],
+      "minSdk": null,
+      "versionCode": null,
+      "patchSources": [
+        "arandomhooman/patches-1.56.2.mpp"
+      ],
+      "changelogUrls": [
+        "https://github.com/arandomhooman/hoomans-morphe-patches/releases/tag/v1.56.2"
+      ],
+      "changelogs": [
+        "https://github.com/arandomhooman/hoomans-morphe-patches/releases/tag/v1.56.2"
+      ],
+      "appliedPatches": [
+        "Remove ads"
+      ],
+      "skippedPatches": [],
+      "failedPatches": [],
+      "originBuild": "2026.12.30-9",
+      "publishedAt": "2026-12-30T22:17:55Z"
+    }
+  }
+}
