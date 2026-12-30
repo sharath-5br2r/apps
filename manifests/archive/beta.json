@@ -4,7 +4,7 @@
   "meta": {
     "build": "beta",
     "channel": "beta",
-    "publishedAt": "2026-12-30T12:44:40Z"
+    "publishedAt": "2026-12-30T20:13:51Z"
   },
   "files": {
     "youtube-amoled-experimental-module-beta-v21.51.370-arm64-v8a.zip": {
@@ -3302,7 +3302,7 @@
       "subVariant": null,
       "packageName": "com.brave.browser",
       "cli": "MorpheApp/morphe-desktop",
-      "patches": "kveld9/patches-2.15.0-experimental.14.mpp",
+      "patches": "kveld9/patches-2.15.0-experimental.15.mpp",
       "patchesSource": "kveld9/kveld-morphe-patches",
       "engineBrand": null,
       "patchBrand": null,
@@ -3313,7 +3313,7 @@
       "minSdk": null,
       "versionCode": null,
       "patchSources": [
-        "kveld9/patches-2.15.0-experimental.14.mpp"
+        "kveld9/patches-2.15.0-experimental.15.mpp"
       ],
       "changelogUrls": [],
       "changelogs": [],
@@ -3366,8 +3366,8 @@
         "Wake Locks Off (Universal) (default)"
       ],
       "failedPatches": [],
-      "originBuild": "2026.12.30-3",
-      "publishedAt": "2026-12-30T12:32:05Z"
+      "originBuild": "2026.12.30-7",
+      "publishedAt": "2026-12-30T20:06:03Z"
     },
     "youtube-module-beta-v21.51.370-armeabi-v7a.zip": {
       "name": "youtube",
@@ -7018,7 +7018,7 @@
       "subVariant": null,
       "packageName": "com.instagram.android",
       "cli": "MorpheApp/morphe-desktop",
-      "patches": "crimera/patches-3.13.0.mpp",
+      "patches": "crimera/patches-3.14.0-dev.2.mpp",
       "patchesSource": "crimera/piko",
       "engineBrand": null,
       "patchBrand": null,
@@ -7027,13 +7027,13 @@
       "minSdk": null,
       "versionCode": null,
       "patchSources": [
-        "crimera/patches-3.13.0.mpp"
+        "crimera/patches-3.14.0-dev.2.mpp"
       ],
       "changelogUrls": [
-        "https://github.com/crimera/piko/releases/tag/v3.13.0"
+        "https://github.com/crimera/piko/releases/tag/v3.14.0-dev.2"
       ],
       "changelogs": [
-        "https://github.com/crimera/piko/releases/tag/v3.13.0"
+        "https://github.com/crimera/piko/releases/tag/v3.14.0-dev.2"
       ],
       "appliedPatches": [
         "Add settings",
@@ -7113,8 +7113,8 @@
         "Clone (default)"
       ],
       "failedPatches": [],
-      "originBuild": "2026.12.29-3",
-      "publishedAt": "2026-12-29T06:58:02Z"
+      "originBuild": "2026.12.30-7",
+      "publishedAt": "2026-12-30T20:07:36Z"
     },
     "x-v12.19.1-release.0-x86_64.apk": {
       "name": "x",
@@ -9452,7 +9452,7 @@
       "subVariant": null,
       "packageName": "app.morphe.android.apps.photos",
       "cli": "MorpheApp/morphe-desktop",
-      "patches": "RookieEnough/patches-2.0.0.mpp",
+      "patches": "RookieEnough/patches-2.0.1-dev.1.mpp",
       "patchesSource": "RookieEnough/De-Vanced",
       "engineBrand": null,
       "patchBrand": null,
@@ -9461,16 +9461,15 @@
       "minSdk": null,
       "versionCode": null,
       "patchSources": [
-        "RookieEnough/patches-2.0.0.mpp"
+        "RookieEnough/patches-2.0.1-dev.1.mpp"
       ],
       "changelogUrls": [
-        "https://github.com/RookieEnough/De-Vanced/releases/tag/v2.0.0"
+        "https://github.com/RookieEnough/De-Vanced/releases/tag/v2.0.1-dev.1"
       ],
       "changelogs": [
-        "https://github.com/RookieEnough/De-Vanced/releases/tag/v2.0.0"
+        "https://github.com/RookieEnough/De-Vanced/releases/tag/v2.0.1-dev.1"
       ],
       "appliedPatches": [
-        "Fix selected account persistence",
         "Spoof features"
       ],
       "skippedPatches": [
@@ -9479,8 +9478,8 @@
         "MicroG support"
       ],
       "failedPatches": [],
-      "originBuild": "2026.12.29-3",
-      "publishedAt": "2026-12-29T07:24:45Z"
+      "originBuild": "2026.12.30-7",
+      "publishedAt": "2026-12-30T20:07:47Z"
     },
     "google-photos-module-beta-v8.2.1.1030128190-x86_64.zip": {
       "name": "google-photos",
@@ -9495,7 +9494,7 @@
       "subVariant": null,
       "packageName": "app.morphe.android.apps.photos",
       "cli": "MorpheApp/morphe-desktop",
-      "patches": "RookieEnough/patches-2.0.0.mpp",
+      "patches": "RookieEnough/patches-2.0.1-dev.1.mpp",
       "patchesSource": "RookieEnough/De-Vanced",
       "engineBrand": null,
       "patchBrand": null,
@@ -9504,16 +9503,15 @@
       "minSdk": null,
       "versionCode": null,
       "patchSources": [
-        "RookieEnough/patches-2.0.0.mpp"
+        "RookieEnough/patches-2.0.1-dev.1.mpp"
       ],
       "changelogUrls": [
-        "https://github.com/RookieEnough/De-Vanced/releases/tag/v2.0.0"
+        "https://github.com/RookieEnough/De-Vanced/releases/tag/v2.0.1-dev.1"
       ],
       "changelogs": [
-        "https://github.com/RookieEnough/De-Vanced/releases/tag/v2.0.0"
+        "https://github.com/RookieEnough/De-Vanced/releases/tag/v2.0.1-dev.1"
       ],
       "appliedPatches": [
-        "Fix selected account persistence",
         "Spoof features"
       ],
       "skippedPatches": [
@@ -9522,8 +9520,8 @@
         "MicroG support"
       ],
       "failedPatches": [],
-      "originBuild": "2026.12.29-3",
-      "publishedAt": "2026-12-29T07:24:45Z"
+      "originBuild": "2026.12.30-7",
+      "publishedAt": "2026-12-30T20:07:47Z"
     },
     "google-photos-module-beta-v8.2.1.1030128190-armeabi-v7a.zip": {
       "name": "google-photos",
@@ -12038,6 +12036,291 @@
       "failedPatches": [],
       "originBuild": "2026.12.29-3",
       "publishedAt": "2026-12-29T07:19:54Z"
+    },
+    "twitter-module-beta-v12.54.3-prod.01-arm64-v8a.zip": {
+      "name": "twitter",
+      "version": "12.54.3-prod.01",
+      "appKey": "twitter",
+      "appName": "Twitter",
+      "arch": "arm64-v8a",
+      "fileType": "Module",
+      "brandKey": "piko",
+      "brandName": "Piko",
+      "variant": null,
+      "subVariant": null,
+      "packageName": "com.twitter.android",
+      "cli": "MorpheApp/morphe-desktop",
+      "patches": "crimera/patches-3.14.0-dev.2.mpp",
+      "patchesSource": "crimera/piko",
+      "engineBrand": null,
+      "patchBrand": null,
+      "densities": [],
+      "nativeLibraries": [],
+      "minSdk": null,
+      "versionCode": null,
+      "patchSources": [
+        "crimera/patches-3.14.0-dev.2.mpp"
+      ],
+      "changelogUrls": [
+        "https://github.com/crimera/piko/releases/tag/v3.14.0-dev.2"
+      ],
+      "changelogs": [
+        "https://github.com/crimera/piko/releases/tag/v3.14.0-dev.2"
+      ],
+      "appliedPatches": [
+        "NewX: Client-side bookmark folders",
+        "NewX: Crash logs",
+        "NewX: Custom font",
+        "NewX: Custom sharing domain",
+        "NewX: Customize drawer items",
+        "NewX: Customize inline actions",
+        "NewX: Customize media menu items",
+        "NewX: Customize navigation bar",
+        "NewX: Customize post menu items",
+        "NewX: Customize profile tabs",
+        "NewX: Customize timeline tabs",
+        "NewX: Disable auto-return to Home",
+        "NewX: Disable automatic timeline refresh",
+        "NewX: Disable blur effects",
+        "NewX: Disable video player scrolling",
+        "NewX: Enable quality-of-life feature flags",
+        "NewX: Feature switch overrides",
+        "NewX: Filter For You by topic",
+        "NewX: Filter posts by keyword",
+        "NewX: Gallery profile Photos tab",
+        "NewX: Hide AI-generated posts",
+        "NewX: Hide Discover more",
+        "NewX: Hide Spaces bar",
+        "NewX: Hide Videos for you",
+        "NewX: Hide compose button",
+        "NewX: Hide new posts pill",
+        "NewX: Hide post author actions",
+        "NewX: Hide post reply bar",
+        "NewX: Hide posts by verified account type",
+        "NewX: Hide premium upsell",
+        "NewX: Hide profile Grok button",
+        "NewX: Hide timeline tabs bar",
+        "NewX: Hide who to follow",
+        "NewX: Inline download button",
+        "NewX: Native text selection menu",
+        "NewX: Open canonical URLs",
+        "NewX: Permanent share links",
+        "NewX: Redirect downloads to chosen folder",
+        "NewX: Remove ads",
+        "NewX: Remove share tracking parameters",
+        "NewX: Restore pinned home tab",
+        "NewX: Restore timeline position",
+        "NewX: Set default media tab",
+        "NewX: Set default profile post sorting",
+        "NewX: Set default reply sorting",
+        "NewX: Show poll results",
+        "NewX: Show sensitive media",
+        "NewX: Theme",
+        "NewX: Translator",
+        "NewX: Unlock color customization",
+        "NewX: Unlock downloads",
+        "Disable Play Store updates"
+      ],
+      "skippedPatches": [
+        "NewX: Restore Twitter branding (default)",
+        "NewX: Browse tweet object (default)",
+        "NewX: Clone (default)",
+        "NewX: Server error logging (default)",
+        "NewX: Hide post dividers (default)"
+      ],
+      "failedPatches": [],
+      "originBuild": "2026.12.30-7",
+      "publishedAt": "2026-12-30T20:09:57Z"
+    },
+    "twitter-module-beta-v12.54.3-prod.01-armeabi-v7a.zip": {
+      "name": "twitter",
+      "version": "12.54.3-prod.01",
+      "appKey": "twitter",
+      "appName": "Twitter",
+      "arch": "armeabi-v7a",
+      "fileType": "Module",
+      "brandKey": "piko",
+      "brandName": "Piko",
+      "variant": null,
+      "subVariant": null,
+      "packageName": "com.twitter.android",
+      "cli": "MorpheApp/morphe-desktop",
+      "patches": "crimera/patches-3.14.0-dev.2.mpp",
+      "patchesSource": "crimera/piko",
+      "engineBrand": null,
+      "patchBrand": null,
+      "densities": [],
+      "nativeLibraries": [],
+      "minSdk": null,
+      "versionCode": null,
+      "patchSources": [
+        "crimera/patches-3.14.0-dev.2.mpp"
+      ],
+      "changelogUrls": [
+        "https://github.com/crimera/piko/releases/tag/v3.14.0-dev.2"
+      ],
+      "changelogs": [
+        "https://github.com/crimera/piko/releases/tag/v3.14.0-dev.2"
+      ],
+      "appliedPatches": [
+        "NewX: Client-side bookmark folders",
+        "NewX: Crash logs",
+        "NewX: Custom font",
+        "NewX: Custom sharing domain",
+        "NewX: Customize drawer items",
+        "NewX: Customize inline actions",
+        "NewX: Customize media menu items",
+        "NewX: Customize navigation bar",
+        "NewX: Customize post menu items",
+        "NewX: Customize profile tabs",
+        "NewX: Customize timeline tabs",
+        "NewX: Disable auto-return to Home",
+        "NewX: Disable automatic timeline refresh",
+        "NewX: Disable blur effects",
+        "NewX: Disable video player scrolling",
+        "NewX: Enable quality-of-life feature flags",
+        "NewX: Feature switch overrides",
+        "NewX: Filter For You by topic",
+        "NewX: Filter posts by keyword",
+        "NewX: Gallery profile Photos tab",
+        "NewX: Hide AI-generated posts",
+        "NewX: Hide Discover more",
+        "NewX: Hide Spaces bar",
+        "NewX: Hide Videos for you",
+        "NewX: Hide compose button",
+        "NewX: Hide new posts pill",
+        "NewX: Hide post author actions",
+        "NewX: Hide post reply bar",
+        "NewX: Hide posts by verified account type",
+        "NewX: Hide premium upsell",
+        "NewX: Hide profile Grok button",
+        "NewX: Hide timeline tabs bar",
+        "NewX: Hide who to follow",
+        "NewX: Inline download button",
+        "NewX: Native text selection menu",
+        "NewX: Open canonical URLs",
+        "NewX: Permanent share links",
+        "NewX: Redirect downloads to chosen folder",
+        "NewX: Remove ads",
+        "NewX: Remove share tracking parameters",
+        "NewX: Restore pinned home tab",
+        "NewX: Restore timeline position",
+        "NewX: Set default media tab",
+        "NewX: Set default profile post sorting",
+        "NewX: Set default reply sorting",
+        "NewX: Show poll results",
+        "NewX: Show sensitive media",
+        "NewX: Theme",
+        "NewX: Translator",
+        "NewX: Unlock color customization",
+        "NewX: Unlock downloads",
+        "Disable Play Store updates"
+      ],
+      "skippedPatches": [
+        "NewX: Restore Twitter branding (default)",
+        "NewX: Browse tweet object (default)",
+        "NewX: Clone (default)",
+        "NewX: Server error logging (default)",
+        "NewX: Hide post dividers (default)"
+      ],
+      "failedPatches": [],
+      "originBuild": "2026.12.30-7",
+      "publishedAt": "2026-12-30T20:09:57Z"
+    },
+    "twitter-material-you-module-beta-v12.54.3-prod.01-arm64-v8a.zip": {
+      "name": "twitter-material-you",
+      "version": "12.54.3-prod.01",
+      "appKey": "twitter",
+      "appName": "Twitter",
+      "arch": "arm64-v8a",
+      "fileType": "Module",
+      "brandKey": "piko",
+      "brandName": "Piko",
+      "variant": "Material You",
+      "subVariant": null,
+      "packageName": "com.twitter.android",
+      "cli": "MorpheApp/morphe-desktop",
+      "patches": "crimera/patches-3.14.0-dev.2.mpp",
+      "patchesSource": "crimera/piko",
+      "engineBrand": null,
+      "patchBrand": null,
+      "densities": [],
+      "nativeLibraries": [],
+      "minSdk": null,
+      "versionCode": null,
+      "patchSources": [
+        "crimera/patches-3.14.0-dev.2.mpp"
+      ],
+      "changelogUrls": [
+        "https://github.com/crimera/piko/releases/tag/v3.14.0-dev.2"
+      ],
+      "changelogs": [
+        "https://github.com/crimera/piko/releases/tag/v3.14.0-dev.2"
+      ],
+      "appliedPatches": [
+        "NewX: Client-side bookmark folders",
+        "NewX: Crash logs",
+        "NewX: Custom font",
+        "NewX: Custom sharing domain",
+        "NewX: Customize drawer items",
+        "NewX: Customize inline actions",
+        "NewX: Customize media menu items",
+        "NewX: Customize navigation bar",
+        "NewX: Customize post menu items",
+        "NewX: Customize profile tabs",
+        "NewX: Customize timeline tabs",
+        "NewX: Disable auto-return to Home",
+        "NewX: Disable automatic timeline refresh",
+        "NewX: Disable blur effects",
+        "NewX: Disable video player scrolling",
+        "NewX: Enable quality-of-life feature flags",
+        "NewX: Feature switch overrides",
+        "NewX: Filter For You by topic",
+        "NewX: Filter posts by keyword",
+        "NewX: Gallery profile Photos tab",
+        "NewX: Hide AI-generated posts",
+        "NewX: Hide Discover more",
+        "NewX: Hide Spaces bar",
+        "NewX: Hide Videos for you",
+        "NewX: Hide compose button",
+        "NewX: Hide new posts pill",
+        "NewX: Hide post author actions",
+        "NewX: Hide post reply bar",
+        "NewX: Hide posts by verified account type",
+        "NewX: Hide premium upsell",
+        "NewX: Hide profile Grok button",
+        "NewX: Hide timeline tabs bar",
+        "NewX: Hide who to follow",
+        "NewX: Inline download button",
+        "NewX: Native text selection menu",
+        "NewX: Open canonical URLs",
+        "NewX: Permanent share links",
+        "NewX: Redirect downloads to chosen folder",
+        "NewX: Remove ads",
+        "NewX: Remove share tracking parameters",
+        "NewX: Restore pinned home tab",
+        "NewX: Restore timeline position",
+        "NewX: Set default media tab",
+        "NewX: Set default profile post sorting",
+        "NewX: Set default reply sorting",
+        "NewX: Show poll results",
+        "NewX: Show sensitive media",
+        "NewX: Theme",
+        "NewX: Translator",
+        "NewX: Unlock color customization",
+        "NewX: Unlock downloads",
+        "Disable Play Store updates"
+      ],
+      "skippedPatches": [
+        "NewX: Restore Twitter branding (default)",
+        "NewX: Browse tweet object (default)",
+        "NewX: Clone (default)",
+        "NewX: Server error logging (default)",
+        "NewX: Hide post dividers (default)"
+      ],
+      "failedPatches": [],
+      "originBuild": "2026.12.30-7",
+      "publishedAt": "2026-12-30T20:09:48Z"
     }
   }
 }
