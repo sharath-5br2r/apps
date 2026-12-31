@@ -1,59 +1,26 @@
 {
   "patches-version": "stable",
   "enable-module-update": true,
-  "GooglePhotos-k4z3x0r": {
+  "GooglePhotos-DeVanced": {
     "enabled": true,
     "pkg-name": "com.google.android.apps.photos",
     "app-name": "Google Photos",
-    "brand": "k4z3x0r",
-    "patches-source": "k4z3x0r/kazexor-patches",
-    "apkmirror-dlurl": "https://apkmirror.com/apk/google-inc/photos",
-    "uptodown-dlurl": "https://google-photos.en.uptodown.com/android",
-    "apkpure-dlurl": "https://apkpure.com/google-photos/com.google.android.apps.photos",
-    "apkcombo-dlurl": "https://apkcombo.com/google-photos/com.google.android.apps.photos"
+    "brand": "DeVanced",
+    "build-mode": "both",
+    "patches-version": "both",
+    "patches-source": "RookieEnough/De-Vanced",
+    "apkmirror-dlurl": "https://apkmirror.com/apk/google-inc/photos"
   },
-  "GooglePhotos-k4z3x0r-Clone": {
+  "GooglePhotos-DeVanced-Experimental": {
     "enabled": true,
-    "pkg-name": "com.google.android.apps.photos",
     "app-name": "Google Photos",
-    "brand": "k4z3x0r",
-    "variant": "Clone",
-    "patches-source": "k4z3x0r/kazexor-patches",
-    "included-patches": "'Install beside stock Photos (Clone)'",
-    "apkmirror-dlurl": "https://apkmirror.com/apk/google-inc/photos",
-    "uptodown-dlurl": "https://google-photos.en.uptodown.com/android",
-    "apkpure-dlurl": "https://apkpure.com/google-photos/com.google.android.apps.photos",
-    "apkcombo-dlurl": "https://apkcombo.com/google-photos/com.google.android.apps.photos"
-  },
-  "X-Piko-Experimental": {
-    "enabled": true,
-    "pkg-name": "com.twitter.android",
-    "app-name": "X",
-    "patches-source": "crimera/piko",
-    "brand": "Piko",
     "sub-variant": "Experimental",
     "version": "latest",
-    "skip-patch-app-check": true,
-    "excluded-patches": "'Dynamic Color'",
     "patcher-args": "-f --continue-on-error",
-    "uptodown-dlurl": "https://twitter.en.uptodown.com/android",
-    "apkmirror-dlurl": "https://www.apkmirror.com/apk/x-corp/twitter/",
-    "apkpure-dlurl": "https://apkpure.com/x-formerly-twitter/com.twitter.android"
-  },
-  "X-Piko-MaterialYou-Experimental": {
-    "enabled": true,
-    "pkg-name": "com.twitter.android",
-    "app-name": "X",
-    "patches-source": "crimera/piko",
-    "brand": "Piko",
-    "variant": "Material You",
-    "sub-variant": "Experimental",
-    "version": "latest",
     "skip-patch-app-check": true,
-    "included-patches": "'Dynamic Color'",
-    "patcher-args": "-f --continue-on-error",
-    "uptodown-dlurl": "https://twitter.en.uptodown.com/android",
-    "apkmirror-dlurl": "https://www.apkmirror.com/apk/x-corp/twitter/",
-    "apkpure-dlurl": "https://apkpure.com/x-formerly-twitter/com.twitter.android"
+    "pkg-name": "com.google.android.apps.photos",
+    "patches-source": "RookieEnough/De-Vanced",
+    "brand": "DeVanced",
+    "apkmirror-dlurl": "https://apkmirror.com/apk/google-inc/photos"
   }
 }

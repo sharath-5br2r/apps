@@ -1,15 +1,14 @@
 {
   "patches-version": "stable",
   "enable-module-update": true,
-  "GooglePhotos-k4z3x0r": {
+  "GooglePhotos-DeVanced": {
     "enabled": true,
     "pkg-name": "com.google.android.apps.photos",
     "app-name": "Google Photos",
-    "brand": "k4z3x0r",
-    "patches-source": "k4z3x0r/kazexor-patches",
-    "apkmirror-dlurl": "https://apkmirror.com/apk/google-inc/photos",
-    "uptodown-dlurl": "https://google-photos.en.uptodown.com/android",
-    "apkpure-dlurl": "https://apkpure.com/google-photos/com.google.android.apps.photos",
-    "apkcombo-dlurl": "https://apkcombo.com/google-photos/com.google.android.apps.photos"
+    "brand": "DeVanced",
+    "build-mode": "both",
+    "patches-version": "both",
+    "patches-source": "RookieEnough/De-Vanced",
+    "apkmirror-dlurl": "https://apkmirror.com/apk/google-inc/photos"
   }
 }
