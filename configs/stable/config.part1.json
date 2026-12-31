@@ -1,15 +1,18 @@
 {
   "patches-version": "stable",
   "enable-module-update": true,
-  "MoonPlusReader-hxreborn": {
+  "MicrosoftWord-Rushiranpise-Experimental": {
+    "patches-source": "rushiranpise/morphe-patches",
+    "brand": "rushiranpise",
     "enabled": true,
-    "pkg-name": "com.flyersoft.moonreader",
-    "app-name": "Moon+ Reader",
-    "brand": "hxreborn",
-    "arch": "all",
-    "patches-source": "hxreborn/morphe-patches",
-    "apkmirror-dlurl": "https://www.apkmirror.com/apk/moon/moon-reader",
-    "uptodown-dlurl": "https://moon-reader.en.uptodown.com/android",
-    "apkpure-dlurl": "https://apkpure.com/moon-reader/com.flyersoft.moonreader"
+    "app-name": "Microsoft Word",
+    "sub-variant": "Experimental",
+    "version": "latest",
+    "patcher-args": "-f --continue-on-error",
+    "skip-patch-app-check": true,
+    "arch": "arm64-v8a x86_64 armeabi-v7a",
+    "pkg-name": "com.microsoft.office.word",
+    "apkmirror-dlurl": "https://www.apkmirror.com/apk/microsoft-corporation/word/",
+    "uptodown-dlurl": "https://microsoft-word-preview.en.uptodown.com/android"
   }
 }
