@@ -1,18 +1,59 @@
 {
   "patches-version": "stable",
   "enable-module-update": true,
-  "MicrosoftWord-Rushiranpise-Experimental": {
-    "patches-source": "rushiranpise/morphe-patches",
-    "brand": "rushiranpise",
+  "GooglePhotos-k4z3x0r": {
     "enabled": true,
-    "app-name": "Microsoft Word",
+    "pkg-name": "com.google.android.apps.photos",
+    "app-name": "Google Photos",
+    "brand": "k4z3x0r",
+    "patches-source": "k4z3x0r/kazexor-patches",
+    "apkmirror-dlurl": "https://apkmirror.com/apk/google-inc/photos",
+    "uptodown-dlurl": "https://google-photos.en.uptodown.com/android",
+    "apkpure-dlurl": "https://apkpure.com/google-photos/com.google.android.apps.photos",
+    "apkcombo-dlurl": "https://apkcombo.com/google-photos/com.google.android.apps.photos"
+  },
+  "GooglePhotos-k4z3x0r-Clone": {
+    "enabled": true,
+    "pkg-name": "com.google.android.apps.photos",
+    "app-name": "Google Photos",
+    "brand": "k4z3x0r",
+    "variant": "Clone",
+    "patches-source": "k4z3x0r/kazexor-patches",
+    "included-patches": "'Install beside stock Photos (Clone)'",
+    "apkmirror-dlurl": "https://apkmirror.com/apk/google-inc/photos",
+    "uptodown-dlurl": "https://google-photos.en.uptodown.com/android",
+    "apkpure-dlurl": "https://apkpure.com/google-photos/com.google.android.apps.photos",
+    "apkcombo-dlurl": "https://apkcombo.com/google-photos/com.google.android.apps.photos"
+  },
+  "X-Piko-Experimental": {
+    "enabled": true,
+    "pkg-name": "com.twitter.android",
+    "app-name": "X",
+    "patches-source": "crimera/piko",
+    "brand": "Piko",
     "sub-variant": "Experimental",
     "version": "latest",
-    "patcher-args": "-f --continue-on-error",
     "skip-patch-app-check": true,
-    "arch": "arm64-v8a x86_64 armeabi-v7a",
-    "pkg-name": "com.microsoft.office.word",
-    "apkmirror-dlurl": "https://www.apkmirror.com/apk/microsoft-corporation/word/",
-    "uptodown-dlurl": "https://microsoft-word-preview.en.uptodown.com/android"
+    "excluded-patches": "'Dynamic Color'",
+    "patcher-args": "-f --continue-on-error",
+    "uptodown-dlurl": "https://twitter.en.uptodown.com/android",
+    "apkmirror-dlurl": "https://www.apkmirror.com/apk/x-corp/twitter/",
+    "apkpure-dlurl": "https://apkpure.com/x-formerly-twitter/com.twitter.android"
+  },
+  "X-Piko-MaterialYou-Experimental": {
+    "enabled": true,
+    "pkg-name": "com.twitter.android",
+    "app-name": "X",
+    "patches-source": "crimera/piko",
+    "brand": "Piko",
+    "variant": "Material You",
+    "sub-variant": "Experimental",
+    "version": "latest",
+    "skip-patch-app-check": true,
+    "included-patches": "'Dynamic Color'",
+    "patcher-args": "-f --continue-on-error",
+    "uptodown-dlurl": "https://twitter.en.uptodown.com/android",
+    "apkmirror-dlurl": "https://www.apkmirror.com/apk/x-corp/twitter/",
+    "apkpure-dlurl": "https://apkpure.com/x-formerly-twitter/com.twitter.android"
   }
 }
