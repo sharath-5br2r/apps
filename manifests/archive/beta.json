@@ -4,7 +4,7 @@
   "meta": {
     "build": "beta",
     "channel": "beta",
-    "publishedAt": "2026-12-30T22:30:55Z"
+    "publishedAt": "2026-12-31T06:23:08Z"
   },
   "files": {
     "youtube-amoled-experimental-module-beta-v21.51.370-arm64-v8a.zip": {
@@ -2472,7 +2472,7 @@
       "subVariant": null,
       "packageName": "com.google.android.inputmethod.latin",
       "cli": "MorpheApp/morphe-desktop",
-      "patches": "jasonwu1994/patches-5.4.0-dev.1.mpp",
+      "patches": "jasonwu1994/patches-5.4.0-dev.3.mpp",
       "patchesSource": "jasonwu1994/Gboard-patches",
       "engineBrand": null,
       "patchBrand": null,
@@ -2481,13 +2481,13 @@
       "minSdk": null,
       "versionCode": null,
       "patchSources": [
-        "jasonwu1994/patches-5.4.0-dev.1.mpp"
+        "jasonwu1994/patches-5.4.0-dev.3.mpp"
       ],
       "changelogUrls": [
-        "https://github.com/jasonwu1994/Gboard-patches/releases/tag/v5.4.0-dev.1"
+        "https://github.com/jasonwu1994/Gboard-patches/releases/tag/v5.4.0-dev.3"
       ],
       "changelogs": [
-        "https://github.com/jasonwu1994/Gboard-patches/releases/tag/v5.4.0-dev.1"
+        "https://github.com/jasonwu1994/Gboard-patches/releases/tag/v5.4.0-dev.3"
       ],
       "appliedPatches": [
         "Backup & Restore",
@@ -2515,8 +2515,8 @@
         "Package Rename"
       ],
       "failedPatches": [],
-      "originBuild": "2026.12.30-2",
-      "publishedAt": "2026-12-30T06:27:09Z"
+      "originBuild": "2026.12.31-2",
+      "publishedAt": "2026-12-31T06:21:33Z"
     },
     "gboard-module-beta-v18.8.3.1022711984-beta-x86_64-x86_64.zip": {
       "name": "gboard",
@@ -2531,7 +2531,7 @@
       "subVariant": null,
       "packageName": "com.google.android.inputmethod.latin",
       "cli": "MorpheApp/morphe-desktop",
-      "patches": "jasonwu1994/patches-5.4.0-dev.1.mpp",
+      "patches": "jasonwu1994/patches-5.4.0-dev.3.mpp",
       "patchesSource": "jasonwu1994/Gboard-patches",
       "engineBrand": null,
       "patchBrand": null,
@@ -2540,13 +2540,13 @@
       "minSdk": null,
       "versionCode": null,
       "patchSources": [
-        "jasonwu1994/patches-5.4.0-dev.1.mpp"
+        "jasonwu1994/patches-5.4.0-dev.3.mpp"
       ],
       "changelogUrls": [
-        "https://github.com/jasonwu1994/Gboard-patches/releases/tag/v5.4.0-dev.1"
+        "https://github.com/jasonwu1994/Gboard-patches/releases/tag/v5.4.0-dev.3"
       ],
       "changelogs": [
-        "https://github.com/jasonwu1994/Gboard-patches/releases/tag/v5.4.0-dev.1"
+        "https://github.com/jasonwu1994/Gboard-patches/releases/tag/v5.4.0-dev.3"
       ],
       "appliedPatches": [
         "Backup & Restore",
@@ -2574,8 +2574,8 @@
         "Package Rename"
       ],
       "failedPatches": [],
-      "originBuild": "2026.12.30-2",
-      "publishedAt": "2026-12-30T06:27:09Z"
+      "originBuild": "2026.12.31-2",
+      "publishedAt": "2026-12-31T06:21:33Z"
     },
     "gboard-module-beta-v18.8.3.1022711984-beta-arm64-v8a-arm64-v8a.zip": {
       "name": "gboard",
@@ -2590,7 +2590,7 @@
       "subVariant": null,
       "packageName": "com.google.android.inputmethod.latin",
       "cli": "MorpheApp/morphe-desktop",
-      "patches": "jasonwu1994/patches-5.4.0-dev.1.mpp",
+      "patches": "jasonwu1994/patches-5.4.0-dev.3.mpp",
       "patchesSource": "jasonwu1994/Gboard-patches",
       "engineBrand": null,
       "patchBrand": null,
@@ -2599,13 +2599,13 @@
       "minSdk": null,
       "versionCode": null,
       "patchSources": [
-        "jasonwu1994/patches-5.4.0-dev.1.mpp"
+        "jasonwu1994/patches-5.4.0-dev.3.mpp"
       ],
       "changelogUrls": [
-        "https://github.com/jasonwu1994/Gboard-patches/releases/tag/v5.4.0-dev.1"
+        "https://github.com/jasonwu1994/Gboard-patches/releases/tag/v5.4.0-dev.3"
       ],
       "changelogs": [
-        "https://github.com/jasonwu1994/Gboard-patches/releases/tag/v5.4.0-dev.1"
+        "https://github.com/jasonwu1994/Gboard-patches/releases/tag/v5.4.0-dev.3"
       ],
       "appliedPatches": [
         "Backup & Restore",
@@ -2633,8 +2633,8 @@
         "Package Rename"
       ],
       "failedPatches": [],
-      "originBuild": "2026.12.30-2",
-      "publishedAt": "2026-12-30T06:27:09Z"
+      "originBuild": "2026.12.31-2",
+      "publishedAt": "2026-12-31T06:21:33Z"
     },
     "gboard-module-beta-v18.8.3.1022711984-beta-armeabi-v7a-armeabi-v7a.zip": {
       "name": "gboard",
@@ -2649,7 +2649,7 @@
       "subVariant": null,
       "packageName": "com.google.android.inputmethod.latin",
       "cli": "MorpheApp/morphe-desktop",
-      "patches": "jasonwu1994/patches-5.4.0-dev.1.mpp",
+      "patches": "jasonwu1994/patches-5.4.0-dev.3.mpp",
       "patchesSource": "jasonwu1994/Gboard-patches",
       "engineBrand": null,
       "patchBrand": null,
@@ -2658,13 +2658,13 @@
       "minSdk": null,
       "versionCode": null,
       "patchSources": [
-        "jasonwu1994/patches-5.4.0-dev.1.mpp"
+        "jasonwu1994/patches-5.4.0-dev.3.mpp"
       ],
       "changelogUrls": [
-        "https://github.com/jasonwu1994/Gboard-patches/releases/tag/v5.4.0-dev.1"
+        "https://github.com/jasonwu1994/Gboard-patches/releases/tag/v5.4.0-dev.3"
       ],
       "changelogs": [
-        "https://github.com/jasonwu1994/Gboard-patches/releases/tag/v5.4.0-dev.1"
+        "https://github.com/jasonwu1994/Gboard-patches/releases/tag/v5.4.0-dev.3"
       ],
       "appliedPatches": [
         "Backup & Restore",
@@ -2692,8 +2692,8 @@
         "Package Rename"
       ],
       "failedPatches": [],
-      "originBuild": "2026.12.30-2",
-      "publishedAt": "2026-12-30T06:27:09Z"
+      "originBuild": "2026.12.31-2",
+      "publishedAt": "2026-12-31T06:21:33Z"
     },
     "youtube-amoled-module-beta-v21.51.370-x86_64.zip": {
       "name": "youtube-amoled",
