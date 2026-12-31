@@ -1,15 +1,16 @@
 {
   "patches-version": "stable",
   "enable-module-update": true,
-  "Gmail-bearinmindcat": {
+  "ProtonVPN-hxreborn": {
     "enabled": true,
-    "pkg-name": "com.google.android.gm",
-    "app-name": "Gmail",
-    "brand": "bearinmindcat",
-    "arch": "all",
-    "patches-source": "bearinmindcat/morphe-patches",
-    "apkmirror-dlurl": "https://www.apkmirror.com/apk/google-inc/gmail",
-    "uptodown-dlurl": "https://gmail.en.uptodown.com/android",
-    "apkpure-dlurl": "https://apkpure.com/gmail/com.google.android.gm"
+    "pkg-name": "ch.protonvpn.android",
+    "app-name": "Proton VPN",
+    "patches-source": "hxreborn/morphe-patches",
+    "brand": "hxreborn",
+    "prefer-dl-mode": "bundle",
+    "dpi": "120-640dpi",
+    "apkmirror-dlurl": "https://www.apkmirror.com/apk/proton-technologies-ag/protonvpn-secure-and-free-vpn",
+    "uptodown-dlurl": "https://protonvpn.en.uptodown.com/android",
+    "apkcombo-dlurl": "https://apkcombo.com/proton-vpn/ch.protonvpn.android"
   }
 }

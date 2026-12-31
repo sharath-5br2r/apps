@@ -1,83 +1,43 @@
 {
   "patches-version": "stable",
   "enable-module-update": true,
-  "AdvancedDownloadManager-Hooman-Experimental": {
-    "patches-source": "arandomhooman/hoomans-morphe-patches",
-    "brand": "hooman",
+  "MoonPlusReader-hxreborn": {
     "enabled": true,
-    "app-name": "Advanced Download Manager",
-    "sub-variant": "Experimental",
-    "version": "latest",
-    "patcher-args": "-f --continue-on-error",
-    "skip-patch-app-check": true,
-    "pkg-name": "com.dv.adm",
-    "uptodown-dlurl": "https://advanced-download-manager.en.uptodown.com/android",
-    "apkmirror-dlurl": "https://www.apkmirror.com/apk/admtorrent/advanced-download-manager/"
-  },
-  "Gmail-bearinmindcat": {
-    "enabled": true,
-    "pkg-name": "com.google.android.gm",
-    "app-name": "Gmail",
-    "brand": "bearinmindcat",
+    "pkg-name": "com.flyersoft.moonreader",
+    "app-name": "Moon+ Reader",
+    "brand": "hxreborn",
     "arch": "all",
-    "patches-source": "bearinmindcat/morphe-patches",
-    "apkmirror-dlurl": "https://www.apkmirror.com/apk/google-inc/gmail",
-    "uptodown-dlurl": "https://gmail.en.uptodown.com/android",
-    "apkpure-dlurl": "https://apkpure.com/gmail/com.google.android.gm"
+    "patches-source": "hxreborn/morphe-patches",
+    "apkmirror-dlurl": "https://www.apkmirror.com/apk/moon/moon-reader",
+    "uptodown-dlurl": "https://moon-reader.en.uptodown.com/android",
+    "apkpure-dlurl": "https://apkpure.com/moon-reader/com.flyersoft.moonreader"
   },
-  "GoogleMaps-bearinmindcat": {
+  "ProtonVPN-hxreborn": {
     "enabled": true,
-    "pkg-name": "com.google.android.apps.maps",
-    "app-name": "Google Maps",
-    "brand": "bearinmindcat",
-    "patches-source": "bearinmindcat/morphe-patches",
-    "build-mode": "both",
-    "included-patches": "'Add microG-RE support'",
-    "excluded-patches": "'Change app name' 'Change package name'",
-    "apkmirror-dlurl": "https://www.apkmirror.com/apk/google-inc/maps",
-    "uptodown-dlurl": "https://google-maps.en.uptodown.com/android/download",
-    "apkpure-dlurl": "https://apkpure.com/google-maps-app/com.google.android.apps.maps",
-    "apkcombo-dlurl": "https://apkcombo.com/google-maps/com.google.android.apps.maps"
+    "pkg-name": "ch.protonvpn.android",
+    "app-name": "Proton VPN",
+    "patches-source": "hxreborn/morphe-patches",
+    "brand": "hxreborn",
+    "prefer-dl-mode": "bundle",
+    "dpi": "120-640dpi",
+    "apkmirror-dlurl": "https://www.apkmirror.com/apk/proton-technologies-ag/protonvpn-secure-and-free-vpn",
+    "uptodown-dlurl": "https://protonvpn.en.uptodown.com/android",
+    "apkcombo-dlurl": "https://apkcombo.com/proton-vpn/ch.protonvpn.android"
   },
-  "GoogleMaps-bearinmindcat-UnGoogled": {
+  "ProtonVPN-hxreborn-Experimental": {
     "enabled": true,
-    "pkg-name": "com.google.android.apps.maps",
-    "app-name": "Google Maps",
-    "brand": "bearinmindcat",
-    "variant": "UnGoogled",
-    "patches-source": "bearinmindcat/morphe-patches",
-    "apkmirror-dlurl": "https://www.apkmirror.com/apk/google-inc/maps",
-    "uptodown-dlurl": "https://google-maps.en.uptodown.com/android/download",
-    "apkpure-dlurl": "https://apkpure.com/google-maps-app/com.google.android.apps.maps",
-    "apkcombo-dlurl": "https://apkcombo.com/google-maps/com.google.android.apps.maps"
-  },
-  "GoogleMaps-bearinmindcat-UnGoogled-MicroG": {
-    "enabled": true,
-    "pkg-name": "com.google.android.apps.maps",
-    "app-name": "Google Maps",
-    "brand": "bearinmindcat",
-    "variant": "UnGoogled",
-    "sub-variant": "MicroG",
-    "patches-source": "bearinmindcat/morphe-patches",
-    "included-patches": "'Add microG-RE support'",
-    "apkmirror-dlurl": "https://www.apkmirror.com/apk/google-inc/maps",
-    "uptodown-dlurl": "https://google-maps.en.uptodown.com/android/download",
-    "apkpure-dlurl": "https://apkpure.com/google-maps-app/com.google.android.apps.maps",
-    "apkcombo-dlurl": "https://apkcombo.com/google-maps/com.google.android.apps.maps"
-  },
-  "GoogleMaps-bearinmindcat-Experimental": {
-    "patches-source": "bearinmindcat/morphe-patches",
-    "brand": "bearinmindcat",
-    "enabled": true,
-    "app-name": "Google Maps",
+    "pkg-name": "ch.protonvpn.android",
+    "app-name": "Proton VPN",
+    "patches-source": "hxreborn/morphe-patches",
+    "brand": "hxreborn",
     "sub-variant": "Experimental",
     "version": "latest",
-    "patcher-args": "-f --continue-on-error",
     "skip-patch-app-check": true,
-    "pkg-name": "com.google.android.apps.maps",
-    "apkmirror-dlurl": "https://www.apkmirror.com/apk/google-inc/maps",
-    "uptodown-dlurl": "https://google-maps.en.uptodown.com/android/download",
-    "apkpure-dlurl": "https://apkpure.com/google-maps-app/com.google.android.apps.maps",
-    "apkcombo-dlurl": "https://apkcombo.com/google-maps/com.google.android.apps.maps"
+    "patcher-args": "-f --continue-on-error",
+    "prefer-dl-mode": "bundle",
+    "dpi": "120-640dpi",
+    "apkmirror-dlurl": "https://www.apkmirror.com/apk/proton-technologies-ag/protonvpn-secure-and-free-vpn",
+    "uptodown-dlurl": "https://protonvpn.en.uptodown.com/android",
+    "apkcombo-dlurl": "https://apkcombo.com/proton-vpn/ch.protonvpn.android"
   }
 }

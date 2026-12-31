@@ -189,13 +189,13 @@
     "stable_date": "2026-10-04T18:45:44Z"
   },
   "hxreborn/morphe-patches": {
-    "beta": "v1.118.1-dev.2",
-    "beta_date": "2026-12-30T18:18:31Z",
+    "beta": "v1.118.1-dev.3",
+    "beta_date": "2026-12-30T23:27:05Z",
     "blocked": false,
     "host": "github",
     "repo": "hxreborn/morphe-patches",
-    "stable": "v1.118.0",
-    "stable_date": "2026-12-30T16:04:38Z"
+    "stable": "v1.118.1",
+    "stable_date": "2026-12-31T00:07:07Z"
   },
   "instafel/pc-rel": {
     "beta": "",
