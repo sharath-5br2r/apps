@@ -1,0 +1,14 @@
+{
+  "patches-version": "stable",
+  "enable-module-update": true,
+  "GooglePhotos-DeVanced": {
+    "enabled": true,
+    "pkg-name": "com.google.android.apps.photos",
+    "app-name": "Google Photos",
+    "brand": "DeVanced",
+    "build-mode": "both",
+    "patches-version": "both",
+    "patches-source": "RookieEnough/De-Vanced",
+    "apkmirror-dlurl": "https://apkmirror.com/apk/google-inc/photos"
+  }
+}
