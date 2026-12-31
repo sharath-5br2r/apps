@@ -207,8 +207,8 @@
     "stable_date": "2026-12-06T15:59:27Z"
   },
   "jasonwu1994/Gboard-patches": {
-    "beta": "v5.4.0-dev.1",
-    "beta_date": "2026-12-30T01:54:34Z",
+    "beta": "v5.4.0-dev.3",
+    "beta_date": "2026-12-31T05:18:30Z",
     "blocked": false,
     "host": "github",
     "repo": "jasonwu1994/Gboard-patches",
@@ -243,8 +243,8 @@
     "stable_date": "2026-11-24T04:40:07Z"
   },
   "kveld9/kveld-morphe-patches": {
-    "beta": "v2.15.0-experimental.15",
-    "beta_date": "2026-12-30T20:13:49+01:00",
+    "beta": "v2.15.0-experimental.16",
+    "beta_date": "2026-12-31T02:06:32+01:00",
     "blocked": false,
     "host": "codeberg",
     "repo": "kveld9/kveld-morphe-patches",
