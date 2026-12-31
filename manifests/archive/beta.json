@@ -4,7 +4,7 @@
   "meta": {
     "build": "beta",
     "channel": "beta",
-    "publishedAt": "2026-12-31T06:23:08Z"
+    "publishedAt": "2026-12-31T13:04:06Z"
   },
   "files": {
     "youtube-amoled-experimental-module-beta-v21.51.370-arm64-v8a.zip": {
@@ -20,7 +20,7 @@
       "subVariant": "Experimental",
       "packageName": "app.morphe.android.youtube",
       "cli": "MorpheApp/morphe-desktop",
-      "patches": "MorpheApp/patches-2.9.0-dev.7.mpp",
+      "patches": "MorpheApp/patches-2.9.0-dev.8.mpp",
       "patchesSource": "MorpheApp/morphe-patches",
       "engineBrand": null,
       "patchBrand": null,
@@ -29,13 +29,13 @@
       "minSdk": null,
       "versionCode": null,
       "patchSources": [
-        "MorpheApp/patches-2.9.0-dev.7.mpp"
+        "MorpheApp/patches-2.9.0-dev.8.mpp"
       ],
       "changelogUrls": [
-        "https://github.com/MorpheApp/morphe-patches/releases/tag/v2.9.0-dev.7"
+        "https://github.com/MorpheApp/morphe-patches/releases/tag/v2.9.0-dev.8"
       ],
       "changelogs": [
-        "https://github.com/MorpheApp/morphe-patches/releases/tag/v2.9.0-dev.7"
+        "https://github.com/MorpheApp/morphe-patches/releases/tag/v2.9.0-dev.8"
       ],
       "appliedPatches": [
         "AI channel filter",
@@ -202,8 +202,8 @@
         "Network proxy (default)"
       ],
       "failedPatches": [],
-      "originBuild": "2026.12.30-3",
-      "publishedAt": "2026-12-30T12:32:05Z"
+      "originBuild": "2026.12.31-3",
+      "publishedAt": "2026-12-31T12:58:28Z"
     },
     "youtube-amoled-experimental-module-beta-v21.51.370-armeabi-v7a.zip": {
       "name": "youtube-amoled-experimental",
@@ -218,7 +218,7 @@
       "subVariant": "Experimental",
       "packageName": "app.morphe.android.youtube",
       "cli": "MorpheApp/morphe-desktop",
-      "patches": "MorpheApp/patches-2.9.0-dev.7.mpp",
+      "patches": "MorpheApp/patches-2.9.0-dev.8.mpp",
       "patchesSource": "MorpheApp/morphe-patches",
       "engineBrand": null,
       "patchBrand": null,
@@ -227,13 +227,13 @@
       "minSdk": null,
       "versionCode": null,
       "patchSources": [
-        "MorpheApp/patches-2.9.0-dev.7.mpp"
+        "MorpheApp/patches-2.9.0-dev.8.mpp"
       ],
       "changelogUrls": [
-        "https://github.com/MorpheApp/morphe-patches/releases/tag/v2.9.0-dev.7"
+        "https://github.com/MorpheApp/morphe-patches/releases/tag/v2.9.0-dev.8"
       ],
       "changelogs": [
-        "https://github.com/MorpheApp/morphe-patches/releases/tag/v2.9.0-dev.7"
+        "https://github.com/MorpheApp/morphe-patches/releases/tag/v2.9.0-dev.8"
       ],
       "appliedPatches": [
         "AI channel filter",
@@ -400,8 +400,8 @@
         "Network proxy (default)"
       ],
       "failedPatches": [],
-      "originBuild": "2026.12.30-3",
-      "publishedAt": "2026-12-30T12:32:05Z"
+      "originBuild": "2026.12.31-3",
+      "publishedAt": "2026-12-31T12:58:28Z"
     },
     "youtube-amoled-experimental-module-beta-v21.51.370-x86_64.zip": {
       "name": "youtube-amoled-experimental",
@@ -416,7 +416,7 @@
       "subVariant": "Experimental",
       "packageName": "app.morphe.android.youtube",
       "cli": "MorpheApp/morphe-desktop",
-      "patches": "MorpheApp/patches-2.9.0-dev.7.mpp",
+      "patches": "MorpheApp/patches-2.9.0-dev.8.mpp",
       "patchesSource": "MorpheApp/morphe-patches",
       "engineBrand": null,
       "patchBrand": null,
@@ -425,13 +425,13 @@
       "minSdk": null,
       "versionCode": null,
       "patchSources": [
-        "MorpheApp/patches-2.9.0-dev.7.mpp"
+        "MorpheApp/patches-2.9.0-dev.8.mpp"
       ],
       "changelogUrls": [
-        "https://github.com/MorpheApp/morphe-patches/releases/tag/v2.9.0-dev.7"
+        "https://github.com/MorpheApp/morphe-patches/releases/tag/v2.9.0-dev.8"
       ],
       "changelogs": [
-        "https://github.com/MorpheApp/morphe-patches/releases/tag/v2.9.0-dev.7"
+        "https://github.com/MorpheApp/morphe-patches/releases/tag/v2.9.0-dev.8"
       ],
       "appliedPatches": [
         "AI channel filter",
@@ -598,8 +598,8 @@
         "Network proxy (default)"
       ],
       "failedPatches": [],
-      "originBuild": "2026.12.30-3",
-      "publishedAt": "2026-12-30T12:32:05Z"
+      "originBuild": "2026.12.31-3",
+      "publishedAt": "2026-12-31T12:58:28Z"
     },
     "youtube-music-experimental-module-beta-v9.51.51-armeabi-v7a.zip": {
       "name": "youtube-music-experimental",
@@ -740,7 +740,7 @@
       "subVariant": "Experimental",
       "packageName": "app.morphe.android.apps.youtube.music",
       "cli": "MorpheApp/morphe-desktop",
-      "patches": "MorpheApp/patches-2.9.0-dev.7.mpp",
+      "patches": "MorpheApp/patches-2.9.0-dev.8.mpp",
       "patchesSource": "MorpheApp/morphe-patches",
       "engineBrand": null,
       "patchBrand": null,
@@ -749,13 +749,13 @@
       "minSdk": null,
       "versionCode": null,
       "patchSources": [
-        "MorpheApp/patches-2.9.0-dev.7.mpp"
+        "MorpheApp/patches-2.9.0-dev.8.mpp"
       ],
       "changelogUrls": [
-        "https://github.com/MorpheApp/morphe-patches/releases/tag/v2.9.0-dev.7"
+        "https://github.com/MorpheApp/morphe-patches/releases/tag/v2.9.0-dev.8"
       ],
       "changelogs": [
-        "https://github.com/MorpheApp/morphe-patches/releases/tag/v2.9.0-dev.7"
+        "https://github.com/MorpheApp/morphe-patches/releases/tag/v2.9.0-dev.8"
       ],
       "appliedPatches": [
         "A-B loop",
@@ -850,8 +850,8 @@
         "Smart loudness control (default)"
       ],
       "failedPatches": [],
-      "originBuild": "2026.12.30-3",
-      "publishedAt": "2026-12-30T12:32:05Z"
+      "originBuild": "2026.12.31-3",
+      "publishedAt": "2026-12-31T12:58:28Z"
     },
     "youtube-music-experimental-module-beta-v9.51.51-x86_64.zip": {
       "name": "youtube-music-experimental",
@@ -990,7 +990,7 @@
       "subVariant": "Experimental",
       "packageName": "app.morphe.android.apps.youtube.music",
       "cli": "MorpheApp/morphe-desktop",
-      "patches": "MorpheApp/patches-2.9.0-dev.7.mpp",
+      "patches": "MorpheApp/patches-2.9.0-dev.8.mpp",
       "patchesSource": "MorpheApp/morphe-patches",
       "engineBrand": null,
       "patchBrand": null,
@@ -999,13 +999,13 @@
       "minSdk": null,
       "versionCode": null,
       "patchSources": [
-        "MorpheApp/patches-2.9.0-dev.7.mpp"
+        "MorpheApp/patches-2.9.0-dev.8.mpp"
       ],
       "changelogUrls": [
-        "https://github.com/MorpheApp/morphe-patches/releases/tag/v2.9.0-dev.7"
+        "https://github.com/MorpheApp/morphe-patches/releases/tag/v2.9.0-dev.8"
       ],
       "changelogs": [
-        "https://github.com/MorpheApp/morphe-patches/releases/tag/v2.9.0-dev.7"
+        "https://github.com/MorpheApp/morphe-patches/releases/tag/v2.9.0-dev.8"
       ],
       "appliedPatches": [
         "A-B loop",
@@ -1100,8 +1100,8 @@
         "Smart loudness control (default)"
       ],
       "failedPatches": [],
-      "originBuild": "2026.12.30-3",
-      "publishedAt": "2026-12-30T12:32:05Z"
+      "originBuild": "2026.12.31-3",
+      "publishedAt": "2026-12-31T12:58:28Z"
     },
     "youtube-experimental-module-beta-v21.51.370-arm64-v8a.zip": {
       "name": "youtube-experimental",
@@ -1116,7 +1116,7 @@
       "subVariant": "Experimental",
       "packageName": "app.morphe.android.youtube",
       "cli": "MorpheApp/morphe-desktop",
-      "patches": "MorpheApp/patches-2.9.0-dev.7.mpp",
+      "patches": "MorpheApp/patches-2.9.0-dev.8.mpp",
       "patchesSource": "MorpheApp/morphe-patches",
       "engineBrand": null,
       "patchBrand": null,
@@ -1125,13 +1125,13 @@
       "minSdk": null,
       "versionCode": null,
       "patchSources": [
-        "MorpheApp/patches-2.9.0-dev.7.mpp"
+        "MorpheApp/patches-2.9.0-dev.8.mpp"
       ],
       "changelogUrls": [
-        "https://github.com/MorpheApp/morphe-patches/releases/tag/v2.9.0-dev.7"
+        "https://github.com/MorpheApp/morphe-patches/releases/tag/v2.9.0-dev.8"
       ],
       "changelogs": [
-        "https://github.com/MorpheApp/morphe-patches/releases/tag/v2.9.0-dev.7"
+        "https://github.com/MorpheApp/morphe-patches/releases/tag/v2.9.0-dev.8"
       ],
       "appliedPatches": [
         "AI channel filter",
@@ -1298,8 +1298,8 @@
         "Network proxy (default)"
       ],
       "failedPatches": [],
-      "originBuild": "2026.12.30-3",
-      "publishedAt": "2026-12-30T12:30:47Z"
+      "originBuild": "2026.12.31-3",
+      "publishedAt": "2026-12-31T12:58:20Z"
     },
     "youtube-experimental-module-beta-v21.51.370-armeabi-v7a.zip": {
       "name": "youtube-experimental",
@@ -1314,7 +1314,7 @@
       "subVariant": "Experimental",
       "packageName": "app.morphe.android.youtube",
       "cli": "MorpheApp/morphe-desktop",
-      "patches": "MorpheApp/patches-2.9.0-dev.7.mpp",
+      "patches": "MorpheApp/patches-2.9.0-dev.8.mpp",
       "patchesSource": "MorpheApp/morphe-patches",
       "engineBrand": null,
       "patchBrand": null,
@@ -1323,13 +1323,13 @@
       "minSdk": null,
       "versionCode": null,
       "patchSources": [
-        "MorpheApp/patches-2.9.0-dev.7.mpp"
+        "MorpheApp/patches-2.9.0-dev.8.mpp"
       ],
       "changelogUrls": [
-        "https://github.com/MorpheApp/morphe-patches/releases/tag/v2.9.0-dev.7"
+        "https://github.com/MorpheApp/morphe-patches/releases/tag/v2.9.0-dev.8"
       ],
       "changelogs": [
-        "https://github.com/MorpheApp/morphe-patches/releases/tag/v2.9.0-dev.7"
+        "https://github.com/MorpheApp/morphe-patches/releases/tag/v2.9.0-dev.8"
       ],
       "appliedPatches": [
         "AI channel filter",
@@ -1496,8 +1496,8 @@
         "Network proxy (default)"
       ],
       "failedPatches": [],
-      "originBuild": "2026.12.30-3",
-      "publishedAt": "2026-12-30T12:30:47Z"
+      "originBuild": "2026.12.31-3",
+      "publishedAt": "2026-12-31T12:58:20Z"
     },
     "youtube-experimental-module-beta-v21.51.370-x86_64.zip": {
       "name": "youtube-experimental",
@@ -1512,7 +1512,7 @@
       "subVariant": "Experimental",
       "packageName": "app.morphe.android.youtube",
       "cli": "MorpheApp/morphe-desktop",
-      "patches": "MorpheApp/patches-2.9.0-dev.7.mpp",
+      "patches": "MorpheApp/patches-2.9.0-dev.8.mpp",
       "patchesSource": "MorpheApp/morphe-patches",
       "engineBrand": null,
       "patchBrand": null,
@@ -1521,13 +1521,13 @@
       "minSdk": null,
       "versionCode": null,
       "patchSources": [
-        "MorpheApp/patches-2.9.0-dev.7.mpp"
+        "MorpheApp/patches-2.9.0-dev.8.mpp"
       ],
       "changelogUrls": [
-        "https://github.com/MorpheApp/morphe-patches/releases/tag/v2.9.0-dev.7"
+        "https://github.com/MorpheApp/morphe-patches/releases/tag/v2.9.0-dev.8"
       ],
       "changelogs": [
-        "https://github.com/MorpheApp/morphe-patches/releases/tag/v2.9.0-dev.7"
+        "https://github.com/MorpheApp/morphe-patches/releases/tag/v2.9.0-dev.8"
       ],
       "appliedPatches": [
         "AI channel filter",
@@ -1694,8 +1694,8 @@
         "Network proxy (default)"
       ],
       "failedPatches": [],
-      "originBuild": "2026.12.30-3",
-      "publishedAt": "2026-12-30T12:30:47Z"
+      "originBuild": "2026.12.31-3",
+      "publishedAt": "2026-12-31T12:58:20Z"
     },
     "youtube-music-v9.40.51-arm64-v8a.apk": {
       "name": "youtube-music",
@@ -1710,7 +1710,7 @@
       "subVariant": null,
       "packageName": "app.morphe.android.apps.youtube.music",
       "cli": "MorpheApp/morphe-desktop",
-      "patches": "MorpheApp/patches-2.9.0-dev.7.mpp",
+      "patches": "MorpheApp/patches-2.9.0-dev.8.mpp",
       "patchesSource": "MorpheApp/morphe-patches",
       "engineBrand": null,
       "patchBrand": null,
@@ -1721,13 +1721,13 @@
       "minSdk": null,
       "versionCode": null,
       "patchSources": [
-        "MorpheApp/patches-2.9.0-dev.7.mpp"
+        "MorpheApp/patches-2.9.0-dev.8.mpp"
       ],
       "changelogUrls": [
-        "https://github.com/MorpheApp/morphe-patches/releases/tag/v2.9.0-dev.7"
+        "https://github.com/MorpheApp/morphe-patches/releases/tag/v2.9.0-dev.8"
       ],
       "changelogs": [
-        "https://github.com/MorpheApp/morphe-patches/releases/tag/v2.9.0-dev.7"
+        "https://github.com/MorpheApp/morphe-patches/releases/tag/v2.9.0-dev.8"
       ],
       "appliedPatches": [
         "A-B loop",
@@ -1822,8 +1822,8 @@
         "Smart loudness control (default)"
       ],
       "failedPatches": [],
-      "originBuild": "2026.12.30-3",
-      "publishedAt": "2026-12-30T12:30:47Z"
+      "originBuild": "2026.12.31-3",
+      "publishedAt": "2026-12-31T12:58:20Z"
     },
     "youtube-music-module-beta-v9.40.51-x86_64.zip": {
       "name": "youtube-music",
@@ -1838,7 +1838,7 @@
       "subVariant": null,
       "packageName": "app.morphe.android.apps.youtube.music",
       "cli": "MorpheApp/morphe-desktop",
-      "patches": "MorpheApp/patches-2.9.0-dev.7.mpp",
+      "patches": "MorpheApp/patches-2.9.0-dev.8.mpp",
       "patchesSource": "MorpheApp/morphe-patches",
       "engineBrand": null,
       "patchBrand": null,
@@ -1847,13 +1847,13 @@
       "minSdk": null,
       "versionCode": null,
       "patchSources": [
-        "MorpheApp/patches-2.9.0-dev.7.mpp"
+        "MorpheApp/patches-2.9.0-dev.8.mpp"
       ],
       "changelogUrls": [
-        "https://github.com/MorpheApp/morphe-patches/releases/tag/v2.9.0-dev.7"
+        "https://github.com/MorpheApp/morphe-patches/releases/tag/v2.9.0-dev.8"
       ],
       "changelogs": [
-        "https://github.com/MorpheApp/morphe-patches/releases/tag/v2.9.0-dev.7"
+        "https://github.com/MorpheApp/morphe-patches/releases/tag/v2.9.0-dev.8"
       ],
       "appliedPatches": [
         "A-B loop",
@@ -1948,8 +1948,8 @@
         "Smart loudness control (default)"
       ],
       "failedPatches": [],
-      "originBuild": "2026.12.30-3",
-      "publishedAt": "2026-12-30T12:30:47Z"
+      "originBuild": "2026.12.31-3",
+      "publishedAt": "2026-12-31T12:58:20Z"
     },
     "youtube-music-module-beta-v9.40.51-armeabi-v7a.zip": {
       "name": "youtube-music",
@@ -1964,7 +1964,7 @@
       "subVariant": null,
       "packageName": "app.morphe.android.apps.youtube.music",
       "cli": "MorpheApp/morphe-desktop",
-      "patches": "MorpheApp/patches-2.9.0-dev.7.mpp",
+      "patches": "MorpheApp/patches-2.9.0-dev.8.mpp",
       "patchesSource": "MorpheApp/morphe-patches",
       "engineBrand": null,
       "patchBrand": null,
@@ -1973,13 +1973,13 @@
       "minSdk": null,
       "versionCode": null,
       "patchSources": [
-        "MorpheApp/patches-2.9.0-dev.7.mpp"
+        "MorpheApp/patches-2.9.0-dev.8.mpp"
       ],
       "changelogUrls": [
-        "https://github.com/MorpheApp/morphe-patches/releases/tag/v2.9.0-dev.7"
+        "https://github.com/MorpheApp/morphe-patches/releases/tag/v2.9.0-dev.8"
       ],
       "changelogs": [
-        "https://github.com/MorpheApp/morphe-patches/releases/tag/v2.9.0-dev.7"
+        "https://github.com/MorpheApp/morphe-patches/releases/tag/v2.9.0-dev.8"
       ],
       "appliedPatches": [
         "A-B loop",
@@ -2074,8 +2074,8 @@
         "Smart loudness control (default)"
       ],
       "failedPatches": [],
-      "originBuild": "2026.12.30-3",
-      "publishedAt": "2026-12-30T12:30:47Z"
+      "originBuild": "2026.12.31-3",
+      "publishedAt": "2026-12-31T12:58:20Z"
     },
     "youtube-music-v9.40.51-armeabi-v7a.apk": {
       "name": "youtube-music",
@@ -2090,7 +2090,7 @@
       "subVariant": null,
       "packageName": "app.morphe.android.apps.youtube.music",
       "cli": "MorpheApp/morphe-desktop",
-      "patches": "MorpheApp/patches-2.9.0-dev.7.mpp",
+      "patches": "MorpheApp/patches-2.9.0-dev.8.mpp",
       "patchesSource": "MorpheApp/morphe-patches",
       "engineBrand": null,
       "patchBrand": null,
@@ -2101,13 +2101,13 @@
       "minSdk": null,
       "versionCode": null,
       "patchSources": [
-        "MorpheApp/patches-2.9.0-dev.7.mpp"
+        "MorpheApp/patches-2.9.0-dev.8.mpp"
       ],
       "changelogUrls": [
-        "https://github.com/MorpheApp/morphe-patches/releases/tag/v2.9.0-dev.7"
+        "https://github.com/MorpheApp/morphe-patches/releases/tag/v2.9.0-dev.8"
       ],
       "changelogs": [
-        "https://github.com/MorpheApp/morphe-patches/releases/tag/v2.9.0-dev.7"
+        "https://github.com/MorpheApp/morphe-patches/releases/tag/v2.9.0-dev.8"
       ],
       "appliedPatches": [
         "A-B loop",
@@ -2202,8 +2202,8 @@
         "Smart loudness control (default)"
       ],
       "failedPatches": [],
-      "originBuild": "2026.12.30-3",
-      "publishedAt": "2026-12-30T12:30:47Z"
+      "originBuild": "2026.12.31-3",
+      "publishedAt": "2026-12-31T12:58:20Z"
     },
     "youtube-music-v9.40.51-x86_64.apk": {
       "name": "youtube-music",
@@ -2218,7 +2218,7 @@
       "subVariant": null,
       "packageName": "app.morphe.android.apps.youtube.music",
       "cli": "MorpheApp/morphe-desktop",
-      "patches": "MorpheApp/patches-2.9.0-dev.7.mpp",
+      "patches": "MorpheApp/patches-2.9.0-dev.8.mpp",
       "patchesSource": "MorpheApp/morphe-patches",
       "engineBrand": null,
       "patchBrand": null,
@@ -2229,13 +2229,13 @@
       "minSdk": null,
       "versionCode": null,
       "patchSources": [
-        "MorpheApp/patches-2.9.0-dev.7.mpp"
+        "MorpheApp/patches-2.9.0-dev.8.mpp"
       ],
       "changelogUrls": [
-        "https://github.com/MorpheApp/morphe-patches/releases/tag/v2.9.0-dev.7"
+        "https://github.com/MorpheApp/morphe-patches/releases/tag/v2.9.0-dev.8"
       ],
       "changelogs": [
-        "https://github.com/MorpheApp/morphe-patches/releases/tag/v2.9.0-dev.7"
+        "https://github.com/MorpheApp/morphe-patches/releases/tag/v2.9.0-dev.8"
       ],
       "appliedPatches": [
         "A-B loop",
@@ -2330,8 +2330,8 @@
         "Smart loudness control (default)"
       ],
       "failedPatches": [],
-      "originBuild": "2026.12.30-3",
-      "publishedAt": "2026-12-30T12:30:47Z"
+      "originBuild": "2026.12.31-3",
+      "publishedAt": "2026-12-31T12:58:20Z"
     },
     "youtube-music-module-beta-v9.40.51-arm64-v8a.zip": {
       "name": "youtube-music",
@@ -2346,7 +2346,7 @@
       "subVariant": null,
       "packageName": "app.morphe.android.apps.youtube.music",
       "cli": "MorpheApp/morphe-desktop",
-      "patches": "MorpheApp/patches-2.9.0-dev.7.mpp",
+      "patches": "MorpheApp/patches-2.9.0-dev.8.mpp",
       "patchesSource": "MorpheApp/morphe-patches",
       "engineBrand": null,
       "patchBrand": null,
@@ -2355,13 +2355,13 @@
       "minSdk": null,
       "versionCode": null,
       "patchSources": [
-        "MorpheApp/patches-2.9.0-dev.7.mpp"
+        "MorpheApp/patches-2.9.0-dev.8.mpp"
       ],
       "changelogUrls": [
-        "https://github.com/MorpheApp/morphe-patches/releases/tag/v2.9.0-dev.7"
+        "https://github.com/MorpheApp/morphe-patches/releases/tag/v2.9.0-dev.8"
       ],
       "changelogs": [
-        "https://github.com/MorpheApp/morphe-patches/releases/tag/v2.9.0-dev.7"
+        "https://github.com/MorpheApp/morphe-patches/releases/tag/v2.9.0-dev.8"
       ],
       "appliedPatches": [
         "A-B loop",
@@ -2456,8 +2456,8 @@
         "Smart loudness control (default)"
       ],
       "failedPatches": [],
-      "originBuild": "2026.12.30-3",
-      "publishedAt": "2026-12-30T12:30:47Z"
+      "originBuild": "2026.12.31-3",
+      "publishedAt": "2026-12-31T12:58:20Z"
     },
     "gboard-module-beta-v18.8.3.1022711984-beta-x86-x86.zip": {
       "name": "gboard",
@@ -2708,7 +2708,7 @@
       "subVariant": null,
       "packageName": "app.morphe.android.youtube",
       "cli": "MorpheApp/morphe-desktop",
-      "patches": "MorpheApp/patches-2.9.0-dev.7.mpp",
+      "patches": "MorpheApp/patches-2.9.0-dev.8.mpp",
       "patchesSource": "MorpheApp/morphe-patches",
       "engineBrand": null,
       "patchBrand": null,
@@ -2717,13 +2717,13 @@
       "minSdk": null,
       "versionCode": null,
       "patchSources": [
-        "MorpheApp/patches-2.9.0-dev.7.mpp"
+        "MorpheApp/patches-2.9.0-dev.8.mpp"
       ],
       "changelogUrls": [
-        "https://github.com/MorpheApp/morphe-patches/releases/tag/v2.9.0-dev.7"
+        "https://github.com/MorpheApp/morphe-patches/releases/tag/v2.9.0-dev.8"
       ],
       "changelogs": [
-        "https://github.com/MorpheApp/morphe-patches/releases/tag/v2.9.0-dev.7"
+        "https://github.com/MorpheApp/morphe-patches/releases/tag/v2.9.0-dev.8"
       ],
       "appliedPatches": [
         "AI channel filter",
@@ -2890,8 +2890,8 @@
         "Network proxy (default)"
       ],
       "failedPatches": [],
-      "originBuild": "2026.12.30-3",
-      "publishedAt": "2026-12-30T12:32:52Z"
+      "originBuild": "2026.12.31-3",
+      "publishedAt": "2026-12-31T12:58:57Z"
     },
     "youtube-amoled-module-beta-v21.51.370-armeabi-v7a.zip": {
       "name": "youtube-amoled",
@@ -2906,7 +2906,7 @@
       "subVariant": null,
       "packageName": "app.morphe.android.youtube",
       "cli": "MorpheApp/morphe-desktop",
-      "patches": "MorpheApp/patches-2.9.0-dev.7.mpp",
+      "patches": "MorpheApp/patches-2.9.0-dev.8.mpp",
       "patchesSource": "MorpheApp/morphe-patches",
       "engineBrand": null,
       "patchBrand": null,
@@ -2915,13 +2915,13 @@
       "minSdk": null,
       "versionCode": null,
       "patchSources": [
-        "MorpheApp/patches-2.9.0-dev.7.mpp"
+        "MorpheApp/patches-2.9.0-dev.8.mpp"
       ],
       "changelogUrls": [
-        "https://github.com/MorpheApp/morphe-patches/releases/tag/v2.9.0-dev.7"
+        "https://github.com/MorpheApp/morphe-patches/releases/tag/v2.9.0-dev.8"
       ],
       "changelogs": [
-        "https://github.com/MorpheApp/morphe-patches/releases/tag/v2.9.0-dev.7"
+        "https://github.com/MorpheApp/morphe-patches/releases/tag/v2.9.0-dev.8"
       ],
       "appliedPatches": [
         "AI channel filter",
@@ -3088,8 +3088,8 @@
         "Network proxy (default)"
       ],
       "failedPatches": [],
-      "originBuild": "2026.12.30-3",
-      "publishedAt": "2026-12-30T12:32:52Z"
+      "originBuild": "2026.12.31-3",
+      "publishedAt": "2026-12-31T12:58:57Z"
     },
     "youtube-amoled-module-beta-v21.51.370-arm64-v8a.zip": {
       "name": "youtube-amoled",
@@ -3104,7 +3104,7 @@
       "subVariant": null,
       "packageName": "app.morphe.android.youtube",
       "cli": "MorpheApp/morphe-desktop",
-      "patches": "MorpheApp/patches-2.9.0-dev.7.mpp",
+      "patches": "MorpheApp/patches-2.9.0-dev.8.mpp",
       "patchesSource": "MorpheApp/morphe-patches",
       "engineBrand": null,
       "patchBrand": null,
@@ -3113,13 +3113,13 @@
       "minSdk": null,
       "versionCode": null,
       "patchSources": [
-        "MorpheApp/patches-2.9.0-dev.7.mpp"
+        "MorpheApp/patches-2.9.0-dev.8.mpp"
       ],
       "changelogUrls": [
-        "https://github.com/MorpheApp/morphe-patches/releases/tag/v2.9.0-dev.7"
+        "https://github.com/MorpheApp/morphe-patches/releases/tag/v2.9.0-dev.8"
       ],
       "changelogs": [
-        "https://github.com/MorpheApp/morphe-patches/releases/tag/v2.9.0-dev.7"
+        "https://github.com/MorpheApp/morphe-patches/releases/tag/v2.9.0-dev.8"
       ],
       "appliedPatches": [
         "AI channel filter",
@@ -3286,8 +3286,8 @@
         "Network proxy (default)"
       ],
       "failedPatches": [],
-      "originBuild": "2026.12.30-3",
-      "publishedAt": "2026-12-30T12:32:52Z"
+      "originBuild": "2026.12.31-3",
+      "publishedAt": "2026-12-31T12:58:57Z"
     },
     "brave-browser-v1.101.68-arm64-v8a.apk": {
       "name": "brave-browser",
@@ -3382,7 +3382,7 @@
       "subVariant": null,
       "packageName": "app.morphe.android.youtube",
       "cli": "MorpheApp/morphe-desktop",
-      "patches": "MorpheApp/patches-2.9.0-dev.7.mpp",
+      "patches": "MorpheApp/patches-2.9.0-dev.8.mpp",
       "patchesSource": "MorpheApp/morphe-patches",
       "engineBrand": null,
       "patchBrand": null,
@@ -3391,13 +3391,13 @@
       "minSdk": null,
       "versionCode": null,
       "patchSources": [
-        "MorpheApp/patches-2.9.0-dev.7.mpp"
+        "MorpheApp/patches-2.9.0-dev.8.mpp"
       ],
       "changelogUrls": [
-        "https://github.com/MorpheApp/morphe-patches/releases/tag/v2.9.0-dev.7"
+        "https://github.com/MorpheApp/morphe-patches/releases/tag/v2.9.0-dev.8"
       ],
       "changelogs": [
-        "https://github.com/MorpheApp/morphe-patches/releases/tag/v2.9.0-dev.7"
+        "https://github.com/MorpheApp/morphe-patches/releases/tag/v2.9.0-dev.8"
       ],
       "appliedPatches": [
         "AI channel filter",
@@ -3564,8 +3564,8 @@
         "Network proxy (default)"
       ],
       "failedPatches": [],
-      "originBuild": "2026.12.30-3",
-      "publishedAt": "2026-12-30T12:32:50Z"
+      "originBuild": "2026.12.31-3",
+      "publishedAt": "2026-12-31T13:01:12Z"
     },
     "youtube-module-beta-v21.51.370-arm64-v8a.zip": {
       "name": "youtube",
@@ -3580,7 +3580,7 @@
       "subVariant": null,
       "packageName": "app.morphe.android.youtube",
       "cli": "MorpheApp/morphe-desktop",
-      "patches": "MorpheApp/patches-2.9.0-dev.7.mpp",
+      "patches": "MorpheApp/patches-2.9.0-dev.8.mpp",
       "patchesSource": "MorpheApp/morphe-patches",
       "engineBrand": null,
       "patchBrand": null,
@@ -3589,13 +3589,13 @@
       "minSdk": null,
       "versionCode": null,
       "patchSources": [
-        "MorpheApp/patches-2.9.0-dev.7.mpp"
+        "MorpheApp/patches-2.9.0-dev.8.mpp"
       ],
       "changelogUrls": [
-        "https://github.com/MorpheApp/morphe-patches/releases/tag/v2.9.0-dev.7"
+        "https://github.com/MorpheApp/morphe-patches/releases/tag/v2.9.0-dev.8"
       ],
       "changelogs": [
-        "https://github.com/MorpheApp/morphe-patches/releases/tag/v2.9.0-dev.7"
+        "https://github.com/MorpheApp/morphe-patches/releases/tag/v2.9.0-dev.8"
       ],
       "appliedPatches": [
         "AI channel filter",
@@ -3762,8 +3762,8 @@
         "Network proxy (default)"
       ],
       "failedPatches": [],
-      "originBuild": "2026.12.30-3",
-      "publishedAt": "2026-12-30T12:32:50Z"
+      "originBuild": "2026.12.31-3",
+      "publishedAt": "2026-12-31T13:01:12Z"
     },
     "youtube-module-beta-v21.51.370-x86_64.zip": {
       "name": "youtube",
@@ -3778,7 +3778,7 @@
       "subVariant": null,
       "packageName": "app.morphe.android.youtube",
       "cli": "MorpheApp/morphe-desktop",
-      "patches": "MorpheApp/patches-2.9.0-dev.7.mpp",
+      "patches": "MorpheApp/patches-2.9.0-dev.8.mpp",
       "patchesSource": "MorpheApp/morphe-patches",
       "engineBrand": null,
       "patchBrand": null,
@@ -3787,13 +3787,13 @@
       "minSdk": null,
       "versionCode": null,
       "patchSources": [
-        "MorpheApp/patches-2.9.0-dev.7.mpp"
+        "MorpheApp/patches-2.9.0-dev.8.mpp"
       ],
       "changelogUrls": [
-        "https://github.com/MorpheApp/morphe-patches/releases/tag/v2.9.0-dev.7"
+        "https://github.com/MorpheApp/morphe-patches/releases/tag/v2.9.0-dev.8"
       ],
       "changelogs": [
-        "https://github.com/MorpheApp/morphe-patches/releases/tag/v2.9.0-dev.7"
+        "https://github.com/MorpheApp/morphe-patches/releases/tag/v2.9.0-dev.8"
       ],
       "appliedPatches": [
         "AI channel filter",
@@ -3960,8 +3960,8 @@
         "Network proxy (default)"
       ],
       "failedPatches": [],
-      "originBuild": "2026.12.30-3",
-      "publishedAt": "2026-12-30T12:32:50Z"
+      "originBuild": "2026.12.31-3",
+      "publishedAt": "2026-12-31T13:01:12Z"
     },
     "google-phone-experimental-module-beta-v250.0.1037633866-pixel2026-arm64-v8a.zip": {
       "name": "google-phone-experimental",
@@ -4777,7 +4777,7 @@
       "subVariant": "Experimental",
       "packageName": "app.morphe.android.apps.youtube.music",
       "cli": "MorpheApp/morphe-desktop",
-      "patches": "MorpheApp/patches-2.8.0.mpp",
+      "patches": "MorpheApp/patches-2.9.0-dev.8.mpp",
       "patchesSource": "MorpheApp/morphe-patches",
       "engineBrand": null,
       "patchBrand": null,
@@ -4786,13 +4786,13 @@
       "minSdk": null,
       "versionCode": null,
       "patchSources": [
-        "MorpheApp/patches-2.8.0.mpp"
+        "MorpheApp/patches-2.9.0-dev.8.mpp"
       ],
       "changelogUrls": [
-        "https://github.com/MorpheApp/morphe-patches/releases/tag/v2.8.0"
+        "https://github.com/MorpheApp/morphe-patches/releases/tag/v2.9.0-dev.8"
       ],
       "changelogs": [
-        "https://github.com/MorpheApp/morphe-patches/releases/tag/v2.8.0"
+        "https://github.com/MorpheApp/morphe-patches/releases/tag/v2.9.0-dev.8"
       ],
       "appliedPatches": [
         "A-B loop",
@@ -4832,9 +4832,12 @@
         "Hide flyout menu components",
         "Hide layout components",
         "Hide music action buttons",
+        "Ignore audio focus",
         "Jam queue sharing",
+        "Liquid glass",
         "Media notification controls",
         "Miniplayer previous and next buttons",
+        "Miniplayer top progress bar",
         "Navigation bar",
         "No automatic mix",
         "Open system share sheet",
@@ -4857,14 +4860,17 @@
         "Settings assistant",
         "Settings menu filter",
         "Share links of other music services",
+        "Show upload date",
         "Shuffle only unplayed album tracks",
         "Skip silence",
         "Smart downloads",
         "SoundProof",
+        "Spectrogram",
         "SponsorBlock",
         "Spoof app version",
         "Spoof video streams",
         "Theme",
+        "Translate comments",
         "Video effects",
         "Third-party lyrics"
       ],
@@ -4881,8 +4887,8 @@
         "Smart loudness control (default)"
       ],
       "failedPatches": [],
-      "originBuild": "2026.12.29-3",
-      "publishedAt": "2026-12-29T07:05:58Z"
+      "originBuild": "2026.12.31-3",
+      "publishedAt": "2026-12-31T12:56:53Z"
     },
     "youtube-music-amoled-experimental-module-beta-v9.51.51-armeabi-v7a.zip": {
       "name": "youtube-music-amoled-experimental",
@@ -5149,7 +5155,7 @@
       "subVariant": "Experimental",
       "packageName": "app.morphe.android.apps.youtube.music",
       "cli": "MorpheApp/morphe-desktop",
-      "patches": "MorpheApp/patches-2.9.0-dev.7.mpp",
+      "patches": "MorpheApp/patches-2.9.0-dev.8.mpp",
       "patchesSource": "MorpheApp/morphe-patches",
       "engineBrand": null,
       "patchBrand": null,
@@ -5158,13 +5164,13 @@
       "minSdk": null,
       "versionCode": null,
       "patchSources": [
-        "MorpheApp/patches-2.9.0-dev.7.mpp"
+        "MorpheApp/patches-2.9.0-dev.8.mpp"
       ],
       "changelogUrls": [
-        "https://github.com/MorpheApp/morphe-patches/releases/tag/v2.9.0-dev.7"
+        "https://github.com/MorpheApp/morphe-patches/releases/tag/v2.9.0-dev.8"
       ],
       "changelogs": [
-        "https://github.com/MorpheApp/morphe-patches/releases/tag/v2.9.0-dev.7"
+        "https://github.com/MorpheApp/morphe-patches/releases/tag/v2.9.0-dev.8"
       ],
       "appliedPatches": [
         "A-B loop",
@@ -5259,8 +5265,8 @@
         "Smart loudness control (default)"
       ],
       "failedPatches": [],
-      "originBuild": "2026.12.30-3",
-      "publishedAt": "2026-12-30T12:28:55Z"
+      "originBuild": "2026.12.31-3",
+      "publishedAt": "2026-12-31T12:56:53Z"
     },
     "twitter-material-you-module-beta-v12.19.1-release.0-arm64-v8a.zip": {
       "name": "twitter-material-you",
@@ -7018,7 +7024,7 @@
       "subVariant": null,
       "packageName": "com.instagram.android",
       "cli": "MorpheApp/morphe-desktop",
-      "patches": "crimera/patches-3.14.0-dev.2.mpp",
+      "patches": "crimera/patches-3.14.0-dev.3.mpp",
       "patchesSource": "crimera/piko",
       "engineBrand": null,
       "patchBrand": null,
@@ -7027,13 +7033,13 @@
       "minSdk": null,
       "versionCode": null,
       "patchSources": [
-        "crimera/patches-3.14.0-dev.2.mpp"
+        "crimera/patches-3.14.0-dev.3.mpp"
       ],
       "changelogUrls": [
-        "https://github.com/crimera/piko/releases/tag/v3.14.0-dev.2"
+        "https://github.com/crimera/piko/releases/tag/v3.14.0-dev.3"
       ],
       "changelogs": [
-        "https://github.com/crimera/piko/releases/tag/v3.14.0-dev.2"
+        "https://github.com/crimera/piko/releases/tag/v3.14.0-dev.3"
       ],
       "appliedPatches": [
         "Add settings",
@@ -7113,8 +7119,8 @@
         "Clone (default)"
       ],
       "failedPatches": [],
-      "originBuild": "2026.12.30-7",
-      "publishedAt": "2026-12-30T20:07:36Z"
+      "originBuild": "2026.12.31-3",
+      "publishedAt": "2026-12-31T13:01:12Z"
     },
     "x-v12.19.1-release.0-x86_64.apk": {
       "name": "x",
@@ -12050,7 +12056,7 @@
       "subVariant": null,
       "packageName": "com.twitter.android",
       "cli": "MorpheApp/morphe-desktop",
-      "patches": "crimera/patches-3.14.0-dev.2.mpp",
+      "patches": "crimera/patches-3.14.0-dev.3.mpp",
       "patchesSource": "crimera/piko",
       "engineBrand": null,
       "patchBrand": null,
@@ -12059,13 +12065,13 @@
       "minSdk": null,
       "versionCode": null,
       "patchSources": [
-        "crimera/patches-3.14.0-dev.2.mpp"
+        "crimera/patches-3.14.0-dev.3.mpp"
       ],
       "changelogUrls": [
-        "https://github.com/crimera/piko/releases/tag/v3.14.0-dev.2"
+        "https://github.com/crimera/piko/releases/tag/v3.14.0-dev.3"
       ],
       "changelogs": [
-        "https://github.com/crimera/piko/releases/tag/v3.14.0-dev.2"
+        "https://github.com/crimera/piko/releases/tag/v3.14.0-dev.3"
       ],
       "appliedPatches": [
         "NewX: Client-side bookmark folders",
@@ -12129,8 +12135,8 @@
         "NewX: Hide post dividers (default)"
       ],
       "failedPatches": [],
-      "originBuild": "2026.12.30-7",
-      "publishedAt": "2026-12-30T20:09:57Z"
+      "originBuild": "2026.12.31-3",
+      "publishedAt": "2026-12-31T13:01:12Z"
     },
     "twitter-module-beta-v12.54.3-prod.01-armeabi-v7a.zip": {
       "name": "twitter",
@@ -12145,7 +12151,7 @@
       "subVariant": null,
       "packageName": "com.twitter.android",
       "cli": "MorpheApp/morphe-desktop",
-      "patches": "crimera/patches-3.14.0-dev.2.mpp",
+      "patches": "crimera/patches-3.14.0-dev.3.mpp",
       "patchesSource": "crimera/piko",
       "engineBrand": null,
       "patchBrand": null,
@@ -12154,13 +12160,13 @@
       "minSdk": null,
       "versionCode": null,
       "patchSources": [
-        "crimera/patches-3.14.0-dev.2.mpp"
+        "crimera/patches-3.14.0-dev.3.mpp"
       ],
       "changelogUrls": [
-        "https://github.com/crimera/piko/releases/tag/v3.14.0-dev.2"
+        "https://github.com/crimera/piko/releases/tag/v3.14.0-dev.3"
       ],
       "changelogs": [
-        "https://github.com/crimera/piko/releases/tag/v3.14.0-dev.2"
+        "https://github.com/crimera/piko/releases/tag/v3.14.0-dev.3"
       ],
       "appliedPatches": [
         "NewX: Client-side bookmark folders",
@@ -12224,8 +12230,8 @@
         "NewX: Hide post dividers (default)"
       ],
       "failedPatches": [],
-      "originBuild": "2026.12.30-7",
-      "publishedAt": "2026-12-30T20:09:57Z"
+      "originBuild": "2026.12.31-3",
+      "publishedAt": "2026-12-31T13:01:12Z"
     },
     "twitter-material-you-module-beta-v12.54.3-prod.01-arm64-v8a.zip": {
       "name": "twitter-material-you",
@@ -12240,7 +12246,7 @@
       "subVariant": null,
       "packageName": "com.twitter.android",
       "cli": "MorpheApp/morphe-desktop",
-      "patches": "crimera/patches-3.14.0-dev.2.mpp",
+      "patches": "crimera/patches-3.14.0-dev.3.mpp",
       "patchesSource": "crimera/piko",
       "engineBrand": null,
       "patchBrand": null,
@@ -12249,13 +12255,13 @@
       "minSdk": null,
       "versionCode": null,
       "patchSources": [
-        "crimera/patches-3.14.0-dev.2.mpp"
+        "crimera/patches-3.14.0-dev.3.mpp"
       ],
       "changelogUrls": [
-        "https://github.com/crimera/piko/releases/tag/v3.14.0-dev.2"
+        "https://github.com/crimera/piko/releases/tag/v3.14.0-dev.3"
       ],
       "changelogs": [
-        "https://github.com/crimera/piko/releases/tag/v3.14.0-dev.2"
+        "https://github.com/crimera/piko/releases/tag/v3.14.0-dev.3"
       ],
       "appliedPatches": [
         "NewX: Client-side bookmark folders",
@@ -12319,8 +12325,8 @@
         "NewX: Hide post dividers (default)"
       ],
       "failedPatches": [],
-      "originBuild": "2026.12.30-7",
-      "publishedAt": "2026-12-30T20:09:48Z"
+      "originBuild": "2026.12.31-3",
+      "publishedAt": "2026-12-31T12:58:57Z"
     }
   }
 }
