@@ -4,7 +4,7 @@
   "meta": {
     "build": "stable",
     "channel": "stable",
-    "publishedAt": "2026-12-31T20:24:11Z"
+    "publishedAt": "2026-12-31T22:13:29Z"
   },
   "files": {
     "advanced-download-manager-v14.0.39-arm64-v8a.apk": {
@@ -140,7 +140,7 @@
       "subVariant": null,
       "packageName": "app.morphe.android.apps.photos",
       "cli": "MorpheApp/morphe-desktop",
-      "patches": "RookieEnough/patches-2.0.0.mpp",
+      "patches": "RookieEnough/patches-2.0.1.mpp",
       "patchesSource": "RookieEnough/De-Vanced",
       "engineBrand": null,
       "patchBrand": null,
@@ -149,16 +149,15 @@
       "minSdk": null,
       "versionCode": null,
       "patchSources": [
-        "RookieEnough/patches-2.0.0.mpp"
+        "RookieEnough/patches-2.0.1.mpp"
       ],
       "changelogUrls": [
-        "https://github.com/RookieEnough/De-Vanced/releases/tag/v2.0.0"
+        "https://github.com/RookieEnough/De-Vanced/releases/tag/v2.0.1"
       ],
       "changelogs": [
-        "https://github.com/RookieEnough/De-Vanced/releases/tag/v2.0.0"
+        "https://github.com/RookieEnough/De-Vanced/releases/tag/v2.0.1"
       ],
       "appliedPatches": [
-        "Fix selected account persistence",
         "Spoof features"
       ],
       "skippedPatches": [
@@ -167,8 +166,8 @@
         "MicroG support"
       ],
       "failedPatches": [],
-      "originBuild": "2026.12.27-2",
-      "publishedAt": "2026-12-27T23:37:00Z"
+      "originBuild": "2026.12.31-6",
+      "publishedAt": "2026-12-31T22:11:36Z"
     },
     "google-photos-module-beta-v8.2.1.1030128190-x86_64.zip": {
       "name": "google-photos",
@@ -183,7 +182,7 @@
       "subVariant": null,
       "packageName": "app.morphe.android.apps.photos",
       "cli": "MorpheApp/morphe-desktop",
-      "patches": "RookieEnough/patches-2.0.0.mpp",
+      "patches": "RookieEnough/patches-2.0.1.mpp",
       "patchesSource": "RookieEnough/De-Vanced",
       "engineBrand": null,
       "patchBrand": null,
@@ -192,16 +191,15 @@
       "minSdk": null,
       "versionCode": null,
       "patchSources": [
-        "RookieEnough/patches-2.0.0.mpp"
+        "RookieEnough/patches-2.0.1.mpp"
       ],
       "changelogUrls": [
-        "https://github.com/RookieEnough/De-Vanced/releases/tag/v2.0.0"
+        "https://github.com/RookieEnough/De-Vanced/releases/tag/v2.0.1"
       ],
       "changelogs": [
-        "https://github.com/RookieEnough/De-Vanced/releases/tag/v2.0.0"
+        "https://github.com/RookieEnough/De-Vanced/releases/tag/v2.0.1"
       ],
       "appliedPatches": [
-        "Fix selected account persistence",
         "Spoof features"
       ],
       "skippedPatches": [
@@ -210,8 +208,8 @@
         "MicroG support"
       ],
       "failedPatches": [],
-      "originBuild": "2026.12.27-2",
-      "publishedAt": "2026-12-27T23:37:00Z"
+      "originBuild": "2026.12.31-6",
+      "publishedAt": "2026-12-31T22:11:36Z"
     },
     "google-photos-module-beta-v8.2.1.1030128190-armeabi-v7a.zip": {
       "name": "google-photos",
