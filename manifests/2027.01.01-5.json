@@ -1,0 +1,149 @@
+{
+  "schema": 1,
+  "kind": "build",
+  "meta": {
+    "build": "2027.01.01-5",
+    "channel": "stable",
+    "publishedAt": "2027-01-01T18:43:17Z"
+  },
+  "files": {
+    "google-photos-v8.4.0.1038368332-arm64-v8a.apkm": {
+      "name": "google-photos",
+      "version": "8.4.0.1038368332-arm64-v8a.apkm",
+      "appKey": "googlephotos",
+      "appName": "Google Photos",
+      "arch": "v8a.apkm",
+      "fileType": "APK",
+      "brandKey": "morphe",
+      "brandName": "Morphe",
+      "variant": null,
+      "subVariant": null,
+      "packageName": "app.morphe.android.apps.photos",
+      "cli": "MorpheApp/morphe-desktop",
+      "patches": "kasimeka/patches-1.3.5.mpp",
+      "patchesSource": "kasimeka/morphe-patches",
+      "engineBrand": null,
+      "patchBrand": null,
+      "densities": [],
+      "nativeLibraries": [
+        "arm64-v8a"
+      ],
+      "minSdk": null,
+      "versionCode": null,
+      "patchSources": [
+        "kasimeka/patches-1.3.5.mpp"
+      ],
+      "changelogUrls": [
+        "https://github.com/kasimeka/morphe-patches/releases/tag/v1.3.5"
+      ],
+      "changelogs": [
+        "https://github.com/kasimeka/morphe-patches/releases/tag/v1.3.5"
+      ],
+      "appliedPatches": [
+        "AMOLED dark theme",
+        "Storage toolkit",
+        "Timeline folder filter",
+        "Unlimited backup",
+        "GmsCore support"
+      ],
+      "skippedPatches": [
+        "Custom branding (default)"
+      ],
+      "failedPatches": [],
+      "originBuild": "2027.01.01-5",
+      "publishedAt": "2027-01-01T18:43:17Z"
+    },
+    "google-photos-v8.4.0.1038368332-armeabi-v7a.apkm": {
+      "name": "google-photos",
+      "version": "8.4.0.1038368332-armeabi-v7a.apkm",
+      "appKey": "googlephotos",
+      "appName": "Google Photos",
+      "arch": "v7a.apkm",
+      "fileType": "APK",
+      "brandKey": "morphe",
+      "brandName": "Morphe",
+      "variant": null,
+      "subVariant": null,
+      "packageName": "app.morphe.android.apps.photos",
+      "cli": "MorpheApp/morphe-desktop",
+      "patches": "kasimeka/patches-1.3.5.mpp",
+      "patchesSource": "kasimeka/morphe-patches",
+      "engineBrand": null,
+      "patchBrand": null,
+      "densities": [],
+      "nativeLibraries": [
+        "armeabi-v7a"
+      ],
+      "minSdk": null,
+      "versionCode": null,
+      "patchSources": [
+        "kasimeka/patches-1.3.5.mpp"
+      ],
+      "changelogUrls": [
+        "https://github.com/kasimeka/morphe-patches/releases/tag/v1.3.5"
+      ],
+      "changelogs": [
+        "https://github.com/kasimeka/morphe-patches/releases/tag/v1.3.5"
+      ],
+      "appliedPatches": [
+        "AMOLED dark theme",
+        "Storage toolkit",
+        "Timeline folder filter",
+        "Unlimited backup",
+        "GmsCore support"
+      ],
+      "skippedPatches": [
+        "Custom branding (default)"
+      ],
+      "failedPatches": [],
+      "originBuild": "2027.01.01-5",
+      "publishedAt": "2027-01-01T18:43:17Z"
+    },
+    "google-photos-v8.4.0.1038368332-x86_64.apkm": {
+      "name": "google-photos",
+      "version": "8.4.0.1038368332-x86_64.apkm",
+      "appKey": "googlephotos",
+      "appName": "Google Photos",
+      "arch": "x86_64",
+      "fileType": "APK",
+      "brandKey": "morphe",
+      "brandName": "Morphe",
+      "variant": null,
+      "subVariant": null,
+      "packageName": "app.morphe.android.apps.photos",
+      "cli": "MorpheApp/morphe-desktop",
+      "patches": "kasimeka/patches-1.3.5.mpp",
+      "patchesSource": "kasimeka/morphe-patches",
+      "engineBrand": null,
+      "patchBrand": null,
+      "densities": [],
+      "nativeLibraries": [
+        "x86_64"
+      ],
+      "minSdk": null,
+      "versionCode": null,
+      "patchSources": [
+        "kasimeka/patches-1.3.5.mpp"
+      ],
+      "changelogUrls": [
+        "https://github.com/kasimeka/morphe-patches/releases/tag/v1.3.5"
+      ],
+      "changelogs": [
+        "https://github.com/kasimeka/morphe-patches/releases/tag/v1.3.5"
+      ],
+      "appliedPatches": [
+        "AMOLED dark theme",
+        "Storage toolkit",
+        "Timeline folder filter",
+        "Unlimited backup",
+        "GmsCore support"
+      ],
+      "skippedPatches": [
+        "Custom branding (default)"
+      ],
+      "failedPatches": [],
+      "originBuild": "2027.01.01-5",
+      "publishedAt": "2027-01-01T18:43:17Z"
+    }
+  }
+}
