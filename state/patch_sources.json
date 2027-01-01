@@ -135,8 +135,8 @@
     "stable_date": "2026-12-26T18:38:17Z"
   },
   "crimera/piko": {
-    "beta": "v3.14.0-dev.3",
-    "beta_date": "2026-12-31T09:02:30Z",
+    "beta": "v3.14.0-dev.4",
+    "beta_date": "2027-01-01T07:36:38Z",
     "blocked": false,
     "host": "github",
     "repo": "crimera/piko",
@@ -189,8 +189,8 @@
     "stable_date": "2026-10-04T18:45:44Z"
   },
   "hxreborn/morphe-patches": {
-    "beta": "v1.119.0-dev.3",
-    "beta_date": "2026-12-31T21:43:18Z",
+    "beta": "v1.119.0-dev.4",
+    "beta_date": "2027-01-01T11:51:10Z",
     "blocked": false,
     "host": "github",
     "repo": "hxreborn/morphe-patches",
@@ -216,13 +216,13 @@
     "stable_date": "2026-12-31T22:08:44Z"
   },
   "k4z3x0r/kazexor-patches": {
-    "beta": "v1.167.1-dev.2",
-    "beta_date": "2026-12-31T20:11:01Z",
+    "beta": "v1.168.0-dev.1",
+    "beta_date": "2027-01-01T11:48:08Z",
     "blocked": false,
     "host": "github",
     "repo": "k4z3x0r/kazexor-patches",
-    "stable": "v1.167.1",
-    "stable_date": "2026-12-31T20:19:02Z"
+    "stable": "v1.168.0",
+    "stable_date": "2027-01-01T11:57:08Z"
   },
   "kasimeka/morphe-patches": {
     "beta": "",
