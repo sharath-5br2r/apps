@@ -1,33 +1,16 @@
 {
   "patches-version": "beta",
   "enable-module-update": true,
-  "YouTubeMusic-Morphe": {
+  "ProtonVPN-hxreborn": {
     "enabled": true,
-    "pkg-name": "com.google.android.apps.youtube.music",
-    "app-name": "YouTube Music",
-    "patches-source": "MorpheApp/morphe-patches",
-    "brand": "Morphe",
-    "patches-version": "both",
-    "build-mode": "both",
-    "patch-folder": "music",
-    "apkmirror-dlurl": "https://apkmirror.com/apk/google-inc/youtube-music",
-    "uptodown-dlurl": "https://youtube-music.en.uptodown.com/android",
-    "apkpure-dlurl": "https://apkpure.com/youtube-music/com.google.android.apps.youtube.music",
-    "apkcombo-dlurl": "https://apkcombo.com/youtube-music/com.google.android.apps.youtube.music"
-  },
-  "YouTube-Morphe-Experimental": {
-    "enabled": true,
-    "pkg-name": "com.google.android.youtube",
-    "app-name": "YouTube",
-    "patches-source": "MorpheApp/morphe-patches",
-    "brand": "Morphe",
-    "sub-variant": "Experimental",
-    "build-mode": "both",
-    "version": "exp",
-    "included-patches": "'Theme'",
-    "uptodown-dlurl": "https://youtube.en.uptodown.com/android",
-    "apkmirror-dlurl": "https://apkmirror.com/apk/google-inc/youtube",
-    "apkpure-dlurl": "https://apkpure.com/youtube-app/com.google.android.youtube",
-    "apkcombo-dlurl": "https://apkcombo.com/youtube/com.google.android.youtube"
+    "pkg-name": "ch.protonvpn.android",
+    "app-name": "Proton VPN",
+    "patches-source": "hxreborn/morphe-patches",
+    "brand": "hxreborn",
+    "prefer-dl-mode": "bundle",
+    "dpi": "120-640dpi",
+    "apkmirror-dlurl": "https://www.apkmirror.com/apk/proton-technologies-ag/protonvpn-secure-and-free-vpn",
+    "uptodown-dlurl": "https://protonvpn.en.uptodown.com/android",
+    "apkcombo-dlurl": "https://apkcombo.com/proton-vpn/ch.protonvpn.android"
   }
 }

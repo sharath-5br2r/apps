@@ -1,13 +1,12 @@
 {
   "patches-version": "stable",
   "enable-module-update": true,
-  "GooglePhotos-kasimeka": {
+  "GooglePhotos-k4z3x0r": {
     "enabled": true,
     "pkg-name": "com.google.android.apps.photos",
     "app-name": "Google Photos",
-    "brand": "kasimeka",
-    "patches-source": "kasimeka/morphe-patches",
-    "included-patches": "'Timeline folder filter'",
+    "brand": "k4z3x0r",
+    "patches-source": "k4z3x0r/kazexor-patches",
     "apkmirror-dlurl": "https://apkmirror.com/apk/google-inc/photos",
     "uptodown-dlurl": "https://google-photos.en.uptodown.com/android",
     "apkpure-dlurl": "https://apkpure.com/google-photos/com.google.android.apps.photos",
