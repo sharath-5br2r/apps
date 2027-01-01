@@ -1,0 +1,239 @@
+{
+  "schema": 1,
+  "kind": "build",
+  "meta": {
+    "build": "2027.01.01-7",
+    "channel": "stable",
+    "publishedAt": "2027-01-01T20:45:38Z"
+  },
+  "files": {
+    "google-photos-v8.4.0.1038368332-arm64-v8a.apkm": {
+      "name": "google-photos",
+      "version": "8.4.0.1038368332-arm64-v8a.apkm",
+      "appKey": "googlephotos",
+      "appName": "Google Photos",
+      "arch": "v8a.apkm",
+      "fileType": "APK",
+      "brandKey": "kazexor",
+      "brandName": "Kazexor",
+      "variant": null,
+      "subVariant": null,
+      "packageName": "com.google.android.apps.photos",
+      "cli": "MorpheApp/morphe-desktop",
+      "patches": "k4z3x0r/patches-1.169.0.mpp",
+      "patchesSource": "k4z3x0r/kazexor-patches",
+      "engineBrand": null,
+      "patchBrand": null,
+      "densities": [],
+      "nativeLibraries": [
+        "arm64-v8a"
+      ],
+      "minSdk": null,
+      "versionCode": null,
+      "patchSources": [
+        "k4z3x0r/patches-1.169.0.mpp"
+      ],
+      "changelogUrls": [
+        "https://github.com/k4z3x0r/kazexor-patches/releases/tag/v1.169.0"
+      ],
+      "changelogs": [
+        "https://github.com/k4z3x0r/kazexor-patches/releases/tag/v1.169.0"
+      ],
+      "appliedPatches": [
+        "120Hz gallery refresh & keep viewer awake",
+        "AMOLED pure black dark theme",
+        "Biometric & PBKDF2 PIN app lock",
+        "Clean share, EXIF scrub, link sanitizer & profiles",
+        "Customize bottom nav, floating dock & Story fonts",
+        "DCIM Camera roll & per-folder backup control",
+        "Fix wallpaper & permission crashes",
+        "Hide AI & Gemini tools",
+        "Hide Google One, storage & print store promos",
+        "Hide Memories nags & top stories carousel",
+        "Immich and WebDAV Configuration Preview",
+        "Lift 200 MiB media cap to 10 GiB (4K)",
+        "Live EXIF & camera info viewer HUD",
+        "Local face clustering & private album filters",
+        "Local, SD card & USB OTG media scanner",
+        "MX-style edge brightness & volume viewer gestures",
+        "Photos Aurora Settings Hub",
+        "Photos Phenotype & Dynamic Flag Lab",
+        "Photos zero-telemetry privacy shield",
+        "Pro AI video boost, stabilization & relighting",
+        "Proactive on-device AI & MDD prefetcher",
+        "RAW retention & Locked Folder readiness",
+        "Recents thumbnail & capture privacy shield",
+        "Restore Creations & Made-for-You archive",
+        "Safe Delete & Cloud-Sync 2-tap warning guard",
+        "Smart 4K upload cap, grace window & power guard",
+        "Spoof Pixel device profile",
+        "Storage hygiene, cache & screenshot auto-expiry",
+        "TV Cast 2-tap guard & double-back exit",
+        "Timeline folder filter & filename EXIF date restorer",
+        "Video speed, loop, autoplay & grid preview guard",
+        "Viewer brightness, OLED night dimmer & Ultra HDR SDR",
+        "GmsCore / MicroG-RE support"
+      ],
+      "skippedPatches": [
+        "Custom app name & launcher icons (default)",
+        "Install beside stock Photos (Clone) (default)",
+        "Photos Play Store update shield (default)"
+      ],
+      "failedPatches": [],
+      "originBuild": "2027.01.01-7",
+      "publishedAt": "2027-01-01T20:45:38Z"
+    },
+    "google-photos-v8.4.0.1038368332-x86_64.apkm": {
+      "name": "google-photos",
+      "version": "8.4.0.1038368332-x86_64.apkm",
+      "appKey": "googlephotos",
+      "appName": "Google Photos",
+      "arch": "x86_64",
+      "fileType": "APK",
+      "brandKey": "kazexor",
+      "brandName": "Kazexor",
+      "variant": null,
+      "subVariant": null,
+      "packageName": "com.google.android.apps.photos",
+      "cli": "MorpheApp/morphe-desktop",
+      "patches": "k4z3x0r/patches-1.169.0.mpp",
+      "patchesSource": "k4z3x0r/kazexor-patches",
+      "engineBrand": null,
+      "patchBrand": null,
+      "densities": [],
+      "nativeLibraries": [
+        "x86_64"
+      ],
+      "minSdk": null,
+      "versionCode": null,
+      "patchSources": [
+        "k4z3x0r/patches-1.169.0.mpp"
+      ],
+      "changelogUrls": [
+        "https://github.com/k4z3x0r/kazexor-patches/releases/tag/v1.169.0"
+      ],
+      "changelogs": [
+        "https://github.com/k4z3x0r/kazexor-patches/releases/tag/v1.169.0"
+      ],
+      "appliedPatches": [
+        "120Hz gallery refresh & keep viewer awake",
+        "AMOLED pure black dark theme",
+        "Biometric & PBKDF2 PIN app lock",
+        "Clean share, EXIF scrub, link sanitizer & profiles",
+        "Customize bottom nav, floating dock & Story fonts",
+        "DCIM Camera roll & per-folder backup control",
+        "Fix wallpaper & permission crashes",
+        "Hide AI & Gemini tools",
+        "Hide Google One, storage & print store promos",
+        "Hide Memories nags & top stories carousel",
+        "Immich and WebDAV Configuration Preview",
+        "Lift 200 MiB media cap to 10 GiB (4K)",
+        "Live EXIF & camera info viewer HUD",
+        "Local face clustering & private album filters",
+        "Local, SD card & USB OTG media scanner",
+        "MX-style edge brightness & volume viewer gestures",
+        "Photos Aurora Settings Hub",
+        "Photos Phenotype & Dynamic Flag Lab",
+        "Photos zero-telemetry privacy shield",
+        "Pro AI video boost, stabilization & relighting",
+        "Proactive on-device AI & MDD prefetcher",
+        "RAW retention & Locked Folder readiness",
+        "Recents thumbnail & capture privacy shield",
+        "Restore Creations & Made-for-You archive",
+        "Safe Delete & Cloud-Sync 2-tap warning guard",
+        "Smart 4K upload cap, grace window & power guard",
+        "Spoof Pixel device profile",
+        "Storage hygiene, cache & screenshot auto-expiry",
+        "TV Cast 2-tap guard & double-back exit",
+        "Timeline folder filter & filename EXIF date restorer",
+        "Video speed, loop, autoplay & grid preview guard",
+        "Viewer brightness, OLED night dimmer & Ultra HDR SDR",
+        "GmsCore / MicroG-RE support"
+      ],
+      "skippedPatches": [
+        "Custom app name & launcher icons (default)",
+        "Install beside stock Photos (Clone) (default)",
+        "Photos Play Store update shield (default)"
+      ],
+      "failedPatches": [],
+      "originBuild": "2027.01.01-7",
+      "publishedAt": "2027-01-01T20:45:38Z"
+    },
+    "google-photos-v8.4.0.1038368332-armeabi-v7a.apkm": {
+      "name": "google-photos",
+      "version": "8.4.0.1038368332-armeabi-v7a.apkm",
+      "appKey": "googlephotos",
+      "appName": "Google Photos",
+      "arch": "v7a.apkm",
+      "fileType": "APK",
+      "brandKey": "kazexor",
+      "brandName": "Kazexor",
+      "variant": null,
+      "subVariant": null,
+      "packageName": "com.google.android.apps.photos",
+      "cli": "MorpheApp/morphe-desktop",
+      "patches": "k4z3x0r/patches-1.169.0.mpp",
+      "patchesSource": "k4z3x0r/kazexor-patches",
+      "engineBrand": null,
+      "patchBrand": null,
+      "densities": [],
+      "nativeLibraries": [
+        "armeabi-v7a"
+      ],
+      "minSdk": null,
+      "versionCode": null,
+      "patchSources": [
+        "k4z3x0r/patches-1.169.0.mpp"
+      ],
+      "changelogUrls": [
+        "https://github.com/k4z3x0r/kazexor-patches/releases/tag/v1.169.0"
+      ],
+      "changelogs": [
+        "https://github.com/k4z3x0r/kazexor-patches/releases/tag/v1.169.0"
+      ],
+      "appliedPatches": [
+        "120Hz gallery refresh & keep viewer awake",
+        "AMOLED pure black dark theme",
+        "Biometric & PBKDF2 PIN app lock",
+        "Clean share, EXIF scrub, link sanitizer & profiles",
+        "Customize bottom nav, floating dock & Story fonts",
+        "DCIM Camera roll & per-folder backup control",
+        "Fix wallpaper & permission crashes",
+        "Hide AI & Gemini tools",
+        "Hide Google One, storage & print store promos",
+        "Hide Memories nags & top stories carousel",
+        "Immich and WebDAV Configuration Preview",
+        "Lift 200 MiB media cap to 10 GiB (4K)",
+        "Live EXIF & camera info viewer HUD",
+        "Local face clustering & private album filters",
+        "Local, SD card & USB OTG media scanner",
+        "MX-style edge brightness & volume viewer gestures",
+        "Photos Aurora Settings Hub",
+        "Photos Phenotype & Dynamic Flag Lab",
+        "Photos zero-telemetry privacy shield",
+        "Pro AI video boost, stabilization & relighting",
+        "Proactive on-device AI & MDD prefetcher",
+        "RAW retention & Locked Folder readiness",
+        "Recents thumbnail & capture privacy shield",
+        "Restore Creations & Made-for-You archive",
+        "Safe Delete & Cloud-Sync 2-tap warning guard",
+        "Smart 4K upload cap, grace window & power guard",
+        "Spoof Pixel device profile",
+        "Storage hygiene, cache & screenshot auto-expiry",
+        "TV Cast 2-tap guard & double-back exit",
+        "Timeline folder filter & filename EXIF date restorer",
+        "Video speed, loop, autoplay & grid preview guard",
+        "Viewer brightness, OLED night dimmer & Ultra HDR SDR",
+        "GmsCore / MicroG-RE support"
+      ],
+      "skippedPatches": [
+        "Custom app name & launcher icons (default)",
+        "Install beside stock Photos (Clone) (default)",
+        "Photos Play Store update shield (default)"
+      ],
+      "failedPatches": [],
+      "originBuild": "2027.01.01-7",
+      "publishedAt": "2027-01-01T20:45:38Z"
+    }
+  }
+}
