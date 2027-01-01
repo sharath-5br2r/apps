@@ -1,0 +1,454 @@
+{
+  "schema": 1,
+  "kind": "build",
+  "meta": {
+    "build": "2027.01.01-6",
+    "channel": "beta",
+    "publishedAt": "2027-01-01T20:41:18Z"
+  },
+  "files": {
+    "moon-reader-v10.8-all.apkm": {
+      "name": "moon-reader",
+      "version": "10.8-all.apkm",
+      "appKey": "moonreader",
+      "appName": "Moon+ Reader",
+      "arch": "all.apkm",
+      "fileType": "APK",
+      "brandKey": "morphe",
+      "brandName": "Morphe",
+      "variant": null,
+      "subVariant": null,
+      "packageName": "com.flyersoft.moonreader",
+      "cli": "MorpheApp/morphe-desktop",
+      "patches": "hxreborn/patches-1.119.0-dev.6.mpp",
+      "patchesSource": "hxreborn/morphe-patches",
+      "engineBrand": null,
+      "patchBrand": null,
+      "densities": [],
+      "nativeLibraries": [
+        "arm64-v8a",
+        "armeabi-v7a"
+      ],
+      "minSdk": null,
+      "versionCode": null,
+      "patchSources": [
+        "hxreborn/patches-1.119.0-dev.6.mpp"
+      ],
+      "changelogUrls": [
+        "https://github.com/hxreborn/morphe-patches/releases/tag/v1.119.0-dev.6"
+      ],
+      "changelogs": [
+        "https://github.com/hxreborn/morphe-patches/releases/tag/v1.119.0-dev.6"
+      ],
+      "appliedPatches": [
+        "Disable tracking",
+        "Fix transparent menu bars",
+        "Hide ads",
+        "Unlock pro"
+      ],
+      "skippedPatches": [
+        "Override certificate pinning (default)",
+        "Disable Play Store updates (default)"
+      ],
+      "failedPatches": [],
+      "originBuild": "2027.01.01-6",
+      "publishedAt": "2027-01-01T20:40:42Z"
+    },
+    "proton-vpn-v5.22.38.0-armeabi-v7a.apkm": {
+      "name": "proton-vpn",
+      "version": "5.22.38.0-armeabi-v7a.apkm",
+      "appKey": "protonvpn",
+      "appName": "Proton VPN",
+      "arch": "v7a.apkm",
+      "fileType": "APK",
+      "brandKey": "morphe",
+      "brandName": "Morphe",
+      "variant": null,
+      "subVariant": null,
+      "packageName": "ch.protonvpn.android",
+      "cli": "MorpheApp/morphe-desktop",
+      "patches": "hxreborn/patches-1.119.0-dev.6.mpp",
+      "patchesSource": "hxreborn/morphe-patches",
+      "engineBrand": null,
+      "patchBrand": null,
+      "densities": [],
+      "nativeLibraries": [
+        "armeabi-v7a"
+      ],
+      "minSdk": null,
+      "versionCode": null,
+      "patchSources": [
+        "hxreborn/patches-1.119.0-dev.6.mpp"
+      ],
+      "changelogUrls": [
+        "https://github.com/hxreborn/morphe-patches/releases/tag/v1.119.0-dev.6"
+      ],
+      "changelogs": [
+        "https://github.com/hxreborn/morphe-patches/releases/tag/v1.119.0-dev.6"
+      ],
+      "appliedPatches": [
+        "AMOLED dark theme",
+        "Connect on Wi-Fi",
+        "Custom accent color",
+        "Disable telemetry",
+        "Enable guest mode",
+        "Floating navigation bar",
+        "Hide country",
+        "Hide real IP address",
+        "Hide update and feedback prompts",
+        "Hide upgrade promotions",
+        "Material 3 switches",
+        "Pause VPN",
+        "Reconnect when stuck",
+        "Remove server change delay",
+        "Show free server locations",
+        "Sort servers by latency",
+        "Split tunneling rules",
+        "Unlock LAN connections",
+        "Unlock NetShield",
+        "Unlock connection preferences",
+        "Unlock custom DNS",
+        "Unlock profiles",
+        "Unlock split tunneling",
+        "Warn when VPN disconnects"
+      ],
+      "skippedPatches": [
+        "Override certificate pinning (default)",
+        "Disable Play Store updates (default)"
+      ],
+      "failedPatches": [],
+      "originBuild": "2027.01.01-6",
+      "publishedAt": "2027-01-01T20:40:53Z"
+    },
+    "proton-vpn-v5.22.38.0-x86_64.apkm": {
+      "name": "proton-vpn",
+      "version": "5.22.38.0-x86_64.apkm",
+      "appKey": "protonvpn",
+      "appName": "Proton VPN",
+      "arch": "x86_64",
+      "fileType": "APK",
+      "brandKey": "morphe",
+      "brandName": "Morphe",
+      "variant": null,
+      "subVariant": null,
+      "packageName": "ch.protonvpn.android",
+      "cli": "MorpheApp/morphe-desktop",
+      "patches": "hxreborn/patches-1.119.0-dev.6.mpp",
+      "patchesSource": "hxreborn/morphe-patches",
+      "engineBrand": null,
+      "patchBrand": null,
+      "densities": [],
+      "nativeLibraries": [
+        "x86_64"
+      ],
+      "minSdk": null,
+      "versionCode": null,
+      "patchSources": [
+        "hxreborn/patches-1.119.0-dev.6.mpp"
+      ],
+      "changelogUrls": [
+        "https://github.com/hxreborn/morphe-patches/releases/tag/v1.119.0-dev.6"
+      ],
+      "changelogs": [
+        "https://github.com/hxreborn/morphe-patches/releases/tag/v1.119.0-dev.6"
+      ],
+      "appliedPatches": [
+        "AMOLED dark theme",
+        "Connect on Wi-Fi",
+        "Custom accent color",
+        "Disable telemetry",
+        "Enable guest mode",
+        "Floating navigation bar",
+        "Hide country",
+        "Hide real IP address",
+        "Hide update and feedback prompts",
+        "Hide upgrade promotions",
+        "Material 3 switches",
+        "Pause VPN",
+        "Reconnect when stuck",
+        "Remove server change delay",
+        "Show free server locations",
+        "Sort servers by latency",
+        "Split tunneling rules",
+        "Unlock LAN connections",
+        "Unlock NetShield",
+        "Unlock connection preferences",
+        "Unlock custom DNS",
+        "Unlock profiles",
+        "Unlock split tunneling",
+        "Warn when VPN disconnects"
+      ],
+      "skippedPatches": [
+        "Override certificate pinning (default)",
+        "Disable Play Store updates (default)"
+      ],
+      "failedPatches": [],
+      "originBuild": "2027.01.01-6",
+      "publishedAt": "2027-01-01T20:40:53Z"
+    },
+    "proton-vpn-v5.22.38.0-arm64-v8a.apkm": {
+      "name": "proton-vpn",
+      "version": "5.22.38.0-arm64-v8a.apkm",
+      "appKey": "protonvpn",
+      "appName": "Proton VPN",
+      "arch": "v8a.apkm",
+      "fileType": "APK",
+      "brandKey": "morphe",
+      "brandName": "Morphe",
+      "variant": null,
+      "subVariant": null,
+      "packageName": "ch.protonvpn.android",
+      "cli": "MorpheApp/morphe-desktop",
+      "patches": "hxreborn/patches-1.119.0-dev.6.mpp",
+      "patchesSource": "hxreborn/morphe-patches",
+      "engineBrand": null,
+      "patchBrand": null,
+      "densities": [],
+      "nativeLibraries": [
+        "arm64-v8a"
+      ],
+      "minSdk": null,
+      "versionCode": null,
+      "patchSources": [
+        "hxreborn/patches-1.119.0-dev.6.mpp"
+      ],
+      "changelogUrls": [
+        "https://github.com/hxreborn/morphe-patches/releases/tag/v1.119.0-dev.6"
+      ],
+      "changelogs": [
+        "https://github.com/hxreborn/morphe-patches/releases/tag/v1.119.0-dev.6"
+      ],
+      "appliedPatches": [
+        "AMOLED dark theme",
+        "Connect on Wi-Fi",
+        "Custom accent color",
+        "Disable telemetry",
+        "Enable guest mode",
+        "Floating navigation bar",
+        "Hide country",
+        "Hide real IP address",
+        "Hide update and feedback prompts",
+        "Hide upgrade promotions",
+        "Material 3 switches",
+        "Pause VPN",
+        "Reconnect when stuck",
+        "Remove server change delay",
+        "Show free server locations",
+        "Sort servers by latency",
+        "Split tunneling rules",
+        "Unlock LAN connections",
+        "Unlock NetShield",
+        "Unlock connection preferences",
+        "Unlock custom DNS",
+        "Unlock profiles",
+        "Unlock split tunneling",
+        "Warn when VPN disconnects"
+      ],
+      "skippedPatches": [
+        "Override certificate pinning (default)",
+        "Disable Play Store updates (default)"
+      ],
+      "failedPatches": [],
+      "originBuild": "2027.01.01-6",
+      "publishedAt": "2027-01-01T20:40:53Z"
+    },
+    "proton-vpn-experimental-v5.22.38.0-x86_64.apkm": {
+      "name": "proton-vpn-experimental",
+      "version": "5.22.38.0-x86_64.apkm",
+      "appKey": "protonvpn",
+      "appName": "Proton VPN",
+      "arch": "x86_64",
+      "fileType": "APK",
+      "brandKey": "morphe",
+      "brandName": "Morphe",
+      "variant": null,
+      "subVariant": "Experimental",
+      "packageName": "ch.protonvpn.android",
+      "cli": "MorpheApp/morphe-desktop",
+      "patches": "hxreborn/patches-1.119.0-dev.6.mpp",
+      "patchesSource": "hxreborn/morphe-patches",
+      "engineBrand": null,
+      "patchBrand": null,
+      "densities": [],
+      "nativeLibraries": [
+        "x86_64"
+      ],
+      "minSdk": null,
+      "versionCode": null,
+      "patchSources": [
+        "hxreborn/patches-1.119.0-dev.6.mpp"
+      ],
+      "changelogUrls": [
+        "https://github.com/hxreborn/morphe-patches/releases/tag/v1.119.0-dev.6"
+      ],
+      "changelogs": [
+        "https://github.com/hxreborn/morphe-patches/releases/tag/v1.119.0-dev.6"
+      ],
+      "appliedPatches": [
+        "AMOLED dark theme",
+        "Connect on Wi-Fi",
+        "Custom accent color",
+        "Disable telemetry",
+        "Enable guest mode",
+        "Floating navigation bar",
+        "Hide country",
+        "Hide real IP address",
+        "Hide update and feedback prompts",
+        "Hide upgrade promotions",
+        "Material 3 switches",
+        "Pause VPN",
+        "Reconnect when stuck",
+        "Remove server change delay",
+        "Show free server locations",
+        "Sort servers by latency",
+        "Split tunneling rules",
+        "Unlock LAN connections",
+        "Unlock NetShield",
+        "Unlock connection preferences",
+        "Unlock custom DNS",
+        "Unlock profiles",
+        "Unlock split tunneling",
+        "Warn when VPN disconnects"
+      ],
+      "skippedPatches": [
+        "Override certificate pinning (default)",
+        "Disable Play Store updates (default)"
+      ],
+      "failedPatches": [],
+      "originBuild": "2027.01.01-6",
+      "publishedAt": "2027-01-01T20:41:18Z"
+    },
+    "proton-vpn-experimental-v5.22.38.0-arm64-v8a.apkm": {
+      "name": "proton-vpn-experimental",
+      "version": "5.22.38.0-arm64-v8a.apkm",
+      "appKey": "protonvpn",
+      "appName": "Proton VPN",
+      "arch": "v8a.apkm",
+      "fileType": "APK",
+      "brandKey": "morphe",
+      "brandName": "Morphe",
+      "variant": null,
+      "subVariant": "Experimental",
+      "packageName": "ch.protonvpn.android",
+      "cli": "MorpheApp/morphe-desktop",
+      "patches": "hxreborn/patches-1.119.0-dev.6.mpp",
+      "patchesSource": "hxreborn/morphe-patches",
+      "engineBrand": null,
+      "patchBrand": null,
+      "densities": [],
+      "nativeLibraries": [
+        "arm64-v8a"
+      ],
+      "minSdk": null,
+      "versionCode": null,
+      "patchSources": [
+        "hxreborn/patches-1.119.0-dev.6.mpp"
+      ],
+      "changelogUrls": [
+        "https://github.com/hxreborn/morphe-patches/releases/tag/v1.119.0-dev.6"
+      ],
+      "changelogs": [
+        "https://github.com/hxreborn/morphe-patches/releases/tag/v1.119.0-dev.6"
+      ],
+      "appliedPatches": [
+        "AMOLED dark theme",
+        "Connect on Wi-Fi",
+        "Custom accent color",
+        "Disable telemetry",
+        "Enable guest mode",
+        "Floating navigation bar",
+        "Hide country",
+        "Hide real IP address",
+        "Hide update and feedback prompts",
+        "Hide upgrade promotions",
+        "Material 3 switches",
+        "Pause VPN",
+        "Reconnect when stuck",
+        "Remove server change delay",
+        "Show free server locations",
+        "Sort servers by latency",
+        "Split tunneling rules",
+        "Unlock LAN connections",
+        "Unlock NetShield",
+        "Unlock connection preferences",
+        "Unlock custom DNS",
+        "Unlock profiles",
+        "Unlock split tunneling",
+        "Warn when VPN disconnects"
+      ],
+      "skippedPatches": [
+        "Override certificate pinning (default)",
+        "Disable Play Store updates (default)"
+      ],
+      "failedPatches": [],
+      "originBuild": "2027.01.01-6",
+      "publishedAt": "2027-01-01T20:41:18Z"
+    },
+    "proton-vpn-experimental-v5.22.38.0-armeabi-v7a.apkm": {
+      "name": "proton-vpn-experimental",
+      "version": "5.22.38.0-armeabi-v7a.apkm",
+      "appKey": "protonvpn",
+      "appName": "Proton VPN",
+      "arch": "v7a.apkm",
+      "fileType": "APK",
+      "brandKey": "morphe",
+      "brandName": "Morphe",
+      "variant": null,
+      "subVariant": "Experimental",
+      "packageName": "ch.protonvpn.android",
+      "cli": "MorpheApp/morphe-desktop",
+      "patches": "hxreborn/patches-1.119.0-dev.6.mpp",
+      "patchesSource": "hxreborn/morphe-patches",
+      "engineBrand": null,
+      "patchBrand": null,
+      "densities": [],
+      "nativeLibraries": [
+        "armeabi-v7a"
+      ],
+      "minSdk": null,
+      "versionCode": null,
+      "patchSources": [
+        "hxreborn/patches-1.119.0-dev.6.mpp"
+      ],
+      "changelogUrls": [
+        "https://github.com/hxreborn/morphe-patches/releases/tag/v1.119.0-dev.6"
+      ],
+      "changelogs": [
+        "https://github.com/hxreborn/morphe-patches/releases/tag/v1.119.0-dev.6"
+      ],
+      "appliedPatches": [
+        "AMOLED dark theme",
+        "Connect on Wi-Fi",
+        "Custom accent color",
+        "Disable telemetry",
+        "Enable guest mode",
+        "Floating navigation bar",
+        "Hide country",
+        "Hide real IP address",
+        "Hide update and feedback prompts",
+        "Hide upgrade promotions",
+        "Material 3 switches",
+        "Pause VPN",
+        "Reconnect when stuck",
+        "Remove server change delay",
+        "Show free server locations",
+        "Sort servers by latency",
+        "Split tunneling rules",
+        "Unlock LAN connections",
+        "Unlock NetShield",
+        "Unlock connection preferences",
+        "Unlock custom DNS",
+        "Unlock profiles",
+        "Unlock split tunneling",
+        "Warn when VPN disconnects"
+      ],
+      "skippedPatches": [
+        "Override certificate pinning (default)",
+        "Disable Play Store updates (default)"
+      ],
+      "failedPatches": [],
+      "originBuild": "2027.01.01-6",
+      "publishedAt": "2027-01-01T20:41:18Z"
+    }
+  }
+}
