@@ -1,16 +1,49 @@
 {
   "patches-version": "stable",
   "enable-module-update": true,
-  "GoogleMaps-bearinmindcat-UnGoogled": {
+  "GitHub-Morphe-Stylus-Experimental": {
+    "enable-module-update": true,
+    "cli-type": "morphe",
+    "patch-brand": "Stylus",
+    "patches-source": "ch3thanhs/stylus",
     "enabled": true,
-    "pkg-name": "com.google.android.apps.maps",
-    "app-name": "Google Maps",
-    "brand": "bearinmindcat",
-    "variant": "UnGoogled",
+    "app-name": "GitHub",
+    "pkg-name": "com.github.android",
+    "sub-variant": "Experimental",
+    "version": "latest",
+    "skip-patch-app-check": true,
+    "included-patches": "'Force system font (including monospace) (GitHub)'",
+    "apkmirror-dlurl": "https://www.apkmirror.com/apk/github/github-2",
+    "apkmirror-example-url": "https://www.apkmirror.com/apk/github/github-2/github-1-202-0-release/"
+  },
+  "GoogleMaps-bearinmindcat-Experimental": {
     "patches-source": "bearinmindcat/morphe-patches",
+    "brand": "bearinmindcat",
+    "enabled": true,
+    "app-name": "Google Maps",
+    "sub-variant": "Experimental",
+    "version": "latest",
+    "patcher-args": "-f --continue-on-error",
+    "skip-patch-app-check": true,
+    "pkg-name": "com.google.android.apps.maps",
     "apkmirror-dlurl": "https://www.apkmirror.com/apk/google-inc/maps",
     "uptodown-dlurl": "https://google-maps.en.uptodown.com/android/download",
     "apkpure-dlurl": "https://apkpure.com/google-maps-app/com.google.android.apps.maps",
     "apkcombo-dlurl": "https://apkcombo.com/google-maps/com.google.android.apps.maps"
+  },
+  "YouTube-Morphe-AMOLED": {
+    "enabled": true,
+    "pkg-name": "com.google.android.youtube",
+    "app-name": "YouTube",
+    "patches-source": "MorpheApp/morphe-patches",
+    "brand": "Morphe",
+    "variant": "AMOLED",
+    "build-mode": "both",
+    "included-patches": "'Theme'",
+    "patcher-args": "-OdarkThemeBackgroundColor=#000000 -OlightThemeBackgroundColor=#FFFFFF",
+    "uptodown-dlurl": "https://youtube.en.uptodown.com/android",
+    "apkmirror-dlurl": "https://apkmirror.com/apk/google-inc/youtube",
+    "apkpure-dlurl": "https://apkpure.com/youtube-app/com.google.android.youtube",
+    "apkcombo-dlurl": "https://apkcombo.com/youtube/com.google.android.youtube"
   }
 }

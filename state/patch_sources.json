@@ -27,13 +27,13 @@
     "stable_date": "2026-12-20T05:26:48Z"
   },
   "MorpheApp/morphe-patches": {
-    "beta": "v2.9.0-dev.9",
-    "beta_date": "2027-01-01T15:40:42Z",
+    "beta": "v2.9.0-dev.10",
+    "beta_date": "2027-01-02T09:08:34Z",
     "blocked": false,
     "host": "github",
     "repo": "MorpheApp/morphe-patches",
-    "stable": "v2.8.0",
-    "stable_date": "2026-12-25T12:28:12Z"
+    "stable": "v2.9.0",
+    "stable_date": "2027-01-02T11:19:34Z"
   },
   "Paresh-Maheshwari/paresh-patches": {
     "beta": "v1.20.1-dev.1",
@@ -104,8 +104,8 @@
     "blocked": false,
     "host": "github",
     "repo": "bearinmindcat/morphe-patches",
-    "stable": "v2.12.0",
-    "stable_date": "2027-01-02T04:46:32Z"
+    "stable": "v2.12.1",
+    "stable_date": "2027-01-02T10:44:38Z"
   },
   "binarymend/morphe-patches": {
     "beta": "v1.3.1-dev.1",
@@ -126,13 +126,13 @@
     "stable_date": "2026-09-01T07:46:05Z"
   },
   "ch3thanhs/stylus": {
-    "beta": "v1.14.1-dev.1",
-    "beta_date": "2026-12-26T18:30:55Z",
+    "beta": "v1.15.0-dev.1",
+    "beta_date": "2027-01-02T08:37:16Z",
     "blocked": false,
     "host": "github",
     "repo": "ch3thanhs/stylus",
-    "stable": "v1.14.1",
-    "stable_date": "2026-12-26T18:38:17Z"
+    "stable": "v1.15.0",
+    "stable_date": "2027-01-02T08:53:45Z"
   },
   "crimera/piko": {
     "beta": "v3.14.0-dev.4",
@@ -189,8 +189,8 @@
     "stable_date": "2026-10-04T18:45:44Z"
   },
   "hxreborn/morphe-patches": {
-    "beta": "v1.119.0-dev.6",
-    "beta_date": "2027-01-01T20:36:06Z",
+    "beta": "v1.119.1-dev.1",
+    "beta_date": "2027-01-02T08:30:55Z",
     "blocked": false,
     "host": "github",
     "repo": "hxreborn/morphe-patches",
