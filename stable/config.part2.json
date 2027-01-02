@@ -1,0 +1,43 @@
+{
+  "patches-version": "stable",
+  "enable-module-update": true,
+  "GitHub-Morphe-Stylus": {
+    "enable-module-update": true,
+    "cli-type": "morphe",
+    "patch-brand": "Stylus",
+    "patches-source": "ch3thanhs/stylus",
+    "enabled": true,
+    "app-name": "GitHub",
+    "pkg-name": "com.github.android",
+    "included-patches": "'Force system font (including monospace) (GitHub)'",
+    "apkmirror-dlurl": "https://www.apkmirror.com/apk/github/github-2",
+    "apkmirror-example-url": "https://www.apkmirror.com/apk/github/github-2/github-1-202-0-release/"
+  },
+  "GoogleMaps-bearinmindcat-UnGoogled-MicroG": {
+    "enabled": true,
+    "pkg-name": "com.google.android.apps.maps",
+    "app-name": "Google Maps",
+    "brand": "bearinmindcat",
+    "variant": "UnGoogled",
+    "sub-variant": "MicroG",
+    "patches-source": "bearinmindcat/morphe-patches",
+    "included-patches": "'Add microG-RE support'",
+    "apkmirror-dlurl": "https://www.apkmirror.com/apk/google-inc/maps",
+    "uptodown-dlurl": "https://google-maps.en.uptodown.com/android/download",
+    "apkpure-dlurl": "https://apkpure.com/google-maps-app/com.google.android.apps.maps",
+    "apkcombo-dlurl": "https://apkcombo.com/google-maps/com.google.android.apps.maps"
+  },
+  "YouTube-Morphe": {
+    "enabled": true,
+    "pkg-name": "com.google.android.youtube",
+    "app-name": "YouTube",
+    "patches-source": "MorpheApp/morphe-patches",
+    "brand": "Morphe",
+    "build-mode": "both",
+    "included-patches": "'Theme'",
+    "uptodown-dlurl": "https://youtube.en.uptodown.com/android",
+    "apkmirror-dlurl": "https://apkmirror.com/apk/google-inc/youtube",
+    "apkpure-dlurl": "https://apkpure.com/youtube-app/com.google.android.youtube",
+    "apkcombo-dlurl": "https://apkcombo.com/youtube/com.google.android.youtube"
+  }
+}
