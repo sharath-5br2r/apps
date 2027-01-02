@@ -1,15 +1,26 @@
 {
   "patches-version": "stable",
   "enable-module-update": true,
-  "MoonPlusReader-hxreborn": {
+  "Gmail-bearinmindcat": {
     "enabled": true,
-    "pkg-name": "com.flyersoft.moonreader",
-    "app-name": "Moon+ Reader",
-    "brand": "hxreborn",
+    "pkg-name": "com.google.android.gm",
+    "app-name": "Gmail",
+    "brand": "bearinmindcat",
     "arch": "all",
-    "patches-source": "hxreborn/morphe-patches",
-    "apkmirror-dlurl": "https://www.apkmirror.com/apk/moon/moon-reader",
-    "uptodown-dlurl": "https://moon-reader.en.uptodown.com/android",
-    "apkpure-dlurl": "https://apkpure.com/moon-reader/com.flyersoft.moonreader"
+    "patches-source": "bearinmindcat/morphe-patches",
+    "apkmirror-dlurl": "https://www.apkmirror.com/apk/google-inc/gmail",
+    "uptodown-dlurl": "https://gmail.en.uptodown.com/android",
+    "apkpure-dlurl": "https://apkpure.com/gmail/com.google.android.gm"
+  },
+  "GooglePhotos-k4z3x0r": {
+    "enabled": true,
+    "pkg-name": "com.google.android.apps.photos",
+    "app-name": "Google Photos",
+    "brand": "k4z3x0r",
+    "patches-source": "k4z3x0r/kazexor-patches",
+    "apkmirror-dlurl": "https://apkmirror.com/apk/google-inc/photos",
+    "uptodown-dlurl": "https://google-photos.en.uptodown.com/android",
+    "apkpure-dlurl": "https://apkpure.com/google-photos/com.google.android.apps.photos",
+    "apkcombo-dlurl": "https://apkcombo.com/google-photos/com.google.android.apps.photos"
   }
 }
